@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { creatures, facts, packs, pictureFor } from "../content";
+import { creatures, facts, packs, pictureFor, speciesIds, starterPackFor, ui } from "../content";
+import { items } from "../engine/shop";
 import { basics } from "./support";
 
 test("Basics is the iOS app's twelve greetings and courtesies", () => {
@@ -31,6 +32,20 @@ test("every pack is complete", () => {
     }
     expect(pictureFor(pack.emoji)).toBeTruthy();
   }
+});
+
+test("the shop's packs have the iOS app's words, borrowed ones last", () => {
+  const ids = (id: string) => packs[id]!.words.map((word) => word.id).join(" ");
+  expect(ids("sampler_hyrax")).toBe("hyrax rock sun leaf brown fig");
+  expect(ids("sampler_octopus")).toBe("octopus sea moon star purple fish_food");
+  expect(ids("oz")).toBe(
+    "tornado rainbow farm witch broom scarecrow shoe wizard courage dog lion house",
+  );
+});
+
+test("every creature has a starter pack, and every item a name", () => {
+  for (const species of speciesIds) expect(starterPackFor(species)).toBeDefined();
+  expect(Object.keys(ui.shop.items)).toEqual(items.map(({ id }) => id));
 });
 
 test("every creature has ten facts", () => {

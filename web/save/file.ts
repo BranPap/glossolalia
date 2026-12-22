@@ -1,11 +1,14 @@
+import { packs, starterPackFor } from "../content";
 import type { CoinEntry } from "../engine/coins";
 import { maxLevel, maxSatiation } from "../engine/constants";
 import { type Species, sleepWindows } from "../engine/mood";
-import type { Game, Resting } from "../engine/play";
+import type { Game, Look, Resting } from "../engine/play";
 import type { WordState } from "../engine/repetition";
+import { items, type Slot, slots } from "../engine/shop";
+import { tutorialSteps } from "../engine/tutorial";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 2;
+export const saveVersion = 3;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -31,8 +34,33 @@ export function readSave(value: unknown): ReadResult {
 
 function upgrade(game: unknown, version: number): unknown {
   if (!isRecord(game)) return game;
+  let upgraded = game;
   // Version 1 had only Hop.
-  return version < 2 ? { ...game, resting: {} } : game;
+  if (version < 2) upgraded = { ...upgraded, resting: {} };
+  if (version < 3) upgraded = addShop(upgraded);
+  return upgraded;
+}
+
+/**
+ * Version 2 had no shop. Its players keep the creatures they have had out, with
+ * their starter packs, and skip the tutorial.
+ */
+function addShop(game: Fields): Fields {
+  const { creature, resting } = game;
+  if (!isRecord(creature) || !isRecord(resting)) return game;
+  const dressed = Object.entries(resting).map(([id, value]) => [
+    id,
+    isRecord(value) ? { ...value, look: {} } : value,
+  ]);
+  const adopted = [creature.species, ...Object.keys(resting)].filter(isSpecies);
+  return {
+    ...game,
+    creature: { ...creature, look: {} },
+    resting: Object.fromEntries(dressed),
+    ownedPacks: ["starter", ...adopted.map((species) => starterPackFor(species).id)],
+    ownedItems: [],
+    tutorial: null,
+  };
 }
 
 export function readSaveText(text: string): ReadResult {
@@ -60,8 +88,23 @@ const isSatiation = (value: unknown): value is number =>
 const isSpecies = (value: unknown): value is Species =>
   isText(value) && Object.hasOwn(sleepWindows, value);
 
-const isResting = (value: unknown): value is Resting =>
-  isRecord(value) && isText(value.name) && isSatiation(value.satiation);
+const isListOf = (value: unknown, known: readonly string[]): value is string[] =>
+  Array.isArray(value) && value.every((id) => known.includes(id));
+
+/** Every slot is empty, or holds an owned item that belongs in it. */
+const isLook = (value: unknown, owned: readonly string[]): value is Look =>
+  isRecord(value) &&
+  Object.entries(value).every(
+    ([slot, id]) =>
+      slots.includes(slot as Slot) &&
+      items.some((item) => item.id === id && item.slot === slot && owned.includes(item.id)),
+  );
+
+const isResting = (value: unknown, ownedItems: readonly string[]): value is Resting =>
+  isRecord(value) &&
+  isText(value.name) &&
+  isLook(value.look, ownedItems) &&
+  isSatiation(value.satiation);
 
 function isWordState(value: unknown): value is WordState {
   return (
@@ -87,18 +130,23 @@ function isCoinEntry(value: unknown): value is CoinEntry {
 
 function isGame(value: unknown): value is Game {
   if (!isRecord(value)) return false;
-  const { creature, resting, progress, coins, streak } = value;
+  const { creature, resting, ownedPacks, ownedItems, tutorial, progress, coins, streak } = value;
   return (
+    isListOf(ownedPacks, Object.keys(packs)) &&
+    isListOf(ownedItems, items.map(({ id }) => id)) &&
     isRecord(creature) &&
     isSpecies(creature.species) &&
     isText(creature.name) &&
+    isLook(creature.look, ownedItems) &&
     isSatiation(creature.satiation) &&
     isTime(creature.fedAt) &&
     isRecord(resting) &&
     !Object.hasOwn(resting, creature.species) &&
-    Object.entries(resting).every(([id, value]) => isSpecies(id) && isResting(value)) &&
+    Object.entries(resting).every(([id, value]) => isSpecies(id) && isResting(value, ownedItems)) &&
     value.language === "es" &&
-    value.packId === "starter" &&
+    isText(value.packId) &&
+    ownedPacks.includes(value.packId) &&
+    (tutorial === null || (isRecord(tutorial) && isListOf(tutorial.seen, tutorialSteps))) &&
     isRecord(progress) &&
     Object.values(progress).every(
       (words) => isRecord(words) && Object.values(words).every(isWordState),

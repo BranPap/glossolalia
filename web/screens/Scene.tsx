@@ -2,6 +2,7 @@ import { type ReactNode, type Ref, useRef } from "react";
 import { Creature, type Face } from "../art/Creature";
 import { Habitat, habitats, timeOfDay } from "../art/Habitat";
 import type { Species } from "../engine/mood";
+import type { Look } from "../engine/play";
 import { useSize } from "./hooks";
 import "./Scene.css";
 import { layoutScene } from "./sceneLayout";
@@ -10,7 +11,8 @@ interface SceneProps {
   species: Species;
   at: number;
   face: Face;
-  label: string;
+  look?: Look;
+  label?: string;
   bites?: number;
   /** Space to keep clear under and above the creature. */
   bottomInset?: number;
@@ -24,6 +26,7 @@ export function Scene({
   species,
   at,
   face,
+  look,
   label,
   bites,
   bottomInset = 0,
@@ -48,7 +51,7 @@ export function Scene({
             </g>
           </svg>
           <div className="scene-creature" ref={creatureRef} style={layout.creature}>
-            <Creature species={species} face={face} label={label} halo bites={bites} />
+            <Creature species={species} face={face} look={look} label={label} halo bites={bites} />
           </div>
         </>
       )}

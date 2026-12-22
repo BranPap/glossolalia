@@ -30,6 +30,9 @@ async function run<T>(
 ): Promise<T> {
   const transaction = (await openDatabase()).transaction(storeName, mode);
   const request = action(transaction.objectStore(storeName));
+  // Without this, the browser waits for the page before it commits, and closing
+  // or reloading the page in that moment would lose the change.
+  transaction.commit();
   return new Promise((resolve, reject) => {
     transaction.oncomplete = () => resolve(request.result);
     transaction.onabort = () => reject(transaction.error);
@@ -41,3 +44,5 @@ export const loadStored = (): Promise<unknown> => run("readonly", (store) => sto
 
 export const store = (save: SaveFile): Promise<unknown> =>
   run("readwrite", (objects) => objects.put(save, key));
+
+export const clearStored = (): Promise<unknown> => run("readwrite", (objects) => objects.delete(key));

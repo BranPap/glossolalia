@@ -1,0 +1,18 @@
+{
+  "id": "sampler_octopus",
+  "title": "Octopus Starter",
+  "emoji": "🐙",
+  "summary": "Six words from the octopus's world.",
+  "rarity": "common",
+  "level": "Gentle",
+  "sampler": "octopus",
+  "borrows": [
+    "octopus",
+    "sea",
+    "moon",
+    "star",
+    "purple",
+    "fish_food"
+  ],
+  "words": []
+}

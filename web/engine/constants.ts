@@ -34,6 +34,20 @@ export const levelIntervals = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 21 * DAY] as 
 export const coinsPerFill = 10;
 export const coinsPerMastery = 5;
 
+// Shop prices, in coins
+export const gCapId = "hat.gcap";
+/** The G cap and the first starter pack, which one fill-up pays for together. */
+export const tutorialPrice = 5;
+/** Shown crossed out on the G cap: the tutorial has it on sale. */
+export const capFullPrice = 10;
+export const friendPrice = 200;
+export const itemPrices = { common: 30, rare: 60, legendary: 90 } as const;
+export const packPrices = { common: 50, rare: 100, legendary: 150 } as const;
+/** The dev tools' gift. */
+export const motherlodeCoins = 500;
+
+export const nameMaxLength = 20;
+
 export const captionInterval = 20 * MINUTE;
 
 // Feel

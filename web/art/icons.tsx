@@ -70,3 +70,39 @@ export function SwapIcon() {
     </svg>
   );
 }
+
+export function PlusIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M10 3V17M3 10H17" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function ForwardIcon() {
+  return (
+    <svg className="icon forward" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M7.5 4L13.5 10L7.5 16"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function BackIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M12.5 4L6.5 10L12.5 16"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

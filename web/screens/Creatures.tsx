@@ -1,9 +1,8 @@
 import { Creature } from "../art/Creature";
-import { MarkIcon } from "../art/icons";
+import { MarkIcon, PlusIcon } from "../art/icons";
 import { creatures, fill, speciesIds, ui } from "../content";
-import { friendStartingSatiation } from "../engine/constants";
 import { moodAt, sleepWindows, type Species } from "../engine/mood";
-import { type Game, switchCreature } from "../engine/play";
+import { type Game, hasAdopted, type Look, switchCreature } from "../engine/play";
 import { satiationAt } from "../engine/satiation";
 import "./Creatures.css";
 import { useNow } from "./hooks";
@@ -13,10 +12,11 @@ interface CreaturesProps {
   game: Game;
   onChange: (game: Game) => void;
   onClose: () => void;
+  onFindFriends: () => void;
 }
 
 /** Picks which creature is out. */
-export function Creatures({ game, onChange, onClose }: CreaturesProps) {
+export function Creatures({ game, onChange, onClose, onFindFriends }: CreaturesProps) {
   const now = useNow();
   return (
     <Sheet title={ui.creatures.title} onClose={onClose}>
@@ -25,29 +25,33 @@ export function Creatures({ game, onChange, onClose }: CreaturesProps) {
           <p className="detail">{ui.placeholder.swapExplained}</p>
           <div className="creature-tiles">
             {speciesIds.map((species) => {
-              const { defaultName } = creatures[species];
               const isOut = species === game.creature.species;
-              const { name, satiation } = isOut
-                ? { name: game.creature.name, satiation: satiationAt(game.creature, now) }
-                : (game.resting[species] ?? {
-                    name: defaultName,
-                    satiation: friendStartingSatiation,
-                  });
+              const creature = isOut
+                ? { ...game.creature, satiation: satiationAt(game.creature, now) }
+                : game.resting[species];
+              if (!creature) return null;
               return (
                 <Tile
                   key={species}
                   species={species}
-                  name={name}
-                  satiation={satiation}
+                  name={creature.name}
+                  look={creature.look}
+                  satiation={creature.satiation}
                   isOut={isOut}
                   now={now}
                   onChoose={() => {
-                    onChange(switchCreature(game, species, defaultName, Date.now()));
+                    onChange(switchCreature(game, species, Date.now()));
                     close();
                   }}
                 />
               );
             })}
+            {!speciesIds.every((species) => hasAdopted(game, species)) && (
+              <button className="card creature-tile more-friends" onClick={onFindFriends}>
+                <PlusIcon />
+                <span>{ui.shop.moreFriends}</span>
+              </button>
+            )}
           </div>
         </>
       )}
@@ -58,17 +62,18 @@ export function Creatures({ game, onChange, onClose }: CreaturesProps) {
 interface TileProps {
   species: Species;
   name: string;
+  look: Look;
   satiation: number;
   isOut: boolean;
   now: number;
   onChoose: () => void;
 }
 
-function Tile({ species, name, satiation, isOut, now, onChoose }: TileProps) {
+function Tile({ species, name, look, satiation, isOut, now, onChoose }: TileProps) {
   const mood = moodAt(satiation, sleepWindows[species], now);
   return (
     <button className="card creature-tile" aria-pressed={isOut} onClick={onChoose}>
-      <Creature species={species} face={mood} label={mood} />
+      <Creature species={species} face={mood} look={look} label={mood} />
       <b>{name}</b>
       <span>{creatures[species].displayName}</span>
       <span>{fill(ui.home.satiationPercent, { percent: Math.round(satiation) })}</span>

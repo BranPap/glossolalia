@@ -1,23 +1,26 @@
 import { type ChangeEvent, useRef, useState } from "react";
-import { creatures, fill, ui } from "../content";
-import { coinCount, type Game, newGame, progressOf } from "../engine/play";
+import { fill, ui } from "../content";
+import { motherlodeCoins } from "../engine/constants";
+import { coinCount, type Game, progressOf } from "../engine/play";
+import { addMotherlode } from "../engine/shop";
 import { downloadSave } from "../save/download";
 import { readSaveText, toSave } from "../save/file";
 import { playChime } from "../sound/chimes";
-import { Sheet } from "./parts";
+import { CoinBadge, Sheet } from "./parts";
 import "./Settings.css";
 
 interface SettingsProps {
   game: Game;
   onChange: (game: Game) => void;
+  onStartOver: () => void;
   onClose: () => void;
 }
 
-export function Settings({ game, onChange, onClose }: SettingsProps) {
+export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps) {
   const text = ui.settings;
   return (
     <Sheet title={text.title} onClose={onClose}>
-      {(close) => (
+      {() => (
         <>
           <section>
             <h2>{text.sounds}</h2>
@@ -35,7 +38,8 @@ export function Settings({ game, onChange, onClose }: SettingsProps) {
           </section>
 
           <SavedProgress game={game} onChange={onChange} />
-          <StartOver game={game} onChange={onChange} onReset={close} />
+          <StartOver onStartOver={onStartOver} />
+          <DevTools game={game} onChange={onChange} />
 
           <a href={`${import.meta.env.BASE_URL}credits.html`}>{ui.placeholder.credits}</a>
         </>
@@ -122,11 +126,31 @@ function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChang
   );
 }
 
-function StartOver({
-  game,
-  onChange,
-  onReset,
-}: Pick<SettingsProps, "game" | "onChange"> & { onReset: () => void }) {
+function DevTools({ game, onChange }: Pick<SettingsProps, "game" | "onChange">) {
+  const text = ui.placeholder;
+  return (
+    <section>
+      <h2>{text.devTools}</h2>
+      <div className="card">
+        <p>{fill(text.motherlodeExplained, { coins: motherlodeCoins })}</p>
+        <div className="buttons">
+          <button
+            className="quiet-button"
+            onClick={() => {
+              onChange(addMotherlode(game, Date.now()));
+              if (game.sounds) playChime("sparkle");
+            }}
+          >
+            {text.motherlode}
+          </button>
+          <CoinBadge coins={coinCount(game)} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StartOver({ onStartOver }: Pick<SettingsProps, "onStartOver">) {
   const text = ui.settings;
   const [isConfirming, setIsConfirming] = useState(false);
   return (
@@ -140,13 +164,7 @@ function StartOver({
               <b>{text.areYouSure}</b>
             </p>
             <div className="buttons">
-              <button
-                className="quiet-button danger"
-                onClick={() => {
-                  onChange(newGame(creatures.hyrax.defaultName, Date.now(), game.sounds));
-                  onReset();
-                }}
-              >
+              <button className="quiet-button danger" onClick={onStartOver}>
                 {text.deleteEverything}
               </button>
               <button className="quiet-button" onClick={() => setIsConfirming(false)}>

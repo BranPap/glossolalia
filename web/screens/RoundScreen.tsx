@@ -51,7 +51,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
 
   const question = currentQuestion(round);
   const showsIntro = question?.kind === "newWord" && !introSeen;
-  const { name, species } = game.creature;
+  const { name, species, look } = game.creature;
   const creature = creatures[species];
 
   function choose(choice: Word, button: HTMLElement) {
@@ -157,7 +157,13 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
         <progress value={round.index} max={round.questions.length} aria-hidden="true" />
         {!isWide && (
           <div className="small-creature" ref={creatureBox}>
-            <Creature species={species} face={face} label={`${name}, ${face}`} bites={bites} />
+            <Creature
+              species={species}
+              face={face}
+              look={look}
+              label={`${name}, ${face}`}
+              bites={bites}
+            />
             {!round.isPractice && (
               <span role="img" aria-label={fill(text.snacksThisRound, { snacks })}>
                 {totals.snacks}
@@ -173,6 +179,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
             species={species}
             at={at}
             face={face}
+            look={look}
             label={`${name}, ${face}`}
             bites={bites}
             creatureRef={creatureBox}

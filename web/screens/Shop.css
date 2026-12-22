@@ -1,0 +1,246 @@
+.shop {
+  max-width: 46rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.shop > header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.shop h1 {
+  flex: 1;
+  font-size: 2rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.tabs button {
+  flex: 1;
+  min-height: 2.5rem;
+  border-radius: 12px;
+  background: none;
+  font-weight: 800;
+}
+
+.tabs [aria-pressed="true"] {
+  background: var(--track);
+  color: var(--gold);
+}
+
+.guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-color: var(--gold);
+}
+
+.guide p {
+  flex: 1 1 14rem;
+}
+
+.dress-up {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.preview {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  /* Room above for a tall hat. */
+  padding-top: 2rem;
+  overflow: hidden;
+}
+
+.preview .creature {
+  width: min(11rem, 60%);
+}
+
+.preview p {
+  font-family: var(--font-storybook);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.fitting {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+@media (min-width: 44rem) {
+  .dress-up {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .preview {
+    align-content: center;
+    min-height: 24rem;
+  }
+
+  .preview .creature {
+    width: 85%;
+    max-width: 17rem;
+  }
+}
+
+/* Dense, so that tiles after an open one still fill its row, above the open card. */
+.tiles {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 1rem 0.6rem;
+}
+
+.tile:disabled {
+  cursor: default;
+}
+
+.tile:disabled .creature {
+  opacity: 0.5;
+}
+
+.tile[aria-pressed="true"],
+.tile[aria-expanded="true"] {
+  border-color: var(--spell);
+  box-shadow: inset 0 0 0 1.5px var(--spell);
+}
+
+.tile > .creature {
+  width: 5.5rem;
+  margin: 0.4rem 0;
+}
+
+.tile > .picture {
+  margin: 0.5rem 0;
+  font-size: 3rem;
+}
+
+.tile > span {
+  font-size: 0.82rem;
+}
+
+.tile > span:last-child {
+  margin-top: auto;
+}
+
+.tile-details {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
+.tile-details h2 {
+  font-size: 1.1rem;
+}
+
+.link {
+  min-height: 2.5rem;
+  padding: 0;
+  background: none;
+  color: var(--gold);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.good {
+  color: var(--right);
+  font-weight: 800;
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.locked .picture {
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.price s {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.sale {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 99px;
+  background: var(--spell);
+  color: var(--on-spell);
+  font-weight: 800;
+}
+
+.rarity {
+  padding: 0.05rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+}
+
+.rarity-common {
+  color: #dba077;
+}
+
+.rarity-rare {
+  color: #d5dbe8;
+}
+
+.rarity-legendary {
+  color: var(--gold);
+}
+
+.action-bar {
+  position: sticky;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: var(--night-deep);
+}
+
+.action-bar > :last-child {
+  flex: 1;
+}
+
+.more-to-go {
+  font-size: 0.9rem;
+  font-weight: 800;
+}

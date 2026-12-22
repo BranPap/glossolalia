@@ -154,6 +154,8 @@
 }
 
 .pack {
+  width: 100%;
+  text-align: left;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -163,15 +165,21 @@
   font-size: 1.8rem;
 }
 
-.pack > div {
+.pack-name {
   flex: 1;
 }
 
-.pack h2 {
+.pack-name b,
+.pack-name small {
+  display: block;
+}
+
+.pack-name b {
   font-size: 1.05rem;
 }
 
-.pack p {
+.pack small,
+.pack .count {
   color: var(--ink-soft);
   font-size: 0.85rem;
 }

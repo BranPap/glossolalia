@@ -21,7 +21,7 @@ interface SummaryProps {
 export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
   const text = ui.summary;
   const now = useNow();
-  const { name, species } = game.creature;
+  const { name, species, look } = game.creature;
   const satiation = satiationAt(game.creature, now);
   const hungerTime = timeUntilHungry(game.creature, now);
   const face = totals.snacks > 0 || round.isPractice ? "happy" : "hungry";
@@ -34,7 +34,7 @@ export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
   return (
     <main className="page summary">
       <div className="summary-creature">
-        <Creature species={species} face={face} label={`${name}, ${face}`} halo />
+        <Creature species={species} face={face} look={look} label={`${name}, ${face}`} halo />
       </div>
       <h1>{title}</h1>
       <p className="score">

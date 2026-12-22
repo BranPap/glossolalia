@@ -1,0 +1,270 @@
+[
+  {
+    "id": "dog",
+    "english": "dog",
+    "emoji": "🐶",
+    "category": "pets",
+    "tags": [
+      "animal",
+      "mammal",
+      "pet",
+      "carnivore",
+      "oz"
+    ],
+    "translations": {
+      "es": {
+        "word": "el perro"
+      }
+    }
+  },
+  {
+    "id": "lion",
+    "english": "lion",
+    "emoji": "🦁",
+    "category": "savanna",
+    "tags": [
+      "animal",
+      "mammal",
+      "predator",
+      "savanna",
+      "oz"
+    ],
+    "translations": {
+      "es": {
+        "word": "el león"
+      }
+    }
+  },
+  {
+    "id": "house",
+    "english": "house",
+    "emoji": "🏠",
+    "category": "people & things",
+    "tags": [
+      "home",
+      "building",
+      "place",
+      "everyday",
+      "oz"
+    ],
+    "translations": {
+      "es": {
+        "word": "la casa"
+      }
+    }
+  },
+  {
+    "id": "hyrax",
+    "english": "hyrax",
+    "category": "many more",
+    "tags": [
+      "animal",
+      "mammal",
+      "savanna",
+      "herbivore",
+      "menagerie"
+    ],
+    "translations": {
+      "es": {
+        "word": "el damán"
+      }
+    }
+  },
+  {
+    "id": "rock",
+    "english": "rock",
+    "emoji": "🪨",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "geology",
+      "landscape",
+      "outdoors",
+      "earth"
+    ],
+    "translations": {
+      "es": {
+        "word": "la roca"
+      }
+    }
+  },
+  {
+    "id": "sun",
+    "english": "sun",
+    "emoji": "☀️",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "sky",
+      "space",
+      "weather",
+      "light"
+    ],
+    "translations": {
+      "es": {
+        "word": "el sol"
+      }
+    }
+  },
+  {
+    "id": "leaf",
+    "english": "leaf",
+    "emoji": "🍃",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "plant",
+      "forest",
+      "outdoors",
+      "garden"
+    ],
+    "translations": {
+      "es": {
+        "word": "la hoja"
+      }
+    }
+  },
+  {
+    "id": "brown",
+    "english": "brown",
+    "emoji": "🟫",
+    "category": "colours",
+    "tags": [
+      "colour",
+      "adjective",
+      "describing",
+      "forest",
+      "warm-colour"
+    ],
+    "translations": {
+      "es": {
+        "word": "café"
+      }
+    }
+  },
+  {
+    "id": "fig",
+    "english": "fig",
+    "category": "fruit & veg",
+    "tags": [
+      "food",
+      "fruit",
+      "sweet",
+      "plant",
+      "mediterranean"
+    ],
+    "translations": {
+      "es": {
+        "word": "el higo"
+      }
+    }
+  },
+  {
+    "id": "octopus",
+    "english": "octopus",
+    "emoji": "🐙",
+    "category": "around the world",
+    "tags": [
+      "animal",
+      "sea-life",
+      "ocean",
+      "predator",
+      "menagerie"
+    ],
+    "translations": {
+      "es": {
+        "word": "el pulpo"
+      }
+    }
+  },
+  {
+    "id": "sea",
+    "english": "sea",
+    "emoji": "🌊",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "landscape",
+      "ocean",
+      "liquid",
+      "outdoors"
+    ],
+    "translations": {
+      "es": {
+        "word": "el mar"
+      }
+    }
+  },
+  {
+    "id": "moon",
+    "english": "moon",
+    "emoji": "🌕",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "sky",
+      "space",
+      "night",
+      "light"
+    ],
+    "translations": {
+      "es": {
+        "word": "la luna"
+      }
+    }
+  },
+  {
+    "id": "star",
+    "english": "star",
+    "emoji": "⭐",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "sky",
+      "space",
+      "night",
+      "light"
+    ],
+    "translations": {
+      "es": {
+        "word": "la estrella"
+      }
+    }
+  },
+  {
+    "id": "purple",
+    "english": "purple",
+    "emoji": "🟪",
+    "category": "colours",
+    "tags": [
+      "colour",
+      "adjective",
+      "describing",
+      "rainbow",
+      "magic"
+    ],
+    "translations": {
+      "es": {
+        "word": "morado"
+      }
+    }
+  },
+  {
+    "id": "fish_food",
+    "english": "fish (to eat)",
+    "emoji": "🐟",
+    "category": "staples",
+    "tags": [
+      "food",
+      "protein",
+      "animal-product",
+      "ocean",
+      "dinner"
+    ],
+    "translations": {
+      "es": {
+        "word": "el pescado"
+      }
+    }
+  }
+]

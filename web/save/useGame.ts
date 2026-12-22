@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { creatures } from "../content";
-import { type Game, newGame } from "../engine/play";
+import type { Game } from "../engine/play";
 import { readSave, toSave } from "./file";
-import { loadStored, store } from "./storage";
+import { clearStored, loadStored, store } from "./storage";
 
 export type Loaded =
   | { status: "loading" }
+  /** No game yet: the welcome screen starts one. */
+  | { status: "new" }
   | { status: "ready"; game: Game; isSaving: boolean }
   /** There is a save, but it can't be used. It is left alone until the player decides. */
   | { status: "unreadable"; raw: unknown };
@@ -30,9 +31,18 @@ export function useGame() {
     );
   }, []);
 
+  /** Deletes the game, which leads back to the welcome screen. */
+  const startOver = useCallback(() => {
+    setLoaded({ status: "new" });
+    clearStored().then(
+      () => channel.current?.postMessage(null),
+      () => {}, // nothing can be stored here, so there is nothing to delete
+    );
+  }, []);
+
   useEffect(() => {
     let isCurrent = true;
-    const startNew = () => change(newGame(creatures.hyrax.defaultName, Date.now()));
+    const startNew = () => setLoaded({ status: "new" });
 
     loadStored().then(
       (raw) => {
@@ -51,6 +61,7 @@ export function useGame() {
 
     channel.current = new BroadcastChannel("glossolalia");
     channel.current.onmessage = ({ data }) => {
+      if (data === null) return startNew();
       const save = readSave(data);
       if (save.ok) setLoaded({ status: "ready", game: save.game, isSaving: true });
     };
@@ -60,5 +71,5 @@ export function useGame() {
     };
   }, [change]);
 
-  return { loaded, change };
+  return { loaded, change, startOver };
 }

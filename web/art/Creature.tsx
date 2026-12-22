@@ -1,5 +1,7 @@
 import { type ComponentType, useEffect, useId, useRef } from "react";
 import type { Mood, Species } from "../engine/mood";
+import type { Look } from "../engine/play";
+import { Aura, Hat } from "./DressUp";
 import { prefersReducedMotion } from "./motion";
 import { type Coat, coatFrom, ink } from "./colour";
 import "./Creature.css";
@@ -11,7 +13,7 @@ export type Face = Mood | "eating";
 
 type Point = readonly [x: number, y: number];
 
-interface Look {
+interface Drawing {
   Body: ComponentType<{ coat: Coat }>;
   coat: Coat;
   eyes: readonly [Point, Point];
@@ -23,6 +25,11 @@ interface Look {
   lid: string;
   /** Where the sleepy z's rise from. */
   z: Point;
+  /** Where hats sit, and how wide the head is there. */
+  headTop: Point;
+  headWidth: number;
+  /** What auras circle. */
+  center: Point;
 }
 
 // Creatures are drawn on the iOS app's 200 × 172 canvas, with their feet at
@@ -30,7 +37,7 @@ interface Look {
 // colour, so a new coat needs only a new base.
 const hyraxCoat = coatFrom("#CE8A6F");
 const octopusCoat = coatFrom("#C37DCD");
-const looks: Record<Species, Look> = {
+const drawings: Record<Species, Drawing> = {
   hyrax: {
     Body: HyraxBody,
     coat: hyraxCoat,
@@ -40,6 +47,9 @@ const looks: Record<Species, Look> = {
     hasIncisors: true,
     lid: hyraxCoat.soft,
     z: [140, 44],
+    headTop: [100, 46],
+    headWidth: 78,
+    center: [100, 100],
   },
   octopus: {
     Body: OctopusBody,
@@ -50,13 +60,18 @@ const looks: Record<Species, Look> = {
     hasIncisors: false,
     lid: octopusCoat.base,
     z: [146, 30],
+    headTop: [100, 26],
+    headWidth: 86,
+    center: [100, 96],
   },
 };
 
 interface CreatureProps {
   species: Species;
   face: Face;
-  label: string;
+  look?: Look;
+  /** Leave out where the creature only decorates text that names it. */
+  label?: string;
   halo?: boolean;
   /** Hops each time this number goes up. */
   bites?: number;
@@ -65,12 +80,13 @@ interface CreatureProps {
 export function Creature({
   species,
   face,
+  look = {},
   label,
   halo = false,
   bites = 0,
 }: CreatureProps) {
-  const look = looks[species];
-  const [zX, zY] = look.z;
+  const drawing = drawings[species];
+  const [zX, zY] = drawing.z;
   const hopper = useRef<SVGGElement>(null);
   const lastBites = useRef(bites);
   const glow = useId();
@@ -93,7 +109,11 @@ export function Creature({
   }, [bites]);
 
   return (
-    <svg className={`creature creature-${face}`} viewBox="0 0 200 172" role="img" aria-label={label}>
+    <svg
+      className={`creature creature-${face}`}
+      viewBox="0 0 200 172"
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+    >
       {halo && (
         <>
           <radialGradient id={glow}>
@@ -103,17 +123,20 @@ export function Creature({
           <circle cx="100" cy="100" r="130" fill={`url(#${glow})`} />
         </>
       )}
+      {look.aura && <Aura id={look.aura} center={drawing.center} layer="back" />}
       <g ref={hopper} className="creature-hopper">
         <g className="creature-breath">
-          <look.Body coat={look.coat} />
-          <Expression face={face} look={look} />
+          <drawing.Body coat={drawing.coat} />
+          <Expression face={face} drawing={drawing} />
+          {look.hat && <Hat id={look.hat} top={drawing.headTop} width={drawing.headWidth} />}
           {face === "eating" && (
-            <g transform={`translate(${look.mouth[0] + 2} ${look.mouth[1] - 6}) scale(18)`}>
+            <g transform={`translate(${drawing.mouth[0] + 2} ${drawing.mouth[1] - 6}) scale(18)`}>
               <SnackShape species={species} />
             </g>
           )}
         </g>
       </g>
+      {look.aura && <Aura id={look.aura} center={drawing.center} layer="front" />}
       {face === "sleeping" && (
         <g>
           <text className="creature-z" x={zX} y={zY} fontSize="14">
@@ -128,20 +151,20 @@ export function Creature({
   );
 }
 
-function Expression({ face, look }: { face: Face; look: Look }) {
+function Expression({ face, drawing }: { face: Face; drawing: Drawing }) {
   const blushes = face === "happy" || face === "content" || face === "eating";
   return (
     <>
       {blushes &&
-        look.blushes.map(([x, y]) => (
+        drawing.blushes.map(([x, y]) => (
           <ellipse key={x} cx={x} cy={y} rx="8" ry="4.6" fill="#F28F8F" opacity="0.55" />
         ))}
-      {look.eyes.map(([x, y]) => (
-        <Eye key={x} x={x} y={y} face={face} lid={look.lid} />
+      {drawing.eyes.map(([x, y]) => (
+        <Eye key={x} x={x} y={y} face={face} lid={drawing.lid} />
       ))}
-      <Brows face={face} eyes={look.eyes} />
-      <g transform={`translate(${look.mouth.join(" ")})`}>
-        <Mouth face={face} hasIncisors={look.hasIncisors} />
+      <Brows face={face} eyes={drawing.eyes} />
+      <g transform={`translate(${drawing.mouth.join(" ")})`}>
+        <Mouth face={face} hasIncisors={drawing.hasIncisors} />
       </g>
     </>
   );
@@ -183,7 +206,7 @@ function Eye({ x, y, face, lid }: { x: number; y: number; face: Face; lid: strin
   }
 }
 
-function Brows({ face, eyes: [left, right] }: { face: Face; eyes: Look["eyes"] }) {
+function Brows({ face, eyes: [left, right] }: { face: Face; eyes: Drawing["eyes"] }) {
   if (face !== "hungry" && face !== "starving") return null;
   const lift = face === "hungry" ? 4 : 5.5;
   return (
