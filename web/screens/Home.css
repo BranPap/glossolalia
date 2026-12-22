@@ -25,17 +25,6 @@
   font-size: 0.85rem;
 }
 
-.round-button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--card-border);
-  border-radius: 50%;
-  background: var(--track);
-}
-
 .warning {
   color: var(--gold);
 }

@@ -170,6 +170,18 @@ input:focus-visible {
   font-weight: 800;
 }
 
+/* Its solid fill keeps background stars from showing behind the icon. */
+.round-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--track);
+}
+
 .danger {
   color: var(--wrong);
 }

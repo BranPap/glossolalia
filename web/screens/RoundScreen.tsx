@@ -115,7 +115,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
     if (event.key === "Escape") return onDone();
     if (event.key === "Enter" && (showsIntro || answered)) {
       // Leave the close button working; anywhere else, Enter moves things along.
-      if (event.target instanceof Element && event.target.closest(".close")) return;
+      if (event.target instanceof Element && event.target.closest(".round-button")) return;
       event.preventDefault();
       if (showsIntro) setIntroSeen(true);
       else next();
@@ -151,7 +151,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   return (
     <main className={`page round ${isWide ? "round-wide" : ""}`}>
       <div className="top-bar">
-        <button className="close" aria-label={text.close} onClick={onDone}>
+        <button className="round-button" aria-label={text.close} onClick={onDone}>
           <CloseIcon />
         </button>
         <progress value={round.index} max={round.questions.length} aria-hidden="true" />
