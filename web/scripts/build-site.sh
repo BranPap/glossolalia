@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Assembles everything glossolalia.app serves into _site/ at the repo root:
-#   - the existing pages, at the addresses they have always had
+#   - the files at the repo root, such as the front page that redirects to the app
 #   - the built web app, under /play/
 # Every tracked file outside web/ is copied, so a new page at the repo root is
 # published without changing this script.

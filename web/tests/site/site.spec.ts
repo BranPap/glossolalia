@@ -17,28 +17,12 @@ function watchForProblems(page: Page): string[] {
   return problems;
 }
 
-test("the web app opens at /play/", async ({ page }) => {
-  const problems = watchForProblems(page);
-  await page.goto("/play/");
-  await expect(page.getByRole("heading", { name: "Glossolalia" })).toBeVisible();
-  await page.getByRole("link", { name: "Go to the exercises" }).click();
-  await expect(page).toHaveURL("/");
-  await expect(page.getByRole("button", { name: "Learn" })).toBeVisible();
-  expect(problems).toEqual([]);
-});
-
-for (const [button, address] of [
-  ["Learn", "/vocabLearn.html"],
-  ["Memory Game", "/memoryCard.html"],
-] as const) {
-  test(`${button} still starts from the front page at ${address}`, async ({ page }) => {
+for (const address of ["/play/", "/"]) {
+  test(`${address} opens the web app`, async ({ page }) => {
     const problems = watchForProblems(page);
-    await page.goto("/");
-    await expect(page.locator("#countDisplay")).toHaveText(/Available items: [1-9]/);
-    await page.locator("#targetLang").selectOption("Finnish");
-    await page.getByRole("button", { name: button }).click();
-    await expect(page).toHaveURL(`${address}?lang=English&target=Finnish&topic=animals`);
-    await expect(page.locator("#jspsych-content")).not.toBeEmpty();
+    await page.goto(address);
+    await expect(page).toHaveURL("/play/");
+    await expect(page.getByRole("heading", { name: "Glossolalia" })).toBeVisible();
     expect(problems).toEqual([]);
   });
 }
