@@ -1,0 +1,359 @@
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Hop, type Face } from "../art/Hop";
+import { CloseIcon, MarkIcon } from "../art/icons";
+import { prefersReducedMotion } from "../art/motion";
+import { creatures, facts, fill, languages, packs, snackCount, ui } from "../content";
+import { autoAdvanceDelay, eatingDuration, snackFlightDuration } from "../engine/constants";
+import { moodAt, sleepWindows } from "../engine/mood";
+import {
+  type AnswerResult,
+  beginRound,
+  finishRound,
+  type Game,
+  playAnswer,
+} from "../engine/play";
+import { currentQuestion, nextQuestion, type Question } from "../engine/round";
+import { satiationAt } from "../engine/satiation";
+import { type Word, wordsIn } from "../engine/words";
+import { playChime } from "../sound/chimes";
+import { useMediaQuery, useNow } from "./hooks";
+import { Picture, SatiationBar } from "./parts";
+import "./RoundScreen.css";
+import { Scene } from "./Scene";
+import { type Flight, SnackFlight } from "./SnackFlight";
+import { Summary } from "./Summary";
+
+interface RoundScreenProps {
+  game: Game;
+  onChange: (game: Game) => void;
+  onDone: () => void;
+}
+
+interface Answered {
+  choice: Word;
+  result: AnswerResult;
+}
+
+export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
+  const text = ui.round;
+  const now = useNow();
+  const isWide = useMediaQuery("(min-width: 700px) and (orientation: landscape)");
+  const words = wordsIn(packs[game.packId]!, game.language);
+
+  const [round, setRound] = useState(() => beginRound(game, words, Date.now(), Math.random));
+  const [introSeen, setIntroSeen] = useState(false);
+  const [answered, setAnswered] = useState<Answered | null>(null);
+  const [totals, setTotals] = useState({ snacks: 0, coins: 0, mastered: 0 });
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [isEating, setIsEating] = useState(false);
+  const [bites, setBites] = useState(0);
+  const creatureBox = useRef<HTMLDivElement>(null);
+
+  const question = currentQuestion(round);
+  const showsIntro = question?.kind === "newWord" && !introSeen;
+  const { name, species } = game.creature;
+  const creature = creatures[species];
+
+  function choose(choice: Word, button: HTMLElement) {
+    if (answered) return;
+    const played = playAnswer(game, round, choice, words, Date.now(), Math.random);
+    const { result } = played;
+    onChange(played.game);
+    setRound(played.round);
+    setAnswered({ choice, result });
+    const coins = result.fillCoins + result.masteryCoins;
+    setTotals({
+      snacks: totals.snacks + (result.ate ? 1 : 0),
+      coins: totals.coins + coins,
+      mastered: totals.mastered + (result.masteryCoins > 0 ? 1 : 0),
+    });
+    if (result.ate && creatureBox.current && !prefersReducedMotion()) {
+      setFlight({
+        from: button.getBoundingClientRect(),
+        to: creatureBox.current.getBoundingClientRect(),
+      });
+    }
+    if (game.sounds) {
+      playChime(result.correct ? "right" : "miss");
+      if (coins > 0) playChime("sparkle", 0.25);
+    }
+  }
+
+  function next() {
+    const following = nextQuestion(round);
+    setRound(following);
+    setAnswered(null);
+    setIntroSeen(false);
+    if (!currentQuestion(following)) onChange(finishRound(game));
+  }
+
+  // A right answer moves on by itself; a miss waits for Next.
+  const advance = useEffectEvent(next);
+  useEffect(() => {
+    if (!answered?.result.correct) return;
+    const timer = setTimeout(advance, autoAdvanceDelay);
+    return () => clearTimeout(timer);
+  }, [answered]);
+
+  // Hop eats once the snack has landed.
+  useEffect(() => {
+    if (totals.snacks === 0) return;
+    const landing = prefersReducedMotion() ? 0 : snackFlightDuration;
+    const bite = setTimeout(() => {
+      setIsEating(true);
+      setBites(totals.snacks);
+    }, landing);
+    const swallow = setTimeout(() => setIsEating(false), landing + eatingDuration);
+    return () => {
+      clearTimeout(bite);
+      clearTimeout(swallow);
+    };
+  }, [totals.snacks]);
+
+  const onKey = useEffectEvent((event: KeyboardEvent) => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !question) return;
+    if (event.key === "Escape") return onDone();
+    if (event.key === "Enter" && (showsIntro || answered)) {
+      // Leave the close button working; anywhere else, Enter moves things along.
+      if (event.target instanceof Element && event.target.closest(".close")) return;
+      event.preventDefault();
+      if (showsIntro) setIntroSeen(true);
+      else next();
+    } else if (!showsIntro && !answered) {
+      const option = question.options[Number(event.key) - 1];
+      const button = option && document.getElementById(optionId(option));
+      if (option && button) choose(option, button);
+    }
+  });
+  useEffect(() => {
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  if (!question) {
+    return (
+      <Summary
+        game={game}
+        round={round}
+        totals={totals}
+        fact={facts[species][(game.roundsPlayed - 1) % facts[species].length]!}
+        onDone={onDone}
+      />
+    );
+  }
+
+  const at = Math.max(now, game.creature.fedAt);
+  const satiation = satiationAt(game.creature, at);
+  const mood = moodAt(satiation, sleepWindows[species], at);
+  const face: Face = isEating ? "eating" : mood;
+  const snacks = snackCount(creature, totals.snacks);
+
+  return (
+    <main className={`page round ${isWide ? "round-wide" : ""}`}>
+      <div className="top-bar">
+        <button className="close" aria-label={text.close} onClick={onDone}>
+          <CloseIcon />
+        </button>
+        <progress value={round.index} max={round.questions.length} aria-hidden="true" />
+        {!isWide && (
+          <div className="small-creature" ref={creatureBox}>
+            <Hop face={face} label={`${name}, ${face}`} bites={bites} />
+            {!round.isPractice && (
+              <span role="img" aria-label={fill(text.snacksThisRound, { snacks })}>
+                {totals.snacks}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+
+      {isWide && (
+        <aside>
+          <Scene
+            at={at}
+            face={face}
+            label={`${name}, ${face}`}
+            bites={bites}
+            creatureRef={creatureBox}
+          />
+          <div className="card">
+            <h2>
+              {round.isPractice ? text.practiceRound : fill(text.hasEaten, { name, snacks })}
+            </h2>
+            <p className="satiation-label">
+              {ui.home.satiation} <b>{Math.round(satiation)}%</b>
+            </p>
+            <SatiationBar value={satiation} mood={mood} label={ui.home.satiation} />
+          </div>
+        </aside>
+      )}
+
+      {/* A new key for each step moves focus there and starts it from the top. */}
+      <div className="question" key={`${round.index} ${showsIntro}`}>
+        {showsIntro ? (
+          <Intro
+            word={question.word}
+            language={languages[game.language].tag}
+            onGotIt={() => setIntroSeen(true)}
+          />
+        ) : (
+          <>
+            <Prompt question={question} language={languages[game.language].tag} />
+            <div className="options">
+              {question.options.map((option, i) => (
+                <Option
+                  key={option.id}
+                  option={option}
+                  number={i + 1}
+                  question={question}
+                  language={languages[game.language].tag}
+                  answered={answered}
+                  onChoose={choose}
+                />
+              ))}
+            </div>
+            <div className="feedback">
+              <div role="status">
+                {answered && <Feedback game={game} question={question} result={answered.result} />}
+              </div>
+              {answered && !answered.result.correct && (
+                <button className="gold-button" autoFocus onClick={next}>
+                  {text.next}
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+
+      {flight && <SnackFlight {...flight} onLanded={() => setFlight(null)} />}
+    </main>
+  );
+}
+
+const optionId = (option: Word) => `option-${option.id}`;
+
+/** Focuses a heading when it appears, so a screen reader reads each new step. */
+const focusOnArrival = (heading: HTMLElement | null) => heading?.focus({ preventScroll: true });
+
+function Intro({
+  word,
+  language,
+  onGotIt,
+}: {
+  word: Word;
+  language: string;
+  onGotIt: () => void;
+}) {
+  return (
+    <section className="card prompt" ref={focusOnArrival} tabIndex={-1}>
+      <p className="tag">{ui.round.newWord}</p>
+      {word.emoji && <Picture emoji={word.emoji} />}
+      <h1 className="target-word" lang={language}>
+        {word.word}
+      </h1>
+      <p className="meaning">{word.english}</p>
+      <button className="gold-button" onClick={onGotIt}>
+        {ui.round.gotIt}
+      </button>
+    </section>
+  );
+}
+
+function Prompt({ question, language }: { question: Question; language: string }) {
+  const { word, direction, kind } = question;
+  return (
+    <section className="card prompt" ref={focusOnArrival} tabIndex={-1}>
+      {kind === "retry" && <p className="tag">{ui.round.secondTry}</p>}
+      <p className="ask">{ui.round[direction]}</p>
+      {direction === "meaningFirst" && (
+        <h1 className="target-word" lang={language}>
+          {word.word}
+        </h1>
+      )}
+      {direction === "englishFirst" && (
+        <>
+          {word.emoji && <Picture emoji={word.emoji} />}
+          <h1>{word.english}</h1>
+        </>
+      )}
+      {direction === "pictureFirst" && (
+        <Picture emoji={word.emoji} label={fill(ui.round.picture, { emoji: word.emoji })} />
+      )}
+    </section>
+  );
+}
+
+/** What an option says: English when the question shows the new language, and the reverse. */
+const optionText = (option: Word, question: Question) =>
+  question.direction === "meaningFirst" ? option.english : option.word;
+
+interface OptionProps {
+  option: Word;
+  number: number;
+  question: Question;
+  language: string;
+  answered: Answered | null;
+  onChoose: (option: Word, button: HTMLElement) => void;
+}
+
+function Option({ option, number, question, language, answered, onChoose }: OptionProps) {
+  const isAnswer = option.id === question.word.id;
+  const isChosen = option.id === answered?.choice.id;
+  const mark = !answered ? "" : isAnswer ? "right" : isChosen ? "wrong" : "dimmed";
+  const isEnglish = question.direction === "meaningFirst";
+  return (
+    <button
+      id={optionId(option)}
+      className={`option ${mark}`}
+      aria-disabled={answered !== null}
+      onClick={(event) => onChoose(option, event.currentTarget)}
+    >
+      <kbd aria-hidden="true">{number}</kbd>
+      {isEnglish && option.emoji && <Picture emoji={option.emoji} />}
+      <span lang={isEnglish ? undefined : language}>{optionText(option, question)}</span>
+      {(mark === "right" || mark === "wrong") && (
+        <>
+          <MarkIcon correct={isAnswer} />
+          <span className="visually-hidden">
+            {isAnswer ? ui.round.correct : ui.round.yourAnswer}
+          </span>
+        </>
+      )}
+    </button>
+  );
+}
+
+function Feedback({
+  game,
+  question,
+  result,
+}: {
+  game: Game;
+  question: Question;
+  result: AnswerResult;
+}) {
+  const text = ui.round;
+  const { name, species } = game.creature;
+  const details = [
+    result.comesBack && text.comesBack,
+    result.fillCoins > 0 && fill(text.full, { name, coins: result.fillCoins }),
+    result.masteryCoins > 0 &&
+      fill(text.wordMastered, { word: question.word.word, coins: result.masteryCoins }),
+  ].filter((detail) => typeof detail === "string");
+
+  let message: string;
+  if (!result.correct) {
+    message = fill(text.miss, { answer: optionText(question.word, question) });
+  } else if (result.ate) {
+    message = fill(text.ate, { name, snackWithArticle: creatures[species].snack.withArticle });
+  } else {
+    message = result.snack > 0 ? fill(text.tooFull, { name }) : text.practiceRight;
+  }
+  return (
+    <>
+      <p className={result.correct ? "message-right" : "message-wrong"}>{message}</p>
+      {details.length > 0 && <p className="detail">{details.join(" · ")}</p>}
+    </>
+  );
+}

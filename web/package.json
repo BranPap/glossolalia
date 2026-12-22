@@ -15,6 +15,8 @@
     "test:site": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/alegreya": "^5.3.1",
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

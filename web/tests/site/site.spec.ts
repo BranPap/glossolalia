@@ -22,7 +22,7 @@ for (const address of ["/play/", "/"]) {
     const problems = watchForProblems(page);
     await page.goto(address);
     await expect(page).toHaveURL("/play/");
-    await expect(page.getByRole("heading", { name: "Glossolalia" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Hop" })).toBeVisible();
     expect(problems).toEqual([]);
   });
 }

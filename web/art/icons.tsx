@@ -1,0 +1,57 @@
+import { Sparkle } from "./Sparkle";
+
+export function CoinIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" fill="var(--spell)" />
+      <circle cx="10" cy="10" r="7.6" fill="none" stroke="var(--spell-edge)" strokeWidth="1.5" />
+      <g transform="translate(10 10) scale(3.5 4.5)" opacity="0.7">
+        <Sparkle fill="var(--on-spell)" />
+      </g>
+    </svg>
+  );
+}
+
+export function FlameIcon({ lit }: { lit: boolean }) {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path
+        d="M11 1C11.5 5 16.5 7 16.5 12.5A6.5 6.5 0 0 1 3.5 12.5C3.5 9.5 5 8 6 6.5C6.5 8 7 8.5 8 9C8 6 8.5 3 11 1Z"
+        fill={lit ? "#F28C38" : "var(--ink-soft)"}
+      />
+    </svg>
+  );
+}
+
+export function GearIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="10" cy="10" r="5" strokeWidth="2.5" />
+      <circle cx="10" cy="10" r="7.6" strokeWidth="2.8" strokeDasharray="3 2.969" />
+    </svg>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MarkIcon({ correct }: { correct: boolean }) {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" fill={correct ? "var(--right)" : "var(--wrong)"} />
+      <path
+        d={correct ? "M5.5 10.5L8.7 13.5L14.5 7" : "M6.5 6.5L13.5 13.5M13.5 6.5L6.5 13.5"}
+        fill="none"
+        stroke="var(--night-deep)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

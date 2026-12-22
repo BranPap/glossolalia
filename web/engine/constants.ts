@@ -1,0 +1,40 @@
+// Every tuning number, copied from Constants.swift. Times are in milliseconds.
+
+export const MINUTE = 60_000;
+export const HOUR = 60 * MINUTE;
+export const DAY = 24 * HOUR;
+
+export const maxSatiation = 100;
+/** Full to empty in 12 hours. */
+export const decayPerHour = 100 / 12;
+export const startingSatiation = 45;
+export const starvingBelow = 12;
+export const hungryBelow = 60;
+/** From here up the creature is too full to eat, and rounds are practice. */
+export const fullFrom = 90;
+
+export const snack = 10;
+export const retrySnack = 5;
+
+export const roundLength = 6;
+export const newWordsWhileFewMet = 4;
+export const newWordsAfterwards = 3;
+export const fewWordsMetLimit = 6;
+export const optionCount = 4;
+/** From this level a word with an emoji can be asked by picture alone. */
+export const pictureQuestionsFromLevel = 2;
+
+export const maxLevel = 5;
+export const masteredLevel = 4;
+/** How long until a word is due again, by the level it has just reached. */
+export const levelIntervals = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 21 * DAY] as const;
+
+export const coinsPerFill = 10;
+export const coinsPerMastery = 5;
+
+export const captionInterval = 20 * MINUTE;
+
+// Feel
+export const eatingDuration = 1000;
+export const autoAdvanceDelay = 1100;
+export const snackFlightDuration = 650;
