@@ -2,6 +2,9 @@
   "hyrax": {
     "displayName": "Magic hyrax",
     "defaultName": "Hop",
+    "blurb": "Sunbathes on enchanted rocks and nibbles moonleaves.",
+    "habitat": "A sparkling kopje",
+    "sleepNote": "awake by day",
     "snack": { "one": "moonleaf", "withArticle": "a moonleaf", "many": "moonleaves" },
     "awakeCaptions": [
       "Lounging on a sparkling kopje",
@@ -19,6 +22,9 @@
   "octopus": {
     "displayName": "Magic octopus",
     "defaultName": "Oli",
+    "blurb": "Eight clever arms, three hearts, a taste for star pearls.",
+    "habitat": "A glowing tide pool",
+    "sleepNote": "hunts by moonlight, naps at midday",
     "snack": { "one": "star pearl", "withArticle": "a star pearl", "many": "star pearls" },
     "awakeCaptions": [
       "Bobbing in a glowing tide pool",

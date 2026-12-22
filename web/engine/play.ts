@@ -5,29 +5,42 @@ import {
   coinsForMastery,
   masteryKey,
 } from "./coins";
-import { friendStartingSatiation, startingSatiation } from "./constants";
+import { startingSatiation } from "./constants";
 import type { Species } from "./mood";
 import type { Random } from "./random";
 import type { Progress } from "./repetition";
 import { answerQuestion, currentQuestion, type Outcome, type Round, startRound } from "./round";
 import { feed, isTooFull, satiationAt } from "./satiation";
 import { recordPlay, type Streak } from "./streak";
+import type { TutorialStep } from "./tutorial";
 import type { Word } from "./words";
+
+/** What a creature wears: at most one item id per slot. */
+export interface Look {
+  hat?: string;
+  aura?: string;
+}
 
 /** A creature that isn't out. Its satiation is paused. */
 export interface Resting {
   name: string;
+  look: Look;
   satiation: number;
 }
 
 /** Everything the player keeps between visits. Times are epoch milliseconds. */
 export interface Game {
   /** The creature that's out. */
-  creature: { species: Species; name: string; satiation: number; fedAt: number };
-  /** The others, once they have been out. */
+  creature: { species: Species; name: string; look: Look; satiation: number; fedAt: number };
+  /** The other creatures the player has adopted. */
   resting: Readonly<Partial<Record<Species, Resting>>>;
   language: "es";
+  /** The pack that rounds draw from, one of `ownedPacks`. */
   packId: string;
+  ownedPacks: readonly string[];
+  ownedItems: readonly string[];
+  /** The steps already pointed out, or null once the tutorial is over; see tutorial.ts. */
+  tutorial: { seen: readonly TutorialStep[] } | null;
   /** Word progress by language, then by word id. */
   progress: Readonly<Record<string, Progress>>;
   /** The coin ledger; see coins.ts. */
@@ -39,12 +52,15 @@ export interface Game {
   sounds: boolean;
 }
 
-export function newGame(name: string, at: number, sounds = true): Game {
+export function newGame(species: Species, name: string, at: number, sounds = true): Game {
   return {
-    creature: { species: "hyrax", name, satiation: startingSatiation, fedAt: at },
+    creature: { species, name, look: {}, satiation: startingSatiation, fedAt: at },
     resting: {},
     language: "es",
     packId: "starter",
+    ownedPacks: ["starter"],
+    ownedItems: [],
+    tutorial: { seen: [] },
     progress: {},
     coins: [],
     streak: { days: 0, lastDay: "" },
@@ -58,31 +74,21 @@ export function newGame(name: string, at: number, sounds = true): Game {
 export const progressOf = (game: Game): Progress => game.progress[game.language] ?? {};
 export const coinCount = (game: Game) => balance(game.coins);
 
+export const hasAdopted = (game: Game, species: Species) =>
+  game.creature.species === species || species in game.resting;
+
 /**
- * Brings another creature out. The one going home pauses where it is, and picks
- * up from there next time. `defaultName` is for one that has never been out.
+ * Brings another adopted creature out. The one going home pauses where it is,
+ * and picks up from there next time.
  */
-export function switchCreature(
-  game: Game,
-  species: Species,
-  defaultName: string,
-  at: number,
-): Game {
-  const { creature } = game;
-  if (creature.species === species) return game;
+export function switchCreature(game: Game, species: Species, at: number): Game {
   const { [species]: arriving, ...others } = game.resting;
+  if (!arriving) return game;
+  const { species: leaving, name, look } = game.creature;
   return {
     ...game,
-    creature: {
-      species,
-      name: arriving?.name ?? defaultName,
-      satiation: arriving?.satiation ?? friendStartingSatiation,
-      fedAt: at,
-    },
-    resting: {
-      ...others,
-      [creature.species]: { name: creature.name, satiation: satiationAt(creature, at) },
-    },
+    creature: { species, ...arriving, fedAt: at },
+    resting: { ...others, [leaving]: { name, look, satiation: satiationAt(game.creature, at) } },
   };
 }
 

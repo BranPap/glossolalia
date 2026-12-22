@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { CoinIcon, FlameIcon, GearIcon, SwapIcon } from "../art/icons";
-import { creatures, fill, languages, packs, ui } from "../content";
+import { CoinIcon, FlameIcon, ForwardIcon, GearIcon, SwapIcon } from "../art/icons";
+import { creatures, fill, languages, packs, starterPackFor, ui } from "../content";
 import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
 import { captionAt, moodAt, sleepWindows } from "../engine/mood";
@@ -8,30 +8,46 @@ import { coinCount, type Game, progressOf } from "../engine/play";
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
+import { markSeen, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
 import "./Home.css";
 import { useNow, useSize } from "./hooks";
+import { Packs } from "./Packs";
 import { Picture, SatiationBar } from "./parts";
 import { Scene } from "./Scene";
 import { Settings } from "./Settings";
+import type { ShopTab } from "./Shop";
+import { Spotlight, type SpotlightTarget } from "./Spotlight";
 
 interface HomeProps {
   game: Game;
   isSaving: boolean;
   onChange: (game: Game) => void;
   onFeed: () => void;
+  onShop: (tab: ShopTab) => void;
+  onStartOver: () => void;
 }
 
-export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
+const tutorialTargets: Record<TutorialStep, SpotlightTarget> = {
+  feed: "feed",
+  feedMore: "feed",
+  cap: "shop",
+  starterPack: "shop",
+  basics: "feed",
+  switchPack: "packs",
+};
+
+export function Home({ game, isSaving, onChange, onFeed, onShop, onStartOver }: HomeProps) {
   const text = ui.home;
   const now = useNow();
   const strip = useRef<HTMLDivElement>(null);
   const stripSize = useSize(strip);
   const [showsSettings, setShowsSettings] = useState(false);
   const [showsCreatures, setShowsCreatures] = useState(false);
+  const [showsPacks, setShowsPacks] = useState(false);
 
-  const { name, species } = game.creature;
+  const { name, species, look } = game.creature;
   const creature = creatures[species];
   const satiation = satiationAt(game.creature, now);
   const mood = moodAt(satiation, sleepWindows[species], now);
@@ -40,6 +56,16 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
   const progress = summarize(wordsIn(pack, game.language), progressOf(game), now);
   const streak = displayedStreak(game.streak, now);
   const coins = coinCount(game);
+
+  const step = tutorialStep(game, packs.starter!);
+  const target = step && tutorialTargets[step];
+  const hasSheetOpen = showsSettings || showsCreatures || showsPacks;
+  /** Using what a spotlight points at counts as having seen it. */
+  const use = (used: SpotlightTarget, action: () => void) => () => {
+    if (step && used === target) onChange(markSeen(game, step));
+    action();
+  };
+  const pulse = (candidate: SpotlightTarget) => (candidate === target ? "pulse" : "");
 
   return (
     <main className="page home">
@@ -57,10 +83,16 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
           <FlameIcon lit={streak > 0} />
           {streak}
         </span>
-        <span className="badge" role="img" aria-label={fill(text.coins, { coins })}>
+        <button
+          className={`badge ${pulse("shop")}`}
+          data-spotlight="shop"
+          aria-label={fill(text.shop, { coins })}
+          onClick={use("shop", () => onShop(step === "starterPack" ? "packs" : "dressUp"))}
+        >
           <CoinIcon />
           {coins}
-        </span>
+          <ForwardIcon />
+        </button>
         <button
           className="round-button"
           aria-label={text.settings}
@@ -80,6 +112,7 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
         species={species}
         at={now}
         face={mood}
+        look={look}
         label={`${name}, ${mood}`}
         bottomInset={stripSize?.height}
         topLimit={52}
@@ -108,7 +141,11 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
                 label={text.satiation}
               />
             </div>
-            <button className="gold-button feed-button" onClick={onFeed}>
+            <button
+              className={`gold-button feed-button ${pulse("feed")}`}
+              data-spotlight="feed"
+              onClick={use("feed", onFeed)}
+            >
               {isTooFull(satiation) ? text.practise : fill(text.feed, { name })}
               <small>{roundPreview(progress)}</small>
             </button>
@@ -116,32 +153,66 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
         </div>
       </Scene>
 
-      <section className="card pack" aria-label={text.pack}>
+      <button
+        className={`card pack ${pulse("packs")}`}
+        data-spotlight="packs"
+        onClick={use("packs", () => setShowsPacks(true))}
+      >
         <Picture emoji={pack.emoji} />
-        <div>
-          <h2>{pack.title}</h2>
-          <p>
+        <span className="pack-name">
+          <b>{pack.title}</b>
+          <small>
             {progress.due > 0
               ? fill(text.packDue, { count: progress.due })
               : fill(text.packWords, { count: progress.total })}
-          </p>
-        </div>
-        <p className="count">
+          </small>
+        </span>
+        <span className="count">
           <b>
             {progress.met}/{progress.total}
           </b>{" "}
           {text.wordsMet}
-        </p>
-        <p className="count">
+        </span>
+        <span className="count">
           <b>{progress.mastered}</b> {text.mastered}
-        </p>
-      </section>
+        </span>
+        <ForwardIcon />
+      </button>
 
       {showsCreatures && (
-        <Creatures game={game} onChange={onChange} onClose={() => setShowsCreatures(false)} />
+        <Creatures
+          game={game}
+          onChange={onChange}
+          onClose={() => setShowsCreatures(false)}
+          onFindFriends={() => onShop("friends")}
+        />
+      )}
+      {showsPacks && (
+        <Packs
+          game={game}
+          now={now}
+          onChange={onChange}
+          onClose={() => setShowsPacks(false)}
+          onShop={() => onShop("packs")}
+        />
       )}
       {showsSettings && (
-        <Settings game={game} onChange={onChange} onClose={() => setShowsSettings(false)} />
+        <Settings
+          game={game}
+          onChange={onChange}
+          onStartOver={onStartOver}
+          onClose={() => setShowsSettings(false)}
+        />
+      )}
+      {step && target && !game.tutorial?.seen.includes(step) && !hasSheetOpen && (
+        <Spotlight
+          key={step}
+          target={target}
+          title={fill(ui.placeholder.tutorial[step].title, { name })}
+          onGotIt={() => onChange(markSeen(game, step))}
+        >
+          {fill(ui.placeholder.tutorial[step].body, { name, pack: starterPackFor(species).title })}
+        </Spotlight>
       )}
     </main>
   );

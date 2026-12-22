@@ -27,6 +27,11 @@ You need Node 22.12 or newer. From this folder:
 - `screens/`: what the player sees
 - `tests/`: fast tests, with the browser tests in `tests/site/`
 
+Prices are in `engine/constants.ts`, the shop's rules in `engine/shop.ts` and the tutorial's steps in
+`engine/tutorial.ts`. Hats and auras are drawn in `art/DressUp.tsx`. Words that a pack borrows from
+packs the web app doesn't have are in `content/borrowed_words.json`. Settings has dev tools for
+everyone: MOTHERLODE adds 500 coins.
+
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
 

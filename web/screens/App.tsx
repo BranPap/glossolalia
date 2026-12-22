@@ -1,29 +1,60 @@
 import { useState } from "react";
 import { NightSky } from "../art/NightSky";
+import { newGame } from "../engine/play";
 import { useGame } from "../save/useGame";
 import { Home } from "./Home";
 import { RoundScreen } from "./RoundScreen";
+import { Shop, type ShopTab } from "./Shop";
 import { UnreadableSave } from "./UnreadableSave";
+import { Welcome } from "./Welcome";
+
+type Screen = { name: "home" } | { name: "round" } | { name: "shop"; tab: ShopTab };
 
 export function App() {
-  const { loaded, change } = useGame();
-  const [isPlaying, setIsPlaying] = useState(false);
+  const { loaded, change, startOver } = useGame();
+  const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const goHome = () => setScreen({ name: "home" });
+
+  function currentScreen() {
+    switch (loaded.status) {
+      case "loading":
+        return null;
+      case "unreadable":
+        return <UnreadableSave raw={loaded.raw} onStartOver={startOver} />;
+      case "new":
+        return (
+          <Welcome
+            onAdopt={(species, name) => {
+              change(newGame(species, name, Date.now()));
+              goHome();
+            }}
+          />
+        );
+    }
+    const { game, isSaving } = loaded;
+    switch (screen.name) {
+      case "round":
+        return <RoundScreen game={game} onChange={change} onDone={goHome} />;
+      case "shop":
+        return <Shop game={game} startTab={screen.tab} onChange={change} onDone={goHome} />;
+      case "home":
+        return (
+          <Home
+            game={game}
+            isSaving={isSaving}
+            onChange={change}
+            onFeed={() => setScreen({ name: "round" })}
+            onShop={(tab) => setScreen({ name: "shop", tab })}
+            onStartOver={startOver}
+          />
+        );
+    }
+  }
 
   return (
     <>
       <NightSky />
-      {loaded.status === "unreadable" && <UnreadableSave raw={loaded.raw} onStartOver={change} />}
-      {loaded.status === "ready" &&
-        (isPlaying ? (
-          <RoundScreen game={loaded.game} onChange={change} onDone={() => setIsPlaying(false)} />
-        ) : (
-          <Home
-            game={loaded.game}
-            isSaving={loaded.isSaving}
-            onChange={change}
-            onFeed={() => setIsPlaying(true)}
-          />
-        ))}
+      {currentScreen()}
     </>
   );
 }

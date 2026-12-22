@@ -1,5 +1,18 @@
 {
-  "app": { "title": "Glossolalia" },
+  "app": {
+    "title": "Glossolalia",
+    "tagline": "speak in new tongues"
+  },
+  "welcome": {
+    "welcomeTo": "Welcome to",
+    "begin": "Begin",
+    "choose": "Choose your creature",
+    "eats": "Eats {snacks}",
+    "sleeps": "Sleeps {hours} · {note}",
+    "commit": "Choose with your heart: {name} will be your only companion until you save {coins} coins to adopt a friend in the shop.",
+    "nameLabel": "Name your {creature}",
+    "adopt": "Adopt {name}"
+  },
   "moods": {
     "starving": "{name} is running on fumes and would love {snackWithArticle}.",
     "hungry": "{name} is getting peckish and keeps looking at you.",
@@ -27,7 +40,8 @@
     "packDue": "{count} ready for review",
     "packWords": "{count} words",
     "wordsMet": "words met",
-    "mastered": "mastered"
+    "mastered": "mastered",
+    "shop": "{coins} coins, shop"
   },
   "round": {
     "close": "Close",
@@ -67,6 +81,63 @@
     "title": "Your creatures",
     "withYou": "With you now"
   },
+  "packs": {
+    "title": "Vocab packs",
+    "met": "{met} of {total} met · {mastered} mastered",
+    "words": "{count} words",
+    "learningNow": "Learning now",
+    "alreadyMet": "{count} words · {met} already met",
+    "isMet": "met",
+    "notMet": "not met yet"
+  },
+  "shop": {
+    "title": "Shop",
+    "back": "Back",
+    "dressUp": "Dress-up",
+    "packs": "Packs",
+    "friends": "Friends",
+    "items": {
+      "hat.gcap": "G cap",
+      "aura.sparkles": "Gold sparkles"
+    },
+    "common": "Common",
+    "rare": "Rare",
+    "legendary": "Legendary",
+    "coins": "{coins} coins",
+    "wearing": "Wearing",
+    "owned": "Owned",
+    "sale": "50% sale!",
+    "salePrice": "{price} coins, was {full}",
+    "tryingOne": "Trying on: {item}",
+    "tryingMany": "Trying on {count} new things",
+    "newLook": "{name}'s new look",
+    "reset": "Reset",
+    "wear": "Wear this look",
+    "buy": "Buy for {price} coins",
+    "buyMany": "Buy {count} for {price}",
+    "confirmBuy": "Buy {thing} for {price} coins?",
+    "wearsNow": "{name} will wear the whole look straight away.",
+    "startsNow": "{name} will start on it straight away.",
+    "moreToGo": "{price} coins · {short} more to go. Earn coins by learning and practicing!",
+    "packsIntro": "Pick any you like: there's no set order. Tap a pack to see what's in it.",
+    "seeWords": "See all {count} words",
+    "learn": "Learn this pack",
+    "comesWith": "Comes with {name}",
+    "withYou": "With you now",
+    "adopted": "Adopted",
+    "friendsIntro": "Adopt a friend for {price} coins. Each one brings its own six-word starter pack, and you can switch between your creatures for free.",
+    "theCreature": "{name} the {creature}",
+    "bringsPack": "Comes with: {pack}",
+    "adoptFor": "Adopt for {price} coins",
+    "confirmAdopt": "Adopt {name} the {creature} for {price} coins?",
+    "adoptDetails": "{name} comes with the {pack} pack. You can switch between your creatures any time, for free.",
+    "switchTo": "Switch to {name}",
+    "switchNow": "Switch to {name} now",
+    "later": "Later",
+    "welcomeFriend": "Welcome, {name}!",
+    "welcomeDetails": "{name} is part of the family, and the {pack} pack is yours.",
+    "moreFriends": "More friends to be found!"
+  },
   "settings": {
     "title": "Settings",
     "done": "Done",
@@ -79,6 +150,48 @@
     "cancel": "Cancel"
   },
   "placeholder": {
+    "tutorial": {
+      "gotIt": "Got it",
+      "feed": {
+        "title": "Feed {name}",
+        "body": "Care for {name} while they're home: each right answer is a snack. Fill {name} up to earn your first coins."
+      },
+      "feedMore": {
+        "title": "{name} has room for more",
+        "body": "Another round should do it. Coins come when {name} is full."
+      },
+      "cap": {
+        "title": "You've earned coins!",
+        "body": "Oh wow, it looks like there's a sale! Tap your coins to visit the shop."
+      },
+      "starterPack": {
+        "title": "You have coins left",
+        "body": "Look, you have enough to buy a new pack! Tap your coins to go back to the shop."
+      },
+      "basics": {
+        "title": "Meet the rest of Basics",
+        "body": "{name} is happy to practise even when they're full. Once you've met every Basics word, you can start your new pack."
+      },
+      "switchPack": {
+        "title": "You've met all of Basics!",
+        "body": "Tap the pack card to start the {pack}. You can switch packs any time."
+      }
+    },
+    "shopGuide": {
+      "feed": "Fill {name} up to earn your first coins. The G cap will be waiting.",
+      "cap": "Oh wow, it looks like there's a sale! Tap the G cap to try it on.",
+      "starterPack": "Look, you have enough to buy a new pack!",
+      "starterPackLink": "See the {pack}",
+      "done": "The whole shop is open now. Next, meet the rest of Basics."
+    },
+    "locked": "Opens after your first two buys",
+    "basicsFirst": "Meet every Basics word first ({met} of {total} so far).",
+    "packWaits": "It will be waiting once you've met every Basics word.",
+    "morePacks": "More packs in the shop",
+    "learnSpanish": "You'll learn Spanish together.",
+    "devTools": "Dev tools",
+    "motherlodeExplained": "For testing: adds {coins} coins.",
+    "motherlode": "MOTHERLODE",
     "swapExplained": "Switching is free. Each creature keeps its own name and satiation; your words and coins come along.",
     "saveTitle": "Your progress",
     "saveExplained": "Your creatures and words are saved in this browser only. Some browsers clear saved sites you haven't opened for a while, so keep a copy if you'll be away.",

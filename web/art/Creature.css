@@ -39,6 +39,38 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .aura-ring {
+    animation: aura-turn 25s linear infinite;
+  }
+
+  /* Turns each sparkle back, so it stays upright. */
+  .aura-upright {
+    animation: aura-turn 25s linear infinite reverse;
+  }
+
+  .aura-twinkle {
+    animation: aura-twinkle 1.43s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aura-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aura-twinkle {
+  from {
+    opacity: 0.1;
+    transform: scale(0.73);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes creature-breathe {
   to {
     transform: scale(1.018, 0.982);

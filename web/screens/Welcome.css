@@ -1,0 +1,181 @@
+.hello {
+  align-items: center;
+}
+
+.hello-creatures {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  width: min(24rem, 90%);
+}
+
+.hello-creatures .creature {
+  flex: 1;
+  min-width: 0;
+}
+
+.hello h1 {
+  font-size: clamp(2.6rem, 13vw, 3.6rem);
+}
+
+.hello h1 small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.spell {
+  color: var(--gold);
+  font-family: var(--font-storybook);
+  font-size: 1.7rem;
+  font-style: italic;
+  text-shadow: 0 0 10px rgb(247 199 110 / 0.55);
+}
+
+.spell span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.begin {
+  width: min(26rem, 100%);
+  margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Each letter flashes white, then cools to gold. */
+  .spell i {
+    animation: spell-letter 0.45s ease-out backwards;
+  }
+
+  .begin {
+    animation: begin-arrives 0.5s 2.8s ease-out backwards;
+  }
+}
+
+@keyframes spell-letter {
+  from {
+    color: white;
+    opacity: 0;
+  }
+  65% {
+    color: white;
+    opacity: 1;
+  }
+}
+
+@keyframes begin-arrives {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.adoption {
+  max-width: 40rem;
+}
+
+.adoption header {
+  margin: 0.5rem 0 1rem;
+  text-align: center;
+}
+
+.adoption h1 {
+  font-size: 1.9rem;
+}
+
+.adoption form {
+  display: grid;
+  gap: 1rem;
+}
+
+.portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.portraits label {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.portraits .scene {
+  height: clamp(9rem, 30svh, 15rem);
+  margin-bottom: 0.4rem;
+}
+
+.portraits b {
+  font-family: var(--font-storybook);
+  font-size: 1.3rem;
+}
+
+.portraits label:not(:has(:checked)) {
+  opacity: 0.65;
+}
+
+.portraits :checked + .scene {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.portraits :focus-visible + .scene {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.creature-facts {
+  text-align: center;
+}
+
+.creature-facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creature-facts li {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  background: var(--card);
+  font-size: 0.85rem;
+}
+
+.name-card {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.name-card label span {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--ink-soft);
+}
+
+.name-card input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--night-deep);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+}
+
+.name-card .gold-button {
+  font-size: 1rem;
+}

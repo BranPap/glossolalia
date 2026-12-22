@@ -21,7 +21,7 @@ function playPerfectRound(start: Game) {
 }
 
 test("a perfect first round fills Hop and pays 10 coins once", () => {
-  const { game, results } = playPerfectRound(newGame("Hop", noon));
+  const { game, results } = playPerfectRound(newGame("hyrax", "Hop", noon));
   expect(game.creature.satiation).toBe(100);
   expect(results.map((result) => result.fillCoins)).toEqual([0, 0, 0, 0, 10, 0]);
   expect(coinCount(game)).toBe(10);
@@ -30,7 +30,7 @@ test("a perfect first round fills Hop and pays 10 coins once", () => {
 });
 
 test("a full Hop only practises", () => {
-  const start = newGame("Hop", noon);
+  const start = newGame("hyrax", "Hop", noon);
   const full = { ...start, creature: { ...start.creature, satiation: 90 } };
   const { game, results } = playPerfectRound(full);
   expect(results.every((result) => !result.ate && result.fillCoins === 0)).toBe(true);
@@ -40,7 +40,7 @@ test("a full Hop only practises", () => {
 
 test("mastering a word pays 5 coins, only ever once", () => {
   const progress = Object.fromEntries(basics.map(({ id }) => [id, state({ level: 3 })]));
-  const once = playPerfectRound({ ...newGame("Hop", noon), progress: { es: progress } }).game;
+  const once = playPerfectRound({ ...newGame("hyrax", "Hop", noon), progress: { es: progress } }).game;
   expect(coinCount(once)).toBe(10 + 6 * 5);
 
   // Forgotten and learned again.
@@ -63,19 +63,24 @@ test("the ledger counts a keyed entry once", () => {
 });
 
 test("each creature keeps its own satiation, paused while it isn't out", () => {
-  const start = { ...newGame("Hop", noon), snacksEaten: 3 };
-  const withOli = switchCreature(start, "octopus", "Oli", hours(1));
+  const start = {
+    ...newGame("hyrax", "Hop", noon),
+    resting: { octopus: { name: "Oli", look: {}, satiation: 100 } },
+    snacksEaten: 3,
+  };
+  const withOli = switchCreature(start, "octopus", hours(1));
   expect(withOli.creature).toEqual({
     species: "octopus",
     name: "Oli",
-    satiation: 100, // a friend arrives well fed
+    look: {},
+    satiation: 100,
     fedAt: hours(1),
   });
   expect(withOli.snacksEaten).toBe(3);
 
   const hopAtSwitch = satiationAt(start.creature, hours(1));
-  const back = switchCreature(withOli, "hyrax", "Hop", hours(7));
+  const back = switchCreature(withOli, "hyrax", hours(7));
   expect(back.creature).toMatchObject({ species: "hyrax", satiation: hopAtSwitch, fedAt: hours(7) });
-  expect(back.resting).toEqual({ octopus: { name: "Oli", satiation: expect.closeTo(50) } });
-  expect(switchCreature(back, "hyrax", "Hop", hours(9))).toBe(back);
+  expect(back.resting).toEqual({ octopus: { name: "Oli", look: {}, satiation: expect.closeTo(50) } });
+  expect(switchCreature(back, "hyrax", hours(9))).toBe(back);
 });

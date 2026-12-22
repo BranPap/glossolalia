@@ -1,0 +1,83 @@
+.pack-rows {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pack-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+}
+
+.pack-row[aria-pressed="true"] {
+  border-color: var(--right);
+  box-shadow: inset 0 0 0 1px var(--right);
+}
+
+.pack-row:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.pack-row > .picture:first-child {
+  flex: none;
+  font-size: 2.1rem;
+}
+
+.pack-row > span:not(.visually-hidden) {
+  flex: 1;
+}
+
+.pack-row > span > * {
+  display: block;
+}
+
+.pack-row > span > :not(b) {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.word-list {
+  margin: 0.75rem 0 0;
+  padding-block: 0.25rem;
+  list-style: none;
+}
+
+.word-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+
+.word-list li + li {
+  border-top: 1px solid var(--card-border);
+}
+
+.word-list .picture {
+  flex: none;
+  font-size: 1.4rem;
+}
+
+.word-list b {
+  flex: 1;
+  font-family: var(--font-storybook);
+  font-size: 1.2rem;
+}
+
+.is-met,
+.is-new {
+  display: grid;
+  width: 1.25rem;
+}
+
+.is-new::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  opacity: 0.5;
+}

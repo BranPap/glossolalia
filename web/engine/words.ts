@@ -1,8 +1,18 @@
+import type { Species } from "./mood";
+
+export type Rarity = "common" | "rare" | "legendary";
+
 /** A themed list of concepts, in the same shape as the iOS app's pack files. */
 export interface Pack {
   id: string;
   title: string;
   emoji: string;
+  summary: string;
+  rarity: Rarity;
+  /** Overrides the price for its rarity. */
+  price?: number;
+  /** A starter pack: six words that come with this creature. */
+  sampler?: Species;
   words: PackEntry[];
 }
 

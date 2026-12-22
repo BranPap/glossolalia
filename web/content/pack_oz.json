@@ -1,0 +1,175 @@
+{
+  "id": "oz",
+  "title": "The Wizard of Oz",
+  "emoji": "🌪️",
+  "summary": "Follow the yellow brick road: twelve words from the classic story.",
+  "rarity": "legendary",
+  "level": "Gentle",
+  "borrows": [
+    "dog",
+    "lion",
+    "house"
+  ],
+  "words": [
+    {
+      "id": "tornado",
+      "english": "tornado",
+      "emoji": "🌪️",
+      "category": "Oz",
+      "tags": [
+        "weather",
+        "natural-disaster",
+        "sky",
+        "oz",
+        "nature"
+      ],
+      "translations": {
+        "es": {
+          "word": "el tornado"
+        }
+      }
+    },
+    {
+      "id": "rainbow",
+      "english": "rainbow",
+      "emoji": "🌈",
+      "category": "Oz",
+      "tags": [
+        "weather",
+        "sky",
+        "colour",
+        "light",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "el arcoíris"
+        }
+      }
+    },
+    {
+      "id": "farm",
+      "english": "farm",
+      "emoji": "🚜",
+      "category": "Oz",
+      "tags": [
+        "place",
+        "countryside",
+        "food",
+        "outdoors",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "la granja"
+        }
+      }
+    },
+    {
+      "id": "witch",
+      "english": "witch",
+      "emoji": "🧙‍♀️",
+      "category": "Oz",
+      "tags": [
+        "people",
+        "magic",
+        "character",
+        "story",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "la bruja"
+        }
+      }
+    },
+    {
+      "id": "broom",
+      "english": "broom",
+      "emoji": "🧹",
+      "category": "Oz",
+      "tags": [
+        "object",
+        "magic",
+        "home",
+        "story",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "la escoba"
+        }
+      }
+    },
+    {
+      "id": "scarecrow",
+      "english": "scarecrow",
+      "category": "Oz",
+      "tags": [
+        "character",
+        "story",
+        "countryside",
+        "magic",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "el espantapájaros"
+        }
+      }
+    },
+    {
+      "id": "shoe",
+      "english": "shoe",
+      "emoji": "👠",
+      "category": "Oz",
+      "tags": [
+        "clothing",
+        "object",
+        "everyday",
+        "magic",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "el zapato"
+        }
+      }
+    },
+    {
+      "id": "wizard",
+      "english": "wizard",
+      "emoji": "🧙",
+      "category": "Oz",
+      "tags": [
+        "people",
+        "magic",
+        "character",
+        "story",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "el mago"
+        }
+      }
+    },
+    {
+      "id": "courage",
+      "english": "courage",
+      "category": "Oz",
+      "tags": [
+        "feeling",
+        "people",
+        "oz",
+        "story",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "el valor"
+        }
+      }
+    }
+  ]
+}

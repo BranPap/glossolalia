@@ -41,3 +41,5 @@ export const loadStored = (): Promise<unknown> => run("readonly", (store) => sto
 
 export const store = (save: SaveFile): Promise<unknown> =>
   run("readwrite", (objects) => objects.put(save, key));
+
+export const clearStored = (): Promise<unknown> => run("readwrite", (objects) => objects.delete(key));

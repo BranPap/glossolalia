@@ -1,10 +1,9 @@
-import { creatures, ui } from "../content";
-import { type Game, newGame } from "../engine/play";
+import { ui } from "../content";
 import { downloadSave } from "../save/download";
 
 interface UnreadableSaveProps {
   raw: unknown;
-  onStartOver: (game: Game) => void;
+  onStartOver: () => void;
 }
 
 /** Shown instead of overwriting a save this version can't use. */
@@ -20,10 +19,7 @@ export function UnreadableSave({ raw, onStartOver }: UnreadableSaveProps) {
       <button className="quiet-button" onClick={() => downloadSave(raw)}>
         {text.saveCopy}
       </button>
-      <button
-        className="quiet-button danger"
-        onClick={() => onStartOver(newGame(creatures.hyrax.defaultName, Date.now()))}
-      >
+      <button className="quiet-button danger" onClick={onStartOver}>
         {ui.settings.startOver}
       </button>
     </main>

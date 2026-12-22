@@ -1,13 +1,13 @@
 import { coinsPerFill, coinsPerMastery, fullFrom, masteredLevel } from "./constants";
 
 /**
- * One coin payment. The balance is always the sum of these, as in the iOS app.
+ * Coins earned, or spent if the amount is negative. The balance is always the sum of these, as in the iOS app.
  * An entry with a key counts once however often it is recorded, so a word's
- * mastery reward is never paid twice.
+ * mastery reward is never paid twice and nothing is charged for twice.
  */
 export interface CoinEntry {
   amount: number;
-  reason: "fill-up" | "mastery";
+  reason: "fill-up" | "mastery" | "item" | "pack" | "friend" | "motherlode";
   key?: string;
   date: number;
 }
