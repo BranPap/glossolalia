@@ -25,6 +25,13 @@ describe("mood", () => {
     expect(moodAt(75, sleep, midnight)).toBe("sleeping");
   });
 
+  test("Oli naps from 9 am to 3 pm", () => {
+    const nap = sleepWindows.octopus;
+    const at = (hour: number) => moodAt(75, nap, Date.UTC(2026, 10, 15, hour));
+    expect([8, 9, 14, 15].map(at)).toEqual(["content", "sleeping", "sleeping", "content"]);
+    expect(at(0)).toBe("content");
+  });
+
   test("hunger wakes Hop, and a snack back to 60 settles Hop again", () => {
     expect(moodAt(59.9, sleep, midnight)).toBe("hungry");
     expect(moodAt(60, sleep, midnight)).toBe("sleeping");

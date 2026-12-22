@@ -9,7 +9,12 @@ export interface SleepWindow {
   end: number;
 }
 
-export const sleepWindows = { hyrax: { start: 21, end: 6 } } satisfies Record<string, SleepWindow>;
+export const sleepWindows = {
+  hyrax: { start: 21, end: 6 },
+  octopus: { start: 9, end: 15 }, // hunts by moonlight, naps at midday
+} satisfies Record<string, SleepWindow>;
+
+export type Species = keyof typeof sleepWindows;
 
 export function isSleepTime({ start, end }: SleepWindow, at: number): boolean {
   const hour = new Date(at).getHours();

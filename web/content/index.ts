@@ -1,3 +1,4 @@
+import type { Species } from "../engine/mood";
 import type { Pack } from "../engine/words";
 import creatures from "./creatures.json";
 import facts from "./facts.json";
@@ -8,9 +9,10 @@ export { ui };
 export const packs: Record<string, Pack> = { starter };
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 
-export type SpeciesId = keyof typeof creatures;
 export type CreatureText = (typeof creatures)["hyrax"];
 export { creatures, facts };
+
+export const speciesIds = Object.keys(creatures) as Species[];
 
 /** Fills "{name} ate {snacks}!" from the values given. */
 export function fill(template: string, values: Record<string, string | number>): string {

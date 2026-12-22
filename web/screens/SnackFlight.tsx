@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef } from "react";
-import { Moonleaf } from "../art/Moonleaf";
+import { Snack } from "../art/Snack";
 import { snackFlightDuration } from "../engine/constants";
+import type { Species } from "../engine/mood";
 
 export interface Flight {
   from: DOMRect;
@@ -10,9 +11,14 @@ export interface Flight {
 const size = 30;
 const steps = 24;
 
-/** A moonleaf arcing from the chosen answer to Hop. */
-export function SnackFlight({ from, to, onLanded }: Flight & { onLanded: () => void }) {
-  const leaf = useRef<HTMLDivElement>(null);
+interface SnackFlightProps extends Flight {
+  species: Species;
+  onLanded: () => void;
+}
+
+/** A snack arcing from the chosen answer to the creature. */
+export function SnackFlight({ species, from, to, onLanded }: SnackFlightProps) {
+  const snack = useRef<HTMLDivElement>(null);
   const landed = useEffectEvent(onLanded);
 
   useEffect(() => {
@@ -28,7 +34,7 @@ export function SnackFlight({ from, to, onLanded }: Flight & { onLanded: () => v
         transform: `translate(${along(t, "x")}px, ${along(t, "y")}px) scale(${1 - 0.45 * t}) rotate(${220 * t}deg)`,
       };
     });
-    const animation = leaf.current!.animate(frames, {
+    const animation = snack.current!.animate(frames, {
       duration: snackFlightDuration,
       easing: "ease-in-out",
       fill: "both",
@@ -38,8 +44,8 @@ export function SnackFlight({ from, to, onLanded }: Flight & { onLanded: () => v
   }, [from, to]);
 
   return (
-    <div className="snack-flight" ref={leaf}>
-      <Moonleaf size={size} />
+    <div className="snack-flight" ref={snack}>
+      <Snack species={species} size={size} />
     </div>
   );
 }

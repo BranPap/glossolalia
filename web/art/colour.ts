@@ -15,3 +15,14 @@ export function mix(hex: string, toward: string, amount: number): string {
 
 export const plum = "#2D0A51";
 export const white = "#FFFFFF";
+export const ink = "#2B1530";
+
+export const coatFrom = (base: string) => ({
+  base,
+  soft: mix(base, white, 0.1),
+  light: mix(base, white, 0.25),
+  lighter: mix(base, white, 0.48),
+  dark: mix(base, plum, 0.28),
+  darker: mix(base, plum, 0.5),
+});
+export type Coat = ReturnType<typeof coatFrom>;

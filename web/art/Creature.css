@@ -1,20 +1,16 @@
-.hop {
+.creature {
   display: block;
   width: 100%;
   overflow: visible;
 }
 
 /* Everything moves from the feet, which rest at y = 160. */
-.hop-hopper,
-.hop-breath {
+.creature-hopper,
+.creature-breath {
   transform-origin: 100px 160px;
 }
 
-.hop-chomp {
-  transform-origin: 100px 100px;
-}
-
-.hop-z {
+.creature-z {
   fill: var(--ink);
   font-family: var(--font-body);
   font-weight: 800;
@@ -22,40 +18,40 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hop-breath {
-    animation: hop-breathe 1.8s ease-in-out infinite alternate;
+  .creature-breath {
+    animation: creature-breathe 1.8s ease-in-out infinite alternate;
   }
 
-  .hop-sleeping .hop-breath {
+  .creature-sleeping .creature-breath {
     animation-duration: 2.5s;
   }
 
-  .hop-chomp {
-    animation: hop-chomp 0.13s ease-in infinite alternate;
+  .creature-chomp {
+    animation: creature-chomp 0.13s ease-in infinite alternate;
   }
 
-  .hop-z {
-    animation: hop-z 2.6s linear infinite;
+  .creature-z {
+    animation: creature-z 2.6s linear infinite;
   }
 
-  .hop-z + .hop-z {
+  .creature-z + .creature-z {
     animation-delay: -1.3s;
   }
 }
 
-@keyframes hop-breathe {
+@keyframes creature-breathe {
   to {
     transform: scale(1.018, 0.982);
   }
 }
 
-@keyframes hop-chomp {
+@keyframes creature-chomp {
   to {
     transform: scaleY(0.3);
   }
 }
 
-@keyframes hop-z {
+@keyframes creature-z {
   from {
     opacity: 0;
     transform: none;

@@ -40,6 +40,7 @@
   --right: #8fd9a0;
   --wrong: #ff9283;
   --hyrax: #ce8a6f;
+  --octopus: #c37dcd;
 
   --font-body: "Rounded M+", ui-rounded, system-ui, sans-serif;
   --font-storybook: "Alegreya", ui-serif, Georgia, serif;
@@ -170,6 +171,48 @@ input:focus-visible {
   font-weight: 800;
 }
 
+/* Its solid fill keeps background stars from showing behind the icon. */
+.round-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--track);
+}
+
+/* A panel over the page */
+.sheet {
+  width: min(34rem, calc(100vw - 1.5rem));
+  max-height: calc(100svh - 1.5rem);
+  padding: 1.25rem;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: var(--night);
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgb(31 7 57 / 0.75);
+}
+
+.sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet .done {
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  background: var(--spell);
+  color: var(--on-spell);
+  font-weight: 800;
+}
+
 .danger {
   color: var(--wrong);
 }
@@ -199,6 +242,10 @@ input:focus-visible {
   border-radius: 7px;
   background: var(--hyrax);
   transition: width 0.4s ease-out;
+}
+
+.satiation-octopus div {
+  background: var(--octopus);
 }
 
 .satiation-hungry div {

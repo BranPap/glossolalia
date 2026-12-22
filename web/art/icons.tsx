@@ -55,3 +55,18 @@ export function MarkIcon({ correct }: { correct: boolean }) {
     </svg>
   );
 }
+
+export function SwapIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path
+        d="M3 7H17M13 3L17 7M17 13H3M7 17L3 13"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

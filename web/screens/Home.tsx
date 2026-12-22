@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { CoinIcon, FlameIcon, GearIcon } from "../art/icons";
+import { CoinIcon, FlameIcon, GearIcon, SwapIcon } from "../art/icons";
 import { creatures, fill, languages, packs, ui } from "../content";
 import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
@@ -9,6 +9,7 @@ import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
 import { wordsIn } from "../engine/words";
+import { Creatures } from "./Creatures";
 import "./Home.css";
 import { useNow, useSize } from "./hooks";
 import { Picture, SatiationBar } from "./parts";
@@ -28,6 +29,7 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
   const strip = useRef<HTMLDivElement>(null);
   const stripSize = useSize(strip);
   const [showsSettings, setShowsSettings] = useState(false);
+  const [showsCreatures, setShowsCreatures] = useState(false);
 
   const { name, species } = game.creature;
   const creature = creatures[species];
@@ -75,6 +77,7 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
       )}
 
       <Scene
+        species={species}
         at={now}
         face={mood}
         label={`${name}, ${mood}`}
@@ -82,6 +85,10 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
         topLimit={52}
       >
         <Greeting game={game} asleep={mood === "sleeping"} now={now} />
+        <button className="swap" onClick={() => setShowsCreatures(true)}>
+          <SwapIcon />
+          <span>{text.swap}</span>
+        </button>
         <div className="feeding" ref={strip}>
           <p className="caption">{captionText(game, satiation, now)}</p>
           <div className="feeding-strip">
@@ -94,7 +101,12 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
                     : fill(text.hungryIn, { time: hoursAndMinutes(hungerTime) })}
                 </span>
               </p>
-              <SatiationBar value={satiation} mood={mood} label={text.satiation} />
+              <SatiationBar
+                species={species}
+                value={satiation}
+                mood={mood}
+                label={text.satiation}
+              />
             </div>
             <button className="gold-button feed-button" onClick={onFeed}>
               {isTooFull(satiation) ? text.practise : fill(text.feed, { name })}
@@ -125,6 +137,9 @@ export function Home({ game, isSaving, onChange, onFeed }: HomeProps) {
         </p>
       </section>
 
+      {showsCreatures && (
+        <Creatures game={game} onChange={onChange} onClose={() => setShowsCreatures(false)} />
+      )}
       {showsSettings && (
         <Settings game={game} onChange={onChange} onClose={() => setShowsSettings(false)} />
       )}
@@ -157,7 +172,7 @@ function roundPreview({ due, met, total }: PackProgress): string {
   return met < total ? ui.home.learnNew : ui.home.reviewRound;
 }
 
-/** Hop says hello with a word the player has met. Tapping shows the English. */
+/** The creature says hello with a word the player has met. Tapping shows the English. */
 function Greeting({ game, asleep, now }: { game: Game; asleep: boolean; now: number }) {
   const [showsEnglish, setShowsEnglish] = useState(false);
   const progress = progressOf(game);

@@ -10,6 +10,22 @@ async function openAt(page: Page, time: Date) {
   await expect(page.getByRole("heading", { name: "Hop" })).toBeVisible();
 }
 
+/** Puts a save straight into the browser's storage. */
+async function putSave(page: Page, save: object) {
+  await page.evaluate(
+    (value) =>
+      new Promise<void>((resolve) => {
+        const request = indexedDB.open("glossolalia");
+        request.onsuccess = () => {
+          const change = request.result.transaction("saves", "readwrite");
+          change.objectStore("saves").put(value, "current");
+          change.oncomplete = () => resolve();
+        };
+      }),
+    save,
+  );
+}
+
 /** What the right option says, worked out from the question on screen. */
 async function rightAnswer(page: Page): Promise<string> {
   const prompt = page.locator(".prompt");
@@ -27,10 +43,10 @@ async function rightAnswer(page: Page): Promise<string> {
 }
 
 /** Plays to the summary, missing the first question if asked to. */
-async function playRound(page: Page, { missFirst = false } = {}) {
-  await page.getByRole("button", { name: /^(Feed Hop|Practise)/ }).click();
+async function playRound(page: Page, { missFirst = false, creature = "Hop" } = {}) {
+  await page.getByRole("button", { name: /^(Feed|Practise)/ }).click();
   let shouldMiss = missFirst;
-  while (!(await page.getByRole("button", { name: "Back to Hop" }).isVisible())) {
+  while (!(await page.getByRole("button", { name: `Back to ${creature}` }).isVisible())) {
     const gotIt = page.getByRole("button", { name: "Got it" });
     if (await gotIt.isVisible()) await gotIt.click();
     const answer = await rightAnswer(page);
@@ -149,19 +165,57 @@ test("the game still plays when the browser blocks saving", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
 });
 
+test("Oli has their own satiation, snack and sleep, and Hop waits at home", async ({ page }) => {
+  await openAt(page, noon);
+  await page.getByRole("button", { name: "Swap creature" }).click();
+  await expect(page.getByRole("button", { name: /Hop.*Satiation 45%.*With you now/ })).toBeVisible();
+  await page.getByRole("button", { name: /Oli.*Satiation 100%/ }).click();
+  await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Oli, sleeping" })).toBeVisible(); // naps at midday
+
+  await page.clock.fastForward("06:00:00");
+  await expect(page.getByText("Satiation 50%")).toBeVisible();
+  await playRound(page, { creature: "Oli" });
+  await expect(page.getByRole("heading", { name: "Oli ate 6 star pearls!" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to Oli" }).click();
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();
+  await page.getByRole("button", { name: "Swap creature" }).click();
+  await page.getByRole("button", { name: /Hop.*Satiation 45%/ }).click();
+  await expect(page.getByText("Hop is getting peckish")).toBeVisible();
+  await expect(page.getByText("4/12 words met")).toBeVisible();
+});
+
+test("a save from before Oli still loads", async ({ page }) => {
+  await openAt(page, noon);
+  const at = noon.getTime();
+  await putSave(page, {
+    app: "glossolalia",
+    version: 1,
+    game: {
+      creature: { species: "hyrax", name: "Hop", satiation: 80, fedAt: at },
+      language: "es",
+      packId: "starter",
+      progress: { es: { hello: { level: 1, due: at, rightCount: 1, wrongCount: 0, lastSeen: at } } },
+      coins: [{ amount: 10, reason: "fill-up", date: at }],
+      streak: { days: 3, lastDay: "2026-11-15" },
+      snacksEaten: 6,
+      roundsPlayed: 1,
+      startedAt: at,
+      sounds: true,
+    },
+  });
+  await page.reload();
+  await expect(page.getByText("Satiation 80%")).toBeVisible();
+  await expect(page.getByText("1/12 words met")).toBeVisible();
+  await expect(page.getByRole("img", { name: "10 coins" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Day streak: 3" })).toBeVisible();
+});
+
 test("a save this version can't read is kept, not replaced", async ({ page }) => {
   await openAt(page, noon);
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        const request = indexedDB.open("glossolalia");
-        request.onsuccess = () => {
-          const change = request.result.transaction("saves", "readwrite");
-          change.objectStore("saves").put({ app: "glossolalia", version: 99 }, "current");
-          change.oncomplete = () => resolve();
-        };
-      }),
-  );
+  await putSave(page, { app: "glossolalia", version: 99 });
   await page.reload();
   const heading = page.getByRole("heading", { name: "can't read your saved progress" });
   await expect(heading).toBeVisible();

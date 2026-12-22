@@ -5,7 +5,8 @@ import {
   coinsForMastery,
   masteryKey,
 } from "./coins";
-import { startingSatiation } from "./constants";
+import { friendStartingSatiation, startingSatiation } from "./constants";
+import type { Species } from "./mood";
 import type { Random } from "./random";
 import type { Progress } from "./repetition";
 import { answerQuestion, currentQuestion, type Outcome, type Round, startRound } from "./round";
@@ -13,9 +14,18 @@ import { feed, isTooFull, satiationAt } from "./satiation";
 import { recordPlay, type Streak } from "./streak";
 import type { Word } from "./words";
 
+/** A creature that isn't out. Its satiation is paused. */
+export interface Resting {
+  name: string;
+  satiation: number;
+}
+
 /** Everything the player keeps between visits. Times are epoch milliseconds. */
 export interface Game {
-  creature: { species: "hyrax"; name: string; satiation: number; fedAt: number };
+  /** The creature that's out. */
+  creature: { species: Species; name: string; satiation: number; fedAt: number };
+  /** The others, once they have been out. */
+  resting: Readonly<Partial<Record<Species, Resting>>>;
   language: "es";
   packId: string;
   /** Word progress by language, then by word id. */
@@ -32,6 +42,7 @@ export interface Game {
 export function newGame(name: string, at: number, sounds = true): Game {
   return {
     creature: { species: "hyrax", name, satiation: startingSatiation, fedAt: at },
+    resting: {},
     language: "es",
     packId: "starter",
     progress: {},
@@ -46,6 +57,34 @@ export function newGame(name: string, at: number, sounds = true): Game {
 
 export const progressOf = (game: Game): Progress => game.progress[game.language] ?? {};
 export const coinCount = (game: Game) => balance(game.coins);
+
+/**
+ * Brings another creature out. The one going home pauses where it is, and picks
+ * up from there next time. `defaultName` is for one that has never been out.
+ */
+export function switchCreature(
+  game: Game,
+  species: Species,
+  defaultName: string,
+  at: number,
+): Game {
+  const { creature } = game;
+  if (creature.species === species) return game;
+  const { [species]: arriving, ...others } = game.resting;
+  return {
+    ...game,
+    creature: {
+      species,
+      name: arriving?.name ?? defaultName,
+      satiation: arriving?.satiation ?? friendStartingSatiation,
+      fedAt: at,
+    },
+    resting: {
+      ...others,
+      [creature.species]: { name: creature.name, satiation: satiationAt(creature, at) },
+    },
+  };
+}
 
 export function beginRound(
   game: Game,

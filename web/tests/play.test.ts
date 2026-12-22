@@ -1,9 +1,10 @@
 import { expect, test } from "vitest";
 import { balance, coinsForFeeding } from "../engine/coins";
-import { beginRound, coinCount, finishRound, type Game, newGame, playAnswer } from "../engine/play";
+import { beginRound, coinCount, finishRound, type Game, newGame, playAnswer, switchCreature } from "../engine/play";
 import { seededRandom } from "../engine/random";
+import { satiationAt } from "../engine/satiation";
 import { currentQuestion, nextQuestion } from "../engine/round";
-import { basics, noon, state } from "./support";
+import { basics, hours, noon, state } from "./support";
 
 const random = seededRandom(1);
 
@@ -59,4 +60,22 @@ test("the ledger counts a keyed entry once", () => {
   const fill = { amount: 10, reason: "fill-up", date: noon } as const;
   const mastery = { amount: 5, reason: "mastery", key: "mastery.es.hello", date: noon } as const;
   expect(balance([fill, fill, mastery, mastery])).toBe(25);
+});
+
+test("each creature keeps its own satiation, paused while it isn't out", () => {
+  const start = { ...newGame("Hop", noon), snacksEaten: 3 };
+  const withOli = switchCreature(start, "octopus", "Oli", hours(1));
+  expect(withOli.creature).toEqual({
+    species: "octopus",
+    name: "Oli",
+    satiation: 100, // a friend arrives well fed
+    fedAt: hours(1),
+  });
+  expect(withOli.snacksEaten).toBe(3);
+
+  const hopAtSwitch = satiationAt(start.creature, hours(1));
+  const back = switchCreature(withOli, "hyrax", "Hop", hours(7));
+  expect(back.creature).toMatchObject({ species: "hyrax", satiation: hopAtSwitch, fedAt: hours(7) });
+  expect(back.resting).toEqual({ octopus: { name: "Oli", satiation: expect.closeTo(50) } });
+  expect(switchCreature(back, "hyrax", "Hop", hours(9))).toBe(back);
 });

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Hop, type Face } from "../art/Hop";
+import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { creatures, facts, fill, languages, packs, snackCount, ui } from "../content";
@@ -95,7 +95,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
     return () => clearTimeout(timer);
   }, [answered]);
 
-  // Hop eats once the snack has landed.
+  // The creature eats once the snack has landed.
   useEffect(() => {
     if (totals.snacks === 0) return;
     const landing = prefersReducedMotion() ? 0 : snackFlightDuration;
@@ -115,7 +115,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
     if (event.key === "Escape") return onDone();
     if (event.key === "Enter" && (showsIntro || answered)) {
       // Leave the close button working; anywhere else, Enter moves things along.
-      if (event.target instanceof Element && event.target.closest(".close")) return;
+      if (event.target instanceof Element && event.target.closest(".round-button")) return;
       event.preventDefault();
       if (showsIntro) setIntroSeen(true);
       else next();
@@ -151,13 +151,13 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   return (
     <main className={`page round ${isWide ? "round-wide" : ""}`}>
       <div className="top-bar">
-        <button className="close" aria-label={text.close} onClick={onDone}>
+        <button className="round-button" aria-label={text.close} onClick={onDone}>
           <CloseIcon />
         </button>
         <progress value={round.index} max={round.questions.length} aria-hidden="true" />
         {!isWide && (
           <div className="small-creature" ref={creatureBox}>
-            <Hop face={face} label={`${name}, ${face}`} bites={bites} />
+            <Creature species={species} face={face} label={`${name}, ${face}`} bites={bites} />
             {!round.isPractice && (
               <span role="img" aria-label={fill(text.snacksThisRound, { snacks })}>
                 {totals.snacks}
@@ -170,6 +170,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
       {isWide && (
         <aside>
           <Scene
+            species={species}
             at={at}
             face={face}
             label={`${name}, ${face}`}
@@ -183,7 +184,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
             <p className="satiation-label">
               {ui.home.satiation} <b>{Math.round(satiation)}%</b>
             </p>
-            <SatiationBar value={satiation} mood={mood} label={ui.home.satiation} />
+            <SatiationBar species={species} value={satiation} mood={mood} label={ui.home.satiation} />
           </div>
         </aside>
       )}
@@ -226,7 +227,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
         )}
       </div>
 
-      {flight && <SnackFlight {...flight} onLanded={() => setFlight(null)} />}
+      {flight && <SnackFlight species={species} {...flight} onLanded={() => setFlight(null)} />}
     </main>
   );
 }
