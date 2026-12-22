@@ -320,6 +320,17 @@ test("a new player adopts, shops and moves on from Basics with the tutorial", as
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("a change is kept when the page reloads straight after it", async ({ page }) => {
+  await openAt(page, noon);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "MOTHERLODE" }).evaluate((button: HTMLElement) => {
+    button.click();
+    setTimeout(() => location.reload());
+  });
+  await page.waitForEvent("load");
+  await expect(page.getByRole("button", { name: "500 coins, shop" })).toBeVisible();
+});
+
 test("other packs wait until Basics has been met", async ({ page }) => {
   await openAt(page, noon, { tutorial: { seen: ["basics"] }, ownedItems: ["hat.gcap"] });
   await page.getByRole("button", { name: /Basics.*words met/ }).click();
