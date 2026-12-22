@@ -1,0 +1,15 @@
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(circle 60vmin at 50% 28%, rgb(188 118 74 / 0.35), rgb(188 118 74 / 0)),
+    radial-gradient(circle 75vmax at center, var(--night), var(--night-deep));
+}
+
+.night-sky svg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  fill: var(--gold);
+}

@@ -1,0 +1,35 @@
+/* The "Moonlit menagerie" palette, from the iOS app's Theme.swift. */
+:root {
+  --night: #2d0a51;
+  --night-deep: #1f0739;
+  --ink: #fff1e2;
+  --ink-soft: rgb(255 241 226 / 0.68);
+  --gold: #f7c76e;
+  --ember: #bc764a;
+
+  --font-body: ui-rounded, system-ui, sans-serif;
+  --font-storybook: ui-serif, Georgia, serif;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night-deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--gold);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
