@@ -12,7 +12,6 @@ export function ComingSoon() {
         <h1>{text.title}</h1>
         <p className="tagline">{text.tagline}</p>
         <p>{text.status}</p>
-        <a href="/">{text.exercisesLink}</a>
       </main>
     </>
   );

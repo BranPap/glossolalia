@@ -1,7 +1,7 @@
 # Glossolalia web app
 
 The React version of Glossolalia, published at [glossolalia.app/play/](https://glossolalia.app/play/).
-The jsPsych exercises at the repo root are separate and keep their own addresses.
+The front page, `index.html` at the repo root, sends visitors here.
 
 ## Working on it
 
@@ -12,7 +12,7 @@ You need Node 22.12 or newer. From this folder:
 | `npm install` | Installs everything, once |
 | `npm run dev` | Runs the app locally and reloads as you edit |
 | `npm test` | Runs the fast tests |
-| `npm run build:site` | Builds the whole site, exercises included, into `_site/` at the repo root |
+| `npm run build:site` | Builds the whole site, front page included, into `_site/` at the repo root |
 | `npm run test:site` | Opens that built site in a browser and checks it. Run `npx playwright install chromium` once first |
 
 ## Where things go
