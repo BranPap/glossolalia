@@ -1,4 +1,4 @@
-import { Hop } from "../art/Hop";
+import { Creature } from "../art/Creature";
 import { CoinIcon } from "../art/icons";
 import { creatures, fill, snackCount, ui } from "../content";
 import { coinsPerMastery } from "../engine/constants";
@@ -34,7 +34,7 @@ export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
   return (
     <main className="page summary">
       <div className="summary-creature">
-        <Hop face={face} label={`${name}, ${face}`} halo />
+        <Creature species={species} face={face} label={`${name}, ${face}`} halo />
       </div>
       <h1>{title}</h1>
       <p className="score">
@@ -58,6 +58,7 @@ export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
           {ui.home.satiation} <b>{Math.round(satiation)}%</b>
         </p>
         <SatiationBar
+          species={species}
           value={satiation}
           mood={moodAt(satiation, sleepWindows[species], now)}
           label={ui.home.satiation}

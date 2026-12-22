@@ -10,6 +10,7 @@
     "streak": "Day streak: {days}",
     "coins": "{coins} coins",
     "settings": "Settings",
+    "swap": "Swap creature",
     "says": "{name} says {line}",
     "showEnglish": "Shows the English",
     "satiation": "Satiation",
@@ -62,6 +63,10 @@
     "didYouKnow": "Did you know?",
     "back": "Back to {name}"
   },
+  "creatures": {
+    "title": "Your creatures",
+    "withYou": "With you now"
+  },
   "settings": {
     "title": "Settings",
     "done": "Done",
@@ -74,8 +79,9 @@
     "cancel": "Cancel"
   },
   "placeholder": {
+    "swapExplained": "Switching is free. Each creature keeps its own name and satiation; your words and coins come along.",
     "saveTitle": "Your progress",
-    "saveExplained": "{name} and your words are saved in this browser only. Some browsers clear saved sites you haven't opened for a while, so keep a copy if you'll be away.",
+    "saveExplained": "Your creatures and words are saved in this browser only. Some browsers clear saved sites you haven't opened for a while, so keep a copy if you'll be away.",
     "saveCopy": "Save a copy",
     "loadCopy": "Load a copy",
     "loadConfirm": "This copy has {met} words met and {coins} coins. Loading it replaces what's here now.",
@@ -83,7 +89,7 @@
     "loaded": "Loaded. Welcome back!",
     "badFile": "That file isn't a Glossolalia save, or it's damaged. Nothing was changed.",
     "newerFile": "That copy comes from a newer version of Glossolalia. Reload this page and try again.",
-    "resetExplained": "This deletes {name}, your coins and every word's progress in this browser. It can't be undone.",
+    "resetExplained": "This deletes your creatures' progress, your coins and every word's progress in this browser. It can't be undone.",
     "notSaving": "This browser isn't letting Glossolalia save. You can play, but progress will be lost when you close the page.",
     "unreadableTitle": "Glossolalia can't read your saved progress",
     "unreadable": "It may come from a newer version, so try reloading first. You can keep a copy of the file before starting over.",

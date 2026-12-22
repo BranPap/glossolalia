@@ -1,9 +1,10 @@
-import { type ChangeEvent, useEffect, useRef, useState } from "react";
+import { type ChangeEvent, useRef, useState } from "react";
 import { creatures, fill, ui } from "../content";
 import { coinCount, type Game, newGame, progressOf } from "../engine/play";
 import { downloadSave } from "../save/download";
 import { readSaveText, toSave } from "../save/file";
 import { playChime } from "../sound/chimes";
+import { Sheet } from "./parts";
 import "./Settings.css";
 
 interface SettingsProps {
@@ -14,40 +15,32 @@ interface SettingsProps {
 
 export function Settings({ game, onChange, onClose }: SettingsProps) {
   const text = ui.settings;
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    dialog.current?.showModal();
-  }, []);
-
   return (
-    <dialog ref={dialog} className="settings" aria-labelledby="settings-title" onClose={onClose}>
-      <header>
-        <h1 id="settings-title">{text.title}</h1>
-        <button className="done" onClick={() => dialog.current?.close()}>
-          {text.done}
-        </button>
-      </header>
+    <Sheet title={text.title} onClose={onClose}>
+      {(close) => (
+        <>
+          <section>
+            <h2>{text.sounds}</h2>
+            <label className="card">
+              {text.chimes}
+              <input
+                type="checkbox"
+                checked={game.sounds}
+                onChange={({ target }) => {
+                  onChange({ ...game, sounds: target.checked });
+                  if (target.checked) playChime("right");
+                }}
+              />
+            </label>
+          </section>
 
-      <section>
-        <h2>{text.sounds}</h2>
-        <label className="card">
-          {text.chimes}
-          <input
-            type="checkbox"
-            checked={game.sounds}
-            onChange={({ target }) => {
-              onChange({ ...game, sounds: target.checked });
-              if (target.checked) playChime("right");
-            }}
-          />
-        </label>
-      </section>
+          <SavedProgress game={game} onChange={onChange} />
+          <StartOver game={game} onChange={onChange} onReset={close} />
 
-      <SavedProgress game={game} onChange={onChange} />
-      <StartOver game={game} onChange={onChange} onReset={() => dialog.current?.close()} />
-
-      <a href={`${import.meta.env.BASE_URL}credits.html`}>{ui.placeholder.credits}</a>
-    </dialog>
+          <a href={`${import.meta.env.BASE_URL}credits.html`}>{ui.placeholder.credits}</a>
+        </>
+      )}
+    </Sheet>
   );
 }
 
@@ -77,7 +70,7 @@ function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChang
     <section>
       <h2>{text.saveTitle}</h2>
       <div className="card">
-        <p>{fill(text.saveExplained, { name: game.creature.name })}</p>
+        <p>{text.saveExplained}</p>
         <div className="buttons">
           <button className="quiet-button" onClick={() => downloadSave(toSave(game))}>
             {text.saveCopy}
@@ -136,12 +129,11 @@ function StartOver({
 }: Pick<SettingsProps, "game" | "onChange"> & { onReset: () => void }) {
   const text = ui.settings;
   const [isConfirming, setIsConfirming] = useState(false);
-  const { name, species } = game.creature;
   return (
     <section>
       <h2>{text.startOver}</h2>
       <div className="card">
-        <p>{fill(ui.placeholder.resetExplained, { name })}</p>
+        <p>{ui.placeholder.resetExplained}</p>
         {isConfirming ? (
           <>
             <p role="alert">
@@ -151,7 +143,7 @@ function StartOver({
               <button
                 className="quiet-button danger"
                 onClick={() => {
-                  onChange(newGame(creatures[species].defaultName, Date.now(), game.sounds));
+                  onChange(newGame(creatures.hyrax.defaultName, Date.now(), game.sounds));
                   onReset();
                 }}
               >

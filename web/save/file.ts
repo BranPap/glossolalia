@@ -1,10 +1,11 @@
 import type { CoinEntry } from "../engine/coins";
 import { maxLevel, maxSatiation } from "../engine/constants";
-import type { Game } from "../engine/play";
+import { type Species, sleepWindows } from "../engine/mood";
+import type { Game, Resting } from "../engine/play";
 import type { WordState } from "../engine/repetition";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 1;
+export const saveVersion = 2;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -24,9 +25,14 @@ export function readSave(value: unknown): ReadResult {
     return { ok: false, reason: "damaged" };
   }
   if (value.version > saveVersion) return { ok: false, reason: "newer" };
-  return isGame(value.game)
-    ? { ok: true, game: value.game }
-    : { ok: false, reason: "damaged" };
+  const game = upgrade(value.game, value.version);
+  return isGame(game) ? { ok: true, game } : { ok: false, reason: "damaged" };
+}
+
+function upgrade(game: unknown, version: number): unknown {
+  if (!isRecord(game)) return game;
+  // Version 1 had only Hop.
+  return version < 2 ? { ...game, resting: {} } : game;
 }
 
 export function readSaveText(text: string): ReadResult {
@@ -48,6 +54,14 @@ const isCount = (value: unknown): value is number =>
 /** A time JavaScript can show as a date. */
 const isTime = (value: unknown): value is number =>
   isNumber(value) && Math.abs(value) <= 8.64e15;
+
+const isSatiation = (value: unknown): value is number =>
+  isNumber(value) && value >= 0 && value <= maxSatiation;
+const isSpecies = (value: unknown): value is Species =>
+  isText(value) && Object.hasOwn(sleepWindows, value);
+
+const isResting = (value: unknown): value is Resting =>
+  isRecord(value) && isText(value.name) && isSatiation(value.satiation);
 
 function isWordState(value: unknown): value is WordState {
   return (
@@ -73,15 +87,16 @@ function isCoinEntry(value: unknown): value is CoinEntry {
 
 function isGame(value: unknown): value is Game {
   if (!isRecord(value)) return false;
-  const { creature, progress, coins, streak } = value;
+  const { creature, resting, progress, coins, streak } = value;
   return (
     isRecord(creature) &&
-    creature.species === "hyrax" &&
+    isSpecies(creature.species) &&
     isText(creature.name) &&
-    isNumber(creature.satiation) &&
-    creature.satiation >= 0 &&
-    creature.satiation <= maxSatiation &&
+    isSatiation(creature.satiation) &&
     isTime(creature.fedAt) &&
+    isRecord(resting) &&
+    !Object.hasOwn(resting, creature.species) &&
+    Object.entries(resting).every(([id, value]) => isSpecies(id) && isResting(value)) &&
     value.language === "es" &&
     value.packId === "starter" &&
     isRecord(progress) &&

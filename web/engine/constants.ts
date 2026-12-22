@@ -8,6 +8,8 @@ export const maxSatiation = 100;
 /** Full to empty in 12 hours. */
 export const decayPerHour = 100 / 12;
 export const startingSatiation = 45;
+/** How a creature arrives the first time it comes out. */
+export const friendStartingSatiation = 100;
 export const starvingBelow = 12;
 export const hungryBelow = 60;
 /** From here up the creature is too full to eat, and rounds are practice. */

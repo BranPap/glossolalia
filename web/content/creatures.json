@@ -15,5 +15,22 @@
       "Curled up asleep on the kopje",
       "Dozing in a warm, furry heap"
     ]
+  },
+  "octopus": {
+    "displayName": "Magic octopus",
+    "defaultName": "Oli",
+    "snack": { "one": "star pearl", "withArticle": "a star pearl", "many": "star pearls" },
+    "awakeCaptions": [
+      "Bobbing in a glowing tide pool",
+      "Changing colours just for fun",
+      "Juggling pebbles with three arms",
+      "Peeking out from under a rock"
+    ],
+    "asleepCaptions": [
+      "Napping in a cosy crevice",
+      "Dreaming of star pearls",
+      "Snoozing, all eight arms curled up tight",
+      "Dozing with one eye half open"
+    ]
   }
 }

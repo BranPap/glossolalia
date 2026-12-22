@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Hop, type Face } from "../art/Hop";
+import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { creatures, facts, fill, languages, packs, snackCount, ui } from "../content";
@@ -95,7 +95,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
     return () => clearTimeout(timer);
   }, [answered]);
 
-  // Hop eats once the snack has landed.
+  // The creature eats once the snack has landed.
   useEffect(() => {
     if (totals.snacks === 0) return;
     const landing = prefersReducedMotion() ? 0 : snackFlightDuration;
@@ -157,7 +157,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
         <progress value={round.index} max={round.questions.length} aria-hidden="true" />
         {!isWide && (
           <div className="small-creature" ref={creatureBox}>
-            <Hop face={face} label={`${name}, ${face}`} bites={bites} />
+            <Creature species={species} face={face} label={`${name}, ${face}`} bites={bites} />
             {!round.isPractice && (
               <span role="img" aria-label={fill(text.snacksThisRound, { snacks })}>
                 {totals.snacks}
@@ -170,6 +170,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
       {isWide && (
         <aside>
           <Scene
+            species={species}
             at={at}
             face={face}
             label={`${name}, ${face}`}
@@ -183,7 +184,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
             <p className="satiation-label">
               {ui.home.satiation} <b>{Math.round(satiation)}%</b>
             </p>
-            <SatiationBar value={satiation} mood={mood} label={ui.home.satiation} />
+            <SatiationBar species={species} value={satiation} mood={mood} label={ui.home.satiation} />
           </div>
         </aside>
       )}
@@ -226,7 +227,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
         )}
       </div>
 
-      {flight && <SnackFlight {...flight} onLanded={() => setFlight(null)} />}
+      {flight && <SnackFlight species={species} {...flight} onLanded={() => setFlight(null)} />}
     </main>
   );
 }

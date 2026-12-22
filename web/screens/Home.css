@@ -54,6 +54,34 @@
   text-align: left;
 }
 
+.swap {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: rgb(45 10 81 / 0.65);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* On small phones the greeting needs the room, so the icon stands alone. */
+@media (max-width: 24rem) {
+  .swap span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
 .greeting small {
   display: block;
   color: var(--ink-soft);

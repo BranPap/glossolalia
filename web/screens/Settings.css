@@ -1,42 +1,13 @@
-.settings {
-  width: min(34rem, calc(100vw - 1.5rem));
-  max-height: calc(100svh - 1.5rem);
-  padding: 1.25rem;
-  border: 1px solid var(--card-border);
-  border-radius: 24px;
-  background: var(--night);
-  color: var(--ink);
-}
-
-.settings::backdrop {
-  background: rgb(31 7 57 / 0.75);
-}
-
-.settings header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.settings .done {
-  min-height: 2.5rem;
-  padding: 0 1.1rem;
-  border-radius: 99px;
-  background: var(--spell);
-  color: var(--on-spell);
-  font-weight: 800;
-}
-
-.settings section {
+.sheet section {
   margin: 1.25rem 0;
 }
 
-.settings h2 {
+.sheet h2 {
   margin-bottom: 0.5rem;
   font-size: 1rem;
 }
 
-.settings .card {
+.sheet section .card {
   display: grid;
   justify-items: start;
   gap: 0.75rem;
@@ -44,24 +15,24 @@
 }
 
 /* An empty status line takes no room, but stays in place to announce what comes next. */
-.settings [role="status"]:empty {
+.sheet [role="status"]:empty {
   margin-top: -0.75rem;
 }
 
-.settings label.card {
+.sheet section label.card {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-weight: 800;
 }
 
-.settings input[type="checkbox"] {
+.sheet input[type="checkbox"] {
   width: 1.5rem;
   height: 1.5rem;
   accent-color: var(--spell);
 }
 
-.settings .buttons {
+.sheet .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
