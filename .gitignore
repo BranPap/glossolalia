@@ -1,0 +1,5 @@
+node_modules/
+/_site/
+/web/dist/
+/web/test-results/
+/web/playwright-report/
