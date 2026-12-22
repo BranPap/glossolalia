@@ -17,13 +17,22 @@ You need Node 22.12 or newer. From this folder:
 
 ## Where things go
 
-- `content/`: text the player sees, and later the word packs, as JSON
+- `content/`: words, facts, emoji pictures and all the text the player sees. New lines still
+  waiting for Bran's wording are under `placeholder` in `ui.en.json`
+- `engine/`: the game rules. They never import from `screens/`, and the time and random numbers
+  are passed in, so they can be tested without a browser
+- `save/`: progress kept in the browser, and the copies players save and load
 - `art/`: drawings, as SVG components
+- `sound/`: the chimes
 - `screens/`: what the player sees
 - `tests/`: fast tests, with the browser tests in `tests/site/`
 
-Game rules will go in `engine/` and must not import from `screens/`, so they can be
-tested without a browser. Saved progress will go in `save/`.
+Word, pack and creature ids match the iOS app, because progress is stored under them. If the
+shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
+
+Emoji are shown as bundled [Noto Emoji](https://github.com/googlefonts/noto-emoji) pictures, so
+they look the same everywhere. A word with a new emoji needs its SVG in `content/emoji/`, named by
+its code point.
 
 ## Publishing
 

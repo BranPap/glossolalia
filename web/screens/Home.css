@@ -1,0 +1,170 @@
+.home {
+  max-width: 46rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.home > header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home > header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.home h1 {
+  font-size: 2rem;
+}
+
+.home > header p {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.round-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--track);
+}
+
+.warning {
+  color: var(--gold);
+}
+
+/* The scene takes the room that's left, so home fits on one screen when it can. */
+.home .scene {
+  flex: 1;
+  min-height: 18rem;
+  max-height: min(44rem, 125vw);
+}
+
+.greeting {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: rgb(45 10 81 / 0.65);
+  font-family: var(--font-storybook);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.greeting small {
+  display: block;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.feeding {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.6rem;
+}
+
+.caption {
+  padding: 0.25rem 0.7rem;
+  border-radius: 1rem;
+  background: rgb(45 10 81 / 0.6);
+  font-size: 0.85rem;
+}
+
+.feeding-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.65rem 0.8rem;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  background: rgb(45 10 81 / 0.8);
+}
+
+.feeding-strip > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.feeding-strip p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.feeding-strip b {
+  white-space: nowrap;
+}
+
+.feeding-strip p span {
+  color: var(--ink-soft);
+}
+
+.feed-button {
+  flex: none;
+  padding: 0.35rem 0.8rem;
+  line-height: 1.25;
+}
+
+.feed-button small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.pack {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pack > .picture {
+  font-size: 1.8rem;
+}
+
+.pack > div {
+  flex: 1;
+}
+
+.pack h2 {
+  font-size: 1.05rem;
+}
+
+.pack p {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.pack .count {
+  text-align: center;
+}
+
+.count b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.05rem;
+}

@@ -1,0 +1,19 @@
+{
+  "hyrax": {
+    "displayName": "Magic hyrax",
+    "defaultName": "Hop",
+    "snack": { "one": "moonleaf", "withArticle": "a moonleaf", "many": "moonleaves" },
+    "awakeCaptions": [
+      "Lounging on a sparkling kopje",
+      "Sunbathing on a warm rock",
+      "Keeping watch from the top of the kopje",
+      "Munching a moonleaf on the kopje"
+    ],
+    "asleepCaptions": [
+      "Snoozing in a crack in the rocks",
+      "Dreaming of moonleaves",
+      "Curled up asleep on the kopje",
+      "Dozing in a warm, furry heap"
+    ]
+  }
+}

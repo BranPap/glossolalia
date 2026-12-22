@@ -1,0 +1,225 @@
+{
+  "id": "starter",
+  "title": "Basics",
+  "emoji": "🌱",
+  "summary": "Hellos and goodbyes, please and thank you.",
+  "price": 0,
+  "rarity": "common",
+  "level": "Gentle",
+  "titles": {
+    "met": "Polite Company",
+    "mastered": "Paragon of Politeness"
+  },
+  "words": [
+    {
+      "id": "hello",
+      "english": "hello",
+      "emoji": "👋",
+      "category": "greetings",
+      "tags": [
+        "greeting",
+        "essentials",
+        "phrase",
+        "conversation",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "hola"
+        }
+      }
+    },
+    {
+      "id": "good_morning",
+      "english": "good morning",
+      "emoji": "🌅",
+      "category": "greetings",
+      "tags": [
+        "greeting",
+        "phrase",
+        "time-of-day",
+        "conversation",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "buenos días"
+        }
+      }
+    },
+    {
+      "id": "good_night",
+      "english": "good night",
+      "emoji": "🌙",
+      "category": "greetings",
+      "tags": [
+        "greeting",
+        "phrase",
+        "time-of-day",
+        "night",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "buenas noches"
+        }
+      }
+    },
+    {
+      "id": "goodbye",
+      "english": "goodbye",
+      "category": "greetings",
+      "tags": [
+        "greeting",
+        "essentials",
+        "phrase",
+        "conversation",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "adiós"
+        }
+      }
+    },
+    {
+      "id": "good_evening",
+      "english": "good evening",
+      "category": "greetings",
+      "tags": [
+        "greeting",
+        "phrase",
+        "time-of-day",
+        "conversation",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "buenas tardes"
+        }
+      }
+    },
+    {
+      "id": "thank_you",
+      "english": "thank you",
+      "emoji": "🙏",
+      "category": "manners",
+      "tags": [
+        "manners",
+        "essentials",
+        "phrase",
+        "social",
+        "kindness"
+      ],
+      "translations": {
+        "es": {
+          "word": "gracias"
+        }
+      }
+    },
+    {
+      "id": "please",
+      "english": "please",
+      "category": "manners",
+      "tags": [
+        "manners",
+        "essentials",
+        "phrase",
+        "social",
+        "kindness"
+      ],
+      "translations": {
+        "es": {
+          "word": "por favor"
+        }
+      }
+    },
+    {
+      "id": "sorry",
+      "english": "sorry",
+      "category": "manners",
+      "tags": [
+        "manners",
+        "phrase",
+        "feeling",
+        "social",
+        "conversation"
+      ],
+      "translations": {
+        "es": {
+          "word": "perdón"
+        }
+      }
+    },
+    {
+      "id": "youre_welcome",
+      "english": "you're welcome",
+      "category": "manners",
+      "tags": [
+        "manners",
+        "phrase",
+        "social",
+        "kindness",
+        "conversation"
+      ],
+      "translations": {
+        "es": {
+          "word": "de nada"
+        }
+      }
+    },
+    {
+      "id": "yes",
+      "english": "yes",
+      "emoji": "👍",
+      "category": "chat & wishes",
+      "tags": [
+        "answer",
+        "essentials",
+        "conversation",
+        "opposites",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "sí"
+        }
+      }
+    },
+    {
+      "id": "no",
+      "english": "no",
+      "emoji": "👎",
+      "category": "chat & wishes",
+      "tags": [
+        "answer",
+        "essentials",
+        "conversation",
+        "opposites",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "no"
+        }
+      }
+    },
+    {
+      "id": "how_are_you",
+      "english": "how are you?",
+      "category": "chat & wishes",
+      "tags": [
+        "question",
+        "phrase",
+        "conversation",
+        "feeling",
+        "social"
+      ],
+      "translations": {
+        "es": {
+          "word": "¿cómo estás?"
+        }
+      }
+    }
+  ]
+}

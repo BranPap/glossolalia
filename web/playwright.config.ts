@@ -9,6 +9,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   use: {
     baseURL: `http://127.0.0.1:${port}`,
+    timezoneId: "America/Mexico_City",
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

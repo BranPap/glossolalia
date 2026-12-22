@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ComingSoon } from "./screens/ComingSoon";
+import { App } from "./screens/App";
 import "./theme.css";
 
 const root = document.getElementById("root");
@@ -8,6 +8,6 @@ if (!root) throw new Error("index.html has no #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <ComingSoon />
+    <App />
   </StrictMode>,
 );

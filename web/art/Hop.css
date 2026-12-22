@@ -1,0 +1,70 @@
+.hop {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Everything moves from the feet, which rest at y = 160. */
+.hop-hopper,
+.hop-breath {
+  transform-origin: 100px 160px;
+}
+
+.hop-chomp {
+  transform-origin: 100px 100px;
+}
+
+.hop-z {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hop-breath {
+    animation: hop-breathe 1.8s ease-in-out infinite alternate;
+  }
+
+  .hop-sleeping .hop-breath {
+    animation-duration: 2.5s;
+  }
+
+  .hop-chomp {
+    animation: hop-chomp 0.13s ease-in infinite alternate;
+  }
+
+  .hop-z {
+    animation: hop-z 2.6s linear infinite;
+  }
+
+  .hop-z + .hop-z {
+    animation-delay: -1.3s;
+  }
+}
+
+@keyframes hop-breathe {
+  to {
+    transform: scale(1.018, 0.982);
+  }
+}
+
+@keyframes hop-chomp {
+  to {
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes hop-z {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(14px, -26px);
+  }
+}
