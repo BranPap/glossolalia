@@ -4,7 +4,12 @@ import { Sparkle } from "../Sparkle";
 
 // Placeholder backdrops on a 360 × 240 canvas. Characters stand at y = 205.
 
-type Backdrop = { Art: ComponentType<{ coat: Coat }>; natural: string };
+interface Backdrop {
+  Art: ComponentType<{ coat: Coat }>;
+  /** Drawn over the characters, such as water around their feet. */
+  Front?: ComponentType<{ coat: Coat }>;
+  natural: string;
+}
 
 const Canvas = ({ fill }: { fill: string }) => <rect width="360" height="240" fill={fill} />;
 
@@ -129,6 +134,56 @@ function Cave({ coat }: { coat: Coat }) {
   );
 }
 
+function River({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="#BFE3EC" />
+      <path d="M-10 118L52 44L104 104L160 34L232 112L296 58L370 120V240H-10Z" fill="#93A9C4" />
+      <path d="M38 61L52 44L67 61L58 58L51 65ZM141 58L160 34L181 57L170 55L160 65L150 55Z" fill="white" opacity="0.85" />
+      <path d="M0 112Q90 88 190 108T360 98V240H0Z" fill="#7DB45A" />
+      {[[24, 122], [128, 116], [338, 114]].map(([x, y]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <rect x="-3" y="-12" width="6" height="14" fill="#7A5638" />
+          <circle cy="-22" r="14" fill="#5E9A4C" />
+        </g>
+      ))}
+      <path d="M0 146Q100 128 200 142T360 134V240H0Z" fill={coat.base} />
+      <path d="M0 146Q100 128 200 142T360 134V142Q280 150 200 150T0 155Z" fill="#E9D8A6" />
+      <path d="M110 166h34M170 176h48M282 164h36M316 184h30" stroke={coat.lighter} strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+    </>
+  );
+}
+
+function RiverFront({ coat }: { coat: Coat }) {
+  return (
+    <g className="scene-drift">
+      <path d="M-20 199Q0 193 20 199T60 199T100 199T140 199T180 199T220 199T260 199T300 199T340 199T380 199V240H-20Z" fill={coat.base} opacity="0.88" />
+      <path d="M-20 199Q0 193 20 199T60 199T100 199T140 199T180 199T220 199T260 199T300 199T340 199T380 199" fill="none" stroke={coat.lighter} strokeWidth="3" />
+      <path d="M130 216h30M206 224h44M300 214h28" stroke={coat.lighter} strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+    </g>
+  );
+}
+
+function Beach({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="#A9DDF0" />
+      <circle cx="122" cy="34" r="17" fill="#FFE08A" />
+      <path d="M0 104H360V170H0Z" fill="#3E9DC0" />
+      <path d="M150 116h30M220 126h40M306 114h26M110 134h26" stroke="#BFE9F2" strokeWidth="3" strokeLinecap="round" />
+      <path d="M0 160Q60 146 130 158T260 154T360 150V240H0Z" fill="#E6F6F6" />
+      <path d="M0 167Q60 153 130 165T260 161T360 157V240H0Z" fill={coat.base} />
+      <path d="M18 172Q30 120 22 84" stroke="#9A6B43" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d="M22 84Q-6 66-20 92Q2 82 22 84Q46 58 70 84Q44 78 22 84Q18 52 44 44Q34 62 22 84Q8 56-14 56Q8 66 22 84Z" fill="#5E9A4C" />
+      <circle cx="26" cy="90" r="5" fill="#7A5638" />
+      <g transform="translate(344 216)">
+        <path d="M0-11l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#E8705A" />
+      </g>
+      <path d="M142 228q8-10 16 0ZM232 224q7-9 14 0Z" fill="#FFF6E6" stroke={coat.dark} strokeWidth="1.5" />
+    </>
+  );
+}
+
 export const stage: Backdrop = { Art: Stage, natural: "#B83A4B" };
 
 /** Every place that has a drawing, by its word. */
@@ -136,5 +191,7 @@ export const backdrops: Record<string, Backdrop> = {
   granja: { Art: Farm, natural: "#7DB45A" },
   luna: { Art: Moon, natural: "#B9B4C4" },
   bosque: { Art: Forest, natural: "#4E8F5B" },
+  río: { Art: River, Front: RiverFront, natural: "#58B4CC" },
+  playa: { Art: Beach, natural: "#EFD9A3" },
   cueva: { Art: Cave, natural: "#84718F" },
 };

@@ -1,0 +1,100 @@
+{
+  "id": "world_colors",
+  "title": "Colors",
+  "emoji": "🎨",
+  "summary": "Paint the world five new ways.",
+  "rarity": "common",
+  "level": "Gentle",
+  "words": [
+    {
+      "id": "red",
+      "english": "red",
+      "emoji": "🟥",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "warm-colour"
+      ],
+      "translations": {
+        "es": {
+          "word": "rojo"
+        }
+      }
+    },
+    {
+      "id": "blue",
+      "english": "blue",
+      "emoji": "🟦",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "sky"
+      ],
+      "translations": {
+        "es": {
+          "word": "azul"
+        }
+      }
+    },
+    {
+      "id": "gray",
+      "english": "gray",
+      "emoji": "🩶",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "metal",
+        "weather"
+      ],
+      "translations": {
+        "es": {
+          "word": "gris"
+        }
+      }
+    },
+    {
+      "id": "green",
+      "english": "green",
+      "emoji": "🟩",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "nature"
+      ],
+      "translations": {
+        "es": {
+          "word": "verde"
+        }
+      }
+    },
+    {
+      "id": "yellow",
+      "english": "yellow",
+      "emoji": "🟨",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "warm-colour"
+      ],
+      "translations": {
+        "es": {
+          "word": "amarillo"
+        }
+      }
+    }
+  ]
+}

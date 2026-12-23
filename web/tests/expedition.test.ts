@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
@@ -7,12 +8,15 @@ import { cast } from "../art/scenes/Cast";
 import { paints } from "../art/scenes/paint";
 import { canDraw, SceneArt } from "../art/scenes/SceneArt";
 import { templates } from "../art/scenes/templates";
-import { lexicon, musicExpedition } from "../content";
+import { demoExpedition, lexicon, packs, sentences } from "../content";
 import {
   answerStop,
   type Expedition,
   outcomeOf,
   payForExpedition,
+  pickStops,
+  type SceneSentence,
+  sentencesWithinReach,
   startExpedition,
 } from "../engine/expedition";
 import { coinCount, newGame } from "../engine/play";
@@ -20,7 +24,7 @@ import { seededRandom } from "../engine/random";
 import { readSave, toSave } from "../save/file";
 import { noon, seeds } from "./support";
 
-const start = (seed: number) => startExpedition(musicExpedition, lexicon, seededRandom(seed));
+const start = (seed: number) => startExpedition(demoExpedition, lexicon, seededRandom(seed));
 
 /** Answers each stop in turn, right or wrong, until the expedition ends. */
 function play(expedition: Expedition, answers: readonly boolean[]): Expedition {
@@ -30,9 +34,13 @@ function play(expedition: Expedition, answers: readonly boolean[]): Expedition {
   }, expedition);
 }
 
-test("every stop's sentence, words and picture are complete", () => {
-  expect(musicExpedition).toHaveLength(5);
-  for (const { id, sentence, english, wrongEnglish, words, picture } of musicExpedition) {
+const batchFolder = "scripts/scenes/batches/";
+const batches = readdirSync(batchFolder).flatMap(
+  (file) => JSON.parse(readFileSync(batchFolder + file, "utf8")) as SceneSentence[],
+);
+
+test("every sentence, shipped or waiting for its check, is complete and can be drawn", () => {
+  for (const { id, sentence, english, wrongEnglish, words, picture } of [...sentences, ...batches]) {
     expect(new Set([english, ...wrongEnglish]).size, id).toBe(4);
     const forms = sentence.match(/\p{L}+/gu)!;
     for (const [form, word] of Object.entries(words)) {
@@ -49,10 +57,11 @@ test("every stop's sentence, words and picture are complete", () => {
   }
 });
 
-test("the stops match what the drafting script writes", () => {
+test("shipped sentences match their drafts", () => {
   const script = execFileSync("node", ["scripts/scenes/make-sentences.mjs"], { encoding: "utf8" });
-  const drafts = JSON.parse(script) as { id: string }[];
-  for (const { wrongEnglish: _, ...stop } of musicExpedition) {
+  const drafts = [...(JSON.parse(script) as SceneSentence[]), ...batches];
+  expect(new Set(drafts.map(({ id }) => id)).size).toBe(drafts.length);
+  for (const { wrongEnglish: _, ...stop } of sentences) {
     expect(drafts.find(({ id }) => id === stop.id)).toMatchObject(stop);
   }
 });
@@ -79,6 +88,48 @@ test("every character, colour, thing and backdrop fits every verb's template", (
       }
     }
   }
+});
+
+const wordIdsOf = ({ words }: SceneSentence) =>
+  Object.values(words).map((word) => lexicon[word]!.wordId!);
+const idsIn = (...ids: string[]) => new Set(ids.flatMap((id) => packs[id]!.words.map((w) => w.id)));
+
+test("the words in a batch are all taught by a pack", () => {
+  const taught = idsIn(...Object.keys(packs));
+  for (const batch of batches) for (const id of wordIdsOf(batch)) expect(taught).toContain(id);
+});
+
+test("stops hold at most one new word, always from a pack the player owns", () => {
+  const met = idsIn("world_music", "world_places");
+  const owned = idsIn("world_music", "world_places", "world_animals");
+  const reach = sentencesWithinReach(batches, lexicon, { met, owned });
+  expect(reach.length).toBeGreaterThan(0);
+  for (const scene of reach) {
+    const isNew = wordIdsOf(scene).filter((id) => !met.has(id));
+    expect(isNew.length).toBeLessThanOrEqual(1);
+    for (const id of isNew) expect(owned).toContain(id);
+  }
+  // Someone who never bought the creatures never sees one.
+  const mythical = idsIn("world_mythical");
+  expect(reach.flatMap(wordIdsOf).filter((id) => mythical.has(id))).toEqual([]);
+});
+
+test("picked stops are five different, varied scenes, with any new word last", () => {
+  const met = idsIn("world_music", "world_places", "world_animals", "world_colors");
+  const owned = idsIn(...Object.keys(packs));
+  for (const seed of seeds(20)) {
+    const stops = pickStops(batches, lexicon, { met, owned }, seededRandom(seed))!;
+    expect(new Set(stops.map(({ id }) => id)).size).toBe(5);
+    expect(new Set(stops.map(({ picture }) => picture.who[0]!.id)).size).toBeGreaterThanOrEqual(3);
+    const news = stops.map((stop) => wordIdsOf(stop).filter((id) => !met.has(id)).length);
+    expect(news).toEqual([...news].sort());
+  }
+});
+
+test("too few sentences within reach pick nothing, so the demo plays", () => {
+  const nobody = { met: new Set<string>(), owned: idsIn("starter", "world_places") };
+  expect(pickStops(batches, lexicon, nobody, seededRandom(1))).toBeNull();
+  expect(demoExpedition).toHaveLength(5);
 });
 
 test("a stop asks for one word or the whole sentence, with four different options", () => {

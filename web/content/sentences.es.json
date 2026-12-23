@@ -1,0 +1,3306 @@
+[
+  {
+    "id": "es-002",
+    "sentence": "La mujer toca el piano azul.",
+    "english": "The woman plays the blue piano.",
+    "wrongEnglish": [
+      "The man plays the blue piano.",
+      "The woman listens to the blue piano.",
+      "The woman plays the gray piano."
+    ],
+    "words": {
+      "mujer": "mujer",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "mujer"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-013",
+    "sentence": "La mujer y el hombre escuchan la música en la granja.",
+    "english": "The woman and the man listen to the music on the farm.",
+    "wrongEnglish": [
+      "The woman listens to the man on the farm.",
+      "The woman and the man play the music on the farm.",
+      "The woman and the man listen to the music in the forest."
+    ],
+    "words": {
+      "mujer": "mujer",
+      "hombre": "hombre",
+      "escuchan": "escuchar",
+      "música": "música",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "mujer"
+        },
+        {
+          "id": "hombre"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-021",
+    "sentence": "La oveja negra toca el piano en la luna.",
+    "english": "The black sheep plays the piano on the moon.",
+    "wrongEnglish": [
+      "The white sheep plays the piano on the moon.",
+      "The black sheep listens to the piano on the moon.",
+      "The sheep plays the black piano on the moon."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "negra": "negro",
+      "toca": "tocar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "negro"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-023",
+    "sentence": "La sirena escucha el ritmo en el bosque azul.",
+    "english": "The mermaid listens to the rhythm in the blue forest.",
+    "wrongEnglish": [
+      "The mermaid plays the rhythm in the blue forest.",
+      "The mermaid listens to the blue rhythm in the forest.",
+      "The mermaid listens to the rhythm in the blue river."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-024",
+    "sentence": "El perro y la rana escuchan el ritmo en la cueva.",
+    "english": "The dog and the frog listen to the rhythm in the cave.",
+    "wrongEnglish": [
+      "The dog listens to the frog in the cave.",
+      "The dogs and the frogs listen to the rhythm in the cave.",
+      "The dog and the cat listen to the rhythm in the cave."
+    ],
+    "words": {
+      "perro": "perro",
+      "rana": "rana",
+      "escuchan": "escuchar",
+      "ritmo": "ritmo",
+      "cueva": "cueva"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        },
+        {
+          "id": "rana"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "cueva"
+      }
+    }
+  },
+  {
+    "id": "es-035",
+    "sentence": "La sirena escucha la música azul.",
+    "english": "The mermaid listens to the blue music.",
+    "wrongEnglish": [
+      "The blue mermaid listens to the music.",
+      "The mermaid listens to the blue piano.",
+      "The mermaid listens to the gray music."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-101",
+    "sentence": "El gato toca el piano.",
+    "english": "The cat plays the piano.",
+    "wrongEnglish": [
+      "The cat listens to the piano.",
+      "The zombie plays the piano.",
+      "The mummy plays the piano."
+    ],
+    "words": {
+      "gato": "gato",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-102",
+    "sentence": "El fénix escucha el piano.",
+    "english": "The phoenix listens to the piano.",
+    "wrongEnglish": [
+      "The phoenix plays the piano.",
+      "The phoenix listens to the rhythm.",
+      "The dog listens to the piano."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-103",
+    "sentence": "La nutria escucha el piano.",
+    "english": "The otter listens to the piano.",
+    "wrongEnglish": [
+      "The otter plays the piano.",
+      "The otter listens to the music.",
+      "The mermaid listens to the piano."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-104",
+    "sentence": "El perro toca el piano.",
+    "english": "The dog plays the piano.",
+    "wrongEnglish": [
+      "The dog listens to the piano.",
+      "The zombie plays the piano.",
+      "The cat plays the piano."
+    ],
+    "words": {
+      "perro": "perro",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-105",
+    "sentence": "La momia escucha la música.",
+    "english": "The mummy listens to the music.",
+    "wrongEnglish": [
+      "The sheep listens to the music.",
+      "The mummy listens to the piano.",
+      "The dragon listens to the music."
+    ],
+    "words": {
+      "momia": "momia",
+      "escucha": "escuchar",
+      "música": "música"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      }
+    }
+  },
+  {
+    "id": "es-106",
+    "sentence": "El perro escucha el ritmo.",
+    "english": "The dog listens to the rhythm.",
+    "wrongEnglish": [
+      "The zombie listens to the rhythm.",
+      "The dog listens to the music.",
+      "The phoenix listens to the rhythm."
+    ],
+    "words": {
+      "perro": "perro",
+      "escucha": "escuchar",
+      "ritmo": "ritmo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      }
+    }
+  },
+  {
+    "id": "es-107",
+    "sentence": "La rana verde escucha el ritmo amarillo.",
+    "english": "The green frog listens to the yellow rhythm.",
+    "wrongEnglish": [
+      "The yellow frog listens to the green rhythm.",
+      "The green otter listens to the yellow rhythm.",
+      "The green frog listens to the yellow music."
+    ],
+    "words": {
+      "rana": "rana",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "amarillo": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "es-108",
+    "sentence": "El zombi toca el piano en el bosque.",
+    "english": "The zombie plays the piano in the forest.",
+    "wrongEnglish": [
+      "The zombie listens to the piano in the forest.",
+      "The zombie plays the piano on the beach.",
+      "The cat plays the piano in the forest."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-109",
+    "sentence": "El gato escucha el piano en la luna.",
+    "english": "The cat listens to the piano on the moon.",
+    "wrongEnglish": [
+      "The cat plays the piano on the moon.",
+      "The mermaid listens to the piano on the moon.",
+      "The cat listens to the piano in the forest."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-110",
+    "sentence": "La momia escucha el ritmo en la playa.",
+    "english": "The mummy listens to the rhythm on the beach.",
+    "wrongEnglish": [
+      "The frog listens to the rhythm on the beach.",
+      "The mummy listens to the piano on the beach.",
+      "The mummy listens to the rhythm in the forest."
+    ],
+    "words": {
+      "momia": "momia",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-111",
+    "sentence": "El dragón toca el piano en la luna.",
+    "english": "The dragon plays the piano on the moon.",
+    "wrongEnglish": [
+      "The dragon listens to the piano on the moon.",
+      "The dragon plays the piano in the forest.",
+      "The cat plays the piano on the moon."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "toca": "tocar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-112",
+    "sentence": "El perro escucha la música en la granja.",
+    "english": "The dog listens to the music on the farm.",
+    "wrongEnglish": [
+      "The zombie listens to the music on the farm.",
+      "The dog listens to the piano on the farm.",
+      "The dog listens to the music in the forest."
+    ],
+    "words": {
+      "perro": "perro",
+      "escucha": "escuchar",
+      "música": "música",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-113",
+    "sentence": "La oveja verde toca el piano.",
+    "english": "The green sheep plays the piano.",
+    "wrongEnglish": [
+      "The sheep plays the green piano.",
+      "The green sheep listens to the piano.",
+      "The gray sheep plays the piano."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "verde": "verde",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "verde"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-114",
+    "sentence": "La sirena escucha la música amarilla.",
+    "english": "The mermaid listens to the yellow music.",
+    "wrongEnglish": [
+      "The yellow mermaid listens to the music.",
+      "The mermaid listens to the gray music.",
+      "The sheep listens to the yellow music."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "amarilla": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "es-115",
+    "sentence": "La oveja escucha la música en el río.",
+    "english": "The sheep listens to the music in the river.",
+    "wrongEnglish": [
+      "The dog listens to the music in the river.",
+      "The sheep listens to the piano in the river.",
+      "The sheep listens to the music on the moon."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "escucha": "escuchar",
+      "música": "música",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-116",
+    "sentence": "La nutria toca el piano en el bosque.",
+    "english": "The otter plays the piano in the forest.",
+    "wrongEnglish": [
+      "The otter listens to the piano in the forest.",
+      "The mummy plays the piano in the forest.",
+      "The otter plays the piano on the beach."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-117",
+    "sentence": "La momia escucha el ritmo en la luna.",
+    "english": "The mummy listens to the rhythm on the moon.",
+    "wrongEnglish": [
+      "The mummy listens to the rhythm in the river.",
+      "The mummy listens to the music on the moon.",
+      "The mermaid listens to the rhythm on the moon."
+    ],
+    "words": {
+      "momia": "momia",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-118",
+    "sentence": "El perro gris toca el piano.",
+    "english": "The gray dog plays the piano.",
+    "wrongEnglish": [
+      "The dog plays the gray piano.",
+      "The gray dog listens to the piano.",
+      "The gray cat plays the piano."
+    ],
+    "words": {
+      "perro": "perro",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-119",
+    "sentence": "El zombi escucha la música en la luna.",
+    "english": "The zombie listens to the music on the moon.",
+    "wrongEnglish": [
+      "The zombie listens to the music on the farm.",
+      "The zombie listens to the rhythm on the moon.",
+      "The otter listens to the music on the moon."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "escucha": "escuchar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-120",
+    "sentence": "El gato escucha el ritmo gris.",
+    "english": "The cat listens to the gray rhythm.",
+    "wrongEnglish": [
+      "The gray cat listens to the rhythm.",
+      "The cat listens to the gray music.",
+      "The cat listens to the yellow rhythm."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "gris"
+      }
+    }
+  },
+  {
+    "id": "es-121",
+    "sentence": "La nutria toca el piano en la granja.",
+    "english": "The otter plays the piano on the farm.",
+    "wrongEnglish": [
+      "The otter listens to the piano on the farm.",
+      "The otter plays the piano in the forest.",
+      "The frog plays the piano on the farm."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-122",
+    "sentence": "La momia azul toca el piano.",
+    "english": "The blue mummy plays the piano.",
+    "wrongEnglish": [
+      "The mummy plays the blue piano.",
+      "The blue mummy listens to the piano.",
+      "The green mummy plays the piano."
+    ],
+    "words": {
+      "momia": "momia",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-123",
+    "sentence": "La rana toca el piano en el río.",
+    "english": "The frog plays the piano in the river.",
+    "wrongEnglish": [
+      "The frog listens to the piano in the river.",
+      "The frog plays the piano on the farm.",
+      "The sheep plays the piano in the river."
+    ],
+    "words": {
+      "rana": "rana",
+      "toca": "tocar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-124",
+    "sentence": "La sirena escucha la música en la luna.",
+    "english": "The mermaid listens to the music on the moon.",
+    "wrongEnglish": [
+      "The mermaid listens to the music in the river.",
+      "The mermaid listens to the rhythm on the moon.",
+      "The zombie listens to the music on the moon."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-125",
+    "sentence": "El fénix toca el piano en el río.",
+    "english": "The phoenix plays the piano in the river.",
+    "wrongEnglish": [
+      "The phoenix listens to the piano in the river.",
+      "The mummy plays the piano in the river.",
+      "The phoenix plays the piano on the moon."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "toca": "tocar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-126",
+    "sentence": "La oveja toca el piano en el río.",
+    "english": "The sheep plays the piano in the river.",
+    "wrongEnglish": [
+      "The sheep listens to the piano in the river.",
+      "The frog plays the piano in the river.",
+      "The sheep plays the piano in the forest."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "toca": "tocar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-127",
+    "sentence": "El zombi azul escucha el piano.",
+    "english": "The blue zombie listens to the piano.",
+    "wrongEnglish": [
+      "The zombie listens to the blue piano.",
+      "The blue zombie plays the piano.",
+      "The blue mermaid listens to the piano."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-128",
+    "sentence": "La rana toca el piano en la playa.",
+    "english": "The frog plays the piano on the beach.",
+    "wrongEnglish": [
+      "The frog listens to the piano on the beach.",
+      "The frog plays the piano in the forest.",
+      "The dog plays the piano on the beach."
+    ],
+    "words": {
+      "rana": "rana",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-129",
+    "sentence": "El zombi gris toca el piano.",
+    "english": "The gray zombie plays the piano.",
+    "wrongEnglish": [
+      "The zombie plays the gray piano.",
+      "The gray zombie listens to the piano.",
+      "The gray mermaid plays the piano."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-130",
+    "sentence": "La sirena escucha el piano en el río.",
+    "english": "The mermaid listens to the piano in the river.",
+    "wrongEnglish": [
+      "The mermaid plays the piano in the river.",
+      "The cat listens to the piano in the river.",
+      "The mermaid listens to the music in the river."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-131",
+    "sentence": "El dragón toca el piano en el bosque.",
+    "english": "The dragon plays the piano in the forest.",
+    "wrongEnglish": [
+      "The dragon listens to the piano in the forest.",
+      "The dragon plays the piano in the river.",
+      "The zombie plays the piano in the forest."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-132",
+    "sentence": "El fénix escucha el piano en la granja.",
+    "english": "The phoenix listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The phoenix plays the piano on the farm.",
+      "The dog listens to the piano on the farm.",
+      "The phoenix listens to the rhythm on the farm."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-133",
+    "sentence": "El gato escucha la música roja.",
+    "english": "The cat listens to the red music.",
+    "wrongEnglish": [
+      "The red cat listens to the music.",
+      "The dog listens to the red music.",
+      "The cat listens to the red rhythm."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "música": "música",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-134",
+    "sentence": "La oveja escucha la música en la luna.",
+    "english": "The sheep listens to the music on the moon.",
+    "wrongEnglish": [
+      "The sheep listens to the music in the forest.",
+      "The phoenix listens to the music on the moon.",
+      "The sheep listens to the piano on the moon."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "escucha": "escuchar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-135",
+    "sentence": "La sirena escucha el ritmo en el bosque.",
+    "english": "The mermaid listens to the rhythm in the forest.",
+    "wrongEnglish": [
+      "The cat listens to the rhythm in the forest.",
+      "The mermaid listens to the piano in the forest.",
+      "The mermaid listens to the rhythm on the farm."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-136",
+    "sentence": "El fénix toca el piano en la playa.",
+    "english": "The phoenix plays the piano on the beach.",
+    "wrongEnglish": [
+      "The phoenix listens to the piano on the beach.",
+      "The phoenix plays the piano on the moon.",
+      "The otter plays the piano on the beach."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-137",
+    "sentence": "El zombi verde escucha el piano.",
+    "english": "The green zombie listens to the piano.",
+    "wrongEnglish": [
+      "The zombie listens to the green piano.",
+      "The green zombie plays the piano.",
+      "The blue zombie listens to the piano."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-138",
+    "sentence": "El zombi escucha el piano en la granja.",
+    "english": "The zombie listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The zombie plays the piano on the farm.",
+      "The phoenix listens to the piano on the farm.",
+      "The zombie listens to the rhythm on the farm."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-139",
+    "sentence": "El zombi rojo toca el piano verde en el bosque.",
+    "english": "The red zombie plays the green piano in the forest.",
+    "wrongEnglish": [
+      "The green zombie plays the red piano in the forest.",
+      "The red zombie listens to the green piano in the forest.",
+      "The red cat plays the green piano in the forest."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "verde": "verde",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-140",
+    "sentence": "El perro escucha el piano rojo en la luna.",
+    "english": "The dog listens to the red piano on the moon.",
+    "wrongEnglish": [
+      "The red dog listens to the piano on the moon.",
+      "The dog plays the red piano on the moon.",
+      "The dog listens to the red piano in the river."
+    ],
+    "words": {
+      "perro": "perro",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-141",
+    "sentence": "El dragón amarillo escucha la música en la playa.",
+    "english": "The yellow dragon listens to the music on the beach.",
+    "wrongEnglish": [
+      "The dragon listens to the yellow music on the beach.",
+      "The green dragon listens to the music on the beach.",
+      "The yellow dragon listens to the music on the moon."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-142",
+    "sentence": "El fénix gris toca el piano en la granja.",
+    "english": "The gray phoenix plays the piano on the farm.",
+    "wrongEnglish": [
+      "The phoenix plays the gray piano on the farm.",
+      "The gray phoenix listens to the piano on the farm.",
+      "The gray cat plays the piano on the farm."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-143",
+    "sentence": "La nutria escucha la música gris en el río.",
+    "english": "The otter listens to the gray music in the river.",
+    "wrongEnglish": [
+      "The gray otter listens to the music in the river.",
+      "The cat listens to the gray music in the river.",
+      "The otter listens to the gray piano in the river."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "escucha": "escuchar",
+      "música": "música",
+      "gris": "gris",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-144",
+    "sentence": "La momia azul escucha el ritmo en la granja.",
+    "english": "The blue mummy listens to the rhythm on the farm.",
+    "wrongEnglish": [
+      "The mummy listens to the blue rhythm on the farm.",
+      "The blue frog listens to the rhythm on the farm.",
+      "The blue mummy listens to the music on the farm."
+    ],
+    "words": {
+      "momia": "momia",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-145",
+    "sentence": "La sirena toca el piano azul en la luna.",
+    "english": "The mermaid plays the blue piano on the moon.",
+    "wrongEnglish": [
+      "The blue mermaid plays the piano on the moon.",
+      "The mermaid listens to the blue piano on the moon.",
+      "The otter plays the blue piano on the moon."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-146",
+    "sentence": "La oveja amarilla escucha el piano en el río.",
+    "english": "The yellow sheep listens to the piano in the river.",
+    "wrongEnglish": [
+      "The sheep listens to the yellow piano in the river.",
+      "The yellow sheep plays the piano in the river.",
+      "The blue sheep listens to the piano in the river."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "amarilla": "amarillo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-147",
+    "sentence": "El dragón azul escucha el ritmo en la playa.",
+    "english": "The blue dragon listens to the rhythm on the beach.",
+    "wrongEnglish": [
+      "The dragon listens to the blue rhythm on the beach.",
+      "The blue otter listens to the rhythm on the beach.",
+      "The blue dragon listens to the music on the beach."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-148",
+    "sentence": "La momia escucha la música roja en el bosque.",
+    "english": "The mummy listens to the red music in the forest.",
+    "wrongEnglish": [
+      "The red mummy listens to the music in the forest.",
+      "The mummy listens to the gray music in the forest.",
+      "The mummy listens to the red music in the river."
+    ],
+    "words": {
+      "momia": "momia",
+      "escucha": "escuchar",
+      "música": "música",
+      "roja": "rojo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-149",
+    "sentence": "El perro rojo toca el piano verde en el río.",
+    "english": "The red dog plays the green piano in the river.",
+    "wrongEnglish": [
+      "The green dog plays the red piano in the river.",
+      "The red dog listens to the green piano in the river.",
+      "The red dog plays the green piano on the moon."
+    ],
+    "words": {
+      "perro": "perro",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "verde": "verde",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-150",
+    "sentence": "La oveja verde escucha el piano amarillo en la granja.",
+    "english": "The green sheep listens to the yellow piano on the farm.",
+    "wrongEnglish": [
+      "The yellow sheep listens to the green piano on the farm.",
+      "The green sheep plays the yellow piano on the farm.",
+      "The green sheep listens to the yellow piano on the beach."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-151",
+    "sentence": "La rana gris toca el piano azul en la playa.",
+    "english": "The gray frog plays the blue piano on the beach.",
+    "wrongEnglish": [
+      "The blue frog plays the gray piano on the beach.",
+      "The gray frog listens to the blue piano on the beach.",
+      "The gray zombie plays the blue piano on the beach."
+    ],
+    "words": {
+      "rana": "rana",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-152",
+    "sentence": "La sirena escucha la música gris en el bosque.",
+    "english": "The mermaid listens to the gray music in the forest.",
+    "wrongEnglish": [
+      "The gray mermaid listens to the music in the forest.",
+      "The mermaid listens to the gray piano in the forest.",
+      "The dragon listens to the gray music in the forest."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "gris": "gris",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-153",
+    "sentence": "La nutria roja escucha el ritmo en el río.",
+    "english": "The red otter listens to the rhythm in the river.",
+    "wrongEnglish": [
+      "The otter listens to the red rhythm in the river.",
+      "The gray otter listens to the rhythm in the river.",
+      "The red otter listens to the music in the river."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "roja": "rojo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-154",
+    "sentence": "La nutria gris toca el piano en la granja.",
+    "english": "The gray otter plays the piano on the farm.",
+    "wrongEnglish": [
+      "The otter plays the gray piano on the farm.",
+      "The gray otter listens to the piano on the farm.",
+      "The gray otter plays the piano in the forest."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-155",
+    "sentence": "La rana escucha el piano azul en el bosque.",
+    "english": "The frog listens to the blue piano in the forest.",
+    "wrongEnglish": [
+      "The blue frog listens to the piano in the forest.",
+      "The frog plays the blue piano in the forest.",
+      "The phoenix listens to the blue piano in the forest."
+    ],
+    "words": {
+      "rana": "rana",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "azul": "azul",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-156",
+    "sentence": "La sirena azul toca el piano gris en el río.",
+    "english": "The blue mermaid plays the gray piano in the river.",
+    "wrongEnglish": [
+      "The gray mermaid plays the blue piano in the river.",
+      "The blue mermaid listens to the gray piano in the river.",
+      "The blue mermaid plays the red piano in the river."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "gris": "gris",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-157",
+    "sentence": "El zombi amarillo toca el piano rojo en la playa.",
+    "english": "The yellow zombie plays the red piano on the beach.",
+    "wrongEnglish": [
+      "The red zombie plays the yellow piano on the beach.",
+      "The yellow zombie listens to the red piano on the beach.",
+      "The yellow mermaid plays the red piano on the beach."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "amarillo": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-158",
+    "sentence": "El fénix escucha el ritmo verde en la playa.",
+    "english": "The phoenix listens to the green rhythm on the beach.",
+    "wrongEnglish": [
+      "The green phoenix listens to the rhythm on the beach.",
+      "The phoenix listens to the yellow rhythm on the beach.",
+      "The phoenix listens to the green music on the beach."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "verde": "verde",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-159",
+    "sentence": "El dragón rojo escucha la música en la granja.",
+    "english": "The red dragon listens to the music on the farm.",
+    "wrongEnglish": [
+      "The dragon listens to the red music on the farm.",
+      "The red otter listens to the music on the farm.",
+      "The red dragon listens to the piano on the farm."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "música": "música",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-160",
+    "sentence": "El gato verde escucha el piano en la playa.",
+    "english": "The green cat listens to the piano on the beach.",
+    "wrongEnglish": [
+      "The cat listens to the green piano on the beach.",
+      "The green cat plays the piano on the beach.",
+      "The gray cat listens to the piano on the beach."
+    ],
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-161",
+    "sentence": "La rana amarilla escucha el ritmo en el bosque.",
+    "english": "The yellow frog listens to the rhythm in the forest.",
+    "wrongEnglish": [
+      "The frog listens to the yellow rhythm in the forest.",
+      "The yellow dragon listens to the rhythm in the forest.",
+      "The yellow frog listens to the music in the forest."
+    ],
+    "words": {
+      "rana": "rana",
+      "amarilla": "amarillo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-162",
+    "sentence": "El fénix azul toca el piano rojo en la granja.",
+    "english": "The blue phoenix plays the red piano on the farm.",
+    "wrongEnglish": [
+      "The red phoenix plays the blue piano on the farm.",
+      "The blue phoenix listens to the red piano on the farm.",
+      "The red phoenix plays the red piano on the farm."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-163",
+    "sentence": "El perro escucha el piano verde en el río.",
+    "english": "The dog listens to the green piano in the river.",
+    "wrongEnglish": [
+      "The green dog listens to the piano in the river.",
+      "The dog plays the green piano in the river.",
+      "The sheep listens to the green piano in the river."
+    ],
+    "words": {
+      "perro": "perro",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "verde": "verde",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-164",
+    "sentence": "La rana toca el piano azul en la luna.",
+    "english": "The frog plays the blue piano on the moon.",
+    "wrongEnglish": [
+      "The blue frog plays the piano on the moon.",
+      "The frog listens to the blue piano on the moon.",
+      "The sheep plays the blue piano on the moon."
+    ],
+    "words": {
+      "rana": "rana",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-165",
+    "sentence": "La sirena verde toca el piano amarillo en la playa.",
+    "english": "The green mermaid plays the yellow piano on the beach.",
+    "wrongEnglish": [
+      "The yellow mermaid plays the green piano on the beach.",
+      "The green mermaid listens to the yellow piano on the beach.",
+      "The green mermaid plays the gray piano on the beach."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "verde": "verde",
+      "toca": "tocar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena",
+          "colour": "verde"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-166",
+    "sentence": "El dragón gris escucha la música en el bosque.",
+    "english": "The gray dragon listens to the music in the forest.",
+    "wrongEnglish": [
+      "The dragon listens to the gray music in the forest.",
+      "The gray dragon listens to the music on the farm.",
+      "The green dragon listens to the music in the forest."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "gris": "gris",
+      "escucha": "escuchar",
+      "música": "música",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "gris"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-167",
+    "sentence": "La oveja roja escucha el ritmo en el río.",
+    "english": "The red sheep listens to the rhythm in the river.",
+    "wrongEnglish": [
+      "The sheep listens to the red rhythm in the river.",
+      "The red phoenix listens to the rhythm in the river.",
+      "The red sheep listens to the music in the river."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "roja": "rojo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-168",
+    "sentence": "El zombi amarillo escucha el piano en el bosque.",
+    "english": "The yellow zombie listens to the piano in the forest.",
+    "wrongEnglish": [
+      "The zombie listens to the yellow piano in the forest.",
+      "The yellow zombie plays the piano in the forest.",
+      "The red zombie listens to the piano in the forest."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-169",
+    "sentence": "El fénix toca el piano azul en la granja.",
+    "english": "The phoenix plays the blue piano on the farm.",
+    "wrongEnglish": [
+      "The blue phoenix plays the piano on the farm.",
+      "The phoenix listens to the blue piano on the farm.",
+      "The mermaid plays the blue piano on the farm."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-170",
+    "sentence": "El gato escucha el piano amarillo en la luna.",
+    "english": "The cat listens to the yellow piano on the moon.",
+    "wrongEnglish": [
+      "The yellow cat listens to the piano on the moon.",
+      "The cat plays the yellow piano on the moon.",
+      "The cat listens to the red piano on the moon."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-171",
+    "sentence": "El perro toca el piano verde en la playa.",
+    "english": "The dog plays the green piano on the beach.",
+    "wrongEnglish": [
+      "The green dog plays the piano on the beach.",
+      "The dog listens to the green piano on the beach.",
+      "The cat plays the green piano on the beach."
+    ],
+    "words": {
+      "perro": "perro",
+      "toca": "tocar",
+      "piano": "piano",
+      "verde": "verde",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-172",
+    "sentence": "La oveja escucha la música roja en el bosque.",
+    "english": "The sheep listens to the red music in the forest.",
+    "wrongEnglish": [
+      "The red sheep listens to the music in the forest.",
+      "The frog listens to the red music in the forest.",
+      "The sheep listens to the red rhythm in the forest."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "escucha": "escuchar",
+      "música": "música",
+      "roja": "rojo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-173",
+    "sentence": "La momia verde escucha el ritmo gris en la playa.",
+    "english": "The green mummy listens to the gray rhythm on the beach.",
+    "wrongEnglish": [
+      "The gray mummy listens to the green rhythm on the beach.",
+      "The green mummy listens to the green rhythm on the beach.",
+      "The red mummy listens to the gray rhythm on the beach."
+    ],
+    "words": {
+      "momia": "momia",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "gris": "gris",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-174",
+    "sentence": "El dragón rojo escucha el ritmo en la granja.",
+    "english": "The red dragon listens to the rhythm on the farm.",
+    "wrongEnglish": [
+      "The dragon listens to the red rhythm on the farm.",
+      "The blue dragon listens to the rhythm on the farm.",
+      "The red frog listens to the rhythm on the farm."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-175",
+    "sentence": "El zombi azul escucha el piano en el río.",
+    "english": "The blue zombie listens to the piano in the river.",
+    "wrongEnglish": [
+      "The zombie listens to the blue piano in the river.",
+      "The blue zombie plays the piano in the river.",
+      "The gray zombie listens to the piano in the river."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-176",
+    "sentence": "La sirena amarilla toca el piano en el bosque.",
+    "english": "The yellow mermaid plays the piano in the forest.",
+    "wrongEnglish": [
+      "The mermaid plays the yellow piano in the forest.",
+      "The yellow mermaid listens to the piano in the forest.",
+      "The yellow mermaid plays the piano on the farm."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "amarilla": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-177",
+    "sentence": "La rana gris escucha el ritmo en la playa.",
+    "english": "The gray frog listens to the rhythm on the beach.",
+    "wrongEnglish": [
+      "The frog listens to the gray rhythm on the beach.",
+      "The gray cat listens to the rhythm on the beach.",
+      "The gray frog listens to the music on the beach."
+    ],
+    "words": {
+      "rana": "rana",
+      "gris": "gris",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "gris"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-178",
+    "sentence": "El fénix escucha la música roja en la granja.",
+    "english": "The phoenix listens to the red music on the farm.",
+    "wrongEnglish": [
+      "The red phoenix listens to the music on the farm.",
+      "The phoenix listens to the yellow music on the farm.",
+      "The mermaid listens to the red music on the farm."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "escucha": "escuchar",
+      "música": "música",
+      "roja": "rojo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-179",
+    "sentence": "La momia toca el piano verde en la luna.",
+    "english": "The mummy plays the green piano on the moon.",
+    "wrongEnglish": [
+      "The green mummy plays the piano on the moon.",
+      "The mummy listens to the green piano on the moon.",
+      "The mummy plays the gray piano on the moon."
+    ],
+    "words": {
+      "momia": "momia",
+      "toca": "tocar",
+      "piano": "piano",
+      "verde": "verde",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-180",
+    "sentence": "El dragón escucha el piano gris en la granja.",
+    "english": "The dragon listens to the gray piano on the farm.",
+    "wrongEnglish": [
+      "The gray dragon listens to the piano on the farm.",
+      "The dragon plays the gray piano on the farm.",
+      "The dragon listens to the gray piano on the moon."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "gris": "gris",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-181",
+    "sentence": "La oveja escucha la música azul en la luna.",
+    "english": "The sheep listens to the blue music on the moon.",
+    "wrongEnglish": [
+      "The blue sheep listens to the music on the moon.",
+      "The sheep listens to the yellow music on the moon.",
+      "The otter listens to the blue music on the moon."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "escucha": "escuchar",
+      "música": "música",
+      "azul": "azul",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-182",
+    "sentence": "La nutria verde toca el piano amarillo en la playa.",
+    "english": "The green otter plays the yellow piano on the beach.",
+    "wrongEnglish": [
+      "The yellow otter plays the green piano on the beach.",
+      "The green otter listens to the yellow piano on the beach.",
+      "The green otter plays the green piano on the beach."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "verde": "verde",
+      "toca": "tocar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria",
+          "colour": "verde"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-183",
+    "sentence": "El gato amarillo escucha el ritmo en el bosque.",
+    "english": "The yellow cat listens to the rhythm in the forest.",
+    "wrongEnglish": [
+      "The cat listens to the yellow rhythm in the forest.",
+      "The yellow otter listens to the rhythm in the forest.",
+      "The yellow cat listens to the piano in the forest."
+    ],
+    "words": {
+      "gato": "gato",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-184",
+    "sentence": "El zombi rojo escucha el ritmo en el bosque.",
+    "english": "The red zombie listens to the rhythm in the forest.",
+    "wrongEnglish": [
+      "The zombie listens to the red rhythm in the forest.",
+      "The red zombie listens to the rhythm in the river.",
+      "The gray zombie listens to the rhythm in the forest."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-185",
+    "sentence": "La sirena gris toca el piano en el río.",
+    "english": "The gray mermaid plays the piano in the river.",
+    "wrongEnglish": [
+      "The mermaid plays the gray piano in the river.",
+      "The gray mermaid listens to the piano in the river.",
+      "The red mermaid plays the piano in the river."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-186",
+    "sentence": "La nutria escucha la música amarilla en la granja.",
+    "english": "The otter listens to the yellow music on the farm.",
+    "wrongEnglish": [
+      "The yellow otter listens to the music on the farm.",
+      "The frog listens to the yellow music on the farm.",
+      "The otter listens to the yellow piano on the farm."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "escucha": "escuchar",
+      "música": "música",
+      "amarilla": "amarillo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-187",
+    "sentence": "El gato escucha el ritmo rojo en el río.",
+    "english": "The cat listens to the red rhythm in the river.",
+    "wrongEnglish": [
+      "The red cat listens to the rhythm in the river.",
+      "The mummy listens to the red rhythm in the river.",
+      "The cat listens to the red piano in the river."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "rojo": "rojo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-188",
+    "sentence": "El fénix verde escucha el piano azul en la playa.",
+    "english": "The green phoenix listens to the blue piano on the beach.",
+    "wrongEnglish": [
+      "The blue phoenix listens to the green piano on the beach.",
+      "The green phoenix plays the blue piano on the beach.",
+      "The green phoenix listens to the blue piano in the river."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "azul": "azul",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-189",
+    "sentence": "El perro amarillo escucha el ritmo verde en el bosque.",
+    "english": "The yellow dog listens to the green rhythm in the forest.",
+    "wrongEnglish": [
+      "The green dog listens to the yellow rhythm in the forest.",
+      "The yellow otter listens to the green rhythm in the forest.",
+      "The yellow dog listens to the blue rhythm in the forest."
+    ],
+    "words": {
+      "perro": "perro",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "verde": "verde",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-190",
+    "sentence": "La nutria azul toca el piano en la luna.",
+    "english": "The blue otter plays the piano on the moon.",
+    "wrongEnglish": [
+      "The otter plays the blue piano on the moon.",
+      "The blue otter listens to the piano on the moon.",
+      "The blue zombie plays the piano on the moon."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-191",
+    "sentence": "La rana roja escucha la música gris en la granja.",
+    "english": "The red frog listens to the gray music on the farm.",
+    "wrongEnglish": [
+      "The gray frog listens to the red music on the farm.",
+      "The red mummy listens to the gray music on the farm.",
+      "The red frog listens to the gray piano on the farm."
+    ],
+    "words": {
+      "rana": "rana",
+      "roja": "rojo",
+      "escucha": "escuchar",
+      "música": "música",
+      "gris": "gris",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-192",
+    "sentence": "La oveja toca el piano gris en la luna.",
+    "english": "The sheep plays the gray piano on the moon.",
+    "wrongEnglish": [
+      "The gray sheep plays the piano on the moon.",
+      "The sheep listens to the gray piano on the moon.",
+      "The sheep plays the blue piano on the moon."
+    ],
+    "words": {
+      "oveja": "oveja",
+      "toca": "tocar",
+      "piano": "piano",
+      "gris": "gris",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-193",
+    "sentence": "El perro amarillo toca el piano en la luna.",
+    "english": "The yellow dog plays the piano on the moon.",
+    "wrongEnglish": [
+      "The dog plays the yellow piano on the moon.",
+      "The yellow dog listens to the piano on the moon.",
+      "The yellow phoenix plays the piano on the moon."
+    ],
+    "words": {
+      "perro": "perro",
+      "amarillo": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-194",
+    "sentence": "La rana azul escucha el ritmo verde en la granja.",
+    "english": "The blue frog listens to the green rhythm on the farm.",
+    "wrongEnglish": [
+      "The green frog listens to the blue rhythm on the farm.",
+      "The blue mummy listens to the green rhythm on the farm.",
+      "The blue frog listens to the green music on the farm."
+    ],
+    "words": {
+      "rana": "rana",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "verde": "verde",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-195",
+    "sentence": "El dragón verde escucha el piano amarillo en la playa.",
+    "english": "The green dragon listens to the yellow piano on the beach.",
+    "wrongEnglish": [
+      "The yellow dragon listens to the green piano on the beach.",
+      "The green dragon plays the yellow piano on the beach.",
+      "The green sheep listens to the yellow piano on the beach."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-196",
+    "sentence": "El gato rojo toca el piano azul en el bosque.",
+    "english": "The red cat plays the blue piano in the forest.",
+    "wrongEnglish": [
+      "The blue cat plays the red piano in the forest.",
+      "The red cat listens to the blue piano in the forest.",
+      "The gray cat plays the blue piano in the forest."
+    ],
+    "words": {
+      "gato": "gato",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    }
+  },
+  {
+    "id": "es-197",
+    "sentence": "La momia gris toca el piano en el río.",
+    "english": "The gray mummy plays the piano in the river.",
+    "wrongEnglish": [
+      "The mummy plays the gray piano in the river.",
+      "The gray mummy listens to the piano in the river.",
+      "The gray frog plays the piano in the river."
+    ],
+    "words": {
+      "momia": "momia",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-198",
+    "sentence": "El perro escucha la música amarilla en el río.",
+    "english": "The dog listens to the yellow music in the river.",
+    "wrongEnglish": [
+      "The yellow dog listens to the music in the river.",
+      "The dog listens to the gray music in the river.",
+      "The otter listens to the yellow music in the river."
+    ],
+    "words": {
+      "perro": "perro",
+      "escucha": "escuchar",
+      "música": "música",
+      "amarilla": "amarillo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "río"
+      }
+    }
+  },
+  {
+    "id": "es-199",
+    "sentence": "La nutria azul toca el piano en la granja.",
+    "english": "The blue otter plays the piano on the farm.",
+    "wrongEnglish": [
+      "The otter plays the blue piano on the farm.",
+      "The blue otter listens to the piano on the farm.",
+      "The blue otter plays the piano on the beach."
+    ],
+    "words": {
+      "nutria": "nutria",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "nutria",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    }
+  },
+  {
+    "id": "es-200",
+    "sentence": "El dragón amarillo toca el piano rojo en la luna.",
+    "english": "The yellow dragon plays the red piano on the moon.",
+    "wrongEnglish": [
+      "The red dragon plays the yellow piano on the moon.",
+      "The yellow dragon listens to the red piano on the moon.",
+      "The yellow sheep plays the red piano on the moon."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "amarillo": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  }
+]

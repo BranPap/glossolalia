@@ -24,6 +24,7 @@ export function SceneArt({ picture, children }: { picture: ScenePicture; childre
       <g transform="translate(0 205)">
         <Staging who={who} what={what} />
       </g>
+      {place.Front && <place.Front coat={paint(where?.colour, place.natural)} />}
       {children}
     </svg>
   );

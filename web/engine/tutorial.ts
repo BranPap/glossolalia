@@ -1,5 +1,5 @@
 import { balance } from "./coins";
-import { gCapId, tutorialPrice } from "./constants";
+import { freePacks, gCapId, tutorialPrice } from "./constants";
 import { type Game, progressOf } from "./play";
 import { wordsIn, type Pack } from "./words";
 
@@ -19,8 +19,8 @@ export const tutorialSteps = [
 export type TutorialStep = (typeof tutorialSteps)[number];
 
 const ownsCap = (game: Game) => game.ownedItems.includes(gCapId);
-/** Basics is owned from the start, so a second pack is the starter pack. */
-const ownsStarterPack = (game: Game) => game.ownedPacks.length > 1;
+/** Until this one, the shop sells no other pack. */
+const ownsStarterPack = (game: Game) => game.ownedPacks.some((id) => !freePacks.includes(id));
 
 /** Until both tutorial buys are made, nothing else in the shop is for sale. */
 export const isShopLocked = (game: Game) =>

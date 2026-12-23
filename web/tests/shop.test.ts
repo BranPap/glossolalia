@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { freePacks } from "../engine/constants";
 import { packs, starterPackFor } from "../content";
 import { coinCount, type Game, newGame, switchCreature } from "../engine/play";
 import {
@@ -94,7 +95,7 @@ test("a friend costs 200, arrives well fed with its pack, and dresses for itself
   const game = adoptOli(wearLook(rich, capOn, noon));
   expect(coinCount(game)).toBe(295);
   expect(game.creature.species).toBe("hyrax");
-  expect(game.ownedPacks).toEqual(["starter", oliPack.id]);
+  expect(game.ownedPacks).toEqual([...freePacks, oliPack.id]);
   expect(adoptOli(game)).toBe(game);
 
   const withOli = switchCreature(game, "octopus", noon);

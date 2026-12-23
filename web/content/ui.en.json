@@ -186,7 +186,9 @@
     },
     "expedition": {
       "setOut": "Set out on an expedition",
-      "theme": "Music · {stops} stops",
+      "theme": "{stops} stops, made from words you know",
+      "demoTheme": "{stops} demo stops",
+      "demoHint": "{stops} demo stops, until you know enough words from your packs to set out on your own",
       "leave": "Leave the expedition",
       "stop": "Stop {stop} of {stops}",
       "strikes": "Strikes: {strikes} of {limit}",
@@ -198,9 +200,9 @@
       "onward": "Onward",
       "finish": "Finish",
       "wonTitle": "{name} made it!",
-      "won": "All {stops} stops of the music expedition, with {strikes} of {limit} strikes.",
+      "won": "All {stops} stops, with {strikes} of {limit} strikes.",
       "lostTitle": "Three strikes!",
-      "lost": "{name} heads home from stop {stop} of {stops}. The music will still be there next time.",
+      "lost": "{name} heads home from stop {stop} of {stops}. The world will still be there next time.",
       "again": "Set out again"
     },
     "locked": "Opens after your first two buys",
