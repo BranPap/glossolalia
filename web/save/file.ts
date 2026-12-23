@@ -8,7 +8,7 @@ import { items, type Slot, slots } from "../engine/shop";
 import { tutorialSteps } from "../engine/tutorial";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 5;
+export const saveVersion = 6;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -39,6 +39,8 @@ function upgrade(game: unknown, version: number): unknown {
   if (version < 2) upgraded = { ...upgraded, resting: {} };
   if (version < 3) upgraded = addShop(upgraded);
   if (version < 5) upgraded = addBasics(upgraded);
+  // Before version 6, words couldn't be turned off.
+  if (version < 6) upgraded = { ...upgraded, wordsOff: {} };
   return upgraded;
 }
 
@@ -150,7 +152,8 @@ function isCoinEntry(value: unknown): value is CoinEntry {
 
 function isGame(value: unknown): value is Game {
   if (!isRecord(value)) return false;
-  const { creature, resting, ownedPacks, ownedItems, tutorial, progress, coins, streak } = value;
+  const { creature, resting, ownedPacks, ownedItems, tutorial, progress, wordsOff, coins, streak } =
+    value;
   return (
     isListOf(ownedPacks, Object.keys(packs)) &&
     isListOf(ownedItems, items.map(({ id }) => id)) &&
@@ -171,6 +174,8 @@ function isGame(value: unknown): value is Game {
     Object.values(progress).every(
       (words) => isRecord(words) && Object.values(words).every(isWordState),
     ) &&
+    isRecord(wordsOff) &&
+    Object.values(wordsOff).every((ids) => Array.isArray(ids) && ids.every(isText)) &&
     Array.isArray(coins) &&
     coins.every(isCoinEntry) &&
     isRecord(streak) &&

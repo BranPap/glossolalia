@@ -4,6 +4,7 @@ import { newGame } from "../engine/play";
 import { useGame } from "../save/useGame";
 import { ExpeditionScreen } from "./ExpeditionScreen";
 import { Home } from "./Home";
+import { Parchment } from "./Parchment";
 import { RoundScreen } from "./RoundScreen";
 import { Shop, type ShopTab } from "./Shop";
 import { UnreadableSave } from "./UnreadableSave";
@@ -13,6 +14,7 @@ type Screen =
   | { name: "home" }
   | { name: "round" }
   | { name: "expedition" }
+  | { name: "parchment" }
   | { name: "shop"; tab: ShopTab };
 
 export function App() {
@@ -42,6 +44,8 @@ export function App() {
         return <RoundScreen game={game} onChange={change} onDone={goHome} />;
       case "expedition":
         return <ExpeditionScreen game={game} onChange={change} onDone={goHome} />;
+      case "parchment":
+        return <Parchment game={game} onChange={change} onDone={goHome} />;
       case "shop":
         return <Shop game={game} startTab={screen.tab} onChange={change} onDone={goHome} />;
       case "home":
@@ -52,6 +56,7 @@ export function App() {
             onChange={change}
             onFeed={() => setScreen({ name: "round" })}
             onExpedition={() => setScreen({ name: "expedition" })}
+            onParchment={() => setScreen({ name: "parchment" })}
             onShop={(tab) => setScreen({ name: "shop", tab })}
             onStartOver={startOver}
           />

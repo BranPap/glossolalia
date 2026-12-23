@@ -43,6 +43,8 @@ export interface Game {
   tutorial: { seen: readonly TutorialStep[] } | null;
   /** Word progress by language, then by word id. */
   progress: Readonly<Record<string, Progress>>;
+  /** The ids of words turned off in the Parchment, by language; see parchment.ts. */
+  wordsOff: Readonly<Record<string, readonly string[]>>;
   /** The coin ledger; see coins.ts. */
   coins: readonly CoinEntry[];
   streak: Streak;
@@ -62,6 +64,7 @@ export function newGame(species: Species, name: string, at: number, sounds = tru
     ownedItems: [],
     tutorial: { seen: [] },
     progress: {},
+    wordsOff: {},
     coins: [],
     streak: { days: 0, lastDay: "" },
     snacksEaten: 0,

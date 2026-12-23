@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
-import { creatures, facts, fill, languages, packs, snackCount, ui } from "../content";
+import { creatures, facts, fill, languages, snackCount, ui } from "../content";
 import { autoAdvanceDelay, eatingDuration, snackFlightDuration } from "../engine/constants";
 import { moodAt, sleepWindows } from "../engine/mood";
 import {
@@ -14,7 +14,7 @@ import {
 } from "../engine/play";
 import { currentQuestion, nextQuestion, type Question } from "../engine/round";
 import { satiationAt } from "../engine/satiation";
-import { type Word, wordsIn } from "../engine/words";
+import type { Word } from "../engine/words";
 import { playChime } from "../sound/chimes";
 import { useMediaQuery, useNow } from "./hooks";
 import { Picture, SatiationBar } from "./parts";
@@ -22,6 +22,7 @@ import "./RoundScreen.css";
 import { Scene } from "./Scene";
 import { type Flight, SnackFlight } from "./SnackFlight";
 import { Summary } from "./Summary";
+import { roundWords } from "./vocabulary";
 
 interface RoundScreenProps {
   game: Game;
@@ -38,7 +39,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const text = ui.round;
   const now = useNow();
   const isWide = useMediaQuery("(min-width: 700px) and (orientation: landscape)");
-  const words = wordsIn(packs[game.packId]!, game.language);
+  const words = roundWords(game);
 
   const [round, setRound] = useState(() => beginRound(game, words, Date.now(), Math.random));
   const [introSeen, setIntroSeen] = useState(false);
