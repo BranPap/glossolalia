@@ -1,9 +1,10 @@
 // Drafts a varied batch of sentences for a speaker to check, from the frame
 //   agent (colour) + verb + object (colour) + place
+// where the object of "escuchar" can be another agent ("escucha a la ballena").
 // Nothing a batch holds reaches the game until approve.mjs brings it in.
 //
 // Usage: node scripts/scenes/make-batch.mjs <batch number> <size> <first id> ["<pack>"]
-// With a pack, every sentence is about one of its agents, and a third use only words that the
+// With a pack, every sentence has one of its agents, playing, listening or being heard, and a third use only words that the
 // intro has taught by the time the pack can be bought.
 // Writes batches/batch-<number>.json, and a .csv of it for the checking sheet to stdout.
 
@@ -31,35 +32,55 @@ const isIntroWord = (word) => introWords.includes(lexicon[word].wordId)
 const objects = { escuchar: ['música', 'ritmo', 'piano'], tocar: ['piano'] }
 
 const none = undefined
+const everyone = Object.values(agentsByPack).flat()
+/** Who can hear whom. With a pack, one of the two is always an old friend from another. */
+const pairs = everyone.flatMap((agent) =>
+  everyone
+    .filter((heard) =>
+      pack ? agents.includes(agent) !== agents.includes(heard) : agent !== heard,
+    )
+    .map((heard) => [agent, 'escuchar', heard]),
+)
+const actions = [
+  ...agents.flatMap((agent) =>
+    Object.entries(objects).flatMap(([verb, things]) => things.map((thing) => [agent, verb, thing])),
+  ),
+  ...pairs,
+]
 const paint = [none, ...paints]
 const everything = []
-for (const agent of agents)
+for (const [agent, verb, thing] of actions)
   for (const agentColour of paint)
-    for (const [verb, things] of Object.entries(objects))
-      for (const thing of things)
-        for (const thingColour of paint)
-          for (const place of [none, ...places]) {
-            // The same colour twice would leave nothing to tell apart.
-            if (agentColour && agentColour === thingColour) continue
-            everything.push({ agent, agentColour, verb, thing, thingColour, place })
-          }
+    for (const thingColour of paint)
+      for (const place of [none, ...places]) {
+        // The same colour twice would leave nothing to tell apart.
+        if (agentColour && agentColour === thingColour) continue
+        everything.push({ agent, agentColour, verb, thing, thingColour, place })
+      }
 
 // How often each choice should come up. Half the sentences or more leave a colour out, so
 // players without the Colors pack have plenty too.
 const share = {
   agent: () => 1 / agents.length,
   agentColour: (colour) => (colour ? 0.09 : 0.55),
-  action: (action) => (action === 'tocar piano' ? 0.4 : 0.2),
+  action: (action) => ({ 'tocar piano': 0.35, 'escuchar a': 0.2 })[action] ?? 0.15,
+  friend: () => 1 / everyone.length,
+  role: () => 1 / 2,
   thingColour: (colour) => (colour ? 0.08 : 0.6),
   place: (place) => (place ? 0.17 : 0.15),
 }
-const features = (s) => ({
-  agent: s.agent,
-  agentColour: s.agentColour,
-  action: `${s.verb} ${s.thing}`,
-  thingColour: s.thingColour,
-  place: s.place,
-})
+const features = (s) => {
+  const isPair = everyone.includes(s.thing)
+  const isHeard = isPair && !agents.includes(s.agent)
+  return {
+    agent: isHeard ? s.thing : s.agent,
+    agentColour: s.agentColour,
+    action: isPair ? 'escuchar a' : `${s.verb} ${s.thing}`,
+    thingColour: s.thingColour,
+    place: s.place,
+    ...(isPair && { friend: isHeard ? s.agent : s.thing, role: isHeard }),
+  }
+}
 
 let state = number
 /** Repeatable, so a batch can be explained later (mulberry32). */
@@ -81,13 +102,14 @@ const taken = new Set(earlier.map(({ sentence }) => sentence))
 
 const usedEarly = {}
 const usedLater = {}
-/** Whether it's within reach right after the intro, with only the agent new. */
+/** Whether it's within reach right after the intro, with only the pack's agent new. */
 const isEarly = (s) =>
-  [s.agentColour, s.verb, s.thing, s.thingColour, s.place].every((word) => !word || isIntroWord(word))
+  Object.values(s).every((word) => !word || (pack && agents.includes(word)) || isIntroWord(word))
 const early = everything.filter(isEarly)
-const packsOf = ({ agent }) => [
-  ...new Set(['Basics', Object.keys(agentsByPack).find((name) => agentsByPack[name].includes(agent))]),
-]
+const packsOf = ({ agent, thing }) =>
+  Object.keys(agentsByPack).filter(
+    (name) => name === 'Basics' || agentsByPack[name].some((id) => id === agent || id === thing),
+  )
 
 const batch = []
 while (batch.length < size) {

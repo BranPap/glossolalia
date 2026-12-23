@@ -22,20 +22,23 @@ export function wrongEnglishFor(picture, random) {
   const pick = (words) => words[Math.floor(random() * words.length)]
   const { who: [agent], verb, what, where } = picture
 
+  const someoneElse = agents.filter((id) => id !== agent.id && id !== what.id)
   // Best first: these can only be told apart by reading the grammar, not just the nouns.
   const changes = []
   if (agent.colour || what.colour)
     changes.push({ who: [{ ...agent, colour: what.colour }], what: { ...what, colour: agent.colour } })
+  const isHeard = agents.includes(what.id)
+  if (isHeard) changes.unshift({ who: [what], what: agent })
   if (what.id === 'piano') changes.push({ verb: verb === 'tocar' ? 'escuchar' : 'tocar' })
   const rest = [
-    { who: [{ ...agent, id: pick(others(agents, agent.id)) }] },
-    ...(verb === 'escuchar' ? [{ what: { ...what, id: pick(others(things, what.id)) } }] : []),
+    { who: [{ ...agent, id: pick(someoneElse) }] },
+    ...(verb === 'escuchar' ? [{ what: { ...what, id: pick(isHeard ? someoneElse : others(things, what.id)) } }] : []),
     ...(where ? [{ where: { ...where, id: pick(others(places, where.id)) } }] : []),
     ...(agent.colour ? [{ who: [{ ...agent, colour: pick(others(colours, agent.colour)) }] }] : []),
     ...(what.colour ? [{ what: { ...what, colour: pick(others(colours, what.colour)) } }] : []),
-    { who: [{ ...agent, id: pick(others(agents, agent.id)) }] },
-    { who: [{ ...agent, id: pick(others(agents, agent.id)) }] },
-    { who: [{ ...agent, id: pick(others(agents, agent.id)) }] },
+    { who: [{ ...agent, id: pick(someoneElse) }] },
+    { who: [{ ...agent, id: pick(someoneElse) }] },
+    { who: [{ ...agent, id: pick(someoneElse) }] },
   ]
   // A little shuffling, so the wrong answers don't follow a pattern. The spares stay last.
   const spares = rest.splice(-3)
