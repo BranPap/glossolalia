@@ -41,14 +41,11 @@ function withBorrowedWords({ borrows = [], ...pack }: PackFile): Pack {
   return { ...pack, words: [...pack.words, ...borrowed] } as Pack;
 }
 
-/** Every pack, in the order the shop shows them. */
+/** Every pack a player can own. Older saves have some that the shop doesn't sell. */
 export const packs: Record<string, Pack> = Object.fromEntries(
   packFiles.map((pack) => [pack.id, withBorrowedWords(pack)]),
 );
 
-/** The starter pack that comes with a creature. */
-export const starterPackFor = (species: Species): Pack =>
-  Object.values(packs).find((pack) => pack.sampler === species)!;
 
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 

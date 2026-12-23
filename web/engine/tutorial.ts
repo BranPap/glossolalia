@@ -1,8 +1,8 @@
-import { freePacks, gCapId, tutorialPrice } from "./constants";
+import { freePacks, gCapId, shopPackIds, tutorialPrice } from "./constants";
 import { coinCount, type Game, introWordsLeft, isIntro } from "./play";
 
 // The strict tutorial: feed twice to learn ten words, win an expedition made from
-// them, then spend the coins on the G cap and the first starter pack.
+// them, then spend the coins on the G cap and a first pack of their choice.
 
 export const tutorialSteps = [
   "feed",
@@ -12,18 +12,23 @@ export const tutorialSteps = [
   /** Too few coins for what's left to buy. */
   "coins",
   "cap",
+  /** Buy a first pack. Saves keep these names, so this one stays from when it was a starter pack. */
   "starterPack",
   "switchPack",
 ] as const;
 export type TutorialStep = (typeof tutorialSteps)[number];
 
 const ownsCap = (game: Game) => game.ownedItems.includes(gCapId);
-/** Until this one, the shop sells no other pack. */
-const ownsStarterPack = (game: Game) => game.ownedPacks.some((id) => !freePacks.includes(id));
+/** The newest pack that didn't come free. */
+export const newestPack = (game: Game) =>
+  game.ownedPacks.findLast((id) => !freePacks.includes(id));
 
-/** Until both tutorial buys are made, nothing else in the shop is for sale. */
+/** Nothing to buy means the tutorial ends with the cap. */
+const hasPacksForSale = () => shopPackIds.some((id) => !freePacks.includes(id));
+
+/** Until the tutorial's buys are made, nothing else in the shop is for sale. */
 export const isShopLocked = (game: Game) =>
-  game.tutorial !== null && !(ownsCap(game) && ownsStarterPack(game));
+  game.tutorial !== null && !(ownsCap(game) && (newestPack(game) !== undefined || !hasPacksForSale()));
 
 /** What the player should do next, or null once the tutorial is over. */
 export function tutorialStep(game: Game): TutorialStep | null {
@@ -36,8 +41,12 @@ export function tutorialStep(game: Game): TutorialStep | null {
     if (coinCount(game) < tutorialPrice) return "coins";
     return ownsCap(game) ? "starterPack" : "cap";
   }
-  return "switchPack";
+  return newestPack(game) ? "switchPack" : null;
 }
+
+/** Ends the tutorial after the cap if there's no pack to buy next. */
+export const endIfNoPacks = (game: Game): Game =>
+  ownsCap(game) && !newestPack(game) && !hasPacksForSale() ? { ...game, tutorial: null } : game;
 
 /** Remembers that a step was pointed out. The last one ends the tutorial. */
 export function markSeen(game: Game, step: TutorialStep): Game {

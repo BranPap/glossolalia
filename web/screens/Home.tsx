@@ -5,7 +5,6 @@ import {
   fill,
   languages,
   packs,
-  starterPackFor,
   ui,
 } from "../content";
 import { hoursAndMinutes } from "../engine/duration";
@@ -15,7 +14,7 @@ import { coinCount, type Game, isIntro, progressOf } from "../engine/play";
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
-import { markSeen, tutorialStep, type TutorialStep } from "../engine/tutorial";
+import { markSeen, newestPack, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
 import { canSetOut, expeditionTheme } from "./expeditions";
@@ -77,6 +76,7 @@ export function Home({
 
   const step = tutorialStep(game);
   const target = step && tutorialTargets[step];
+  const newPackTitle = packs[newestPack(game) ?? game.packId]!.title;
   const hasSheetOpen = showsSettings || showsCreatures || showsPacks;
   /** Using what a spotlight points at counts as having seen it. */
   const use = (used: SpotlightTarget, action: () => void) => () => {
@@ -240,13 +240,10 @@ export function Home({
         <Spotlight
           key={step}
           target={target}
-          title={fill(ui.placeholder.tutorial[step].title, {
-            name,
-            pack: starterPackFor(species).title,
-          })}
+          title={fill(ui.placeholder.tutorial[step].title, { name, pack: newPackTitle })}
           onGotIt={() => onChange(markSeen(game, step))}
         >
-          {fill(ui.placeholder.tutorial[step].body, { name, pack: starterPackFor(species).title })}
+          {fill(ui.placeholder.tutorial[step].body, { name })}
         </Spotlight>
       )}
     </main>

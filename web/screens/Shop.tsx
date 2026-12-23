@@ -1,13 +1,14 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Creature } from "../art/Creature";
 import { BackIcon, CoinIcon } from "../art/icons";
-import { creatures, fill, packs, speciesIds, starterPackFor, ui } from "../content";
-import { friendPrice } from "../engine/constants";
+import { creatures, fill, packs, speciesIds, ui } from "../content";
+import { friendPrice, shopPackIds } from "../engine/constants";
 import type { Species } from "../engine/mood";
 import { coinCount, type Game, hasAdopted, switchCreature } from "../engine/play";
 import {
   adoptFriend,
   buyPack,
+  fullPackPrice,
   isItemLocked,
   isPackLocked,
   isSameLook,
@@ -92,7 +93,7 @@ function Guide({
   const text = ui.placeholder.shopGuide;
   const step = tutorialStep(game);
   if (!step) return null;
-  const { name, species } = game.creature;
+  const { name } = game.creature;
 
   let line: string;
   let action: ReactNode = null;
@@ -105,7 +106,7 @@ function Guide({
       if (tab !== "packs") {
         action = (
           <button className="gold-button" onClick={onSeePacks}>
-            {fill(text.starterPackLink, { pack: starterPackFor(species).title })}
+            {text.starterPackLink}
           </button>
         );
       }
@@ -260,7 +261,7 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
   const text = ui.shop;
   const step = tutorialStep(game);
   const [openId, setOpenId] = useState<string | null>(
-    step === "starterPack" ? starterPackFor(game.creature.species).id : null,
+    step === "starterPack" ? (shopPackIds.find((id) => !game.ownedPacks.includes(id)) ?? null) : null,
   );
   const [reading, setReading] = useState<Pack | null>(null);
   const [confirming, setConfirming] = useState<Pack | null>(null);
@@ -269,11 +270,9 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
   function status(pack: Pack): ReactNode {
     if (pack.id === game.packId) return <span className="good">{ui.packs.learningNow}</span>;
     if (game.ownedPacks.includes(pack.id)) return <span className="soft">{text.owned}</span>;
-    if (isPackLocked(game, pack)) return <Locked />;
-    if (pack.sampler && !hasAdopted(game, pack.sampler)) {
-      return <span className="soft">{comesWith(pack.sampler)}</span>;
-    }
-    return <Price price={packPrice(pack)} />;
+    if (isPackLocked(game)) return <Locked />;
+    const [price, fullPrice] = [packPrice(pack, game), fullPackPrice(pack)];
+    return <Price price={price} fullPrice={price < fullPrice ? fullPrice : undefined} />;
   }
 
   function action(pack: Pack): ReactNode {
@@ -285,22 +284,26 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
         </button>
       );
     }
-    if (isPackLocked(game, pack)) return <p className="detail">{ui.placeholder.locked}</p>;
-    if (pack.sampler && !hasAdopted(game, pack.sampler)) return null;
-    return coinCount(game) >= packPrice(pack) ? (
+    if (isPackLocked(game)) return <p className="detail">{ui.placeholder.locked}</p>;
+    const price = packPrice(pack, game);
+    return coinCount(game) >= price ? (
       <button className="gold-button" onClick={() => setConfirming(pack)}>
-        {fill(text.buy, { price: packPrice(pack) })}
+        {fill(text.buy, { price })}
       </button>
     ) : (
-      <MoreToGo price={packPrice(pack)} game={game} />
+      <MoreToGo price={price} game={game} />
     );
   }
 
   return (
     <>
-      <p className="detail">{text.packsIntro}</p>
+      <p className="detail">
+        {shopPackIds.every((id) => game.ownedPacks.includes(id))
+          ? ui.placeholder.packsSoon
+          : text.packsIntro}
+      </p>
       <ExpandingTiles
-        ids={Object.keys(packs)}
+        ids={shopPackIds}
         openId={openId}
         onOpen={setOpenId}
         tile={(id) => {
@@ -334,9 +337,9 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
       {reading && <PackWords pack={reading} game={game} onClose={() => setReading(null)} />}
       {confirming && (
         <Confirm
-          title={fill(text.confirmBuy, { thing: confirming.title, price: packPrice(confirming) })}
+          title={fill(text.confirmBuy, { thing: confirming.title, price: packPrice(confirming, game) })}
           details={game.tutorial ? ui.placeholder.packWaits : fill(text.startsNow, { name })}
-          confirm={fill(text.buy, { price: packPrice(confirming) })}
+          confirm={fill(text.buy, { price: packPrice(confirming, game) })}
           cancel={ui.settings.cancel}
           onConfirm={() => onBuy(buyPack(game, confirming, Date.now()))}
           onClose={() => setConfirming(null)}
@@ -361,7 +364,6 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
   const naming = (species: Species) => ({
     name: friend(species).name,
     creature: creatures[species].displayName.toLowerCase(),
-    pack: starterPackFor(species).title,
     price,
   });
   const switchTo = (species: Species) => onChange(switchCreature(game, species, Date.now()));
@@ -415,7 +417,6 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
             <h2>{fill(text.theCreature, naming(species))}</h2>
             <p>{creatures[species].blurb}</p>
             <p className="detail">{sleepSummary(species)}</p>
-            <p className="detail">{fill(text.bringsPack, naming(species))}</p>
             {action(species)}
           </>
         )}
@@ -423,13 +424,12 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
       {confirming && (
         <Confirm
           title={fill(text.confirmAdopt, naming(confirming))}
-          details={fill(text.adoptDetails, naming(confirming))}
+          details={text.adoptDetails}
           confirm={fill(text.adoptFor, { price })}
           cancel={ui.settings.cancel}
           onConfirm={() => {
             const { defaultName } = creatures[confirming];
-            const pack = starterPackFor(confirming);
-            onBuy(adoptFriend(game, confirming, defaultName, pack, Date.now()));
+            onBuy(adoptFriend(game, confirming, defaultName, Date.now()));
             setWelcoming(confirming);
           }}
           onClose={() => setConfirming(null)}
@@ -524,6 +524,3 @@ const MoreToGo = ({ price, game }: { price: number; game: Game }) => (
     {fill(ui.shop.moreToGo, { price, short: price - coinCount(game) })}
   </p>
 );
-
-const comesWith = (species: Species) =>
-  fill(ui.shop.comesWith, { name: creatures[species].defaultName });

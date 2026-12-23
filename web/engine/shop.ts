@@ -11,7 +11,7 @@ import {
 } from "./constants";
 import type { Species } from "./mood";
 import { type Game, hasAdopted, isIntro, type Look } from "./play";
-import { isShopLocked } from "./tutorial";
+import { endIfNoPacks, isShopLocked, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
 export const slots = ["hat", "aura"] as const;
@@ -42,9 +42,11 @@ export const goldSparkles: Item = {
 };
 export const items: readonly Item[] = [gCap, goldSparkles];
 
-/** A starter pack is only ever sold in the tutorial; later ones come with their creature. */
-export const packPrice = ({ price, rarity, sampler }: Pack): number =>
-  sampler ? tutorialPrice : (price ?? packPrices[rarity]);
+export const fullPackPrice = ({ price, rarity }: Pack): number => price ?? packPrices[rarity];
+
+/** The tutorial has the first pack on sale, whichever the player picks. */
+export const packPrice = (pack: Pack, game: Game): number =>
+  game.tutorial && !newestPack(game) ? tutorialPrice : fullPackPrice(pack);
 
 /** Puts an item on, in place of whatever is in its slot, or takes it off. */
 export function toggled(look: Look, { id, slot }: Item): Look {
@@ -62,10 +64,10 @@ export const unownedIn = (look: Look, game: Game): Item[] =>
 export const totalPrice = (basket: readonly Item[]) =>
   basket.reduce((total, { price }) => total + price, 0);
 
-/** Nothing is for sale in the intro, then only the tutorial's two buys until both are made. */
+/** Nothing is for sale in the intro, then only the tutorial's buys until they are made. */
 export const isItemLocked = (game: Game, item: Item) => isIntro(game) || (isShopLocked(game) && item !== gCap);
-export const isPackLocked = (game: Game, pack: Pack) =>
-  isIntro(game) || (isShopLocked(game) && pack.sampler !== game.creature.species);
+export const isPackLocked = (game: Game) =>
+  isIntro(game) || (isShopLocked(game) && newestPack(game) !== undefined);
 
 type Purchase = Pick<CoinEntry, "reason" | "key"> & { price: number };
 
@@ -91,22 +93,20 @@ export function wearLook(game: Game, look: Look, at: number): Game {
     at,
   );
   if (!coins) return game;
-  return {
+  return endIfNoPacks({
     ...game,
     coins,
     ownedItems: [...game.ownedItems, ...basket.map(({ id }) => id)],
     creature: { ...game.creature, look },
-  };
+  });
 }
 
 /** Buys a pack and starts on it. In the tutorial the player stays on Basics until they switch. */
 export function buyPack(game: Game, pack: Pack, at: number): Game {
-  if (game.ownedPacks.includes(pack.id) || isPackLocked(game, pack)) return game;
-  // The other creature's starter pack comes with the creature.
-  if (pack.sampler && !hasAdopted(game, pack.sampler)) return game;
+  if (game.ownedPacks.includes(pack.id) || isPackLocked(game)) return game;
   const coins = pay(
     game,
-    [{ price: packPrice(pack), reason: "pack", key: `buy.pack.${pack.id}` }],
+    [{ price: packPrice(pack, game), reason: "pack", key: `buy.pack.${pack.id}` }],
     at,
   );
   if (!coins) return game;
@@ -118,14 +118,8 @@ export function buyPack(game: Game, pack: Pack, at: number): Game {
 export const switchPack = (game: Game, packId: string): Game =>
   game.ownedPacks.includes(packId) ? { ...game, packId } : game;
 
-/** A new friend waits at home, well fed, and brings its starter pack. */
-export function adoptFriend(
-  game: Game,
-  species: Species,
-  name: string,
-  starterPack: Pack,
-  at: number,
-): Game {
+/** A new friend waits at home, well fed. */
+export function adoptFriend(game: Game, species: Species, name: string, at: number): Game {
   if (hasAdopted(game, species) || isShopLocked(game)) return game;
   const coins = pay(
     game,
@@ -140,7 +134,6 @@ export function adoptFriend(
       ...game.resting,
       [species]: { name, look: {}, satiation: friendStartingSatiation },
     },
-    ownedPacks: [...game.ownedPacks, starterPack.id],
   };
 }
 

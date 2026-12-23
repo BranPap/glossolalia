@@ -1,4 +1,4 @@
-import { packs, starterPackFor } from "../content";
+import { packs } from "../content";
 import type { CoinEntry } from "../engine/coins";
 import { freePacks, maxLevel, maxSatiation } from "../engine/constants";
 import { type Species, sleepWindows } from "../engine/mood";
@@ -69,12 +69,15 @@ function addShop(game: Fields): Fields {
     id,
     isRecord(value) ? { ...value, look: {} } : value,
   ]);
-  const adopted = [creature.species, ...Object.keys(resting)].filter(isSpecies);
+  const adopted = [creature.species, ...Object.keys(resting)];
+  const starterPacks = Object.values(packs).filter(
+    ({ sampler }) => sampler && adopted.includes(sampler),
+  );
   return {
     ...game,
     creature: { ...creature, look: {} },
     resting: Object.fromEntries(dressed),
-    ownedPacks: ["starter", ...adopted.map((species) => starterPackFor(species).id)],
+    ownedPacks: ["starter", ...starterPacks.map(({ id }) => id)],
     ownedItems: [],
     tutorial: null,
   };

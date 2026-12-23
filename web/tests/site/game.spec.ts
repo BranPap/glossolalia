@@ -281,6 +281,8 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByText("Magic octopus", { exact: true }).click();
   await expect(page.getByText("Eats star pearls")).toBeVisible();
+  await page.getByText("Magic kangaroo", { exact: true }).click();
+  await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
   await page.getByText("Magic hyrax", { exact: true }).click();
   await page.getByLabel("Name your magic hyrax").fill("Pip");
   await page.getByRole("button", { name: "Adopt Pip" }).click();
@@ -323,22 +325,14 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByRole("button", { name: /G cap.*Wearing/ })).toBeVisible();
 
-  await page.getByRole("button", { name: "See the Hyrax Starter" }).click();
-  await page.getByRole("button", { name: "See all 6 words" }).click();
-  await expect(page.getByText("el damán")).toBeVisible();
-  await page.getByRole("button", { name: "Done" }).click();
-  await page.getByRole("button", { name: "Buy for 5 coins" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
-  await expect(page.getByText("The whole shop is open now.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Greetings.*50 coins/ })).toBeVisible();
-  await page.getByRole("button", { name: "Back to Pip" }).click();
-
-  await expect(page.getByRole("dialog", { name: "The Hyrax Starter is yours" })).toBeVisible();
-  await page.getByRole("button", { name: /Basics.*words met/ }).click();
-  await page.getByRole("button", { name: /Hyrax Starter/ }).click();
-  await expect(page.getByText("0/6")).toBeVisible();
-  await page.reload();
-  await expect(page.getByText("0/6")).toBeVisible();
+  // There's no pack to sell yet, so the tutorial ends here and the shop opens.
+  await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeEnabled();
+  await page.getByRole("button", { name: "Packs", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Basics.*Learning now/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Oz|Greetings|Starter/ })).toHaveCount(0);
+  await expect(page.getByText("New ones are on their way!")).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Pip" })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
@@ -353,7 +347,7 @@ test("a change is kept when the page reloads straight after it", async ({ page }
   await expect(page.getByRole("button", { name: "500 coins, shop" })).toBeVisible();
 });
 
-test("MOTHERLODE pays for Oli and The Wizard of Oz", async ({ page }) => {
+test("MOTHERLODE pays for Oli", async ({ page }) => {
   await openAt(page, noon);
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByRole("button", { name: "MOTHERLODE" }).click();
@@ -368,12 +362,7 @@ test("MOTHERLODE pays for Oli and The Wizard of Oz", async ({ page }) => {
   await page.getByRole("button", { name: "Switch to Oli now" }).click();
   await expect(page.getByRole("button", { name: /Oli.*With you now/ })).toBeVisible();
 
-  await page.getByRole("button", { name: "Packs", exact: true }).click();
-  await expect(page.getByRole("button", { name: /Octopus Starter.*Owned/ })).toBeVisible();
-  await page.getByRole("button", { name: /Wizard of Oz/ }).click();
-  await page.getByRole("button", { name: "Buy for 150 coins" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Buy for 150 coins" }).click();
-  await expect(page.getByRole("img", { name: "150 coins", exact: true })).toBeVisible();
+  await expect(page.getByRole("img", { name: "300 coins", exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();

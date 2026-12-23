@@ -41,6 +41,7 @@
   --wrong: #ff9283;
   --hyrax: #ce8a6f;
   --octopus: #c37dcd;
+  --kangaroo: #d9704f;
 
   --font-body: "Rounded M+", ui-rounded, system-ui, sans-serif;
   --font-storybook: "Alegreya", ui-serif, Georgia, serif;
@@ -246,6 +247,10 @@ input:focus-visible {
 
 .satiation-octopus div {
   background: var(--octopus);
+}
+
+.satiation-kangaroo div {
+  background: var(--kangaroo);
 }
 
 .satiation-hungry div {

@@ -12,6 +12,7 @@ export interface SleepWindow {
 export const sleepWindows = {
   hyrax: { start: 21, end: 6 },
   octopus: { start: 9, end: 15 }, // hunts by moonlight, naps at midday
+  kangaroo: { start: 0, end: 8 }, // up late, then dozes in the treetops
 } satisfies Record<string, SleepWindow>;
 
 export type Species = keyof typeof sleepWindows;

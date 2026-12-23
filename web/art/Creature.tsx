@@ -7,7 +7,8 @@ import { type Coat, coatFrom, ink } from "./colour";
 import "./Creature.css";
 import { HyraxBack } from "./HyraxBack";
 import { HyraxBody } from "./HyraxBody";
-import { OctopusBody } from "./OctopusBody";
+import { KangarooBack, KangarooBody } from "./KangarooBody";
+import { OctopusBack, OctopusBody } from "./OctopusBody";
 import { SnackShape } from "./Snack";
 
 export type Face = Mood | "eating";
@@ -40,6 +41,7 @@ interface Drawing {
 // colour, so a new coat needs only a new base.
 const hyraxCoat = coatFrom("#CE8A6F");
 const octopusCoat = coatFrom("#C37DCD");
+const kangarooCoat = coatFrom("#C45A3C");
 const drawings: Record<Species, Drawing> = {
   hyrax: {
     Body: HyraxBody,
@@ -57,7 +59,7 @@ const drawings: Record<Species, Drawing> = {
   },
   octopus: {
     Body: OctopusBody,
-    Back: OctopusBody,
+    Back: OctopusBack,
     coat: octopusCoat,
     eyes: [[84, 82], [116, 82]],
     blushes: [[70, 94], [130, 94]],
@@ -68,6 +70,20 @@ const drawings: Record<Species, Drawing> = {
     headTop: [100, 26],
     headWidth: 86,
     center: [100, 96],
+  },
+  kangaroo: {
+    Body: KangarooBody,
+    Back: KangarooBack,
+    coat: kangarooCoat,
+    eyes: [[87, 74], [113, 74]],
+    blushes: [[75, 86], [125, 86]],
+    mouth: [100, 93],
+    hasIncisors: false,
+    lid: kangarooCoat.soft,
+    z: [134, 44],
+    headTop: [100, 50],
+    headWidth: 54,
+    center: [100, 112],
   },
 };
 
