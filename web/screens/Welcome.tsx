@@ -1,12 +1,19 @@
 import { useState } from "react";
 import { Creature } from "../art/Creature";
+import { SceneArt } from "../art/scenes/SceneArt";
 import { creatures, fill, fillFor, speciesIds, ui } from "../content";
 import { friendPrice, nameMaxLength } from "../engine/constants";
 import { sleepWindows, type Species } from "../engine/mood";
+import type { ScenePicture } from "../engine/expedition";
 import type { Pronouns } from "../engine/pronouns";
 import { PronounPicker } from "./parts";
 import { Scene } from "./Scene";
 import "./Welcome.css";
+
+const findMangoUrl = "https://www.mangolanguages.com/find-mango";
+
+/** The same strange sight that names the page on strange sentences. */
+const mummyAtPiano: ScenePicture = { who: [{ id: "momia" }], verb: "tocar", what: { id: "piano" } };
 
 type OnAdopt = (species: Species, name: string, pronouns: Pronouns) => void;
 
@@ -16,11 +23,13 @@ interface Adopted {
   pronouns: Pronouns;
 }
 
-/** First run: hello, adopt a creature, then hear what it needs. That leads to the first feeding. */
+/** First run: hello, why this isn't a usual course, adopt a creature, then hear what it needs. That leads to the first feeding. */
 export function Welcome({ onAdopt }: { onAdopt: OnAdopt }) {
   const [hasBegun, setHasBegun] = useState(false);
+  const [knowsWhy, setKnowsWhy] = useState(false);
   const [adopted, setAdopted] = useState<Adopted | null>(null);
   if (!hasBegun) return <Hello onBegin={() => setHasBegun(true)} />;
+  if (!knowsWhy) return <Difference onNext={() => setKnowsWhy(true)} />;
   if (!adopted) {
     return (
       <Adoption
@@ -78,6 +87,31 @@ function Hello({ onBegin }: { onBegin: () => void }) {
       </p>
       <button className="gold-button begin" onClick={onBegin}>
         {text.begin}
+      </button>
+    </main>
+  );
+}
+
+/** What Glossolalia is for, and where to learn the rest. */
+function Difference({ onNext }: { onNext: () => void }) {
+  const text = ui.placeholder.difference;
+  return (
+    <main className="page message difference">
+      <div className="difference-scene">
+        <SceneArt picture={mummyAtPiano} />
+      </div>
+      <h1>{text.title}</h1>
+      {text.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      <p>
+        {text.elsewhere}{" "}
+        <a href={findMangoUrl} target="_blank" rel="noreferrer">
+          {text.link}
+        </a>
+      </p>
+      <button className="gold-button" onClick={onNext}>
+        {text.go}
       </button>
     </main>
   );

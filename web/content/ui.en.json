@@ -160,6 +160,16 @@
   },
   "placeholder": {
     "aboutTitle": "About Glossolalia",
+    "difference": {
+      "title": "Why Aren't We Starting with “Hello”?",
+      "paragraphs": [
+        "Most language courses open with greetings and grammar. In Glossolalia, you'll learn words for the things around you, then use them to describe a world that's a little stranger than yours.",
+        "That's because we built this for practice: a fun way to keep a language in your life, whether you're brushing up or just starting to collect words. It won't teach you to hold a conversation all by itself."
+      ],
+      "elsewhere": "For grammar and conversation, there are plenty of good resources out there. Mango Languages, for example, is free with a library card at many public libraries.",
+      "link": "See if your library has Mango",
+      "go": "Meet the Tutor Daemons"
+    },
     "tutorial": {
       "gotIt": "Got it",
       "feed": {
