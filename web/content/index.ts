@@ -4,6 +4,7 @@ import type { Pack, PackEntry } from "../engine/words";
 import borrowedWords from "./borrowed_words.json";
 import creatures from "./creatures.json";
 import facts from "./facts.json";
+import animals1 from "./pack_animals_1.json";
 import basics from "./pack_basics.json";
 import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
@@ -32,6 +33,7 @@ const packFiles: PackFile[] = [
   octopusStarter,
   greetings,
   oz,
+  animals1,
 ];
 /** Each word has one home: a pack here, or the list of words from packs the web app doesn't have. */
 const allEntries = [...packFiles.flatMap(({ words }) => words), ...borrowedWords] as PackEntry[];

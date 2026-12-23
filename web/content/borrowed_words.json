@@ -1,23 +1,5 @@
 [
   {
-    "id": "lion",
-    "english": "lion",
-    "emoji": "🦁",
-    "category": "savanna",
-    "tags": [
-      "animal",
-      "mammal",
-      "predator",
-      "savanna",
-      "oz"
-    ],
-    "translations": {
-      "es": {
-        "word": "el león"
-      }
-    }
-  },
-  {
     "id": "house",
     "english": "house",
     "emoji": "🏠",
@@ -138,24 +120,6 @@
     "translations": {
       "es": {
         "word": "el higo"
-      }
-    }
-  },
-  {
-    "id": "octopus",
-    "english": "octopus",
-    "emoji": "🐙",
-    "category": "around the world",
-    "tags": [
-      "animal",
-      "sea-life",
-      "ocean",
-      "predator",
-      "menagerie"
-    ],
-    "translations": {
-      "es": {
-        "word": "el pulpo"
       }
     }
   },

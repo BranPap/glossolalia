@@ -2,6 +2,7 @@ import { fill, lexicon, packs, sentences, ui } from "../content";
 import { introWords, stopsPerExpedition } from "../engine/constants";
 import {
   type Expedition,
+  type Lexicon,
   pickStops,
   sentencesWithinReach,
   startExpedition,
@@ -16,6 +17,14 @@ const vocabularyOf = (game: Game): Vocabulary => ({
     isIntro(game) ? [] : game.ownedPacks.flatMap((id) => packs[id]!.words.map((word) => word.id)),
   ),
 });
+
+/** The words that can be offered as answers. Creatures from packs the player skipped stay out. */
+export function lexiconFor(game: Game): Lexicon {
+  const owned = new Set(game.ownedPacks.flatMap((id) => packs[id]!.words.map((word) => word.id)));
+  return Object.fromEntries(
+    Object.entries(lexicon).filter(([, { wordId }]) => !wordId || owned.has(wordId)),
+  );
+}
 
 export function canSetOut(game: Game): boolean {
   if (isIntro(game) && introWordsLeft(game) > 0) return false;
@@ -33,5 +42,5 @@ export function expeditionTheme(game: Game): string {
 /** An expedition from the words the player knows. Only for a player who can set out. */
 export function setOut(game: Game): Expedition {
   const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random)!;
-  return startExpedition(stops, lexicon, Math.random);
+  return startExpedition(stops, lexiconFor(game), Math.random);
 }

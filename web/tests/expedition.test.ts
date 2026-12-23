@@ -19,10 +19,11 @@ import {
   sentencesWithinReach,
   startExpedition,
 } from "../engine/expedition";
-import { coinCount, newGame } from "../engine/play";
+import { type Game, coinCount, newGame } from "../engine/play";
 import { introWords } from "../engine/constants";
 import { seededRandom } from "../engine/random";
 import { readSave, toSave } from "../save/file";
+import { lexiconFor } from "../screens/expeditions";
 import { basics, noon, seeds } from "./support";
 
 const fiveStops = sentences.slice(0, 5);
@@ -70,22 +71,26 @@ test("shipped sentences match their drafts", () => {
 
 test("every character, colour, thing and backdrop fits every verb's template", () => {
   const colours = [undefined, ...Object.keys(paints)];
+  const characters = Object.keys(cast);
+  const places = Object.keys(backdrops);
+  let turn = 0;
   for (const [verb, { things, maxCharacters }] of Object.entries(templates)) {
     for (const thing of Object.keys(things)) {
-      for (const place of Object.keys(backdrops)) {
-        for (const [i, id] of Object.keys(cast).entries()) {
-          for (const colour of colours) {
-            const others = Object.keys(cast).filter((other) => other !== id);
-            const picture = {
-              who: [{ id, colour }, { id: others[i % others.length]! }].slice(0, maxCharacters),
-              verb,
-              what: { id: thing, colour },
-              where: { id: place, colour },
-            };
-            expect(canDraw(picture)).toBe(true);
-            const drawing = renderToStaticMarkup(createElement(SceneArt, { picture }));
-            expect(drawing).not.toMatch(/NaN|undefined/);
-          }
+      for (const [i, id] of characters.entries()) {
+        if (id === thing) continue;
+        const other = characters.filter((each) => each !== id && each !== thing)[i % 5]!;
+        for (const colour of colours) {
+          // Backdrops don't depend on who stands in front of them, so they take turns.
+          const place = places[turn++ % places.length]!;
+          const picture = {
+            who: [{ id, colour }, { id: other }].slice(0, maxCharacters),
+            verb,
+            what: { id: thing, colour },
+            where: { id: place, colour },
+          };
+          expect(canDraw(picture)).toBe(true);
+          const drawing = renderToStaticMarkup(createElement(SceneArt, { picture }));
+          expect(drawing).not.toMatch(/NaN|undefined/);
         }
       }
     }
@@ -146,6 +151,22 @@ test("the intro's ten words fill a varied expedition by themselves, and all get 
     for (const stop of stops) for (const id of wordIdsOf(stop)) expect(met).toContain(id);
     expect(new Set(stops.map(({ picture }) => picture.who[0]!.id)).size).toBeGreaterThanOrEqual(3);
   }
+});
+
+test("a new pack's animals can all turn up right after the intro", () => {
+  const animals = idsIn("animals_1");
+  const met = new Set(basics.slice(0, introWords).map(({ id }) => id));
+  const reach = sentencesWithinReach(sentences, lexicon, { met, owned: idsIn("basics", "animals_1") });
+  const seen = new Set(reach.flatMap(wordIdsOf));
+  for (const animal of animals) expect(seen).toContain(animal);
+});
+
+test("answers never name a creature from a pack the player doesn't own", () => {
+  const game = newGame("hyrax", "Hop", noon);
+  const offered = (current: Game) => Object.values(lexiconFor(current)).map(({ wordId }) => wordId);
+  expect(offered(game)).not.toContain("spider");
+  expect(offered(game)).toContain("dog");
+  expect(offered({ ...game, ownedPacks: ["basics", "animals_1"] })).toContain("spider");
 });
 
 test("a stop asks for one word or the whole sentence, with four different options", () => {

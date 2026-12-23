@@ -14,7 +14,7 @@ const verdicts = read(verdictFile)
 const batch = read(batchFile)
 const approved = batch
   .filter(({ id }) => verdicts[id] === 'Approve')
-  .map(({ packs: _, ...sentence }) => sentence)
+  .map(({ packs: _, isEarly: __, ...sentence }) => sentence)
 const approvedIds = new Set(batch.map(({ id }) => id))
 // Rows from this batch are replaced as a whole, so a verdict that was taken back takes effect.
 const others = read(contentFile).filter(({ id }) => !approvedIds.has(id))

@@ -17,6 +17,15 @@ const agents = {
   zombi: ['m', 'zombie'],
   momia: ['f', 'mummy'],
   dragón: ['m', 'dragon'],
+  canguro: ['m', 'kangaroo'],
+  conejo: ['m', 'rabbit'],
+  cangrejo: ['m', 'crab'],
+  ballena: ['f', 'whale'],
+  pulpo: ['m', 'octopus'],
+  león: ['m', 'lion'],
+  serpiente: ['f', 'snake'],
+  murciélago: ['m', 'bat'],
+  hormiga: ['f', 'ant'],
 }
 const props = {
   piano: ['m', 'piano'],
