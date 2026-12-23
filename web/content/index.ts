@@ -1,5 +1,6 @@
 import type { Lexicon, SceneSentence } from "../engine/expedition";
 import type { Species } from "../engine/mood";
+import type { Pronouns } from "../engine/pronouns";
 import type { Pack, PackEntry } from "../engine/words";
 import borrowedWords from "./borrowed_words.json";
 import creatures from "./creatures.json";
@@ -10,6 +11,7 @@ import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
 import octopusStarter from "./pack_sampler_octopus.json";
 import greetings from "./pack_starter.json";
+import pronouns from "./pronouns.json";
 import sceneWords from "./scene_words.es.json";
 import approvedSentences from "./sentences.es.json";
 import ui from "./ui.en.json";
@@ -52,7 +54,7 @@ export const packs: Record<string, Pack> = Object.fromEntries(
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 
 export type CreatureText = (typeof creatures)["hyrax"];
-export { creatures, facts };
+export { creatures, facts, pronouns };
 
 export const speciesIds = Object.keys(creatures) as Species[];
 
@@ -60,6 +62,31 @@ export const speciesIds = Object.keys(creatures) as Species[];
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (whole, key: string) => String(values[key] ?? whole));
 }
+
+/**
+ * Fills a line about a creature: {name}, and its pronouns, written as for "they": {they},
+ * {them}, {their}, {theirs}, {themself}, or {They} to start a sentence. Verbs that go with
+ * {they} give both forms, singular first: "{they} {is|are} asleep", "{they}{'s|'re} back".
+ */
+export function fillFor(
+  creature: { name: string; pronouns: Pronouns },
+  template: string,
+  values: Record<string, string | number> = {},
+): string {
+  const { label: _, ...words } = pronouns[creature.pronouns];
+  const capitalized = Object.entries(words).map(([key, word]) => [capitalize(key), capitalize(word)]);
+  const withVerbs = template.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, one: string, many: string) =>
+    creature.pronouns === "they" ? many : one,
+  );
+  return fill(withVerbs, {
+    ...words,
+    ...Object.fromEntries(capitalized),
+    name: creature.name,
+    ...values,
+  });
+}
+
+const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
 /** "1 moonleaf", "5 moonleaves". */
 export function snackCount(creature: CreatureText, count: number): string {

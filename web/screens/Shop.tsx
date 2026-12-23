@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Creature } from "../art/Creature";
 import { BackIcon, CoinIcon } from "../art/icons";
-import { creatures, fill, packs, speciesIds, ui } from "../content";
+import { creatures, fill, fillFor, packs, speciesIds, ui } from "../content";
 import { friendPrice, shopPackIds } from "../engine/constants";
 import type { Species } from "../engine/mood";
 import { coinCount, type Game, hasAdopted, switchCreature } from "../engine/play";
@@ -23,10 +23,11 @@ import {
   wears,
 } from "../engine/shop";
 import { isShopLocked, tutorialStep } from "../engine/tutorial";
+import type { Pronouns } from "../engine/pronouns";
 import { type Pack, type Rarity, wordsIn } from "../engine/words";
 import { playChime } from "../sound/chimes";
 import { PackWords } from "./Packs";
-import { CoinBadge, Confirm, Picture } from "./parts";
+import { CoinBadge, Confirm, Picture, PronounPicker } from "./parts";
 import "./Shop.css";
 import { sleepSummary } from "./Welcome";
 
@@ -93,7 +94,7 @@ function Guide({
   const text = ui.placeholder.shopGuide;
   const step = tutorialStep(game);
   if (!step) return null;
-  const { name, species, look } = game.creature;
+  const { species, look } = game.creature;
 
   let line: string;
   let action: ReactNode = null;
@@ -115,12 +116,12 @@ function Guide({
       line = text.done;
       action = (
         <button className="gold-button" onClick={onDone}>
-          {fill(ui.summary.back, { name })}
+          {fillFor(game.creature, ui.summary.back)}
         </button>
       );
       break;
     default:
-      line = fill(text.feed, { name });
+      line = fillFor(game.creature, text.feed);
   }
   return (
     <div className="card guide">
@@ -156,7 +157,7 @@ function DressUp({ game, onChange, onBuy }: SectionProps) {
   let caption = name;
   if (names.length === 1) caption = fill(text.tryingOne, { item: names[0]! });
   else if (names.length > 1) caption = fill(text.tryingMany, { count: names.length });
-  else if (isTrying) caption = fill(text.newLook, { name });
+  else if (isTrying) caption = fillFor(game.creature, text.newLook);
 
   const buyLabel =
     names.length === 1
@@ -212,7 +213,7 @@ function DressUp({ game, onChange, onBuy }: SectionProps) {
       {isConfirming && (
         <Confirm
           title={fill(text.confirmBuy, { thing: names.join(" + "), price: total })}
-          details={fill(text.wearsNow, { name })}
+          details={fillFor(game.creature, text.wearsNow)}
           confirm={buyLabel}
           cancel={ui.settings.cancel}
           onConfirm={() => onBuy(wear())}
@@ -268,7 +269,6 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
   );
   const [reading, setReading] = useState<Pack | null>(null);
   const [confirming, setConfirming] = useState<Pack | null>(null);
-  const { name } = game.creature;
 
   function status(pack: Pack): ReactNode {
     if (pack.id === game.packId) return <span className="good">{ui.packs.learningNow}</span>;
@@ -341,7 +341,7 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
       {confirming && (
         <Confirm
           title={fill(text.confirmBuy, { thing: confirming.title, price: packPrice(confirming, game) })}
-          details={game.tutorial ? ui.placeholder.packWaits : fill(text.startsNow, { name })}
+          details={game.tutorial ? ui.placeholder.packWaits : fillFor(game.creature, text.startsNow)}
           confirm={fill(text.buy, { price: packPrice(confirming, game) })}
           cancel={ui.settings.cancel}
           onConfirm={() => onBuy(buyPack(game, confirming, Date.now()))}
@@ -357,18 +357,19 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
   const [openId, setOpenId] = useState<Species | null>(null);
   const [confirming, setConfirming] = useState<Species | null>(null);
   const [welcoming, setWelcoming] = useState<Species | null>(null);
+  const [pronouns, setPronouns] = useState<Pronouns>("they");
   const price = friendPrice;
 
   /** An adopted creature as it is, or how one arrives. */
   const friend = (species: Species) =>
     species === game.creature.species
       ? game.creature
-      : (game.resting[species] ?? { name: creatures[species].defaultName, look: {} });
-  const naming = (species: Species) => ({
-    name: friend(species).name,
-    creature: creatures[species].displayName,
-    price,
-  });
+      : (game.resting[species] ?? { name: creatures[species].defaultName, pronouns, look: {} });
+  const say = (species: Species, line: string) =>
+    fillFor(friend(species), line, {
+      creature: creatures[species].displayName,
+      price,
+    });
   const switchTo = (species: Species) => onChange(switchCreature(game, species, Date.now()));
 
   function status(species: Species): ReactNode {
@@ -382,13 +383,19 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
     if (hasAdopted(game, species)) {
       return (
         <button className="gold-button" onClick={() => switchTo(species)}>
-          {fill(text.switchTo, naming(species))}
+          {say(species, text.switchTo)}
         </button>
       );
     }
     if (isShopLocked(game)) return <p className="detail">{ui.placeholder.locked}</p>;
     return coinCount(game) >= price ? (
-      <button className="gold-button" onClick={() => setConfirming(species)}>
+      <button
+        className="gold-button"
+        onClick={() => {
+          setPronouns("they");
+          setConfirming(species);
+        }}
+      >
         {fill(text.adoptFor, { price })}
       </button>
     ) : (
@@ -417,7 +424,7 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
         )}
         details={(species) => (
           <>
-            <h2>{fill(text.theCreature, naming(species))}</h2>
+            <h2>{say(species, text.theCreature)}</h2>
             <p>{creatures[species].blurb}</p>
             <p className="detail">{sleepSummary(species)}</p>
             {action(species)}
@@ -426,23 +433,29 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
       />
       {confirming && (
         <Confirm
-          title={fill(text.confirmAdopt, naming(confirming))}
+          title={say(confirming, text.confirmAdopt)}
           details={text.adoptDetails}
           confirm={fill(text.adoptFor, { price })}
           cancel={ui.settings.cancel}
           onConfirm={() => {
             const { defaultName } = creatures[confirming];
-            onBuy(adoptFriend(game, confirming, defaultName, Date.now()));
+            onBuy(adoptFriend(game, confirming, defaultName, pronouns, Date.now()));
             setWelcoming(confirming);
           }}
           onClose={() => setConfirming(null)}
-        />
+        >
+          <PronounPicker
+            label={say(confirming, ui.placeholder.pronounsOf)}
+            value={pronouns}
+            onChange={setPronouns}
+          />
+        </Confirm>
       )}
       {welcoming && (
         <Confirm
-          title={fill(text.welcomeFriend, naming(welcoming))}
-          details={fill(text.welcomeDetails, naming(welcoming))}
-          confirm={fill(text.switchNow, naming(welcoming))}
+          title={say(welcoming, text.welcomeFriend)}
+          details={say(welcoming, text.welcomeDetails)}
+          confirm={say(welcoming, text.switchNow)}
           cancel={text.later}
           onConfirm={() => switchTo(welcoming)}
           onClose={() => setWelcoming(null)}

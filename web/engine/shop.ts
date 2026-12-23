@@ -11,6 +11,7 @@ import {
 } from "./constants";
 import type { Species } from "./mood";
 import { type Game, hasAdopted, isIntro, type Look } from "./play";
+import type { Pronouns } from "./pronouns";
 import { endIfNoPacks, isShopLocked, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
@@ -119,7 +120,13 @@ export const switchPack = (game: Game, packId: string): Game =>
   game.ownedPacks.includes(packId) ? { ...game, packId } : game;
 
 /** A new friend waits at home, well fed. */
-export function adoptFriend(game: Game, species: Species, name: string, at: number): Game {
+export function adoptFriend(
+  game: Game,
+  species: Species,
+  name: string,
+  pronouns: Pronouns,
+  at: number,
+): Game {
   if (hasAdopted(game, species) || isShopLocked(game)) return game;
   const coins = pay(
     game,
@@ -132,7 +139,7 @@ export function adoptFriend(game: Game, species: Species, name: string, at: numb
     coins,
     resting: {
       ...game.resting,
-      [species]: { name, look: {}, satiation: friendStartingSatiation },
+      [species]: { name, pronouns, look: {}, satiation: friendStartingSatiation },
     },
   };
 }

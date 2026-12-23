@@ -4,6 +4,7 @@ import { CoinIcon, FlameIcon, ForwardIcon, GearIcon, SwapIcon } from "../art/ico
 import {
   creatures,
   fill,
+  fillFor,
   languages,
   packs,
   ui,
@@ -166,7 +167,7 @@ export function Home({
               data-spotlight="feed"
               onClick={use("feed", onFeed)}
             >
-              {isTooFull(satiation) ? text.practise : fill(text.feed, { name })}
+              {isTooFull(satiation) ? text.practise : fillFor(game.creature, text.feed)}
               <small>{roundPreview(progress)}</small>
             </button>
           </div>
@@ -242,10 +243,12 @@ export function Home({
           key={step}
           target={target}
           speaker={<Creature species={species} face="happy" look={look} />}
-          title={fill(ui.placeholder.tutorial[step].title, { name, pack: newPackTitle })}
+          title={fillFor(game.creature, ui.placeholder.tutorial[step].title, {
+            pack: newPackTitle,
+          })}
           onGotIt={() => onChange(markSeen(game, step))}
         >
-          {fill(ui.placeholder.tutorial[step].body, { name })}
+          {fillFor(game.creature, ui.placeholder.tutorial[step].body)}
         </Spotlight>
       )}
     </main>
@@ -253,7 +256,7 @@ export function Home({
 }
 
 function captionText(game: Game, satiation: number, now: number): string {
-  const { name, species } = game.creature;
+  const { species } = game.creature;
   const creature = creatures[species];
   const caption = captionAt(satiation, sleepWindows[species], now, {
     awake: creature.awakeCaptions.length,
@@ -261,12 +264,11 @@ function captionText(game: Game, satiation: number, now: number): string {
   });
   switch (caption.kind) {
     case "awake":
-      return creature.awakeCaptions[caption.index]!;
+      return fillFor(game.creature, creature.awakeCaptions[caption.index]!);
     case "asleep":
-      return creature.asleepCaptions[caption.index]!;
+      return fillFor(game.creature, creature.asleepCaptions[caption.index]!);
     default:
-      return fill(ui.moods[caption.kind], {
-        name,
+      return fillFor(game.creature, ui.moods[caption.kind], {
         snackWithArticle: creature.snack.withArticle,
       });
   }
@@ -296,7 +298,7 @@ function Greeting({ game, asleep, now }: { game: Game; asleep: boolean; now: num
       <Picture emoji={asleep ? "💤" : "💬"} />
       <span>
         <span className="visually-hidden">
-          {fill(ui.home.says, { name: game.creature.name, line: "" })}
+          {fillFor(game.creature, ui.home.says, { line: "" })}
         </span>
         <span lang={languages[game.language].tag}>{line}</span>
         {showsEnglish && <small>{word.english}</small>}
