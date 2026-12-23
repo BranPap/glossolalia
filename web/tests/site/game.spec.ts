@@ -410,6 +410,18 @@ test("pronouns can be changed in settings, for each creature", async ({ page }) 
   ).toBeChecked();
 });
 
+test("settings link to Ko-fi without loading anything from it", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await openAt(page, noon);
+  await page.getByRole("button", { name: "Settings" }).click();
+  const link = page.getByRole("link", { name: "Donate on Ko-fi" });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", "https://ko-fi.com/drbran");
+  await expect(link).toHaveAttribute("target", "_blank");
+  expect(requests.filter((url) => url.includes("ko-fi"))).toEqual([]);
+});
+
 test("too few coins says how many more", async ({ page }) => {
   await openAt(page, noon, { coins: coins(10) });
   await page.getByRole("button", { name: "10 coins, shop" }).click();

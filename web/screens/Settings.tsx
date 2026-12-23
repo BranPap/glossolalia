@@ -9,6 +9,8 @@ import { playChime } from "../sound/chimes";
 import { CoinBadge, PronounPicker, Sheet } from "./parts";
 import "./Settings.css";
 
+const donateUrl = "https://ko-fi.com/drbran";
+
 interface SettingsProps {
   game: Game;
   onChange: (game: Game) => void;
@@ -39,6 +41,7 @@ export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps
 
           <PronounSettings game={game} onChange={onChange} />
           <SavedProgress game={game} onChange={onChange} />
+          <Support />
           <StartOver onStartOver={onStartOver} />
           <DevTools game={game} onChange={onChange} />
 
@@ -148,6 +151,21 @@ function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChang
             </button>
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+function Support() {
+  const text = ui.placeholder;
+  return (
+    <section>
+      <h2>{text.supportTitle}</h2>
+      <div className="card">
+        <p>{text.supportExplained}</p>
+        <a className="quiet-button" href={donateUrl} target="_blank" rel="noreferrer">
+          {text.support}
+        </a>
       </div>
     </section>
   );
