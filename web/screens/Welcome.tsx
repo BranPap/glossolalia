@@ -135,7 +135,7 @@ function Adoption({ onAdopt }: { onAdopt: OnAdopt }) {
         <div className="card name-card">
           <p>{fillFor({ name, pronouns }, text.commit, { coins: friendPrice })}</p>
           <label>
-            <span>{fill(text.nameLabel, { creature: displayName.toLowerCase() })}</span>
+            <span>{fill(text.nameLabel, { creature: displayName })}</span>
             <input
               value={typed}
               placeholder={defaultName}

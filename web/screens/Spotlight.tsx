@@ -8,6 +8,8 @@ export type SpotlightTarget = "feed" | "expedition" | "shop" | "packs";
 interface SpotlightProps {
   target: SpotlightTarget;
   title: string;
+  /** Who is talking: the Tutor Daemon that is out. */
+  speaker: ReactNode;
   children: ReactNode;
   onGotIt: () => void;
 }
@@ -19,7 +21,7 @@ const gap = 14;
  * Dims the page except for one thing, with a card beside it. The thing itself
  * can still be used; the rest of the page can't be clicked.
  */
-export function Spotlight({ target, title, children, onGotIt }: SpotlightProps) {
+export function Spotlight({ target, title, speaker, children, onGotIt }: SpotlightProps) {
   const [hole, setHole] = useState<DOMRect | null>(null);
   const card = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -90,8 +92,13 @@ export function Spotlight({ target, title, children, onGotIt }: SpotlightProps) 
         }}
         onKeyDown={(event) => event.key === "Escape" && onGotIt()}
       >
-        <h2 id={titleId}>{title}</h2>
-        <p id={bodyId}>{children}</p>
+        <div className="spoken">
+          {speaker}
+          <div>
+            <h2 id={titleId}>{title}</h2>
+            <p id={bodyId}>{children}</p>
+          </div>
+        </div>
         <button className="gold-button" onClick={onGotIt}>
           {ui.placeholder.tutorial.gotIt}
         </button>

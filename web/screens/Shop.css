@@ -46,7 +46,7 @@
   border-color: var(--gold);
 }
 
-.guide p {
+.guide .spoken {
   flex: 1 1 14rem;
 }
 

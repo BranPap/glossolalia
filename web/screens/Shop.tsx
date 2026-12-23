@@ -94,6 +94,7 @@ function Guide({
   const text = ui.placeholder.shopGuide;
   const step = tutorialStep(game);
   if (!step) return null;
+  const { species, look } = game.creature;
 
   let line: string;
   let action: ReactNode = null;
@@ -124,7 +125,10 @@ function Guide({
   }
   return (
     <div className="card guide">
-      <p role="status">{line}</p>
+      <div className="spoken">
+        <Creature species={species} face="happy" look={look} />
+        <p role="status">{line}</p>
+      </div>
       {action}
     </div>
   );
@@ -363,7 +367,7 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
       : (game.resting[species] ?? { name: creatures[species].defaultName, pronouns, look: {} });
   const say = (species: Species, line: string) =>
     fillFor(friend(species), line, {
-      creature: creatures[species].displayName.toLowerCase(),
+      creature: creatures[species].displayName,
       price,
     });
   const switchTo = (species: Species) => onChange(switchCreature(game, species, Date.now()));
