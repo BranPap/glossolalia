@@ -11,14 +11,14 @@ import {
 import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
 import { captionAt, moodAt, sleepWindows } from "../engine/mood";
-import { coinCount, type Game, progressOf } from "../engine/play";
+import { coinCount, type Game, isIntro, progressOf } from "../engine/play";
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
 import { markSeen, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
-import { expeditionTheme } from "./expeditions";
+import { canSetOut, expeditionTheme } from "./expeditions";
 import "./Home.css";
 import { useNow, useSize } from "./hooks";
 import { Packs } from "./Packs";
@@ -41,9 +41,10 @@ interface HomeProps {
 const tutorialTargets: Record<TutorialStep, SpotlightTarget> = {
   feed: "feed",
   feedMore: "feed",
+  expedition: "expedition",
+  coins: "feed",
   cap: "shop",
   starterPack: "shop",
-  basics: "feed",
   switchPack: "packs",
 };
 
@@ -74,7 +75,7 @@ export function Home({
   const streak = displayedStreak(game.streak, now);
   const coins = coinCount(game);
 
-  const step = tutorialStep(game, packs.starter!);
+  const step = tutorialStep(game);
   const target = step && tutorialTargets[step];
   const hasSheetOpen = showsSettings || showsCreatures || showsPacks;
   /** Using what a spotlight points at counts as having seen it. */
@@ -103,12 +104,13 @@ export function Home({
         <button
           className={`badge ${pulse("shop")}`}
           data-spotlight="shop"
-          aria-label={fill(text.shop, { coins })}
+          aria-label={fill(isIntro(game) ? ui.placeholder.shopLocked : text.shop, { coins })}
+          disabled={isIntro(game)}
           onClick={use("shop", () => onShop(step === "starterPack" ? "packs" : "dressUp"))}
         >
           <CoinIcon />
           {coins}
-          <ForwardIcon />
+          {isIntro(game) ? <Picture emoji="🔒" /> : <ForwardIcon />}
         </button>
         <button
           className="round-button"
@@ -170,12 +172,17 @@ export function Home({
         </div>
       </Scene>
 
-      <button className="card set-out" onClick={onExpedition}>
+      <button
+        className={`card set-out ${pulse("expedition")}`}
+        data-spotlight="expedition"
+        disabled={!canSetOut(game)}
+        onClick={use("expedition", onExpedition)}
+      >
         <span>
           <b>{ui.placeholder.expedition.setOut}</b>
           <small>{expeditionTheme(game)}</small>
         </span>
-        <ForwardIcon />
+        {canSetOut(game) ? <ForwardIcon /> : <Picture emoji="🔒" />}
       </button>
 
       <button
@@ -233,7 +240,10 @@ export function Home({
         <Spotlight
           key={step}
           target={target}
-          title={fill(ui.placeholder.tutorial[step].title, { name })}
+          title={fill(ui.placeholder.tutorial[step].title, {
+            name,
+            pack: starterPackFor(species).title,
+          })}
           onGotIt={() => onChange(markSeen(game, step))}
         >
           {fill(ui.placeholder.tutorial[step].body, { name, pack: starterPackFor(species).title })}

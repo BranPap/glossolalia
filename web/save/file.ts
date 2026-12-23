@@ -8,7 +8,7 @@ import { items, type Slot, slots } from "../engine/shop";
 import { tutorialSteps } from "../engine/tutorial";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 4;
+export const saveVersion = 5;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -38,15 +38,24 @@ function upgrade(game: unknown, version: number): unknown {
   // Version 1 had only Hop.
   if (version < 2) upgraded = { ...upgraded, resting: {} };
   if (version < 3) upgraded = addShop(upgraded);
-  if (version < 4) upgraded = addFreePacks(upgraded);
+  if (version < 5) upgraded = addBasics(upgraded);
   return upgraded;
 }
 
-/** Version 3 had only Basics for free. */
-function addFreePacks(game: Fields): Fields {
-  const { ownedPacks } = game;
+/**
+ * Before version 5, Basics was the greetings, which these players keep, and version 4 had
+ * today's Basics as five packs named world_. They have seen the shop, so they skip the intro.
+ */
+function addBasics(game: Fields): Fields {
+  const { ownedPacks, packId } = game;
   if (!Array.isArray(ownedPacks)) return game;
-  return { ...game, ownedPacks: [...new Set([...ownedPacks, ...freePacks])] };
+  const isWorldPack = (id: unknown) => isText(id) && id.startsWith("world_");
+  return {
+    ...game,
+    ownedPacks: [...freePacks, ...ownedPacks.filter((id) => !isWorldPack(id))],
+    packId: isWorldPack(packId) ? "basics" : packId,
+    tutorial: null,
+  };
 }
 
 /**

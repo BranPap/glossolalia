@@ -1,9 +1,8 @@
 {
   "id": "starter",
-  "title": "Basics",
-  "emoji": "🌱",
+  "title": "Greetings",
+  "emoji": "👋",
   "summary": "Hellos and goodbyes, please and thank you.",
-  "price": 0,
   "rarity": "common",
   "level": "Gentle",
   "titles": {

@@ -4,15 +4,11 @@ import type { Pack, PackEntry } from "../engine/words";
 import borrowedWords from "./borrowed_words.json";
 import creatures from "./creatures.json";
 import facts from "./facts.json";
+import basics from "./pack_basics.json";
 import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
 import octopusStarter from "./pack_sampler_octopus.json";
-import starter from "./pack_starter.json";
-import animals from "./pack_world_animals.json";
-import colors from "./pack_world_colors.json";
-import music from "./pack_world_music.json";
-import mythical from "./pack_world_mythical.json";
-import places from "./pack_world_places.json";
+import greetings from "./pack_starter.json";
 import sceneWords from "./scene_words.es.json";
 import approvedSentences from "./sentences.es.json";
 import ui from "./ui.en.json";
@@ -22,14 +18,6 @@ export { ui };
 export const lexicon: Lexicon = sceneWords;
 /** Every sentence a speaker has approved. Expeditions never use any other. */
 export const sentences: readonly SceneSentence[] = approvedSentences as unknown as SceneSentence[];
-/** The stops for players who don't know the words for five sentences yet. */
-export const demoExpedition: readonly SceneSentence[] = [
-  "es-002",
-  "es-013",
-  "es-021",
-  "es-023",
-  "es-024",
-].map((id) => sentences.find((sentence) => sentence.id === id)!);
 
 type PackFile = Omit<Pack, "rarity" | "sampler"> & {
   rarity: string;
@@ -39,14 +27,10 @@ type PackFile = Omit<Pack, "rarity" | "sampler"> & {
 };
 
 const packFiles: PackFile[] = [
-  starter,
+  basics,
   hyraxStarter,
   octopusStarter,
-  music,
-  animals,
-  mythical,
-  colors,
-  places,
+  greetings,
   oz,
 ];
 /** Each word has one home: a pack here, or the list of words from packs the web app doesn't have. */

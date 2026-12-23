@@ -39,11 +39,13 @@ export function reviewDirection(level: number, hasPicture: boolean, random: Rand
   return choices[randomBelow(hasPicture ? 3 : 2, random)]!;
 }
 
+/** `promisedNewWords` are met this round even if words that are due have to wait. */
 export function buildRound(
   words: readonly Word[],
   progress: Progress,
   at: number,
   random: Random,
+  promisedNewWords = 0,
 ): Question[] {
   const met = words.flatMap((word) => {
     const state = progress[word.id];
@@ -63,11 +65,13 @@ export function buildRound(
   const others = met
     .filter(({ state }) => isDue(state, at))
     .sort((a, b) => a.state.due - b.state.due)
-    .slice(0, roundLength)
+    .slice(0, roundLength - Math.min(promisedNewWords, words.length - met.length))
     .map((entry) => askMet(entry, "review"));
 
   // 2. New words, in teaching order.
-  const newWordLimit = met.length < fewWordsMetLimit ? newWordsWhileFewMet : newWordsAfterwards;
+  const newWordLimit =
+    promisedNewWords ||
+    (met.length < fewWordsMetLimit ? newWordsWhileFewMet : newWordsAfterwards);
   const firsts = words
     .filter((word) => !progress[word.id])
     .slice(0, Math.min(newWordLimit, roundLength - others.length))
@@ -130,8 +134,9 @@ export function startRound(
   isPractice: boolean,
   at: number,
   random: Random,
+  promisedNewWords = 0,
 ): Round {
-  const questions = buildRound(words, progress, at, random);
+  const questions = buildRound(words, progress, at, random, promisedNewWords);
   return { questions, index: 0, isPractice, answered: 0, right: 0 };
 }
 

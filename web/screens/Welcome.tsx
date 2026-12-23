@@ -6,10 +6,38 @@ import { sleepWindows, type Species } from "../engine/mood";
 import { Scene } from "./Scene";
 import "./Welcome.css";
 
-/** First run: hello, then pick, name and adopt a creature. */
+/** First run: hello, adopt a creature, then hear what it needs. That leads to the first feeding. */
 export function Welcome({ onAdopt }: { onAdopt: (species: Species, name: string) => void }) {
   const [hasBegun, setHasBegun] = useState(false);
-  return hasBegun ? <Adoption onAdopt={onAdopt} /> : <Hello onBegin={() => setHasBegun(true)} />;
+  const [adopted, setAdopted] = useState<{ species: Species; name: string } | null>(null);
+  if (!hasBegun) return <Hello onBegin={() => setHasBegun(true)} />;
+  if (!adopted) return <Adoption onAdopt={(species, name) => setAdopted({ species, name })} />;
+  const { species, name } = adopted;
+  return <Story species={species} name={name} onFeed={() => onAdopt(species, name)} />;
+}
+
+function Story({
+  species,
+  name,
+  onFeed,
+}: {
+  species: Species;
+  name: string;
+  onFeed: () => void;
+}) {
+  const text = ui.placeholder.story;
+  const [now] = useState(Date.now);
+  return (
+    <main className="page story">
+      <Scene species={species} at={now} face="hungry" label={name} />
+      <h1>{fill(text.title, { name })}</h1>
+      <p>{fill(text.body, { name })}</p>
+      <p>{fill(text.goal, { name })}</p>
+      <button className="gold-button" autoFocus onClick={onFeed}>
+        {fill(ui.home.feed, { name })}
+      </button>
+    </main>
+  );
 }
 
 function Hello({ onBegin }: { onBegin: () => void }) {

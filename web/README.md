@@ -40,7 +40,12 @@ shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older
 
 The game never makes up a sentence. Every one it can use is in `content/sentences.es.json`, and a
 speaker approved each of them first. `engine/expedition.ts` picks five the player is ready for: at most
-one word is new, and it's from a pack they own. Until there are five, a fixed demo plays.
+one word is new, and it's from a pack they own. Until there are five, they can't set out.
+
+New players start with the 25 words of `content/pack_basics.json`. The intro teaches the first ten, and
+the first expedition uses only those, so keep enough sentences made from them when changing the order.
+A test checks this. `pack_starter.json` is Greetings, sold in the shop; its id is still `starter` because
+progress and the iOS app use it.
 
 To add more, from this folder:
 

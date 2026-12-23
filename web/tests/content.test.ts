@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
-import { creatures, facts, packs, pictureFor, speciesIds, starterPackFor, ui } from "../content";
+import { creatures, facts, lexicon, packs, pictureFor, speciesIds, starterPackFor, ui } from "../content";
 import { items } from "../engine/shop";
-import { basics } from "./support";
+import { basics, greetings } from "./support";
 
-test("Basics is the iOS app's twelve greetings and courtesies", () => {
-  expect(basics.map(({ id }) => id)).toEqual([
+test("Greetings is the iOS app's twelve greetings and courtesies", () => {
+  expect(greetings.map(({ id }) => id)).toEqual([
     "hello",
     "good_morning",
     "good_night",
@@ -18,6 +18,12 @@ test("Basics is the iOS app's twelve greetings and courtesies", () => {
     "no",
     "how_are_you",
   ]);
+});
+
+test("Basics is 25 words, all of them drawn in expeditions", () => {
+  expect(basics).toHaveLength(25);
+  const drawn = new Set(Object.values(lexicon).map(({ wordId }) => wordId));
+  for (const { id } of basics) expect(drawn).toContain(id);
 });
 
 test("every pack is complete", () => {
@@ -39,7 +45,7 @@ test("the shop's packs have the iOS app's words, borrowed ones last", () => {
   expect(ids("sampler_hyrax")).toBe("hyrax rock sun leaf brown fig");
   expect(ids("sampler_octopus")).toBe("octopus sea moon star purple fish_food");
   expect(ids("oz")).toBe(
-    "tornado rainbow farm witch broom scarecrow shoe wizard courage dog lion house",
+    "tornado rainbow witch broom scarecrow shoe wizard courage farm dog lion house",
   );
 });
 

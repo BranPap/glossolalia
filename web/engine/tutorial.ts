@@ -1,19 +1,18 @@
-import { balance } from "./coins";
 import { freePacks, gCapId, tutorialPrice } from "./constants";
-import { type Game, progressOf } from "./play";
-import { wordsIn, type Pack } from "./words";
+import { coinCount, type Game, introWordsLeft, isIntro } from "./play";
 
-// The strict tutorial: feed, buy the G cap, buy the first starter pack, meet the
-// rest of Basics, then switch packs. Expeditions, the Dojo and Colour hunt have
-// steps in the full version, but aren't on the web.
+// The strict tutorial: feed twice to learn ten words, win an expedition made from
+// them, then spend the coins on the G cap and the first starter pack.
 
 export const tutorialSteps = [
   "feed",
-  /** The first round didn't fill the creature up, so there are no coins yet. */
+  /** Not enough words to set out yet. */
   "feedMore",
+  "expedition",
+  /** Too few coins for what's left to buy. */
+  "coins",
   "cap",
   "starterPack",
-  "basics",
   "switchPack",
 ] as const;
 export type TutorialStep = (typeof tutorialSteps)[number];
@@ -26,24 +25,23 @@ const ownsStarterPack = (game: Game) => game.ownedPacks.some((id) => !freePacks.
 export const isShopLocked = (game: Game) =>
   game.tutorial !== null && !(ownsCap(game) && ownsStarterPack(game));
 
-const hasMetAll = (game: Game, pack: Pack) =>
-  wordsIn(pack, game.language).every(({ id }) => id in progressOf(game));
-
-/** Basics comes first: other packs wait until each of its words has been met. */
-export const canSwitchPacks = (game: Game, basics: Pack) =>
-  game.tutorial === null || hasMetAll(game, basics);
-
 /** What the player should do next, or null once the tutorial is over. */
-export function tutorialStep(game: Game, basics: Pack): TutorialStep | null {
+export function tutorialStep(game: Game): TutorialStep | null {
   if (!game.tutorial) return null;
+  if (isIntro(game)) {
+    if (introWordsLeft(game) === 0) return "expedition";
+    return game.roundsPlayed > 0 ? "feedMore" : "feed";
+  }
   if (isShopLocked(game)) {
-    if (balance(game.coins) < tutorialPrice) return game.roundsPlayed > 0 ? "feedMore" : "feed";
+    if (coinCount(game) < tutorialPrice) return "coins";
     return ownsCap(game) ? "starterPack" : "cap";
   }
-  return hasMetAll(game, basics) ? "switchPack" : "basics";
+  return "switchPack";
 }
 
+/** Remembers that a step was pointed out. The last one ends the tutorial. */
 export function markSeen(game: Game, step: TutorialStep): Game {
   if (!game.tutorial || game.tutorial.seen.includes(step)) return game;
+  if (step === "switchPack") return { ...game, tutorial: null };
   return { ...game, tutorial: { seen: [...game.tutorial.seen, step] } };
 }

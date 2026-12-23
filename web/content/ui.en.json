@@ -154,27 +154,31 @@
       "gotIt": "Got it",
       "feed": {
         "title": "Feed {name}",
-        "body": "Care for {name} while they're home: each right answer is a snack. Fill {name} up to earn your first coins."
+        "body": "Learn some words to describe {name}'s weird and wacky world. Each right answer is a snack."
       },
       "feedMore": {
+        "title": "One more round",
+        "body": "A few more words, and you'll know enough to set out into {name}'s world."
+      },
+      "expedition": {
+        "title": "Time to set out!",
+        "body": "You know ten words now. Your first expedition is made entirely from them, and the shop opens when {name} makes it to the end."
+      },
+      "coins": {
         "title": "{name} has room for more",
-        "body": "Another round should do it. Coins come when {name} is full."
+        "body": "Coins come when {name} is full. Another round should do it."
       },
       "cap": {
-        "title": "You've earned coins!",
-        "body": "Oh wow, it looks like there's a sale! Tap your coins to visit the shop."
+        "title": "The shop is open!",
+        "body": "You made it, and you've earned some coins. Oh wow, it looks like there's a sale! Tap your coins to visit the shop."
       },
       "starterPack": {
         "title": "You have coins left",
         "body": "Look, you have enough to buy a new pack! Tap your coins to go back to the shop."
       },
-      "basics": {
-        "title": "Meet the rest of Basics",
-        "body": "{name} is happy to practise even when they're full. Once you've met every Basics word, you can start your new pack."
-      },
       "switchPack": {
-        "title": "You've met all of Basics!",
-        "body": "Tap the pack card to start the {pack}. You can switch packs any time."
+        "title": "The {pack} is yours",
+        "body": "Tap here to switch packs any time. Basics still has more words for your expeditions."
       }
     },
     "shopGuide": {
@@ -182,13 +186,14 @@
       "cap": "Oh wow, it looks like there's a sale! Tap the G cap to try it on.",
       "starterPack": "Look, you have enough to buy a new pack!",
       "starterPackLink": "See the {pack}",
-      "done": "The whole shop is open now. Next, meet the rest of Basics."
+      "done": "The whole shop is open now."
     },
     "expedition": {
       "setOut": "Set out on an expedition",
       "theme": "{stops} stops, made from words you know",
-      "demoTheme": "{stops} demo stops",
-      "demoHint": "{stops} demo stops, until you know enough words from your packs to set out on your own",
+      "firstTheme": "{stops} stops, made from your first ten words",
+      "lockedIntro": "Opens when you know {total} words ({met} so far)",
+      "locked": "Learn more words from Basics to set out",
       "leave": "Leave the expedition",
       "stop": "Stop {stop} of {stops}",
       "strikes": "Strikes: {strikes} of {limit}",
@@ -206,8 +211,7 @@
       "again": "Set out again"
     },
     "locked": "Opens after your first two buys",
-    "basicsFirst": "Meet every Basics word first ({met} of {total} so far).",
-    "packWaits": "It will be waiting once you've met every Basics word.",
+    "packWaits": "It will be with your packs, ready whenever you want to switch.",
     "morePacks": "More packs in the shop",
     "learnSpanish": "You'll learn Spanish together.",
     "devTools": "Dev tools",
@@ -228,6 +232,12 @@
     "unreadableTitle": "Glossolalia can't read your saved progress",
     "unreadable": "It may come from a newer version, so try reloading first. You can keep a copy of the file before starting over.",
     "reload": "Reload",
-    "credits": "Credits"
+    "credits": "Credits",
+    "story": {
+      "title": "Welcome to {name}'s world!",
+      "body": "It's a weird and wacky place, and you're about to learn the words to describe it. Each word you get right feeds {name}.",
+      "goal": "Feed {name} twice and you'll know ten words: enough to set out on your first expedition."
+    },
+    "shopLocked": "{coins} coins. The shop opens after your first expedition"
   }
 }

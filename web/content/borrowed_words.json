@@ -178,24 +178,6 @@
     }
   },
   {
-    "id": "moon",
-    "english": "moon",
-    "emoji": "🌕",
-    "category": "nature",
-    "tags": [
-      "nature",
-      "sky",
-      "space",
-      "night",
-      "light"
-    ],
-    "translations": {
-      "es": {
-        "word": "la luna"
-      }
-    }
-  },
-  {
     "id": "star",
     "english": "star",
     "emoji": "⭐",
@@ -246,24 +228,6 @@
     "translations": {
       "es": {
         "word": "el pescado"
-      }
-    }
-  },
-  {
-    "id": "forest",
-    "english": "forest",
-    "emoji": "🌲",
-    "category": "nature",
-    "tags": [
-      "nature",
-      "landscape",
-      "forest",
-      "plant",
-      "outdoors"
-    ],
-    "translations": {
-      "es": {
-        "word": "el bosque"
       }
     }
   }

@@ -2,7 +2,7 @@ import { Creature } from "../art/Creature";
 import { MarkIcon, PlusIcon } from "../art/icons";
 import { creatures, fill, speciesIds, ui } from "../content";
 import { moodAt, sleepWindows, type Species } from "../engine/mood";
-import { type Game, hasAdopted, type Look, switchCreature } from "../engine/play";
+import { type Game, hasAdopted, isIntro, type Look, switchCreature } from "../engine/play";
 import { satiationAt } from "../engine/satiation";
 import "./Creatures.css";
 import { useNow } from "./hooks";
@@ -46,7 +46,7 @@ export function Creatures({ game, onChange, onClose, onFindFriends }: CreaturesP
                 />
               );
             })}
-            {!speciesIds.every((species) => hasAdopted(game, species)) && (
+            {!isIntro(game) && !speciesIds.every((species) => hasAdopted(game, species)) && (
               <button className="card creature-tile more-friends" onClick={onFindFriends}>
                 <PlusIcon />
                 <span>{ui.shop.moreFriends}</span>

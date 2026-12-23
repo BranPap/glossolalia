@@ -1,0 +1,458 @@
+{
+  "id": "basics",
+  "title": "Basics",
+  "emoji": "🌱",
+  "summary": "First words for a weird and wacky world: creatures, places, colors and music.",
+  "rarity": "common",
+  "level": "Gentle",
+  "words": [
+    {
+      "id": "dog",
+      "english": "dog",
+      "emoji": "🐶",
+      "category": "pets",
+      "tags": [
+        "animal",
+        "mammal",
+        "pet",
+        "carnivore",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "el perro"
+        }
+      }
+    },
+    {
+      "id": "to_play",
+      "english": "to play (music)",
+      "category": "music",
+      "tags": [
+        "music",
+        "verb",
+        "action",
+        "fun",
+        "art"
+      ],
+      "translations": {
+        "es": {
+          "word": "tocar"
+        }
+      }
+    },
+    {
+      "id": "piano",
+      "english": "piano",
+      "emoji": "🎹",
+      "category": "music",
+      "tags": [
+        "music",
+        "art",
+        "object",
+        "home",
+        "fun"
+      ],
+      "translations": {
+        "es": {
+          "word": "el piano"
+        }
+      }
+    },
+    {
+      "id": "zombie",
+      "english": "zombie",
+      "emoji": "🧟",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "character",
+        "night",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "el zombi"
+        }
+      }
+    },
+    {
+      "id": "farm",
+      "english": "farm",
+      "emoji": "🚜",
+      "category": "Oz",
+      "tags": [
+        "place",
+        "countryside",
+        "food",
+        "outdoors",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "la granja"
+        }
+      }
+    },
+    {
+      "id": "to_listen",
+      "english": "to listen to",
+      "emoji": "👂",
+      "category": "music",
+      "tags": [
+        "music",
+        "verb",
+        "action",
+        "body",
+        "everyday"
+      ],
+      "translations": {
+        "es": {
+          "word": "escuchar"
+        }
+      }
+    },
+    {
+      "id": "otter",
+      "english": "otter",
+      "emoji": "🦦",
+      "category": "wild",
+      "tags": [
+        "animal",
+        "mammal",
+        "fresh-water",
+        "carnivore",
+        "wild"
+      ],
+      "translations": {
+        "es": {
+          "word": "la nutria"
+        }
+      }
+    },
+    {
+      "id": "phoenix",
+      "english": "phoenix",
+      "emoji": "🐦‍🔥",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "bird",
+        "sky",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "el fénix"
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "english": "forest",
+      "emoji": "🌲",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "landscape",
+        "forest",
+        "plant",
+        "outdoors"
+      ],
+      "translations": {
+        "es": {
+          "word": "el bosque"
+        }
+      }
+    },
+    {
+      "id": "blue",
+      "english": "blue",
+      "emoji": "🟦",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "sky"
+      ],
+      "translations": {
+        "es": {
+          "word": "azul"
+        }
+      }
+    },
+    {
+      "id": "music",
+      "english": "music",
+      "emoji": "🎵",
+      "category": "music",
+      "tags": [
+        "music",
+        "art",
+        "fun",
+        "celebration",
+        "everyday"
+      ],
+      "translations": {
+        "es": {
+          "word": "la música"
+        }
+      }
+    },
+    {
+      "id": "cat",
+      "english": "cat",
+      "emoji": "🐱",
+      "category": "pets",
+      "tags": [
+        "animal",
+        "mammal",
+        "pet",
+        "predator",
+        "carnivore"
+      ],
+      "translations": {
+        "es": {
+          "word": "el gato"
+        }
+      }
+    },
+    {
+      "id": "red",
+      "english": "red",
+      "emoji": "🟥",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "warm-colour"
+      ],
+      "translations": {
+        "es": {
+          "word": "rojo"
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "english": "moon",
+      "emoji": "🌕",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "sky",
+        "space",
+        "night",
+        "light"
+      ],
+      "translations": {
+        "es": {
+          "word": "la luna"
+        }
+      }
+    },
+    {
+      "id": "mermaid",
+      "english": "mermaid",
+      "emoji": "🧜‍♀️",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "character",
+        "ocean",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "la sirena"
+        }
+      }
+    },
+    {
+      "id": "green",
+      "english": "green",
+      "emoji": "🟩",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "nature"
+      ],
+      "translations": {
+        "es": {
+          "word": "verde"
+        }
+      }
+    },
+    {
+      "id": "rhythm",
+      "english": "rhythm",
+      "emoji": "🥁",
+      "category": "music",
+      "tags": [
+        "music",
+        "art",
+        "fun",
+        "counting",
+        "action"
+      ],
+      "translations": {
+        "es": {
+          "word": "el ritmo"
+        }
+      }
+    },
+    {
+      "id": "dragon",
+      "english": "dragon",
+      "emoji": "🐉",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "reptile",
+        "giant",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "el dragón"
+        }
+      }
+    },
+    {
+      "id": "river",
+      "english": "river",
+      "emoji": "🏞️",
+      "category": "places",
+      "tags": [
+        "place",
+        "nature",
+        "landscape",
+        "fresh-water",
+        "outdoors"
+      ],
+      "translations": {
+        "es": {
+          "word": "el río"
+        }
+      }
+    },
+    {
+      "id": "sheep",
+      "english": "sheep",
+      "emoji": "🐑",
+      "category": "pets",
+      "tags": [
+        "animal",
+        "mammal",
+        "herbivore",
+        "countryside",
+        "outdoors"
+      ],
+      "translations": {
+        "es": {
+          "word": "la oveja"
+        }
+      }
+    },
+    {
+      "id": "gray",
+      "english": "gray",
+      "emoji": "🩶",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "metal",
+        "weather"
+      ],
+      "translations": {
+        "es": {
+          "word": "gris"
+        }
+      }
+    },
+    {
+      "id": "beach",
+      "english": "beach",
+      "emoji": "🏖️",
+      "category": "places",
+      "tags": [
+        "place",
+        "nature",
+        "landscape",
+        "ocean",
+        "outdoors"
+      ],
+      "translations": {
+        "es": {
+          "word": "la playa"
+        }
+      }
+    },
+    {
+      "id": "mummy",
+      "english": "mummy",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "character",
+        "underground",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "la momia"
+        }
+      }
+    },
+    {
+      "id": "frog",
+      "english": "frog",
+      "emoji": "🐸",
+      "category": "wild",
+      "tags": [
+        "animal",
+        "amphibian",
+        "fresh-water",
+        "carnivore",
+        "wild"
+      ],
+      "translations": {
+        "es": {
+          "word": "la rana"
+        }
+      }
+    },
+    {
+      "id": "yellow",
+      "english": "yellow",
+      "emoji": "🟨",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "warm-colour"
+      ],
+      "translations": {
+        "es": {
+          "word": "amarillo"
+        }
+      }
+    }
+  ]
+}

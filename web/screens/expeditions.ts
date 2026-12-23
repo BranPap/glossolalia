@@ -1,5 +1,5 @@
-import { demoExpedition, fill, lexicon, packs, sentences, ui } from "../content";
-import { stopsPerExpedition } from "../engine/constants";
+import { fill, lexicon, packs, sentences, ui } from "../content";
+import { introWords, stopsPerExpedition } from "../engine/constants";
 import {
   type Expedition,
   pickStops,
@@ -7,29 +7,31 @@ import {
   startExpedition,
   type Vocabulary,
 } from "../engine/expedition";
-import { type Game, progressOf } from "../engine/play";
+import { type Game, introWordsLeft, isIntro, progressOf } from "../engine/play";
 
+/** The first expedition has only words the player has met. Later ones can add one to a stop. */
 const vocabularyOf = (game: Game): Vocabulary => ({
   met: new Set(Object.keys(progressOf(game))),
-  owned: new Set(game.ownedPacks.flatMap((id) => packs[id]!.words.map((word) => word.id))),
+  owned: new Set(
+    isIntro(game) ? [] : game.ownedPacks.flatMap((id) => packs[id]!.words.map((word) => word.id)),
+  ),
 });
 
-const isEnough = (vocabulary: Vocabulary) =>
-  sentencesWithinReach(sentences, lexicon, vocabulary).length >= stopsPerExpedition;
-
-const allWords = new Set(Object.values(packs).flatMap(({ words }) => words.map(({ id }) => id)));
-/** Until enough sentences are approved, knowing every word still wouldn't fill an expedition. */
-const canLearnEnough = isEnough({ met: allWords, owned: allWords });
-
-/** The line under the "set out" button: whose words the next expedition is made from. */
-export function expeditionTheme(game: Game): string {
-  const { theme, demoTheme, demoHint } = ui.placeholder.expedition;
-  if (isEnough(vocabularyOf(game))) return fill(theme, { stops: stopsPerExpedition });
-  return fill(canLearnEnough ? demoHint : demoTheme, { stops: stopsPerExpedition });
+export function canSetOut(game: Game): boolean {
+  if (isIntro(game) && introWordsLeft(game) > 0) return false;
+  return sentencesWithinReach(sentences, lexicon, vocabularyOf(game)).length >= stopsPerExpedition;
 }
 
-/** An expedition from the words the player knows, or the demo until they know enough. */
+/** The line under the "set out" button: what the stops are made from, or what opens it. */
+export function expeditionTheme(game: Game): string {
+  const { theme, firstTheme, locked, lockedIntro } = ui.placeholder.expedition;
+  if (canSetOut(game)) return fill(isIntro(game) ? firstTheme : theme, { stops: stopsPerExpedition });
+  if (!isIntro(game)) return locked;
+  return fill(lockedIntro, { total: introWords, met: introWords - introWordsLeft(game) });
+}
+
+/** An expedition from the words the player knows. Only for a player who can set out. */
 export function setOut(game: Game): Expedition {
-  const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random) ?? demoExpedition;
+  const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random)!;
   return startExpedition(stops, lexicon, Math.random);
 }

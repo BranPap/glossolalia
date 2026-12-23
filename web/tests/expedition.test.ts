@@ -8,7 +8,7 @@ import { cast } from "../art/scenes/Cast";
 import { paints } from "../art/scenes/paint";
 import { canDraw, SceneArt } from "../art/scenes/SceneArt";
 import { templates } from "../art/scenes/templates";
-import { demoExpedition, lexicon, packs, sentences } from "../content";
+import { lexicon, packs, sentences } from "../content";
 import {
   answerStop,
   type Expedition,
@@ -20,11 +20,13 @@ import {
   startExpedition,
 } from "../engine/expedition";
 import { coinCount, newGame } from "../engine/play";
+import { introWords } from "../engine/constants";
 import { seededRandom } from "../engine/random";
 import { readSave, toSave } from "../save/file";
-import { noon, seeds } from "./support";
+import { basics, noon, seeds } from "./support";
 
-const start = (seed: number) => startExpedition(demoExpedition, lexicon, seededRandom(seed));
+const fiveStops = sentences.slice(0, 5);
+const start = (seed: number) => startExpedition(fiveStops, lexicon, seededRandom(seed));
 
 /** Answers each stop in turn, right or wrong, until the expedition ends. */
 function play(expedition: Expedition, answers: readonly boolean[]): Expedition {
@@ -93,6 +95,9 @@ test("every character, colour, thing and backdrop fits every verb's template", (
 const wordIdsOf = ({ words }: SceneSentence) =>
   Object.values(words).map((word) => lexicon[word]!.wordId!);
 const idsIn = (...ids: string[]) => new Set(ids.flatMap((id) => packs[id]!.words.map((w) => w.id)));
+const mythical = ["mermaid", "phoenix", "zombie", "mummy", "dragon"];
+const without = (...left: string[]) =>
+  new Set([...idsIn("basics")].filter((id) => !left.includes(id)));
 
 test("the words in a batch are all taught by a pack", () => {
   const taught = idsIn(...Object.keys(packs));
@@ -100,8 +105,9 @@ test("the words in a batch are all taught by a pack", () => {
 });
 
 test("stops hold at most one new word, always from a pack the player owns", () => {
-  const met = idsIn("world_music", "world_places");
-  const owned = idsIn("world_music", "world_places", "world_animals");
+  const animals = ["frog", "dog", "cat", "sheep", "otter"];
+  const met = without(...mythical, ...animals);
+  const owned = without(...mythical);
   const reach = sentencesWithinReach(batches, lexicon, { met, owned });
   expect(reach.length).toBeGreaterThan(0);
   for (const scene of reach) {
@@ -110,12 +116,11 @@ test("stops hold at most one new word, always from a pack the player owns", () =
     for (const id of isNew) expect(owned).toContain(id);
   }
   // Someone who never bought the creatures never sees one.
-  const mythical = idsIn("world_mythical");
-  expect(reach.flatMap(wordIdsOf).filter((id) => mythical.has(id))).toEqual([]);
+  expect(reach.flatMap(wordIdsOf).filter((id) => mythical.includes(id))).toEqual([]);
 });
 
 test("picked stops are five different, varied scenes, with any new word last", () => {
-  const met = idsIn("world_music", "world_places", "world_animals", "world_colors");
+  const met = without(...mythical);
   const owned = idsIn(...Object.keys(packs));
   for (const seed of seeds(20)) {
     const stops = pickStops(batches, lexicon, { met, owned }, seededRandom(seed))!;
@@ -126,10 +131,21 @@ test("picked stops are five different, varied scenes, with any new word last", (
   }
 });
 
-test("too few sentences within reach pick nothing, so the demo plays", () => {
-  const nobody = { met: new Set<string>(), owned: idsIn("starter", "world_places") };
-  expect(pickStops(batches, lexicon, nobody, seededRandom(1))).toBeNull();
-  expect(demoExpedition).toHaveLength(5);
+test("too few sentences within reach pick nothing", () => {
+  const nobody = { met: new Set<string>(), owned: idsIn("basics") };
+  expect(pickStops(sentences, lexicon, nobody, seededRandom(1))).toBeNull();
+});
+
+test("the intro's ten words fill a varied expedition by themselves, and all get used", () => {
+  const met = new Set(basics.slice(0, introWords).map(({ id }) => id));
+  const vocabulary = { met, owned: new Set<string>() };
+  const reach = sentencesWithinReach(sentences, lexicon, vocabulary);
+  expect(new Set(reach.flatMap(wordIdsOf))).toEqual(met);
+  for (const seed of seeds(20)) {
+    const stops = pickStops(sentences, lexicon, vocabulary, seededRandom(seed))!;
+    for (const stop of stops) for (const id of wordIdsOf(stop)) expect(met).toContain(id);
+    expect(new Set(stops.map(({ picture }) => picture.who[0]!.id)).size).toBeGreaterThanOrEqual(3);
+  }
 });
 
 test("a stop asks for one word or the whole sentence, with four different options", () => {

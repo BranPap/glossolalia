@@ -6,6 +6,7 @@
   "rarity": "legendary",
   "level": "Gentle",
   "borrows": [
+    "farm",
     "dog",
     "lion",
     "house"
@@ -44,24 +45,6 @@
       "translations": {
         "es": {
           "word": "el arcoíris"
-        }
-      }
-    },
-    {
-      "id": "farm",
-      "english": "farm",
-      "emoji": "🚜",
-      "category": "Oz",
-      "tags": [
-        "place",
-        "countryside",
-        "food",
-        "outdoors",
-        "oz"
-      ],
-      "translations": {
-        "es": {
-          "word": "la granja"
         }
       }
     },

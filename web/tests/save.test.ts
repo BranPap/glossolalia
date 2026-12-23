@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 import { newGame } from "../engine/play";
-import { freePacks } from "../engine/constants";
 import { readSave, readSaveText, saveVersion, toSave } from "../save/file";
 import { noon, state } from "./support";
 
@@ -19,35 +18,60 @@ test("a save with both creatures loads back exactly", () => {
     ...game,
     resting: { octopus: { name: "Oli", look: { hat: "hat.gcap" }, satiation: 60 } },
     ownedItems: ["hat.gcap"],
-    ownedPacks: ["starter", "sampler_octopus"],
+    ownedPacks: ["basics", "sampler_octopus"],
     packId: "sampler_octopus",
     tutorial: null,
   };
   expect(readSaveText(JSON.stringify(toSave(both)))).toEqual({ ok: true, game: both });
 });
 
-const worldPacks = freePacks.filter((id) => id !== "starter");
-
 /** The parts that every version of a save has had. */
 const { resting: _, ownedPacks: _p, ownedItems: _i, tutorial: _t, ...kept } = game;
 const { look: _l, ...hop } = game.creature;
 
 test("a save from before Oli keeps everything, and skips the tutorial", () => {
-  const old = { ...kept, creature: hop };
+  const old = { ...kept, creature: hop, packId: "starter" };
   expect(readSave({ app: "glossolalia", version: 1, game: old })).toEqual({
     ok: true,
-    game: { ...game, ownedPacks: ["starter", "sampler_hyrax", ...worldPacks], tutorial: null },
+    game: {
+      ...game,
+      packId: "starter",
+      ownedPacks: ["basics", "starter", "sampler_hyrax"],
+      tutorial: null,
+    },
   });
 });
 
 test("a save from before the shop keeps both creatures, with their starter packs", () => {
-  const old = { ...kept, creature: hop, resting: { octopus: { name: "Oli", satiation: 60 } } };
+  const old = { ...kept, packId: "starter", creature: hop, resting: { octopus: { name: "Oli", satiation: 60 } } };
   expect(readSave({ app: "glossolalia", version: 2, game: old })).toEqual({
     ok: true,
     game: {
       ...game,
       resting: { octopus: { name: "Oli", look: {}, satiation: 60 } },
-      ownedPacks: ["starter", "sampler_hyrax", "sampler_octopus", ...worldPacks],
+      packId: "starter",
+      ownedPacks: ["basics", "starter", "sampler_hyrax", "sampler_octopus"],
+      tutorial: null,
+    },
+  });
+});
+
+test("the five world packs become Basics, with their words' progress and the shop kept", () => {
+  const progress = { es: { dog: state({ level: 3 }), hello: state() } };
+  const old = {
+    ...game,
+    progress,
+    ownedPacks: ["starter", "world_music", "world_animals", "sampler_hyrax"],
+    packId: "world_animals",
+    tutorial: { seen: ["feed", "basics"] },
+  };
+  expect(readSave({ app: "glossolalia", version: 4, game: old })).toEqual({
+    ok: true,
+    game: {
+      ...game,
+      progress,
+      ownedPacks: ["basics", "starter", "sampler_hyrax"],
+      packId: "basics",
       tutorial: null,
     },
   });

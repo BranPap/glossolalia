@@ -31,7 +31,7 @@ export function App() {
           <Welcome
             onAdopt={(species, name) => {
               change(newGame(species, name, Date.now()));
-              goHome();
+              setScreen({ name: "round" });
             }}
           />
         );
