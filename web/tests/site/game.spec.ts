@@ -281,6 +281,8 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByText("Magic octopus", { exact: true }).click();
   await expect(page.getByText("Eats star pearls")).toBeVisible();
+  await page.getByText("Magic kangaroo", { exact: true }).click();
+  await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
   await page.getByText("Magic hyrax", { exact: true }).click();
   await page.getByLabel("Name your magic hyrax").fill("Pip");
   await page.getByRole("button", { name: "Adopt Pip" }).click();
@@ -323,22 +325,23 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByRole("button", { name: /G cap.*Wearing/ })).toBeVisible();
 
-  await page.getByRole("button", { name: "See the Hyrax Starter" }).click();
-  await page.getByRole("button", { name: "See all 6 words" }).click();
-  await expect(page.getByText("el damán")).toBeVisible();
+  await page.getByRole("button", { name: "See the packs" }).click();
+  await expect(page.getByRole("button", { name: /Greetings|Starter/ })).toHaveCount(0);
+  await expect(page.getByRole("img", { name: "5 coins, was 150" })).toBeVisible();
+  await page.getByRole("button", { name: "See all 12 words" }).click();
+  await expect(page.getByText("el arcoíris")).toBeVisible();
   await page.getByRole("button", { name: "Done" }).click();
   await page.getByRole("button", { name: "Buy for 5 coins" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByText("The whole shop is open now.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Greetings.*50 coins/ })).toBeVisible();
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
-  await expect(page.getByRole("dialog", { name: "The Hyrax Starter is yours" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "The Wizard of Oz is yours!" })).toBeVisible();
   await page.getByRole("button", { name: /Basics.*words met/ }).click();
-  await page.getByRole("button", { name: /Hyrax Starter/ }).click();
-  await expect(page.getByText("0/6")).toBeVisible();
+  await page.getByRole("button", { name: /Wizard of Oz/ }).click();
+  await expect(page.getByText("2/12")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("0/6")).toBeVisible();
+  await expect(page.getByText("2/12")).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
@@ -369,7 +372,6 @@ test("MOTHERLODE pays for Oli and The Wizard of Oz", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Oli.*With you now/ })).toBeVisible();
 
   await page.getByRole("button", { name: "Packs", exact: true }).click();
-  await expect(page.getByRole("button", { name: /Octopus Starter.*Owned/ })).toBeVisible();
   await page.getByRole("button", { name: /Wizard of Oz/ }).click();
   await page.getByRole("button", { name: "Buy for 150 coins" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 150 coins" }).click();

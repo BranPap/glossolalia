@@ -33,6 +33,9 @@ Prices are in `engine/constants.ts`, the shop's rules in `engine/shop.ts` and th
 packs the web app doesn't have are in `content/borrowed_words.json`. Settings has dev tools for
 everyone: MOTHERLODE adds 500 coins.
 
+The shop sells the packs listed in `shopPackIds` in `content/index.ts`. Greetings and the creatures'
+starter packs are left out of the alpha: add their ids there to sell them again.
+
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
 
@@ -44,8 +47,8 @@ one word is new, and it's from a pack they own. Until there are five, they can't
 
 New players start with the 25 words of `content/pack_basics.json`. The intro teaches the first ten, and
 the first expedition uses only those, so keep enough sentences made from them when changing the order.
-A test checks this. `pack_starter.json` is Greetings, sold in the shop; its id is still `starter` because
-progress and the iOS app use it.
+A test checks this. `pack_starter.json` is Greetings; its id is still `starter` because progress and
+the iOS app use it.
 
 To add more, from this folder:
 

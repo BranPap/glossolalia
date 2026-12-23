@@ -122,20 +122,18 @@
     "packsIntro": "Pick any you like: there's no set order. Tap a pack to see what's in it.",
     "seeWords": "See all {count} words",
     "learn": "Learn this pack",
-    "comesWith": "Comes with {name}",
     "withYou": "With you now",
     "adopted": "Adopted",
-    "friendsIntro": "Adopt a friend for {price} coins. Each one brings its own six-word starter pack, and you can switch between your creatures for free.",
+    "friendsIntro": "Adopt a friend for {price} coins. You can switch between your creatures for free.",
     "theCreature": "{name} the {creature}",
-    "bringsPack": "Comes with: {pack}",
     "adoptFor": "Adopt for {price} coins",
     "confirmAdopt": "Adopt {name} the {creature} for {price} coins?",
-    "adoptDetails": "{name} comes with the {pack} pack. You can switch between your creatures any time, for free.",
+    "adoptDetails": "You can switch between your creatures any time, for free.",
     "switchTo": "Switch to {name}",
     "switchNow": "Switch to {name} now",
     "later": "Later",
     "welcomeFriend": "Welcome, {name}!",
-    "welcomeDetails": "{name} is part of the family, and the {pack} pack is yours.",
+    "welcomeDetails": "{name} is part of the family now.",
     "moreFriends": "More friends to be found!"
   },
   "settings": {
@@ -174,18 +172,18 @@
       },
       "starterPack": {
         "title": "You have coins left",
-        "body": "Look, you have enough to buy a new pack! Tap your coins to go back to the shop."
+        "body": "Look, your first new pack is on sale, and you have enough! Tap your coins to go back to the shop."
       },
       "switchPack": {
-        "title": "The {pack} is yours",
+        "title": "{pack} is yours!",
         "body": "Tap here to switch packs any time. Basics still has more words for your expeditions."
       }
     },
     "shopGuide": {
       "feed": "Fill {name} up to earn your first coins. The G cap will be waiting.",
       "cap": "Oh wow, it looks like there's a sale! Tap the G cap to try it on.",
-      "starterPack": "Look, you have enough to buy a new pack!",
-      "starterPackLink": "See the {pack}",
+      "starterPack": "Look, your first new pack is on sale, and you have enough!",
+      "starterPackLink": "See the packs",
       "done": "The whole shop is open now."
     },
     "expedition": {

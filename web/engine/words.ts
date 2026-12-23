@@ -11,7 +11,7 @@ export interface Pack {
   rarity: Rarity;
   /** Overrides the price for its rarity. */
   price?: number;
-  /** A starter pack: six words that come with this creature. */
+  /** A starter pack: six words from this creature's world. */
   sampler?: Species;
   words: PackEntry[];
 }

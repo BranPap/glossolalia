@@ -1,12 +1,13 @@
 import { expect, test } from "vitest";
 import { freePacks } from "../engine/constants";
-import { packs, starterPackFor } from "../content";
+import { packs } from "../content";
 import { payForExpedition } from "../engine/expedition";
 import { coinCount, type Game, newGame, switchCreature } from "../engine/play";
 import {
   addMotherlode,
   adoptFriend,
   buyPack,
+  fullPackPrice,
   gCap,
   goldSparkles,
   packPrice,
@@ -19,8 +20,6 @@ import { basics, noon, state } from "./support";
 
 const greetings = packs.starter!;
 const oz = packs.oz!;
-const hopPack = starterPackFor("hyrax");
-const oliPack = starterPackFor("octopus");
 
 const fresh = newGame("hyrax", "Hop", noon);
 const withCoins = (game: Game, amount: number): Game => ({
@@ -33,7 +32,7 @@ const met = (count: number) => ({
 /** Knows ten words and has won the first expedition, but earned nothing else. */
 const home = payForExpedition({ ...fresh, progress: met(10) }, noon);
 const capOn = toggled({}, gCap);
-const adoptOli = (game: Game) => adoptFriend(game, "octopus", "Oli", oliPack, noon);
+const adoptOli = (game: Game) => adoptFriend(game, "octopus", "Oli", noon);
 /** Past the tutorial, with 500 coins. */
 const rich = addMotherlode({ ...fresh, tutorial: null }, noon);
 
@@ -43,7 +42,7 @@ test("ten words open the first expedition, and winning it opens the shop", () =>
   const ready = { ...withCoins(fresh, 10), progress: met(10) };
   expect(tutorialStep(ready)).toBe("expedition");
   expect(wearLook(ready, capOn, noon)).toBe(ready);
-  expect(buyPack(ready, hopPack, noon)).toBe(ready);
+  expect(buyPack(ready, oz, noon)).toBe(ready);
   expect(adoptOli(ready)).toBe(ready);
 
   const won = payForExpedition(ready, noon);
@@ -52,11 +51,11 @@ test("ten words open the first expedition, and winning it opens the shop", () =>
   expect(capped.creature.look).toEqual({ hat: "hat.gcap" });
   expect(tutorialStep(capped)).toBe("starterPack");
 
-  const done = buyPack(capped, hopPack, noon);
+  const done = buyPack(capped, oz, noon);
   expect(coinCount(done)).toBe(5);
   expect(done.packId).toBe("basics"); // the player switches when they like
   expect(tutorialStep(done)).toBe("switchPack");
-  expect(switchPack(done, hopPack.id).packId).toBe("sampler_hyrax");
+  expect(switchPack(done, "oz").packId).toBe("oz");
   expect(markSeen(done, "switchPack").tutorial).toBeNull();
 });
 
@@ -69,24 +68,29 @@ test("nothing else is for sale until both tutorial buys are made", () => {
   const game = addMotherlode(home, noon);
   expect(wearLook(game, toggled({}, goldSparkles), noon)).toBe(game);
   expect(wearLook(game, toggled(capOn, goldSparkles), noon)).toBe(game);
-  expect(buyPack(game, oz, noon)).toBe(game);
-  expect(buyPack(game, greetings, noon)).toBe(game);
-  expect(buyPack(game, oliPack, noon)).toBe(game);
   expect(adoptOli(game)).toBe(game);
+  const onePack = buyPack(game, oz, noon);
+  expect(buyPack(onePack, greetings, noon)).toBe(onePack);
 
-  const open = buyPack(wearLook(game, capOn, noon), hopPack, noon);
+  const open = wearLook(onePack, capOn, noon);
   expect(buyPack(open, greetings, noon).ownedPacks).toContain("starter");
-  expect(adoptOli(open).ownedPacks).toContain(oliPack.id);
+  expect(adoptOli(open).resting.octopus).toBeDefined();
 });
 
-test("the starter pack can come before the cap", () => {
-  const game = buyPack(home, hopPack, noon);
-  expect(game.ownedPacks).toContain(hopPack.id);
+test("the tutorial's first pack costs 5, whichever it is, and the next its full price", () => {
+  expect([packPrice(oz, home), packPrice(greetings, home)]).toEqual([5, 5]);
+  expect(packPrice(greetings, buyPack(home, oz, noon))).toBe(50);
+  expect(packPrice(oz, rich)).toBe(150);
+});
+
+test("the first pack can come before the cap", () => {
+  const game = buyPack(home, oz, noon);
+  expect(game.ownedPacks).toContain("oz");
   expect(tutorialStep(withCoins(game, 5))).toBe("cap");
 });
 
 test("prices follow the iOS tiers", () => {
-  expect([goldSparkles.price, packPrice(oz), packPrice(greetings)]).toEqual([30, 150, 50]);
+  expect([goldSparkles.price, fullPackPrice(oz), fullPackPrice(greetings)]).toEqual([30, 150, 50]);
 });
 
 test("a look is bought all or nothing, and only once", () => {
@@ -101,11 +105,11 @@ test("a look is bought all or nothing, and only once", () => {
   expect(coinCount(wearLook(bare, both, noon))).toBe(465);
 });
 
-test("a friend costs 200, arrives well fed with its pack, and dresses for itself", () => {
+test("a friend costs 200, arrives well fed, and dresses for itself", () => {
   const game = adoptOli(wearLook(rich, capOn, noon));
   expect(coinCount(game)).toBe(295);
   expect(game.creature.species).toBe("hyrax");
-  expect(game.ownedPacks).toEqual([...freePacks, oliPack.id]);
+  expect(game.ownedPacks).toEqual(freePacks);
   expect(adoptOli(game)).toBe(game);
 
   const withOli = switchCreature(game, "octopus", noon);

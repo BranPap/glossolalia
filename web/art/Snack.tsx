@@ -1,9 +1,10 @@
 import { useId } from "react";
 import type { Species } from "../engine/mood";
+import { BismuthCrystal } from "./BismuthForest";
 import { Sparkle } from "./Sparkle";
 
-const shapes = { hyrax: MoonleafShape, octopus: StarPearlShape };
-const glows = { hyrax: "#D9F0A0", octopus: "#F3E3FF" };
+const shapes = { hyrax: MoonleafShape, octopus: StarPearlShape, kangaroo: BismuthBarkShape };
+const glows = { hyrax: "#D9F0A0", octopus: "#F3E3FF", kangaroo: "#BDF0EE" };
 
 /** The snack alone, in a 1 × 1 square, for use inside another drawing. */
 export function SnackShape({ species }: { species: Species }) {
@@ -48,6 +49,24 @@ function StarPearlShape() {
       <g transform="translate(.76 .24) scale(.16 .2)">
         <Sparkle />
       </g>
+    </>
+  );
+}
+
+function BismuthBarkShape() {
+  return (
+    <>
+      <path d="M.06.5L.92.4L.96.72L.1.84Z" fill="#6E4E3A" />
+      <path d="M.06.5L.92.4L.93.5L.07.6Z" fill="#8A664C" />
+      {[
+        [0.28, 0.46, 0.17, 12],
+        [0.53, 0.4, 0.21, 32],
+        [0.76, 0.42, 0.15, 52],
+      ].map(([x, y, r, turn], i) => (
+        <g key={x} transform={`translate(${x} ${y}) rotate(${turn}) scale(${r})`}>
+          <BismuthCrystal first={i} />
+        </g>
+      ))}
     </>
   );
 }

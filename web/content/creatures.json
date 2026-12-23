@@ -38,5 +38,29 @@
       "Snoozing, all eight arms curled up tight",
       "Dozing with one eye half open"
     ]
+  },
+  "kangaroo": {
+    "displayName": "Magic kangaroo",
+    "defaultName": "Kix",
+    "blurb": "Climbs enchanted trees and nibbles the bismuth off the bark.",
+    "habitat": "A misty bismuth forest",
+    "sleepNote": "up late, sleeps in",
+    "snack": {
+      "one": "piece of bismuth bark",
+      "withArticle": "a piece of bismuth bark",
+      "many": "pieces of bismuth bark"
+    },
+    "awakeCaptions": [
+      "Listening to the mist drip off the leaves",
+      "Climbing down a tree backwards",
+      "Looking for the shiniest bark in the forest",
+      "Hopping about with their tail held high"
+    ],
+    "asleepCaptions": [
+      "Dozing on a mossy branch",
+      "Dreaming of bismuth bark",
+      "Snoozing high up in the mist",
+      "Curled up with their tail tucked in"
+    ]
   }
 }

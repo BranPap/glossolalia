@@ -2,7 +2,7 @@ import { freePacks, gCapId, tutorialPrice } from "./constants";
 import { coinCount, type Game, introWordsLeft, isIntro } from "./play";
 
 // The strict tutorial: feed twice to learn ten words, win an expedition made from
-// them, then spend the coins on the G cap and the first starter pack.
+// them, then spend the coins on the G cap and a first pack of their choice.
 
 export const tutorialSteps = [
   "feed",
@@ -12,18 +12,20 @@ export const tutorialSteps = [
   /** Too few coins for what's left to buy. */
   "coins",
   "cap",
+  /** Buy a first pack. Saves keep these names, so this one stays from when it was a starter pack. */
   "starterPack",
   "switchPack",
 ] as const;
 export type TutorialStep = (typeof tutorialSteps)[number];
 
 const ownsCap = (game: Game) => game.ownedItems.includes(gCapId);
-/** Until this one, the shop sells no other pack. */
-const ownsStarterPack = (game: Game) => game.ownedPacks.some((id) => !freePacks.includes(id));
+/** The newest pack that didn't come free. */
+export const newestPack = (game: Game) =>
+  game.ownedPacks.findLast((id) => !freePacks.includes(id));
 
 /** Until both tutorial buys are made, nothing else in the shop is for sale. */
 export const isShopLocked = (game: Game) =>
-  game.tutorial !== null && !(ownsCap(game) && ownsStarterPack(game));
+  game.tutorial !== null && !(ownsCap(game) && newestPack(game) !== undefined);
 
 /** What the player should do next, or null once the tutorial is over. */
 export function tutorialStep(game: Game): TutorialStep | null {

@@ -1,5 +1,5 @@
 import { MarkIcon } from "../art/icons";
-import { fill, languages, packs, ui } from "../content";
+import { fill, languages, packs, shopPackIds, ui } from "../content";
 import { type Game, isIntro, progressOf } from "../engine/play";
 import { summarize } from "../engine/repetition";
 import { switchPack } from "../engine/shop";
@@ -50,7 +50,7 @@ export function Packs({ game, now, onChange, onClose, onShop }: PacksProps) {
               </button>
             );
           })}
-          {!isIntro(game) && game.ownedPacks.length < Object.keys(packs).length && (
+          {!isIntro(game) && !shopPackIds.every((id) => game.ownedPacks.includes(id)) && (
             <button className="quiet-button" onClick={onShop}>
               {ui.placeholder.morePacks}
             </button>

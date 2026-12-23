@@ -1,5 +1,6 @@
 import { type ComponentType, useId } from "react";
 import type { Species } from "../engine/mood";
+import { BismuthForest } from "./BismuthForest";
 import { mix, plum } from "./colour";
 import { Kopje } from "./Kopje";
 import { Sparkle } from "./Sparkle";
@@ -26,6 +27,7 @@ export interface GroundProps {
 export const habitats = {
   hyrax: { Ground: Kopje, groundY: 170 },
   octopus: { Ground: TidePool, groundY: 198 },
+  kangaroo: { Ground: BismuthForest, groundY: 196 },
 } satisfies Record<Species, { Ground: ComponentType<GroundProps>; groundY: number }>;
 
 const skies = {

@@ -47,7 +47,7 @@ export const freePacks: readonly string[] = ["basics"];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";
-/** The G cap and the first starter pack, which the intro's coins pay for. */
+/** The G cap and the first pack, which the intro's coins pay for. */
 export const tutorialPrice = 5;
 /** Shown crossed out on the G cap: the tutorial has it on sale. */
 export const capFullPrice = 10;
