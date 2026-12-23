@@ -1,40 +1,48 @@
 import { useState } from "react";
 import { Creature } from "../art/Creature";
-import { creatures, fill, speciesIds, ui } from "../content";
+import { creatures, fill, fillFor, speciesIds, ui } from "../content";
 import { friendPrice, nameMaxLength } from "../engine/constants";
 import { sleepWindows, type Species } from "../engine/mood";
+import type { Pronouns } from "../engine/pronouns";
+import { PronounPicker } from "./parts";
 import { Scene } from "./Scene";
 import "./Welcome.css";
 
-/** First run: hello, adopt a creature, then hear what it needs. That leads to the first feeding. */
-export function Welcome({ onAdopt }: { onAdopt: (species: Species, name: string) => void }) {
-  const [hasBegun, setHasBegun] = useState(false);
-  const [adopted, setAdopted] = useState<{ species: Species; name: string } | null>(null);
-  if (!hasBegun) return <Hello onBegin={() => setHasBegun(true)} />;
-  if (!adopted) return <Adoption onAdopt={(species, name) => setAdopted({ species, name })} />;
-  const { species, name } = adopted;
-  return <Story species={species} name={name} onFeed={() => onAdopt(species, name)} />;
-}
+type OnAdopt = (species: Species, name: string, pronouns: Pronouns) => void;
 
-function Story({
-  species,
-  name,
-  onFeed,
-}: {
+interface Adopted {
   species: Species;
   name: string;
-  onFeed: () => void;
-}) {
+  pronouns: Pronouns;
+}
+
+/** First run: hello, adopt a creature, then hear what it needs. That leads to the first feeding. */
+export function Welcome({ onAdopt }: { onAdopt: OnAdopt }) {
+  const [hasBegun, setHasBegun] = useState(false);
+  const [adopted, setAdopted] = useState<Adopted | null>(null);
+  if (!hasBegun) return <Hello onBegin={() => setHasBegun(true)} />;
+  if (!adopted) {
+    return (
+      <Adoption
+        onAdopt={(species, name, pronouns) => setAdopted({ species, name, pronouns })}
+      />
+    );
+  }
+  const { species, name, pronouns } = adopted;
+  return <Story creature={adopted} onFeed={() => onAdopt(species, name, pronouns)} />;
+}
+
+function Story({ creature, onFeed }: { creature: Adopted; onFeed: () => void }) {
   const text = ui.placeholder.story;
   const [now] = useState(Date.now);
   return (
     <main className="page story">
-      <Scene species={species} at={now} face="hungry" label={name} />
-      <h1>{fill(text.title, { name })}</h1>
-      <p>{fill(text.body, { name })}</p>
-      <p>{fill(text.goal, { name })}</p>
+      <Scene species={creature.species} at={now} face="hungry" label={creature.name} />
+      <h1>{fillFor(creature, text.title)}</h1>
+      <p>{fillFor(creature, text.body)}</p>
+      <p>{fillFor(creature, text.goal)}</p>
       <button className="gold-button" autoFocus onClick={onFeed}>
-        {fill(ui.home.feed, { name })}
+        {fillFor(creature, ui.home.feed)}
       </button>
     </main>
   );
@@ -75,10 +83,11 @@ function Hello({ onBegin }: { onBegin: () => void }) {
   );
 }
 
-function Adoption({ onAdopt }: { onAdopt: (species: Species, name: string) => void }) {
+function Adoption({ onAdopt }: { onAdopt: OnAdopt }) {
   const text = ui.welcome;
   const [species, setSpecies] = useState<Species>("hyrax");
   const [typed, setTyped] = useState("");
+  const [pronouns, setPronouns] = useState<Pronouns>("they");
   // Portraits always show the creatures' homes at midday.
   const [noon] = useState(() => new Date().setHours(12, 0, 0, 0));
 
@@ -94,7 +103,7 @@ function Adoption({ onAdopt }: { onAdopt: (species: Species, name: string) => vo
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          onAdopt(species, name);
+          onAdopt(species, name, pronouns);
         }}
       >
         <fieldset className="portraits">
@@ -124,9 +133,9 @@ function Adoption({ onAdopt }: { onAdopt: (species: Species, name: string) => vo
         </div>
 
         <div className="card name-card">
-          <p>{fill(text.commit, { name, coins: friendPrice })}</p>
+          <p>{fillFor({ name, pronouns }, text.commit, { coins: friendPrice })}</p>
           <label>
-            <span>{fill(text.nameLabel, { creature: displayName.toLowerCase() })}</span>
+            <span>{fill(text.nameLabel, { creature: displayName })}</span>
             <input
               value={typed}
               placeholder={defaultName}
@@ -138,7 +147,12 @@ function Adoption({ onAdopt }: { onAdopt: (species: Species, name: string) => vo
               onChange={({ target }) => setTyped(target.value)}
             />
           </label>
-          <button className="gold-button">{fill(text.adopt, { name })}</button>
+          <PronounPicker
+            label={fillFor({ name, pronouns }, ui.placeholder.pronounsOf)}
+            value={pronouns}
+            onChange={setPronouns}
+          />
+          <button className="gold-button">{fillFor({ name, pronouns }, text.adopt)}</button>
         </div>
       </form>
     </main>

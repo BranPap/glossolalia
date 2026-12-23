@@ -3,12 +3,13 @@ import type { CoinEntry } from "../engine/coins";
 import { freePacks, maxLevel, maxSatiation } from "../engine/constants";
 import { type Species, sleepWindows } from "../engine/mood";
 import type { Game, Look, Resting } from "../engine/play";
+import { type Pronouns, pronounSets } from "../engine/pronouns";
 import type { WordState } from "../engine/repetition";
 import { items, type Slot, slots } from "../engine/shop";
 import { tutorialSteps } from "../engine/tutorial";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 6;
+export const saveVersion = 7;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -39,8 +40,9 @@ function upgrade(game: unknown, version: number): unknown {
   if (version < 2) upgraded = { ...upgraded, resting: {} };
   if (version < 3) upgraded = addShop(upgraded);
   if (version < 5) upgraded = addBasics(upgraded);
-  // Before version 6, words couldn't be turned off.
-  if (version < 6) upgraded = { ...upgraded, wordsOff: {} };
+  if (version < 6) upgraded = addPronouns(upgraded);
+  // Before version 7, words couldn't be turned off.
+  if (version < 7) upgraded = { ...upgraded, wordsOff: {} };
   return upgraded;
 }
 
@@ -85,6 +87,18 @@ function addShop(game: Fields): Fields {
   };
 }
 
+/** Before version 6 the game's text called every creature "they". */
+function addPronouns(game: Fields): Fields {
+  const { creature, resting } = game;
+  if (!isRecord(creature) || !isRecord(resting)) return game;
+  const called = (value: unknown) => (isRecord(value) ? { ...value, pronouns: "they" } : value);
+  return {
+    ...game,
+    creature: called(creature),
+    resting: Object.fromEntries(Object.entries(resting).map(([id, value]) => [id, called(value)])),
+  };
+}
+
 export function readSaveText(text: string): ReadResult {
   try {
     return readSave(JSON.parse(text));
@@ -110,6 +124,9 @@ const isSatiation = (value: unknown): value is number =>
 const isSpecies = (value: unknown): value is Species =>
   isText(value) && Object.hasOwn(sleepWindows, value);
 
+const isPronouns = (value: unknown): value is Pronouns =>
+  pronounSets.includes(value as Pronouns);
+
 const isListOf = (value: unknown, known: readonly string[]): value is string[] =>
   Array.isArray(value) && value.every((id) => known.includes(id));
 
@@ -125,6 +142,7 @@ const isLook = (value: unknown, owned: readonly string[]): value is Look =>
 const isResting = (value: unknown, ownedItems: readonly string[]): value is Resting =>
   isRecord(value) &&
   isText(value.name) &&
+  isPronouns(value.pronouns) &&
   isLook(value.look, ownedItems) &&
   isSatiation(value.satiation);
 
@@ -160,6 +178,7 @@ function isGame(value: unknown): value is Game {
     isRecord(creature) &&
     isSpecies(creature.species) &&
     isText(creature.name) &&
+    isPronouns(creature.pronouns) &&
     isLook(creature.look, ownedItems) &&
     isSatiation(creature.satiation) &&
     isTime(creature.fedAt) &&

@@ -31,8 +31,8 @@ export function App() {
       case "new":
         return (
           <Welcome
-            onAdopt={(species, name) => {
-              change(newGame(species, name, Date.now()));
+            onAdopt={(species, name, pronouns) => {
+              change(newGame(species, name, Date.now(), pronouns));
               setScreen({ name: "round" });
             }}
           />

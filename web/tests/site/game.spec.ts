@@ -218,7 +218,7 @@ test("the game still plays when the browser blocks saving", async ({ page }) => 
 
 test("Oli has their own satiation, snack and sleep, and Hop waits at home", async ({ page }) => {
   await openAt(page, noon, { resting: { octopus: { name: "Oli", look: {}, satiation: 100 } } });
-  await page.getByRole("button", { name: "Swap creature" }).click();
+  await page.getByRole("button", { name: "Swap Daemon" }).click();
   await expect(page.getByRole("button", { name: /Hop.*Satiation 45%.*With you now/ })).toBeVisible();
   await page.getByRole("button", { name: /Oli.*Satiation 100%/ }).click();
   await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();
@@ -232,7 +232,7 @@ test("Oli has their own satiation, snack and sleep, and Hop waits at home", asyn
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();
-  await page.getByRole("button", { name: "Swap creature" }).click();
+  await page.getByRole("button", { name: "Swap Daemon" }).click();
   await page.getByRole("button", { name: /Hop.*Satiation 45%/ }).click();
   await expect(page.getByText("Hop is getting peckish")).toBeVisible();
   await expect(page.getByText("4/12 words met")).toBeVisible();
@@ -279,16 +279,19 @@ const coins = (amount: number) => [{ amount, reason: "motherlode", date: noon.ge
 test("a new player learns ten words, wins an expedition with them, then shops", async ({ page }) => {
   await openNew(page, noon);
   await page.getByRole("button", { name: "Begin" }).click();
-  await page.getByText("Magic octopus", { exact: true }).click();
+  await page.getByText("Octopus Daemon", { exact: true }).click();
   await expect(page.getByText("Eats star pearls")).toBeVisible();
-  await page.getByText("Magic kangaroo", { exact: true }).click();
+  await page.getByText("Kangaroo Daemon", { exact: true }).click();
   await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
-  await page.getByText("Magic hyrax", { exact: true }).click();
-  await page.getByLabel("Name your magic hyrax").fill("Pip");
+  await page.getByText("Hyrax Daemon", { exact: true }).click();
+  await page.getByLabel("Name your Hyrax Daemon").fill("Pip");
+  await expect(page.getByRole("radio", { name: "they/them" })).toBeChecked();
+  await page.getByText("she/her", { exact: true }).click();
   await page.getByRole("button", { name: "Adopt Pip" }).click();
 
   // The welcome leads straight to the first feeding.
-  await expect(page.getByRole("heading", { name: "Welcome to Pip's world!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome to Polyglossia!" })).toBeVisible();
+  await expect(page.getByText("I'm Pip, your Tutor Daemon.")).toBeVisible();
   await playRound(page, { creature: "Pip" });
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(page.getByRole("dialog", { name: "One more round" })).toBeVisible();
@@ -309,13 +312,16 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   const known = new Set(basics.words.slice(0, 10).map(({ id }) => id));
   await setOut.click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false, known);
+  await expect(page.getByText("Learn more words!")).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(shutShop).toBeDisabled();
   await setOut.click();
   for (let stop = 0; stop < 5; stop++) await playStop(page, true, known);
+  await expect(page.getByText("The only remedy? Learn more words!")).toBeVisible();
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
   await expect(page.getByRole("dialog", { name: "The shop is open!" })).toBeVisible();
+  await expect(page.getByText("sale")).toHaveCount(0); // the shop announces it
   await page.getByRole("button", { name: "15 coins, shop" }).click();
   await expect(page.getByText("it looks like there's a sale!")).toBeVisible();
   await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeDisabled();
@@ -363,10 +369,11 @@ test("MOTHERLODE pays for Oli", async ({ page }) => {
   await expect(page.getByRole("img", { name: "500 coins" })).toBeVisible();
   await page.getByRole("button", { name: "Done" }).click();
 
-  await page.getByRole("button", { name: "Swap creature" }).click();
+  await page.getByRole("button", { name: "Swap Daemon" }).click();
   await page.getByRole("button", { name: "More friends to be found!" }).click();
   await page.getByRole("button", { name: /Oli/ }).click();
   await page.getByRole("button", { name: "Adopt for 200 coins" }).click();
+  await page.getByRole("dialog").getByText("he/him", { exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Adopt for 200 coins" }).click();
   await page.getByRole("button", { name: "Switch to Oli now" }).click();
   await expect(page.getByRole("button", { name: /Oli.*With you now/ })).toBeVisible();
@@ -378,6 +385,29 @@ test("MOTHERLODE pays for Oli", async ({ page }) => {
   await page.clock.fastForward("06:00:00");
   await playRound(page, { creature: "Oli" });
   await expect(page.getByRole("heading", { name: "Oli ate 6 star pearls!" })).toBeVisible();
+});
+
+test("pronouns can be changed in settings, for each creature", async ({ page }) => {
+  await openAt(page, new Date("2026-11-15T20:00:00-06:00"), {
+    resting: { octopus: { name: "Oli", look: {}, satiation: 100 } },
+  });
+  await playRound(page);
+  await page.getByRole("button", { name: "Back to Hop" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  const hop = page.getByRole("group", { name: "Hop's pronouns" });
+  await expect(hop.getByRole("radio", { name: "they/them" })).toBeChecked();
+  await hop.getByText("it/its", { exact: true }).click();
+  await page.getByRole("group", { name: "Oli's pronouns" }).getByText("she/her").click();
+  await page.getByRole("button", { name: "Done" }).click();
+
+  await page.clock.fastForward("06:00:00");
+  await expect(page.getByText("Hop's stomach started rumbling and it woke up!")).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await expect(hop.getByRole("radio", { name: "it/its" })).toBeChecked();
+  await expect(
+    page.getByRole("group", { name: "Oli's pronouns" }).getByRole("radio", { name: "she/her" }),
+  ).toBeChecked();
 });
 
 test("too few coins says how many more", async ({ page }) => {

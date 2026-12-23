@@ -1,6 +1,6 @@
 {
   "hyrax": {
-    "displayName": "Magic hyrax",
+    "displayName": "Hyrax Daemon",
     "defaultName": "Hop",
     "blurb": "Sunbathes on enchanted rocks and nibbles moonleaves.",
     "habitat": "A sparkling kopje",
@@ -20,7 +20,7 @@
     ]
   },
   "octopus": {
-    "displayName": "Magic octopus",
+    "displayName": "Octopus Daemon",
     "defaultName": "Oli",
     "blurb": "Eight clever arms, three hearts, a taste for star pearls.",
     "habitat": "A glowing tide pool",
@@ -40,7 +40,7 @@
     ]
   },
   "kangaroo": {
-    "displayName": "Magic kangaroo",
+    "displayName": "Kangaroo Daemon",
     "defaultName": "Kix",
     "blurb": "Climbs enchanted trees and nibbles the bismuth off the bark.",
     "habitat": "A misty bismuth forest",
@@ -54,13 +54,13 @@
       "Listening to the mist drip off the leaves",
       "Climbing down a tree backwards",
       "Looking for the shiniest bark in the forest",
-      "Hopping about with their tail held high"
+      "Hopping about with {their} tail held high"
     ],
     "asleepCaptions": [
       "Dozing on a mossy branch",
       "Dreaming of bismuth bark",
       "Snoozing high up in the mist",
-      "Curled up with their tail tucked in"
+      "Curled up with {their} tail tucked in"
     ]
   }
 }

@@ -1,6 +1,6 @@
 import { Creature } from "../art/Creature";
 import { CoinIcon } from "../art/icons";
-import { creatures, fill, snackCount, ui } from "../content";
+import { creatures, fill, fillFor, snackCount, ui } from "../content";
 import { coinsPerMastery } from "../engine/constants";
 import { hoursAndMinutes } from "../engine/duration";
 import { moodAt, sleepWindows } from "../engine/mood";
@@ -28,8 +28,12 @@ export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
 
   let title: string;
   if (round.isPractice) title = text.practiceDone;
-  else if (totals.snacks === 0) title = fill(text.noSnack, { name });
-  else title = fill(text.ate, { name, snacks: snackCount(creatures[species], totals.snacks) });
+  else if (totals.snacks === 0) title = fillFor(game.creature, text.noSnack);
+  else {
+    title = fillFor(game.creature, text.ate, {
+      snacks: snackCount(creatures[species], totals.snacks),
+    });
+  }
 
   return (
     <main className="page summary">
@@ -74,7 +78,7 @@ export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
         <p>{fact}</p>
       </section>
       <button className="gold-button" autoFocus onClick={onDone}>
-        {fill(text.back, { name })}
+        {fillFor(game.creature, text.back)}
       </button>
     </main>
   );

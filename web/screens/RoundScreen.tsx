@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
-import { creatures, facts, fill, languages, snackCount, ui } from "../content";
+import { creatures, facts, fill, fillFor, languages, snackCount, ui } from "../content";
 import { autoAdvanceDelay, eatingDuration, snackFlightDuration } from "../engine/constants";
 import { moodAt, sleepWindows } from "../engine/mood";
 import {
@@ -187,7 +187,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
           />
           <div className="card">
             <h2>
-              {round.isPractice ? text.practiceRound : fill(text.hasEaten, { name, snacks })}
+              {round.isPractice ? text.practiceRound : fillFor(game.creature, text.hasEaten, { snacks })}
             </h2>
             <p className="satiation-label">
               {ui.home.satiation} <b>{Math.round(satiation)}%</b>
@@ -343,10 +343,10 @@ function Feedback({
   result: AnswerResult;
 }) {
   const text = ui.round;
-  const { name, species } = game.creature;
+  const { species } = game.creature;
   const details = [
     result.comesBack && text.comesBack,
-    result.fillCoins > 0 && fill(text.full, { name, coins: result.fillCoins }),
+    result.fillCoins > 0 && fillFor(game.creature, text.full, { coins: result.fillCoins }),
     result.masteryCoins > 0 &&
       fill(text.wordMastered, { word: question.word.word, coins: result.masteryCoins }),
   ].filter((detail) => typeof detail === "string");
@@ -355,9 +355,11 @@ function Feedback({
   if (!result.correct) {
     message = fill(text.miss, { answer: optionText(question.word, question) });
   } else if (result.ate) {
-    message = fill(text.ate, { name, snackWithArticle: creatures[species].snack.withArticle });
+    message = fillFor(game.creature, text.ate, {
+      snackWithArticle: creatures[species].snack.withArticle,
+    });
   } else {
-    message = result.snack > 0 ? fill(text.tooFull, { name }) : text.practiceRight;
+    message = result.snack > 0 ? fillFor(game.creature, text.tooFull) : text.practiceRight;
   }
   return (
     <>

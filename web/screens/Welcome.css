@@ -161,13 +161,13 @@
   font-size: 0.9rem;
 }
 
-.name-card label span {
+.name-card > label span {
   display: block;
   margin-bottom: 0.3rem;
   color: var(--ink-soft);
 }
 
-.name-card input {
+.name-card > label input {
   width: 100%;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--card-border);
