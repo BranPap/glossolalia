@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { creatures, facts, lexicon, packs, pictureFor, shopPackIds, ui } from "../content";
+import { creatures, facts, lexicon, packs, pictureFor, ui } from "../content";
+import { shopPackIds } from "../engine/constants";
 import { items } from "../engine/shop";
 import { basics, greetings } from "./support";
 
@@ -49,8 +50,7 @@ test("the shop's packs have the iOS app's words, borrowed ones last", () => {
   );
 });
 
-test("the alpha's shop has Basics and The Wizard of Oz", () => {
-  expect(shopPackIds).toEqual(["basics", "oz"]);
+test("every pack in the shop exists", () => {
   for (const id of shopPackIds) expect(packs[id]).toBeDefined();
 });
 

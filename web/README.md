@@ -33,8 +33,9 @@ Prices are in `engine/constants.ts`, the shop's rules in `engine/shop.ts` and th
 packs the web app doesn't have are in `content/borrowed_words.json`. Settings has dev tools for
 everyone: MOTHERLODE adds 500 coins.
 
-The shop sells the packs listed in `shopPackIds` in `content/index.ts`. Greetings and the creatures'
-starter packs are left out of the alpha: add their ids there to sell them again.
+The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
+Oz, Greetings and the creatures' starter packs are left out of the alpha: add their ids there to sell
+them again. With no pack to sell, the tutorial ends at the G cap.
 
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.

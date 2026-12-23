@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { freePacks } from "../engine/constants";
 import { packs } from "../content";
 import { payForExpedition } from "../engine/expedition";
@@ -17,6 +17,18 @@ import {
 } from "../engine/shop";
 import { markSeen, tutorialStep } from "../engine/tutorial";
 import { basics, noon, state } from "./support";
+
+/** What the shop sells, so these tests don't change with the alpha's packs. */
+const onSale = vi.hoisted(() => ({ ids: [] as string[] }));
+vi.mock("../engine/constants", async (original) => ({
+  ...(await original<typeof import("../engine/constants")>()),
+  get shopPackIds() {
+    return onSale.ids;
+  },
+}));
+beforeEach(() => {
+  onSale.ids = ["basics", "oz", "starter"];
+});
 
 const greetings = packs.starter!;
 const oz = packs.oz!;
@@ -75,6 +87,22 @@ test("nothing else is for sale until both tutorial buys are made", () => {
   const open = wearLook(onePack, capOn, noon);
   expect(buyPack(open, greetings, noon).ownedPacks).toContain("starter");
   expect(adoptOli(open).resting.octopus).toBeDefined();
+});
+
+test("with no pack to sell, the tutorial ends with the cap and the shop opens", () => {
+  onSale.ids = ["basics"];
+  expect(tutorialStep(home)).toBe("cap");
+  expect(adoptOli(addMotherlode(home, noon)).resting.octopus).toBeUndefined();
+  const capped = wearLook(addMotherlode(home, noon), capOn, noon);
+  expect(capped.tutorial).toBeNull();
+  expect(adoptOli(capped).resting.octopus).toBeDefined();
+});
+
+test("a player who had the cap before the packs went isn't stuck", () => {
+  const capped = wearLook(home, capOn, noon);
+  expect(tutorialStep(capped)).toBe("coins");
+  onSale.ids = ["basics"];
+  expect(tutorialStep(capped)).toBeNull();
 });
 
 test("the tutorial's first pack costs 5, whichever it is, and the next its full price", () => {

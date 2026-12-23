@@ -46,11 +46,6 @@ export const packs: Record<string, Pack> = Object.fromEntries(
   packFiles.map((pack) => [pack.id, withBorrowedWords(pack)]),
 );
 
-/**
- * The packs in the shop, in order. For the alpha, Greetings and the creatures' starter packs
- * are left out; players who already have them keep them.
- */
-export const shopPackIds: readonly string[] = ["basics", "oz"];
 
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 

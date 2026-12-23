@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Creature } from "../art/Creature";
 import { BackIcon, CoinIcon } from "../art/icons";
-import { creatures, fill, packs, shopPackIds, speciesIds, ui } from "../content";
-import { friendPrice } from "../engine/constants";
+import { creatures, fill, packs, speciesIds, ui } from "../content";
+import { friendPrice, shopPackIds } from "../engine/constants";
 import type { Species } from "../engine/mood";
 import { coinCount, type Game, hasAdopted, switchCreature } from "../engine/play";
 import {
@@ -297,7 +297,11 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
 
   return (
     <>
-      <p className="detail">{text.packsIntro}</p>
+      <p className="detail">
+        {shopPackIds.every((id) => game.ownedPacks.includes(id))
+          ? ui.placeholder.packsSoon
+          : text.packsIntro}
+      </p>
       <ExpandingTiles
         ids={shopPackIds}
         openId={openId}

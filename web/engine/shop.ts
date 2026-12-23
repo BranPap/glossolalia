@@ -11,7 +11,7 @@ import {
 } from "./constants";
 import type { Species } from "./mood";
 import { type Game, hasAdopted, isIntro, type Look } from "./play";
-import { isShopLocked, newestPack } from "./tutorial";
+import { endIfNoPacks, isShopLocked, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
 export const slots = ["hat", "aura"] as const;
@@ -64,7 +64,7 @@ export const unownedIn = (look: Look, game: Game): Item[] =>
 export const totalPrice = (basket: readonly Item[]) =>
   basket.reduce((total, { price }) => total + price, 0);
 
-/** Nothing is for sale in the intro, then only the tutorial's two buys until both are made. */
+/** Nothing is for sale in the intro, then only the tutorial's buys until they are made. */
 export const isItemLocked = (game: Game, item: Item) => isIntro(game) || (isShopLocked(game) && item !== gCap);
 export const isPackLocked = (game: Game) =>
   isIntro(game) || (isShopLocked(game) && newestPack(game) !== undefined);
@@ -93,12 +93,12 @@ export function wearLook(game: Game, look: Look, at: number): Game {
     at,
   );
   if (!coins) return game;
-  return {
+  return endIfNoPacks({
     ...game,
     coins,
     ownedItems: [...game.ownedItems, ...basket.map(({ id }) => id)],
     creature: { ...game.creature, look },
-  };
+  });
 }
 
 /** Buys a pack and starts on it. In the tutorial the player stays on Basics until they switch. */

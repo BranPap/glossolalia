@@ -1,5 +1,6 @@
 import { MarkIcon } from "../art/icons";
-import { fill, languages, packs, shopPackIds, ui } from "../content";
+import { fill, languages, packs, ui } from "../content";
+import { shopPackIds } from "../engine/constants";
 import { type Game, isIntro, progressOf } from "../engine/play";
 import { summarize } from "../engine/repetition";
 import { switchPack } from "../engine/shop";

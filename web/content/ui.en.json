@@ -208,7 +208,8 @@
       "lost": "{name} heads home from stop {stop} of {stops}. The world will still be there next time.",
       "again": "Set out again"
     },
-    "locked": "Opens after your first two buys",
+    "locked": "Opens after the tutorial",
+    "packsSoon": "You have every pack there is. New ones are on their way!",
     "packWaits": "It will be with your packs, ready whenever you want to switch.",
     "morePacks": "More packs in the shop",
     "learnSpanish": "You'll learn Spanish together.",
