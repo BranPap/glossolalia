@@ -4,7 +4,7 @@ import { CloseIcon, CoinIcon, MarkIcon, StrikeIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { SceneArt } from "../art/scenes/SceneArt";
 import { fill, fillFor, languages, ui } from "../content";
-import { coinsPerExpedition, strikesAllowed } from "../engine/constants";
+import { coinsPerExpedition, stopsPerExpedition, strikesAllowed } from "../engine/constants";
 import {
   answerStop,
   type Expedition,
@@ -26,7 +26,59 @@ interface ExpeditionScreenProps {
 
 const text = ui.placeholder.expedition;
 
-export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenProps) {
+/** An expedition, after a page that explains them the first time. */
+export function ExpeditionScreen(props: ExpeditionScreenProps) {
+  const { game, onChange, onDone } = props;
+  if (game.sawExpeditionGuide) return <Journey {...props} />;
+  return (
+    <Guide
+      game={game}
+      onGo={() => onChange({ ...game, sawExpeditionGuide: true })}
+      onLeave={onDone}
+    />
+  );
+}
+
+function Guide({
+  game,
+  onGo,
+  onLeave,
+}: {
+  game: Game;
+  onGo: () => void;
+  onLeave: () => void;
+}) {
+  const guide = ui.placeholder.expeditionGuide;
+  const { name, species, look } = game.creature;
+  const onKey = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key === "Escape") onLeave();
+  });
+  useEffect(() => {
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <main className="page expedition-guide">
+      <div className="top-bar">
+        <button className="round-button" aria-label={text.leave} onClick={onLeave}>
+          <CloseIcon />
+        </button>
+      </div>
+      <Creature species={species} face="happy" look={look} label={name} halo />
+      <h1>{guide.title}</h1>
+      <p>{fill(guide.intro, { language: languages[game.language].name })}</p>
+      <p>{guide.task}</p>
+      <p>{fill(guide.rules, { stops: stopsPerExpedition, strikes: strikesAllowed })}</p>
+      {/* On small screens this is below the text, which should be seen first. */}
+      <button className="gold-button" ref={focusOnArrival} onClick={onGo}>
+        {guide.go}
+      </button>
+    </main>
+  );
+}
+
+function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const [expedition, setExpedition] = useState(() => setOut(game));
   /** What the player chose here. The expedition itself has already moved past the stop. */
   const [choice, setChoice] = useState<string | null>(null);
@@ -169,8 +221,8 @@ export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenPro
   );
 }
 
-/** Focuses the question when it appears, so a screen reader reads each new stop. */
-const focusOnArrival = (section: HTMLElement | null) => section?.focus({ preventScroll: true });
+/** Focuses something when it appears, without scrolling to it. */
+const focusOnArrival = (element: HTMLElement | null) => element?.focus({ preventScroll: true });
 
 /** The sentence, with the word in question marked. */
 function Sentence({ stop: { scene, asked } }: { stop: Stop }) {

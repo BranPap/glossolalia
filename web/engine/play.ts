@@ -50,6 +50,8 @@ export interface Game {
   ownedItems: readonly string[];
   /** The steps already pointed out, or null once the tutorial is over; see tutorial.ts. */
   tutorial: { seen: readonly TutorialStep[] } | null;
+  /** Whether the page that explains expeditions has been read. */
+  sawExpeditionGuide: boolean;
   /** Word progress by language, then by word id. */
   progress: Readonly<Record<string, Progress>>;
   /** The ids of words turned off in the Parchment, by language; see parchment.ts. */
@@ -78,6 +80,7 @@ export function newGame(
     ownedPacks: freePacks,
     ownedItems: [],
     tutorial: { seen: [] },
+    sawExpeditionGuide: false,
     progress: {},
     wordsOff: {},
     coins: [],

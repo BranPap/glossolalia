@@ -9,7 +9,7 @@ import { items, type Slot, slots } from "../engine/shop";
 import { tutorialSteps } from "../engine/tutorial";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 7;
+export const saveVersion = 8;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -43,6 +43,8 @@ function upgrade(game: unknown, version: number): unknown {
   if (version < 6) upgraded = addPronouns(upgraded);
   // Before version 7, words couldn't be turned off.
   if (version < 7) upgraded = { ...upgraded, wordsOff: {} };
+  // Before version 8, nothing explained expeditions, so everyone gets the guide once.
+  if (version < 8) upgraded = { ...upgraded, sawExpeditionGuide: false };
   return upgraded;
 }
 
@@ -203,6 +205,7 @@ function isGame(value: unknown): value is Game {
     isCount(value.snacksEaten) &&
     isCount(value.roundsPlayed) &&
     isTime(value.startedAt) &&
+    typeof value.sawExpeditionGuide === "boolean" &&
     typeof value.sounds === "boolean"
   );
 }
