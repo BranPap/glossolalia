@@ -426,6 +426,17 @@ test("settings link to Ko-fi without loading anything from it", async ({ page })
   expect(requests.filter((url) => url.includes("ko-fi"))).toEqual([]);
 });
 
+test("settings open the page on strange sentences, and closing it goes back", async ({ page }) => {
+  await openAt(page, noon);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Why is the Mummy Playing the Piano?" }).click();
+  const about = page.getByRole("dialog", { name: "Why is the Mummy Playing the Piano?" });
+  await expect(about.getByRole("heading", { name: "About the Developer" })).toBeVisible();
+  await about.getByRole("button", { name: "Done" }).click();
+  await expect(about).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Settings" })).toBeVisible();
+});
+
 test("too few coins says how many more", async ({ page }) => {
   await openAt(page, noon, { coins: coins(10) });
   await page.getByRole("button", { name: "10 coins, shop" }).click();

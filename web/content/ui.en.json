@@ -148,7 +148,18 @@
     "deleteEverything": "Delete everything",
     "cancel": "Cancel"
   },
+  "about": {
+    "title": "Why is the Mummy Playing the Piano?",
+    "paragraphs": [
+      "In Glossolalia, we use a combination of strange and familiar sentences, because we believe that a lack of attention is one of the main blocks on language learning in the modern world; with our cognitive attention being pulled at from all different directions, it's important that learning a language both feels like something you want to do and keeps your brain engaged enough to learn.",
+      "While the funny sentences are our way of instilling some extra fun into the game, they also force you to pay closer attention to what's on the screen. Linguists and cognitive scientists have found evidence for something called predictive processing: essentially, the idea that your brain shortcuts the pressures imposed by the outside world by predicting what it can. For example: your brain knows that if I'm writing about language learning, the sentence \"I love learning...\" is likely to end in the name of a language. It's much more surprising to your brain if it reads \"I love learning mummy noises\" -- and that surprisal forces engagement with the content.",
+      "There's a second idea at play here, too. Glossolalia intentionally allows you to populate the world with the items, creatures, colors, and concepts that you deem important to you; you can choose to purchase a particular topic pack or not, and you can turn individual words on and off in the Parchment of Polyglossia. Research indicates that allowing online users to be involved in the creation of the content they consume increases engagement; we're hoping that the same principle will lead to increased learning here."
+    ],
+    "developerTitle": "About the Developer",
+    "developer": "Glossolalia is maintained by Dr. Bran Papineau. A theatre-kid-turned-academic-turned-trivia-host, Bran received a PhD in Linguistics from Stanford University in 2026 and now dedicates time to making language learning fun and accessible for all."
+  },
   "placeholder": {
+    "aboutTitle": "About Glossolalia",
     "tutorial": {
       "gotIt": "Got it",
       "feed": {
