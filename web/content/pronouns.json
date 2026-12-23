@@ -1,0 +1,34 @@
+{
+  "she": {
+    "label": "she/her",
+    "they": "she",
+    "them": "her",
+    "their": "her",
+    "theirs": "hers",
+    "themself": "herself"
+  },
+  "he": {
+    "label": "he/him",
+    "they": "he",
+    "them": "him",
+    "their": "his",
+    "theirs": "his",
+    "themself": "himself"
+  },
+  "they": {
+    "label": "they/them",
+    "they": "they",
+    "them": "them",
+    "their": "their",
+    "theirs": "theirs",
+    "themself": "themself"
+  },
+  "it": {
+    "label": "it/its",
+    "they": "it",
+    "them": "it",
+    "their": "its",
+    "theirs": "its",
+    "themself": "itself"
+  }
+}

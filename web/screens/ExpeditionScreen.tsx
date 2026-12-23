@@ -3,7 +3,7 @@ import { Creature, CreatureBack } from "../art/Creature";
 import { CloseIcon, CoinIcon, MarkIcon, StrikeIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { SceneArt } from "../art/scenes/SceneArt";
-import { fill, languages, ui } from "../content";
+import { fill, fillFor, languages, ui } from "../content";
 import { coinsPerExpedition, strikesAllowed } from "../engine/constants";
 import {
   answerStop,
@@ -12,7 +12,7 @@ import {
   payForExpedition,
   type Stop,
 } from "../engine/expedition";
-import type { Game } from "../engine/play";
+import { expeditionsWon, type Game } from "../engine/play";
 import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
 import { setOut } from "./expeditions";
@@ -32,7 +32,7 @@ export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenPro
   const [choice, setChoice] = useState<string | null>(null);
   const watcher = useRef<SVGGElement>(null);
 
-  const { name, species, look } = game.creature;
+  const { species, look } = game.creature;
   const language = languages[game.language].tag;
   const outcome = outcomeOf(expedition);
   const stopIndex = choice === null ? expedition.index : expedition.index - 1;
@@ -114,7 +114,7 @@ export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenPro
         key={stop.scene.id}
         className="stop-scene"
         role="img"
-        aria-label={fill(text.watching, { name })}
+        aria-label={fillFor(game.creature, text.watching)}
       >
         <SceneArt picture={stop.scene.picture}>
           <g transform="translate(-14 132) scale(0.72)">
@@ -246,10 +246,9 @@ interface EndingProps {
 }
 
 function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
-  const { name, species, look } = game.creature;
+  const { species, look } = game.creature;
   const hasWon = outcomeOf(expedition) === "won";
   const values = {
-    name,
     stop: expedition.index,
     stops: expedition.stops.length,
     strikes: expedition.strikes,
@@ -260,8 +259,8 @@ function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
       <div className="summary-creature">
         <Creature species={species} face={hasWon ? "happy" : "starving"} look={look} halo={hasWon} />
       </div>
-      <h1>{fill(hasWon ? text.wonTitle : text.lostTitle, values)}</h1>
-      <p className="score">{fill(hasWon ? text.won : text.lost, values)}</p>
+      <h1>{fillFor(game.creature, hasWon ? text.wonTitle : text.lostTitle, values)}</h1>
+      <p className="score">{fillFor(game.creature, hasWon ? text.won : text.lost, values)}</p>
       {hasWon && (
         <span
           className="badge"
@@ -271,8 +270,10 @@ function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
           <CoinIcon />+{coinsPerExpedition}
         </span>
       )}
+      {/* The win is already paid for here, so the first one counts as 1. */}
+      {hasWon && expeditionsWon(game) === 1 && <p className="card">{ui.summary.learnMore}</p>}
       <button className="gold-button" autoFocus onClick={onDone}>
-        {fill(ui.summary.back, { name })}
+        {fillFor(game.creature, ui.summary.back)}
       </button>
       <button className="quiet-button" onClick={onAgain}>
         {text.again}

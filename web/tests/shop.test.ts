@@ -44,7 +44,7 @@ const met = (count: number) => ({
 /** Knows ten words and has won the first expedition, but earned nothing else. */
 const home = payForExpedition({ ...fresh, progress: met(10) }, noon);
 const capOn = toggled({}, gCap);
-const adoptOli = (game: Game) => adoptFriend(game, "octopus", "Oli", noon);
+const adoptOli = (game: Game) => adoptFriend(game, "octopus", "Oli", "she", noon);
 /** Past the tutorial, with 500 coins. */
 const rich = addMotherlode({ ...fresh, tutorial: null }, noon);
 
