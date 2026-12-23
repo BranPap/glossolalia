@@ -179,3 +179,23 @@
 .name-card .gold-button {
   font-size: 1rem;
 }
+
+.story {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.story .scene {
+  height: clamp(12rem, 42svh, 22rem);
+}
+
+.story h1 {
+  font-size: 2rem;
+}
+
+.story p {
+  font-size: 1.1rem;
+}

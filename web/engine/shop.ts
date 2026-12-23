@@ -10,8 +10,8 @@ import {
   tutorialPrice,
 } from "./constants";
 import type { Species } from "./mood";
-import { type Game, hasAdopted, type Look } from "./play";
-import { canSwitchPacks, isShopLocked } from "./tutorial";
+import { type Game, hasAdopted, isIntro, type Look } from "./play";
+import { isShopLocked } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
 export const slots = ["hat", "aura"] as const;
@@ -62,10 +62,10 @@ export const unownedIn = (look: Look, game: Game): Item[] =>
 export const totalPrice = (basket: readonly Item[]) =>
   basket.reduce((total, { price }) => total + price, 0);
 
-/** While the shop is locked, only the tutorial's two buys are for sale. */
-export const isItemLocked = (game: Game, item: Item) => isShopLocked(game) && item !== gCap;
+/** Nothing is for sale in the intro, then only the tutorial's two buys until both are made. */
+export const isItemLocked = (game: Game, item: Item) => isIntro(game) || (isShopLocked(game) && item !== gCap);
 export const isPackLocked = (game: Game, pack: Pack) =>
-  isShopLocked(game) && pack.sampler !== game.creature.species;
+  isIntro(game) || (isShopLocked(game) && pack.sampler !== game.creature.species);
 
 type Purchase = Pick<CoinEntry, "reason" | "key"> & { price: number };
 
@@ -99,8 +99,8 @@ export function wearLook(game: Game, look: Look, at: number): Game {
   };
 }
 
-/** Buys a pack and starts on it, unless the tutorial still keeps the player in Basics. */
-export function buyPack(game: Game, pack: Pack, basics: Pack, at: number): Game {
+/** Buys a pack and starts on it. In the tutorial the player stays on Basics until they switch. */
+export function buyPack(game: Game, pack: Pack, at: number): Game {
   if (game.ownedPacks.includes(pack.id) || isPackLocked(game, pack)) return game;
   // The other creature's starter pack comes with the creature.
   if (pack.sampler && !hasAdopted(game, pack.sampler)) return game;
@@ -110,14 +110,13 @@ export function buyPack(game: Game, pack: Pack, basics: Pack, at: number): Game 
     at,
   );
   if (!coins) return game;
-  return switchPack({ ...game, coins, ownedPacks: [...game.ownedPacks, pack.id] }, pack.id, basics);
+  const bought = { ...game, coins, ownedPacks: [...game.ownedPacks, pack.id] };
+  return game.tutorial ? bought : switchPack(bought, pack.id);
 }
 
-/** Starts on another owned pack. The first switch ends the tutorial. */
-export function switchPack(game: Game, packId: string, basics: Pack): Game {
-  if (packId === game.packId || !game.ownedPacks.includes(packId)) return game;
-  return canSwitchPacks(game, basics) ? { ...game, packId, tutorial: null } : game;
-}
+/** Starts on another owned pack. */
+export const switchPack = (game: Game, packId: string): Game =>
+  game.ownedPacks.includes(packId) ? { ...game, packId } : game;
 
 /** A new friend waits at home, well fed, and brings its starter pack. */
 export function adoptFriend(

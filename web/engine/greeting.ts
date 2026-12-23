@@ -1,5 +1,5 @@
 /**
- * The id of the Basics word that fits the time of day, using only words the
+ * The id of the Greetings word that fits the time of day, using only words the
  * player has met. Asleep: good night. 5 to 11: good morning. 17 to 23: good
  * evening. Otherwise, or if that word isn't met yet: hello.
  */

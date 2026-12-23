@@ -162,6 +162,15 @@
   text-align: left;
 }
 
+.set-out:disabled {
+  border-color: var(--card-border);
+  cursor: default;
+}
+
+.set-out:disabled b {
+  color: var(--ink-soft);
+}
+
 .set-out span {
   flex: 1;
 }

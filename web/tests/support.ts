@@ -7,7 +7,9 @@ import { type Word, wordsIn } from "../engine/words";
 export const noon = Date.UTC(2026, 10, 15, 12);
 export const hours = (count: number) => noon + count * HOUR;
 
-export const basics = wordsIn(packs.starter!, "es");
+export const basics = wordsIn(packs.basics!, "es");
+/** Twelve words, seven of them without a picture. */
+export const greetings = wordsIn(packs.starter!, "es");
 
 export function word(id: string, fields: Partial<Word> = {}): Word {
   return { id, word: id, english: `the ${id}`, emoji: "", tags: [], ...fields };

@@ -5,7 +5,7 @@ import {
   coinsForMastery,
   masteryKey,
 } from "./coins";
-import { freePacks, startingSatiation } from "./constants";
+import { freePacks, introWords, introWordsPerRound, startingSatiation } from "./constants";
 import type { Species } from "./mood";
 import type { Random } from "./random";
 import type { Progress } from "./repetition";
@@ -57,7 +57,7 @@ export function newGame(species: Species, name: string, at: number, sounds = tru
     creature: { species, name, look: {}, satiation: startingSatiation, fedAt: at },
     resting: {},
     language: "es",
-    packId: "starter",
+    packId: "basics",
     ownedPacks: freePacks,
     ownedItems: [],
     tutorial: { seen: [] },
@@ -72,6 +72,13 @@ export function newGame(species: Species, name: string, at: number, sounds = tru
 }
 
 export const progressOf = (game: Game): Progress => game.progress[game.language] ?? {};
+
+/** Until the first expedition is won: learn ten words, then set out. The shop is shut. */
+export const isIntro = (game: Game) =>
+  game.tutorial !== null && !game.coins.some(({ reason }) => reason === "expedition");
+export const introWordsLeft = (game: Game) =>
+  Math.max(0, introWords - Object.keys(progressOf(game)).length);
+
 export const coinCount = (game: Game) => balance(game.coins);
 
 export const hasAdopted = (game: Game, species: Species) =>
@@ -104,6 +111,7 @@ export function beginRound(
     isTooFull(satiationAt(game.creature, at)),
     at,
     random,
+    isIntro(game) ? Math.min(introWordsPerRound, introWordsLeft(game)) : 0,
   );
 }
 

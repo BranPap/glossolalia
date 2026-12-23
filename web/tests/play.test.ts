@@ -4,33 +4,41 @@ import { beginRound, coinCount, finishRound, type Game, newGame, playAnswer, swi
 import { seededRandom } from "../engine/random";
 import { satiationAt } from "../engine/satiation";
 import { currentQuestion, nextQuestion } from "../engine/round";
-import { basics, hours, noon, state } from "./support";
+import { basics, greetings, hours, noon, state } from "./support";
 
 const random = seededRandom(1);
 
-function playPerfectRound(start: Game) {
+function playPerfectRound(start: Game, words = greetings) {
   let game = start;
-  let round = beginRound(game, basics, noon, random);
+  let round = beginRound(game, words, noon, random);
   const results = [];
   for (let question; (question = currentQuestion(round)); round = nextQuestion(round)) {
-    const played = playAnswer(game, round, question.word, basics, noon, random);
+    const played = playAnswer(game, round, question.word, words, noon, random);
     ({ game, round } = played);
     results.push(played.result);
   }
   return { game: finishRound(game), results };
 }
 
-test("a perfect first round fills Hop and pays 10 coins once", () => {
-  const { game, results } = playPerfectRound(newGame("hyrax", "Hop", noon));
+/** Past the tutorial. */
+const settled: Game = { ...newGame("hyrax", "Hop", noon), tutorial: null };
+
+test("two perfect rounds teach the intro's ten words, fill Hop and pay 10 coins once", () => {
+  const { game: once } = playPerfectRound(newGame("hyrax", "Hop", noon), basics);
+  expect(once.creature.satiation).toBe(75);
+  expect(Object.keys(once.progress.es!)).toHaveLength(5);
+
+  const { game } = playPerfectRound(once, basics);
   expect(game.creature.satiation).toBe(100);
-  expect(results.map((result) => result.fillCoins)).toEqual([0, 0, 0, 0, 10, 0]);
   expect(coinCount(game)).toBe(10);
-  expect(game).toMatchObject({ snacksEaten: 6, roundsPlayed: 1, streak: { days: 1 } });
-  expect(Object.keys(game.progress.es!)).toHaveLength(4);
+  expect(game).toMatchObject({ roundsPlayed: 2, streak: { days: 1 } });
+  expect(new Set(Object.keys(game.progress.es!))).toEqual(
+    new Set(basics.slice(0, 10).map(({ id }) => id)),
+  );
 });
 
 test("a full Hop only practises", () => {
-  const start = newGame("hyrax", "Hop", noon);
+  const start = settled;
   const full = { ...start, creature: { ...start.creature, satiation: 90 } };
   const { game, results } = playPerfectRound(full);
   expect(results.every((result) => !result.ate && result.fillCoins === 0)).toBe(true);
@@ -39,9 +47,9 @@ test("a full Hop only practises", () => {
 });
 
 test("mastering a word pays 5 coins, only ever once", () => {
-  const progress = Object.fromEntries(basics.map(({ id }) => [id, state({ level: 3 })]));
-  const once = playPerfectRound({ ...newGame("hyrax", "Hop", noon), progress: { es: progress } }).game;
-  expect(coinCount(once)).toBe(10 + 6 * 5);
+  const progress = Object.fromEntries(greetings.map(({ id }) => [id, state({ level: 3 })]));
+  const once = playPerfectRound({ ...settled, progress: { es: progress } }).game;
+  expect(coinCount(once)).toBe(6 * 5);
 
   // Forgotten and learned again.
   const forgotten = { ...once, progress: { es: progress } };

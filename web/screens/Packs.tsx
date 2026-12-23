@@ -1,9 +1,8 @@
 import { MarkIcon } from "../art/icons";
 import { fill, languages, packs, ui } from "../content";
-import { type Game, progressOf } from "../engine/play";
+import { type Game, isIntro, progressOf } from "../engine/play";
 import { summarize } from "../engine/repetition";
 import { switchPack } from "../engine/shop";
-import { canSwitchPacks } from "../engine/tutorial";
 import { type Pack, wordsIn } from "../engine/words";
 import "./Packs.css";
 import { Picture, Sheet } from "./parts";
@@ -18,18 +17,10 @@ interface PacksProps {
 
 /** Picks which of the player's packs to learn from. */
 export function Packs({ game, now, onChange, onClose, onShop }: PacksProps) {
-  const basics = packs.starter!;
-  const canSwitch = canSwitchPacks(game, basics);
-  const met = summarize(wordsIn(basics, game.language), progressOf(game), now);
   return (
     <Sheet title={ui.packs.title} onClose={onClose}>
       {(close) => (
         <div className="pack-rows">
-          {!canSwitch && (
-            <p className="detail">
-              {fill(ui.placeholder.basicsFirst, { met: met.met, total: met.total })}
-            </p>
-          )}
           {game.ownedPacks.map((id) => {
             const pack = packs[id]!;
             const isCurrent = id === game.packId;
@@ -39,9 +30,8 @@ export function Packs({ game, now, onChange, onClose, onShop }: PacksProps) {
                 key={id}
                 className="card pack-row"
                 aria-pressed={isCurrent}
-                disabled={!isCurrent && !canSwitch}
                 onClick={() => {
-                  onChange(switchPack(game, id, basics));
+                  onChange(switchPack(game, id));
                   close();
                 }}
               >
@@ -51,18 +41,16 @@ export function Packs({ game, now, onChange, onClose, onShop }: PacksProps) {
                   <span>{pack.summary}</span>
                   <small>{fill(ui.packs.met, { ...progress })}</small>
                 </span>
-                {isCurrent ? (
+                {isCurrent && (
                   <>
                     <MarkIcon correct />
                     <span className="visually-hidden">{ui.packs.learningNow}</span>
                   </>
-                ) : (
-                  !canSwitch && <Picture emoji="🔒" />
                 )}
               </button>
             );
           })}
-          {game.ownedPacks.length < Object.keys(packs).length && (
+          {!isIntro(game) && game.ownedPacks.length < Object.keys(packs).length && (
             <button className="quiet-button" onClick={onShop}>
               {ui.placeholder.morePacks}
             </button>

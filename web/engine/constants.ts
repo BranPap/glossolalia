@@ -7,7 +7,8 @@ export const DAY = 24 * HOUR;
 export const maxSatiation = 100;
 /** Full to empty in 12 hours. */
 export const decayPerHour = 100 / 12;
-export const startingSatiation = 45;
+/** Low enough that filling up takes the intro's two rounds. */
+export const startingSatiation = 15;
 /** How a creature arrives the first time it comes out. */
 export const friendStartingSatiation = 100;
 export const starvingBelow = 12;
@@ -22,6 +23,9 @@ export const roundLength = 6;
 export const newWordsWhileFewMet = 4;
 export const newWordsAfterwards = 3;
 export const fewWordsMetLimit = 6;
+/** The intro teaches this many words, over two rounds, before the first expedition. */
+export const introWords = 10;
+export const introWordsPerRound = 5;
 export const optionCount = 4;
 /** From this level a word with an emoji can be asked by picture alone. */
 export const pictureQuestionsFromLevel = 2;
@@ -39,18 +43,11 @@ export const stopsPerExpedition = 5;
 export const strikesAllowed = 3;
 
 /** The packs everyone has from the start. */
-export const freePacks: readonly string[] = [
-  "starter",
-  "world_music",
-  "world_animals",
-  "world_mythical",
-  "world_colors",
-  "world_places",
-];
+export const freePacks: readonly string[] = ["basics"];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";
-/** The G cap and the first starter pack, which one fill-up pays for together. */
+/** The G cap and the first starter pack, which the intro's coins pay for. */
 export const tutorialPrice = 5;
 /** Shown crossed out on the G cap: the tutorial has it on sale. */
 export const capFullPrice = 10;

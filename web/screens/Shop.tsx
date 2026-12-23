@@ -21,7 +21,7 @@ import {
   wearLook,
   wears,
 } from "../engine/shop";
-import { canSwitchPacks, isShopLocked, tutorialStep } from "../engine/tutorial";
+import { isShopLocked, tutorialStep } from "../engine/tutorial";
 import { type Pack, type Rarity, wordsIn } from "../engine/words";
 import { playChime } from "../sound/chimes";
 import { PackWords } from "./Packs";
@@ -31,8 +31,6 @@ import { sleepSummary } from "./Welcome";
 
 const tabs = ["dressUp", "packs", "friends"] as const;
 export type ShopTab = (typeof tabs)[number];
-
-const basics = packs.starter!;
 
 interface ShopProps {
   game: Game;
@@ -92,8 +90,8 @@ function Guide({
   onDone: () => void;
 }) {
   const text = ui.placeholder.shopGuide;
-  const step = tutorialStep(game, basics);
-  if (!step || step === "switchPack") return null;
+  const step = tutorialStep(game);
+  if (!step) return null;
   const { name, species } = game.creature;
 
   let line: string;
@@ -112,7 +110,7 @@ function Guide({
         );
       }
       break;
-    case "basics":
+    case "switchPack":
       line = text.done;
       action = (
         <button className="gold-button" onClick={onDone}>
@@ -149,7 +147,7 @@ function DressUp({ game, onChange, onBuy }: SectionProps) {
   const total = totalPrice(basket);
   const names = basket.map(({ id }) => itemName(id));
   const isTrying = !isSameLook(look, worn);
-  const step = tutorialStep(game, basics);
+  const step = tutorialStep(game);
 
   let caption = name;
   if (names.length === 1) caption = fill(text.tryingOne, { item: names[0]! });
@@ -260,14 +258,13 @@ const itemName = (id: string) => ui.shop.items[id as keyof typeof ui.shop.items]
 
 function PackShelf({ game, onChange, onBuy }: SectionProps) {
   const text = ui.shop;
-  const step = tutorialStep(game, basics);
+  const step = tutorialStep(game);
   const [openId, setOpenId] = useState<string | null>(
     step === "starterPack" ? starterPackFor(game.creature.species).id : null,
   );
   const [reading, setReading] = useState<Pack | null>(null);
   const [confirming, setConfirming] = useState<Pack | null>(null);
   const { name } = game.creature;
-  const canSwitch = canSwitchPacks(game, basics);
 
   function status(pack: Pack): ReactNode {
     if (pack.id === game.packId) return <span className="good">{ui.packs.learningNow}</span>;
@@ -282,15 +279,10 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
   function action(pack: Pack): ReactNode {
     if (pack.id === game.packId) return null;
     if (game.ownedPacks.includes(pack.id)) {
-      return canSwitch ? (
-        <button
-          className="gold-button"
-          onClick={() => onChange(switchPack(game, pack.id, basics))}
-        >
+      return (
+        <button className="gold-button" onClick={() => onChange(switchPack(game, pack.id))}>
           {text.learn}
         </button>
-      ) : (
-        <p className="detail">{ui.placeholder.packWaits}</p>
       );
     }
     if (isPackLocked(game, pack)) return <p className="detail">{ui.placeholder.locked}</p>;
@@ -343,10 +335,10 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
       {confirming && (
         <Confirm
           title={fill(text.confirmBuy, { thing: confirming.title, price: packPrice(confirming) })}
-          details={canSwitch ? fill(text.startsNow, { name }) : ui.placeholder.packWaits}
+          details={game.tutorial ? ui.placeholder.packWaits : fill(text.startsNow, { name })}
           confirm={fill(text.buy, { price: packPrice(confirming) })}
           cancel={ui.settings.cancel}
-          onConfirm={() => onBuy(buyPack(game, confirming, basics, Date.now()))}
+          onConfirm={() => onBuy(buyPack(game, confirming, Date.now()))}
           onClose={() => setConfirming(null)}
         />
       )}

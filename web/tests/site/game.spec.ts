@@ -2,15 +2,15 @@ import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import borrowed from "../../content/borrowed_words.json" with { type: "json" };
 import oz from "../../content/pack_oz.json" with { type: "json" };
-import animals from "../../content/pack_world_animals.json" with { type: "json" };
-import starter from "../../content/pack_starter.json" with { type: "json" };
+import basics from "../../content/pack_basics.json" with { type: "json" };
+import greetings from "../../content/pack_starter.json" with { type: "json" };
 import lexicon from "../../content/scene_words.es.json" with { type: "json" };
 import scenes from "../../content/sentences.es.json" with { type: "json" };
 
 const allWords: { english: string; emoji?: string; translations: { es: { word: string } } }[] = [
-  ...starter.words,
+  ...greetings.words,
   ...oz.words,
-  ...animals.words,
+  ...basics.words,
   ...borrowed,
 ];
 
@@ -22,7 +22,7 @@ async function openNew(page: Page, time: Date) {
   await expect(page.getByRole("heading", { name: "Welcome to Glossolalia!" })).toBeVisible();
 }
 
-/** Opens a game that is past the tutorial. */
+/** Opens a game that is past the tutorial and learning Greetings, saved by an older version. */
 async function openAt(page: Page, time: Date, changes: object = {}) {
   await openNew(page, time);
   await putSave(page, savedAt(time, changes));
@@ -173,8 +173,10 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
   await page.getByRole("button", { name: "Delete everything" }).click();
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByRole("button", { name: "Adopt Hop" }).click();
+  await page.getByRole("button", { name: "Feed Hop" }).click();
+  await page.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Got it" }).click();
-  await expect(page.getByText("0/12 words met")).toBeVisible();
+  await expect(page.getByText("0/25 words met")).toBeVisible();
 
   await page.getByRole("button", { name: "Settings" }).click();
   const load = (name: string, buffer: Buffer) =>
@@ -208,10 +210,10 @@ test("the game still plays when the browser blocks saving", async ({ page }) => 
   await openNew(page, noon);
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByRole("button", { name: "Adopt Hop" }).click();
-  await page.getByRole("button", { name: "Got it" }).click();
-  await expect(page.getByText("This browser isn't letting Glossolalia save.")).toBeVisible();
   await playRound(page);
   await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to Hop" }).click();
+  await expect(page.getByText("This browser isn't letting Glossolalia save.")).toBeVisible();
 });
 
 test("Oli has their own satiation, snack and sleep, and Hop waits at home", async ({ page }) => {
@@ -274,7 +276,7 @@ test("a save this version can't read is kept, not replaced", async ({ page }) =>
 
 const coins = (amount: number) => [{ amount, reason: "motherlode", date: noon.getTime() }];
 
-test("a new player adopts, shops and moves on from Basics with the tutorial", async ({ page }) => {
+test("a new player learns ten words, wins an expedition with them, then shops", async ({ page }) => {
   await openNew(page, noon);
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByText("Magic octopus", { exact: true }).click();
@@ -283,13 +285,36 @@ test("a new player adopts, shops and moves on from Basics with the tutorial", as
   await page.getByLabel("Name your magic hyrax").fill("Pip");
   await page.getByRole("button", { name: "Adopt Pip" }).click();
 
-  // The spotlight lets the button through.
-  await expect(page.getByRole("dialog", { name: "Feed Pip" })).toBeVisible();
+  // The welcome leads straight to the first feeding.
+  await expect(page.getByRole("heading", { name: "Welcome to Pip's world!" })).toBeVisible();
   await playRound(page, { creature: "Pip" });
   await page.getByRole("button", { name: "Back to Pip" }).click();
+  await expect(page.getByRole("dialog", { name: "One more round" })).toBeVisible();
+  await expect(page.getByText("Satiation 75%")).toBeVisible();
+  const setOut = page.getByRole("button", { name: /Set out on an expedition/ });
+  await expect(setOut).toBeDisabled();
+  await expect(setOut).toContainText("Opens when you know 10 words (5 so far)");
+  const shutShop = page.getByRole("button", { name: /The shop opens after your first expedition/ });
+  await expect(shutShop).toBeDisabled();
 
-  await expect(page.getByRole("dialog", { name: "You've earned coins!" })).toBeVisible();
-  await page.getByRole("button", { name: "10 coins, shop" }).click();
+  await playRound(page, { creature: "Pip" });
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+  await expect(page.getByText("Satiation 100%")).toBeVisible();
+  await expect(page.getByText("10/25")).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Time to set out!" })).toBeVisible();
+
+  // A lost expedition doesn't open the shop; a won one does.
+  const known = new Set(basics.words.slice(0, 10).map(({ id }) => id));
+  await setOut.click();
+  for (let strike = 0; strike < 3; strike++) await playStop(page, false, known);
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+  await expect(shutShop).toBeDisabled();
+  await setOut.click();
+  for (let stop = 0; stop < 5; stop++) await playStop(page, true, known);
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+
+  await expect(page.getByRole("dialog", { name: "The shop is open!" })).toBeVisible();
+  await page.getByRole("button", { name: "15 coins, shop" }).click();
   await expect(page.getByText("it looks like there's a sale!")).toBeVisible();
   await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeDisabled();
   await page.getByRole("button", { name: /G cap/ }).click();
@@ -305,17 +330,10 @@ test("a new player adopts, shops and moves on from Basics with the tutorial", as
   await page.getByRole("button", { name: "Buy for 5 coins" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByText("The whole shop is open now.")).toBeVisible();
-  await expect(page.getByRole("img", { name: "0 coins", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Greetings.*50 coins/ })).toBeVisible();
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
-  // Basics takes three more rounds.
-  await expect(page.getByRole("dialog", { name: "Meet the rest of Basics" })).toBeVisible();
-  for (const met of [8, 11, 12]) {
-    await playRound(page, { creature: "Pip" });
-    await page.getByRole("button", { name: "Back to Pip" }).click();
-    await expect(page.getByText(`${met}/12`)).toBeVisible();
-  }
-  await expect(page.getByRole("dialog", { name: "You've met all of Basics!" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "The Hyrax Starter is yours" })).toBeVisible();
   await page.getByRole("button", { name: /Basics.*words met/ }).click();
   await page.getByRole("button", { name: /Hyrax Starter/ }).click();
   await expect(page.getByText("0/6")).toBeVisible();
@@ -333,13 +351,6 @@ test("a change is kept when the page reloads straight after it", async ({ page }
   });
   await page.waitForEvent("load");
   await expect(page.getByRole("button", { name: "500 coins, shop" })).toBeVisible();
-});
-
-test("other packs wait until Basics has been met", async ({ page }) => {
-  await openAt(page, noon, { tutorial: { seen: ["basics"] }, ownedItems: ["hat.gcap"] });
-  await page.getByRole("button", { name: /Basics.*words met/ }).click();
-  await expect(page.getByText("Meet every Basics word first (0 of 12 so far).")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Hyrax Starter/ })).toBeDisabled();
 });
 
 test("MOTHERLODE pays for Oli and The Wizard of Oz", async ({ page }) => {
@@ -380,17 +391,33 @@ test("too few coins says how many more", async ({ page }) => {
   await expect(page.getByText("30 coins · 20 more to go.")).toHaveCount(0);
 });
 
-test("the world packs are free, even in an older save, and five words fill a round", async ({ page }) => {
-  await openAt(page, noon, { packId: "world_animals" });
-  await expect(page.getByText("0/5")).toBeVisible();
-  await playRound(page);
-  await expect(page.getByText("6 of 6 right")).toBeVisible();
+test("an older save trades its world packs for Basics", async ({ page }) => {
+  await openAt(page, noon, { packId: "world_animals", ownedPacks: ["starter", "world_animals"] });
+  await expect(page.getByText("0/25")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Set out on an expedition/ })).toBeDisabled();
+  await page.getByRole("button", { name: /Basics.*words met/ }).click();
+  await expect(page.getByRole("button", { name: /Greetings.*0 of 12 met/ })).toBeVisible();
 });
 
-/** Answers the stop on screen, right or wrong, and goes on. */
-async function playStop(page: Page, isRight: boolean) {
+const metWords = {
+  es: Object.fromEntries(
+    basics.words.map(({ id }) => [
+      id,
+      { level: 1, due: noon.getTime(), rightCount: 1, wrongCount: 0, lastSeen: noon.getTime() },
+    ]),
+  ),
+};
+
+/** Answers the stop on screen, right or wrong, and goes on. Checks that only `known` words appear. */
+async function playStop(page: Page, isRight: boolean, known?: Set<string>) {
   const sentence = await page.locator(".scene-sentence").innerText();
   const scene = scenes.find((candidate) => candidate.sentence === sentence)!;
+  if (known) {
+    for (const word of Object.values(scene.words)) {
+      const entry: { kind: string; wordId?: string } = lexicon[word as keyof typeof lexicon];
+      expect(known).toContain(entry.wordId);
+    }
+  }
   const asked = await page.locator(".ask b").allInnerTexts();
   const answer = asked[0] ? lexicon[asked[0] as keyof typeof lexicon].english : scene.english;
   const labels = await page.locator(".option > span:not(.visually-hidden)").allInnerTexts();
@@ -402,7 +429,7 @@ async function playStop(page: Page, isRight: boolean) {
 }
 
 test("five stops with fewer than three strikes win 5 coins", async ({ page }) => {
-  await openAt(page, noon);
+  await openAt(page, noon, { progress: metWords });
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
   await expect(page.getByRole("heading", { name: "Hop made it!" })).toBeVisible();
@@ -412,7 +439,7 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
 });
 
 test("three strikes end the expedition without coins", async ({ page }) => {
-  await openAt(page, noon);
+  await openAt(page, noon, { progress: metWords });
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false);
   await expect(page.getByRole("heading", { name: "Three strikes!" })).toBeVisible();
