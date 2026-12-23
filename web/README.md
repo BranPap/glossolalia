@@ -70,6 +70,10 @@ places any character from `Cast.tsx`, any thing the verb can act on from `Sound.
 `Backdrops.tsx`, each painted with the sentence's colour words from `paint.ts`. So a new drawing
 works in every sentence with that word, and a new verb needs one template.
 
+Players pick each creature's pronouns, so text about a creature goes through `fillFor` in
+`content/index.ts`. Write it as for "they", with both verb forms where they differ:
+`{They} {is|are} asleep, with {their} tail tucked in.` The words are in `content/pronouns.json`.
+
 Emoji are shown as bundled [Noto Emoji](https://github.com/googlefonts/noto-emoji) pictures, so
 they look the same everywhere. A word with a new emoji needs its SVG in `content/emoji/`, named by
 its code point.

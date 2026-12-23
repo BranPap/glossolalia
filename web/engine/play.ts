@@ -7,6 +7,7 @@ import {
 } from "./coins";
 import { freePacks, introWords, introWordsPerRound, startingSatiation } from "./constants";
 import type { Species } from "./mood";
+import type { Pronouns } from "./pronouns";
 import type { Random } from "./random";
 import type { Progress } from "./repetition";
 import { answerQuestion, currentQuestion, type Outcome, type Round, startRound } from "./round";
@@ -24,6 +25,7 @@ export interface Look {
 /** A creature that isn't out. Its satiation is paused. */
 export interface Resting {
   name: string;
+  pronouns: Pronouns;
   look: Look;
   satiation: number;
 }
@@ -31,7 +33,14 @@ export interface Resting {
 /** Everything the player keeps between visits. Times are epoch milliseconds. */
 export interface Game {
   /** The creature that's out. */
-  creature: { species: Species; name: string; look: Look; satiation: number; fedAt: number };
+  creature: {
+    species: Species;
+    name: string;
+    pronouns: Pronouns;
+    look: Look;
+    satiation: number;
+    fedAt: number;
+  };
   /** The other creatures the player has adopted. */
   resting: Readonly<Partial<Record<Species, Resting>>>;
   language: "es";
@@ -52,9 +61,15 @@ export interface Game {
   sounds: boolean;
 }
 
-export function newGame(species: Species, name: string, at: number, sounds = true): Game {
+export function newGame(
+  species: Species,
+  name: string,
+  at: number,
+  pronouns: Pronouns = "they",
+  sounds = true,
+): Game {
   return {
-    creature: { species, name, look: {}, satiation: startingSatiation, fedAt: at },
+    creature: { species, name, pronouns, look: {}, satiation: startingSatiation, fedAt: at },
     resting: {},
     language: "es",
     packId: "basics",
@@ -75,7 +90,9 @@ export const progressOf = (game: Game): Progress => game.progress[game.language]
 
 /** Until the first expedition is won: learn ten words, then set out. The shop is shut. */
 export const isIntro = (game: Game) =>
-  game.tutorial !== null && !game.coins.some(({ reason }) => reason === "expedition");
+  game.tutorial !== null && expeditionsWon(game) === 0;
+export const expeditionsWon = (game: Game) =>
+  game.coins.filter(({ reason }) => reason === "expedition").length;
 export const introWordsLeft = (game: Game) =>
   Math.max(0, introWords - Object.keys(progressOf(game)).length);
 
@@ -91,12 +108,25 @@ export const hasAdopted = (game: Game, species: Species) =>
 export function switchCreature(game: Game, species: Species, at: number): Game {
   const { [species]: arriving, ...others } = game.resting;
   if (!arriving) return game;
-  const { species: leaving, name, look } = game.creature;
+  const { species: leaving, name, pronouns, look } = game.creature;
   return {
     ...game,
     creature: { species, ...arriving, fedAt: at },
-    resting: { ...others, [leaving]: { name, look, satiation: satiationAt(game.creature, at) } },
+    resting: {
+      ...others,
+      [leaving]: { name, pronouns, look, satiation: satiationAt(game.creature, at) },
+    },
   };
+}
+
+/** Changes an adopted creature's pronouns, whether it's out or at home. */
+export function setPronouns(game: Game, species: Species, pronouns: Pronouns): Game {
+  if (species === game.creature.species) {
+    return { ...game, creature: { ...game.creature, pronouns } };
+  }
+  const resting = game.resting[species];
+  if (!resting) return game;
+  return { ...game, resting: { ...game.resting, [species]: { ...resting, pronouns } } };
 }
 
 export function beginRound(

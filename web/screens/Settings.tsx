@@ -1,12 +1,12 @@
 import { type ChangeEvent, useRef, useState } from "react";
-import { fill, ui } from "../content";
+import { fill, fillFor, speciesIds, ui } from "../content";
 import { motherlodeCoins } from "../engine/constants";
-import { coinCount, type Game, progressOf } from "../engine/play";
+import { coinCount, type Game, progressOf, setPronouns } from "../engine/play";
 import { addMotherlode } from "../engine/shop";
 import { downloadSave } from "../save/download";
 import { readSaveText, toSave } from "../save/file";
 import { playChime } from "../sound/chimes";
-import { CoinBadge, Sheet } from "./parts";
+import { CoinBadge, PronounPicker, Sheet } from "./parts";
 import "./Settings.css";
 
 interface SettingsProps {
@@ -37,6 +37,7 @@ export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps
             </label>
           </section>
 
+          <PronounSettings game={game} onChange={onChange} />
           <SavedProgress game={game} onChange={onChange} />
           <StartOver onStartOver={onStartOver} />
           <DevTools game={game} onChange={onChange} />
@@ -45,6 +46,32 @@ export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps
         </>
       )}
     </Sheet>
+  );
+}
+
+/** One choice for each creature the player has adopted. */
+function PronounSettings({ game, onChange }: Pick<SettingsProps, "game" | "onChange">) {
+  const text = ui.placeholder;
+  return (
+    <section>
+      <h2>{text.pronouns}</h2>
+      <div className="card">
+        {speciesIds.map((species) => {
+          const creature =
+            species === game.creature.species ? game.creature : game.resting[species];
+          return (
+            creature && (
+              <PronounPicker
+                key={species}
+                label={fillFor(creature, text.pronounsOf)}
+                value={creature.pronouns}
+                onChange={(pronouns) => onChange(setPronouns(game, species, pronouns))}
+              />
+            )
+          );
+        })}
+      </div>
+    </section>
   );
 }
 

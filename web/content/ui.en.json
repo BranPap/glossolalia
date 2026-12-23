@@ -16,7 +16,7 @@
   "moods": {
     "starving": "{name} is running on fumes and would love {snackWithArticle}.",
     "hungry": "{name} is getting peckish and keeps looking at you.",
-    "wokenByHunger": "{name}'s stomach started rumbling and they woke up!"
+    "wokenByHunger": "{name}'s stomach started rumbling and {they} woke up!"
   },
   "home": {
     "learning": "{creature} · learning {language}",
@@ -75,6 +75,7 @@
     "oneMastered": "1 word mastered (+{coins} coins)",
     "manyMastered": "{count} words mastered (+{coins} coins)",
     "didYouKnow": "Did you know?",
+    "learnMore": "Of course, you only know a few words, so even this wacky world might start to look pretty similar after a while. The only remedy? Learn more words!",
     "back": "Back to {name}"
   },
   "creatures": {
@@ -168,11 +169,11 @@
       },
       "cap": {
         "title": "The shop is open!",
-        "body": "You made it, and you've earned some coins. Oh wow, it looks like there's a sale! Tap your coins to visit the shop."
+        "body": "You made it, and you've earned some coins. Tap your coins to visit the shop."
       },
       "starterPack": {
         "title": "You have coins left",
-        "body": "Look, your first new pack is on sale, and you have enough! Tap your coins to go back to the shop."
+        "body": "You have enough for your first new pack. Tap your coins to go back to the shop."
       },
       "switchPack": {
         "title": "{pack} is yours!",
@@ -213,6 +214,8 @@
     "packWaits": "It will be with your packs, ready whenever you want to switch.",
     "morePacks": "More packs in the shop",
     "learnSpanish": "You'll learn Spanish together.",
+    "pronouns": "Pronouns",
+    "pronounsOf": "{name}'s pronouns",
     "devTools": "Dev tools",
     "motherlodeExplained": "For testing: adds {coins} coins.",
     "motherlode": "MOTHERLODE",
@@ -235,7 +238,7 @@
     "story": {
       "title": "Welcome to {name}'s world!",
       "body": "It's a weird and wacky place, and you're about to learn the words to describe it. Each word you get right feeds {name}.",
-      "goal": "Feed {name} twice and you'll know ten words: enough to set out on your first expedition."
+      "goal": "Feed {them} twice and you'll know ten words: enough to set out on your first expedition."
     },
     "shopLocked": "{coins} coins. The shop opens after your first expedition"
   }

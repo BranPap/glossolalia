@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { balance, coinsForFeeding } from "../engine/coins";
-import { beginRound, coinCount, finishRound, type Game, newGame, playAnswer, switchCreature } from "../engine/play";
+import { beginRound, coinCount, finishRound, type Game, newGame, playAnswer, setPronouns, switchCreature } from "../engine/play";
 import { seededRandom } from "../engine/random";
 import { satiationAt } from "../engine/satiation";
 import { currentQuestion, nextQuestion } from "../engine/round";
@@ -73,13 +73,14 @@ test("the ledger counts a keyed entry once", () => {
 test("each creature keeps its own satiation, paused while it isn't out", () => {
   const start = {
     ...newGame("hyrax", "Hop", noon),
-    resting: { octopus: { name: "Oli", look: {}, satiation: 100 } },
+    resting: { octopus: { name: "Oli", pronouns: "she" as const, look: {}, satiation: 100 } },
     snacksEaten: 3,
   };
   const withOli = switchCreature(start, "octopus", hours(1));
   expect(withOli.creature).toEqual({
     species: "octopus",
     name: "Oli",
+    pronouns: "she",
     look: {},
     satiation: 100,
     fedAt: hours(1),
@@ -89,6 +90,17 @@ test("each creature keeps its own satiation, paused while it isn't out", () => {
   const hopAtSwitch = satiationAt(start.creature, hours(1));
   const back = switchCreature(withOli, "hyrax", hours(7));
   expect(back.creature).toMatchObject({ species: "hyrax", satiation: hopAtSwitch, fedAt: hours(7) });
-  expect(back.resting).toEqual({ octopus: { name: "Oli", look: {}, satiation: expect.closeTo(50) } });
+  expect(back.resting).toEqual({ octopus: { name: "Oli", pronouns: "she", look: {}, satiation: expect.closeTo(50) } });
   expect(switchCreature(back, "hyrax", hours(9))).toBe(back);
+});
+
+test("pronouns can change for a creature that's out or at home", () => {
+  const start: Game = {
+    ...settled,
+    resting: { octopus: { name: "Oli", pronouns: "she", look: {}, satiation: 100 } },
+  };
+  const game = setPronouns(setPronouns(start, "hyrax", "he"), "octopus", "it");
+  expect(game.creature).toEqual({ ...start.creature, pronouns: "he" });
+  expect(game.resting.octopus).toEqual({ ...start.resting.octopus, pronouns: "it" });
+  expect(setPronouns(game, "kangaroo", "he")).toBe(game);
 });
