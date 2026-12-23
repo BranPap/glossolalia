@@ -106,3 +106,27 @@ export function BackIcon() {
     </svg>
   );
 }
+
+/** One of an expedition's strikes: an empty ring until it's used. */
+export function StrikeIcon({ used }: { used: boolean }) {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
+      <circle
+        cx="10"
+        cy="10"
+        r="8.8"
+        fill={used ? "var(--wrong)" : "none"}
+        stroke={used ? "var(--wrong)" : "var(--ink-soft)"}
+        strokeWidth="2"
+      />
+      {used && (
+        <path
+          d="M6.5 6.5L13.5 13.5M13.5 6.5L6.5 13.5"
+          stroke="var(--night-deep)"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+      )}
+    </svg>
+  );
+}

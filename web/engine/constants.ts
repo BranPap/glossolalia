@@ -33,6 +33,9 @@ export const levelIntervals = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 21 * DAY] as 
 
 export const coinsPerFill = 10;
 export const coinsPerMastery = 5;
+export const coinsPerExpedition = 5;
+
+export const strikesAllowed = 3;
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";

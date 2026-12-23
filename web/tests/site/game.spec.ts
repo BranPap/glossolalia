@@ -3,6 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import borrowed from "../../content/borrowed_words.json" with { type: "json" };
 import oz from "../../content/pack_oz.json" with { type: "json" };
 import starter from "../../content/pack_starter.json" with { type: "json" };
+import lexicon from "../../content/scene_words.es.json" with { type: "json" };
+import scenes from "../../content/scenes_music.es.json" with { type: "json" };
 
 const allWords: { english: string; emoji?: string; translations: { es: { word: string } } }[] = [
   ...starter.words,
@@ -374,4 +376,39 @@ test("too few coins says how many more", async ({ page }) => {
   await expect(page.getByText("30 coins · 20 more to go.")).toBeVisible();
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(page.getByText("30 coins · 20 more to go.")).toHaveCount(0);
+});
+
+/** Answers the stop on screen, right or wrong, and goes on. */
+async function playStop(page: Page, isRight: boolean) {
+  const sentence = await page.locator(".scene-sentence").innerText();
+  const scene = scenes.find((candidate) => candidate.sentence === sentence)!;
+  const asked = await page.locator(".ask b").allInnerTexts();
+  const answer = asked[0] ? lexicon[asked[0] as keyof typeof lexicon].english : scene.english;
+  const labels = await page.locator(".option > span:not(.visually-hidden)").allInnerTexts();
+  const right = labels.indexOf(answer);
+  expect(right).toBeGreaterThanOrEqual(0);
+  await page.locator(".option").nth(isRight ? right : (right + 1) % 4).click();
+  await expect(page.getByRole("status")).toContainText(isRight ? "Right!" : "Strike!");
+  await page.getByRole("button", { name: /^(Onward|Finish)$/ }).click();
+}
+
+test("five stops with fewer than three strikes win 5 coins", async ({ page }) => {
+  await openAt(page, noon);
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
+  await expect(page.getByRole("heading", { name: "Hop made it!" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to Hop" }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "5 coins, shop" })).toBeVisible();
+});
+
+test("three strikes end the expedition without coins", async ({ page }) => {
+  await openAt(page, noon);
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  for (let strike = 0; strike < 3; strike++) await playStop(page, false);
+  await expect(page.getByRole("heading", { name: "Three strikes!" })).toBeVisible();
+  await page.getByRole("button", { name: "Set out again" }).click();
+  await expect(page.getByRole("img", { name: "Stop 1 of 5" })).toBeVisible();
+  await page.getByRole("button", { name: "Leave the expedition" }).click();
+  await expect(page.getByRole("button", { name: "0 coins, shop" })).toBeVisible();
 });

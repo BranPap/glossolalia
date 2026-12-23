@@ -1,0 +1,283 @@
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Creature, CreatureBack } from "../art/Creature";
+import { CloseIcon, CoinIcon, MarkIcon, StrikeIcon } from "../art/icons";
+import { prefersReducedMotion } from "../art/motion";
+import { SceneArt } from "../art/scenes/SceneArt";
+import { fill, languages, lexicon, musicExpedition, ui } from "../content";
+import { coinsPerExpedition, strikesAllowed } from "../engine/constants";
+import {
+  answerStop,
+  type Expedition,
+  outcomeOf,
+  payForExpedition,
+  startExpedition,
+  type Stop,
+} from "../engine/expedition";
+import type { Game } from "../engine/play";
+import { playChime } from "../sound/chimes";
+import "./ExpeditionScreen.css";
+import "./RoundScreen.css";
+
+interface ExpeditionScreenProps {
+  game: Game;
+  onChange: (game: Game) => void;
+  onDone: () => void;
+}
+
+const text = ui.placeholder.expedition;
+const setOut = () => startExpedition(musicExpedition, lexicon, Math.random);
+
+export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenProps) {
+  const [expedition, setExpedition] = useState(setOut);
+  /** What the player chose here. The expedition itself has already moved past the stop. */
+  const [choice, setChoice] = useState<string | null>(null);
+  const watcher = useRef<SVGGElement>(null);
+
+  const { name, species, look } = game.creature;
+  const language = languages[game.language].tag;
+  const outcome = outcomeOf(expedition);
+  const stopIndex = choice === null ? expedition.index : expedition.index - 1;
+  const stop = expedition.stops[stopIndex];
+  const isRight = choice === stop?.answer;
+
+  function choose(option: string) {
+    if (choice !== null || !stop) return;
+    const next = answerStop(expedition, option);
+    const wasRight = option === stop.answer;
+    const hasWon = outcomeOf(next) === "won";
+    setExpedition(next);
+    setChoice(option);
+    // Paid with the winning answer, because a web page can vanish before the last screen.
+    if (hasWon) onChange(payForExpedition(game, Date.now()));
+    if (game.sounds) {
+      playChime(wasRight ? "right" : "miss");
+      if (hasWon) playChime("sparkle", 0.25);
+    }
+    if (!prefersReducedMotion()) {
+      watcher.current?.animate(
+        wasRight
+          ? [{}, { transform: "translateY(-18px)" }, {}, { transform: "translateY(-8px)" }, {}]
+          : [{}, { transform: "translateX(-5px)" }, { transform: "translateX(5px)" }, {}],
+        { duration: wasRight ? 600 : 300, easing: "ease-out" },
+      );
+    }
+  }
+
+  function goOn() {
+    setChoice(null);
+    window.scrollTo(0, 0); // small screens scroll down to reach the button
+  }
+
+  const onKey = useEffectEvent((event: KeyboardEvent) => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "Escape") return onDone();
+    if (choice === null && !outcome) {
+      const option = stop?.options[Number(event.key) - 1];
+      if (option) choose(option);
+    }
+  });
+  useEffect(() => {
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  if (!stop || (outcome && choice === null)) {
+    return (
+      <Ending
+        game={game}
+        expedition={expedition}
+        onAgain={() => setExpedition(setOut())}
+        onDone={onDone}
+      />
+    );
+  }
+
+  const stops = expedition.stops.length;
+  return (
+    <main className="page expedition">
+      <div className="top-bar">
+        <button className="round-button" aria-label={text.leave} onClick={onDone}>
+          <CloseIcon />
+        </button>
+        <ol
+          className="trail"
+          role="img"
+          aria-label={fill(text.stop, { stop: stopIndex + 1, stops })}
+        >
+          {expedition.stops.map(({ scene }, i) => (
+            <li key={scene.id} className={i < stopIndex ? "passed" : i === stopIndex ? "here" : ""} />
+          ))}
+        </ol>
+        <Strikes used={expedition.strikes} />
+      </div>
+
+      <div
+        key={stop.scene.id}
+        className="stop-scene"
+        role="img"
+        aria-label={fill(text.watching, { name })}
+      >
+        <SceneArt picture={stop.scene.picture}>
+          <g transform="translate(-14 132) scale(0.72)">
+            <g ref={watcher}>
+              <CreatureBack species={species} look={look} />
+            </g>
+          </g>
+        </SceneArt>
+      </div>
+
+      <div className="stop-question" key={stopIndex}>
+        <section className="card prompt" ref={focusOnArrival} tabIndex={-1}>
+          <h1 className="scene-sentence" lang={language}>
+            <Sentence stop={stop} />
+          </h1>
+          <p className="ask">
+            {stop.asked ? <AskWord word={stop.asked.id} language={language} /> : text.askSentence}
+          </p>
+        </section>
+        <div className="options">
+          {stop.options.map((option, i) => (
+            <Option
+              key={option}
+              option={option}
+              number={i + 1}
+              answer={stop.answer}
+              choice={choice}
+              isSentence={!stop.asked}
+              onChoose={choose}
+            />
+          ))}
+        </div>
+        <div className="feedback">
+          <div role="status">
+            {choice !== null && (
+              <>
+                <p className={isRight ? "message-right" : "message-wrong"}>
+                  {isRight ? text.right : fill(text.miss, { answer: stop.answer })}
+                </p>
+                {stop.asked && <p className="detail">{stop.scene.english}</p>}
+              </>
+            )}
+          </div>
+          {choice !== null && (
+            <button className="gold-button" autoFocus onClick={goOn}>
+              {outcome ? text.finish : text.onward}
+            </button>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/** Focuses the question when it appears, so a screen reader reads each new stop. */
+const focusOnArrival = (section: HTMLElement | null) => section?.focus({ preventScroll: true });
+
+/** The sentence, with the word in question marked. */
+function Sentence({ stop: { scene, asked } }: { stop: Stop }) {
+  if (!asked) return scene.sentence;
+  return scene.sentence
+    .split(/([\p{L}]+)/u)
+    .map((piece, i) => (piece === asked.form ? <mark key={i}>{piece}</mark> : piece));
+}
+
+function AskWord({ word, language }: { word: string; language: string }) {
+  const [before, after] = text.askWord.split("{word}");
+  return (
+    <>
+      {before}
+      <b lang={language}>{word}</b>
+      {after}
+    </>
+  );
+}
+
+function Strikes({ used }: { used: number }) {
+  return (
+    <span
+      className="badge strikes"
+      role="img"
+      aria-label={fill(text.strikes, { strikes: used, limit: strikesAllowed })}
+    >
+      {Array.from({ length: strikesAllowed }, (_, i) => (
+        <StrikeIcon key={i} used={i < used} />
+      ))}
+    </span>
+  );
+}
+
+interface OptionProps {
+  option: string;
+  number: number;
+  answer: string;
+  choice: string | null;
+  isSentence: boolean;
+  onChoose: (option: string) => void;
+}
+
+function Option({ option, number, answer, choice, isSentence, onChoose }: OptionProps) {
+  const isAnswer = option === answer;
+  const mark =
+    choice === null ? "" : isAnswer ? "right" : option === choice ? "wrong" : "dimmed";
+  return (
+    <button
+      className={`option ${isSentence ? "option-sentence" : ""} ${mark}`}
+      aria-disabled={choice !== null}
+      onClick={() => onChoose(option)}
+    >
+      <kbd aria-hidden="true">{number}</kbd>
+      <span>{option}</span>
+      {(mark === "right" || mark === "wrong") && (
+        <>
+          <MarkIcon correct={isAnswer} />
+          <span className="visually-hidden">
+            {isAnswer ? ui.round.correct : ui.round.yourAnswer}
+          </span>
+        </>
+      )}
+    </button>
+  );
+}
+
+interface EndingProps {
+  game: Game;
+  expedition: Expedition;
+  onAgain: () => void;
+  onDone: () => void;
+}
+
+function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
+  const { name, species, look } = game.creature;
+  const hasWon = outcomeOf(expedition) === "won";
+  const values = {
+    name,
+    stop: expedition.index,
+    stops: expedition.stops.length,
+    strikes: expedition.strikes,
+    limit: strikesAllowed,
+  };
+  return (
+    <main className="page summary">
+      <div className="summary-creature">
+        <Creature species={species} face={hasWon ? "happy" : "starving"} look={look} halo={hasWon} />
+      </div>
+      <h1>{fill(hasWon ? text.wonTitle : text.lostTitle, values)}</h1>
+      <p className="score">{fill(hasWon ? text.won : text.lost, values)}</p>
+      {hasWon && (
+        <span
+          className="badge"
+          role="img"
+          aria-label={fill(ui.summary.coins, { coins: coinsPerExpedition })}
+        >
+          <CoinIcon />+{coinsPerExpedition}
+        </span>
+      )}
+      <button className="gold-button" autoFocus onClick={onDone}>
+        {fill(ui.summary.back, { name })}
+      </button>
+      <button className="quiet-button" onClick={onAgain}>
+        {text.again}
+      </button>
+    </main>
+  );
+}

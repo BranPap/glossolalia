@@ -5,6 +5,7 @@ import { Aura, Hat } from "./DressUp";
 import { prefersReducedMotion } from "./motion";
 import { type Coat, coatFrom, ink } from "./colour";
 import "./Creature.css";
+import { HyraxBack } from "./HyraxBack";
 import { HyraxBody } from "./HyraxBody";
 import { OctopusBody } from "./OctopusBody";
 import { SnackShape } from "./Snack";
@@ -15,6 +16,8 @@ type Point = readonly [x: number, y: number];
 
 interface Drawing {
   Body: ComponentType<{ coat: Coat }>;
+  /** The body from behind. */
+  Back: ComponentType<{ coat: Coat }>;
   coat: Coat;
   eyes: readonly [Point, Point];
   blushes: readonly [Point, Point];
@@ -40,6 +43,7 @@ const octopusCoat = coatFrom("#C37DCD");
 const drawings: Record<Species, Drawing> = {
   hyrax: {
     Body: HyraxBody,
+    Back: HyraxBack,
     coat: hyraxCoat,
     eyes: [[82, 77], [118, 77]],
     blushes: [[69, 93], [131, 93]],
@@ -53,6 +57,7 @@ const drawings: Record<Species, Drawing> = {
   },
   octopus: {
     Body: OctopusBody,
+    Back: OctopusBody,
     coat: octopusCoat,
     eyes: [[84, 82], [116, 82]],
     blushes: [[70, 94], [130, 94]],
@@ -148,6 +153,21 @@ export function Creature({
         </g>
       )}
     </svg>
+  );
+}
+
+/** A creature with its back to the viewer. Goes inside an SVG, on the same 200 × 172 canvas. */
+export function CreatureBack({ species, look = {} }: { species: Species; look?: Look }) {
+  const { Back, coat, headTop, headWidth, center } = drawings[species];
+  return (
+    <>
+      {look.aura && <Aura id={look.aura} center={center} layer="back" />}
+      <g className="creature-breath">
+        <Back coat={coat} />
+        {look.hat && <Hat id={look.hat} top={headTop} width={headWidth} fromBehind />}
+      </g>
+      {look.aura && <Aura id={look.aura} center={center} layer="front" />}
+    </>
   );
 }
 

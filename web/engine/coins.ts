@@ -7,7 +7,7 @@ import { coinsPerFill, coinsPerMastery, fullFrom, masteredLevel } from "./consta
  */
 export interface CoinEntry {
   amount: number;
-  reason: "fill-up" | "mastery" | "item" | "pack" | "friend" | "motherlode";
+  reason: "fill-up" | "mastery" | "item" | "pack" | "friend" | "expedition" | "motherlode";
   key?: string;
   date: number;
 }

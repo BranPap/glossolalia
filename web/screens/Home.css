@@ -153,6 +153,34 @@
   font-weight: 500;
 }
 
+.set-out {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  border-color: var(--gold);
+  text-align: left;
+}
+
+.set-out span {
+  flex: 1;
+}
+
+.set-out b,
+.set-out small {
+  display: block;
+}
+
+.set-out b {
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+
+.set-out small {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
 .pack {
   width: 100%;
   text-align: left;
