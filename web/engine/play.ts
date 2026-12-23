@@ -5,7 +5,7 @@ import {
   coinsForMastery,
   masteryKey,
 } from "./coins";
-import { startingSatiation } from "./constants";
+import { freePacks, startingSatiation } from "./constants";
 import type { Species } from "./mood";
 import type { Random } from "./random";
 import type { Progress } from "./repetition";
@@ -58,7 +58,7 @@ export function newGame(species: Species, name: string, at: number, sounds = tru
     resting: {},
     language: "es",
     packId: "starter",
-    ownedPacks: ["starter"],
+    ownedPacks: freePacks,
     ownedItems: [],
     tutorial: { seen: [] },
     progress: {},

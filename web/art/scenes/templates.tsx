@@ -16,7 +16,8 @@ interface Template {
 }
 
 function Listen({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
-  const sound = sounds[what.id]!;
+  const sound = sounds[what.id];
+  if (!sound) return <ListenToInstrument who={who} what={what} />;
   const spots = who.length > 1 ? [190, 288] : [238];
   return (
     <>
@@ -30,27 +31,48 @@ function Listen({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
   );
 }
 
+/** The instrument plays by itself, a little way off, so it doesn't look like the listener's doing. */
+function ListenToInstrument({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
+  const spots = who.length > 1 ? [138, 206] : [168];
+  return (
+    <>
+      {who.map((part, i) => (
+        <Actor key={part.id} part={part} x={spots[i]!} isListening />
+      ))}
+      <Instrument part={what} x={304} />
+    </>
+  );
+}
+
 function Play({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
-  const instrument = instruments[what.id]!;
   const player = who[0]!;
   return (
     <>
       <Actor part={player} x={190} isListening={false} />
-      <g transform="translate(282 0)">
-        <Shadow width={46} />
-        <instrument.Art coat={paint(what.colour, instrument.natural)} />
-        <g transform="translate(6 -112)">
-          <RisingNotes />
-        </g>
+      <Instrument part={what} x={282}>
         <Hands part={player} />
-      </g>
+      </Instrument>
     </>
+  );
+}
+
+function Instrument({ part, x, children }: { part: ScenePart; x: number; children?: ReactNode }) {
+  const { Art, natural } = instruments[part.id]!;
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <Shadow width={46} />
+      <Art coat={paint(part.colour, natural)} />
+      <g transform="translate(6 -112)">
+        <RisingNotes />
+      </g>
+      {children}
+    </g>
   );
 }
 
 /** Every verb that has a template. */
 export const templates: Record<string, Template> = {
-  escuchar: { things: sounds, maxCharacters: 2, Staging: Listen },
+  escuchar: { things: { ...sounds, ...instruments }, maxCharacters: 2, Staging: Listen },
   tocar: { things: instruments, maxCharacters: 1, Staging: Play },
 };
 

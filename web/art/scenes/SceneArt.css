@@ -14,6 +14,11 @@
   transform-origin: center;
 }
 
+.scene-flicker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
 .scene-tail,
 .scene-wag {
   transform-box: fill-box;
@@ -55,6 +60,18 @@
 
   .scene-wag {
     animation: scene-wag 0.2s ease-in-out infinite alternate;
+  }
+
+  .scene-slow {
+    animation-duration: 1.2s;
+  }
+
+  .scene-flicker {
+    animation: scene-flicker 0.5s ease-in-out infinite alternate;
+  }
+
+  .scene-drift {
+    animation: scene-drift 3s ease-in-out infinite alternate;
   }
 
   .scene-tail {
@@ -125,6 +142,18 @@
   }
   to {
     transform: rotate(14deg);
+  }
+}
+
+@keyframes scene-flicker {
+  to {
+    transform: scale(1.06, 0.92);
+  }
+}
+
+@keyframes scene-drift {
+  to {
+    transform: translateX(14px);
   }
 }
 

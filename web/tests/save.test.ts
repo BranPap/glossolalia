@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { newGame } from "../engine/play";
+import { freePacks } from "../engine/constants";
 import { readSave, readSaveText, saveVersion, toSave } from "../save/file";
 import { noon, state } from "./support";
 
@@ -25,6 +26,8 @@ test("a save with both creatures loads back exactly", () => {
   expect(readSaveText(JSON.stringify(toSave(both)))).toEqual({ ok: true, game: both });
 });
 
+const worldPacks = freePacks.filter((id) => id !== "starter");
+
 /** The parts that every version of a save has had. */
 const { resting: _, ownedPacks: _p, ownedItems: _i, tutorial: _t, ...kept } = game;
 const { look: _l, ...hop } = game.creature;
@@ -33,7 +36,7 @@ test("a save from before Oli keeps everything, and skips the tutorial", () => {
   const old = { ...kept, creature: hop };
   expect(readSave({ app: "glossolalia", version: 1, game: old })).toEqual({
     ok: true,
-    game: { ...game, ownedPacks: ["starter", "sampler_hyrax"], tutorial: null },
+    game: { ...game, ownedPacks: ["starter", "sampler_hyrax", ...worldPacks], tutorial: null },
   });
 });
 
@@ -44,7 +47,7 @@ test("a save from before the shop keeps both creatures, with their starter packs
     game: {
       ...game,
       resting: { octopus: { name: "Oli", look: {}, satiation: 60 } },
-      ownedPacks: ["starter", "sampler_hyrax", "sampler_octopus"],
+      ownedPacks: ["starter", "sampler_hyrax", "sampler_octopus", ...worldPacks],
       tutorial: null,
     },
   });

@@ -35,7 +35,18 @@ export const coinsPerFill = 10;
 export const coinsPerMastery = 5;
 export const coinsPerExpedition = 5;
 
+export const stopsPerExpedition = 5;
 export const strikesAllowed = 3;
+
+/** The packs everyone has from the start. */
+export const freePacks: readonly string[] = [
+  "starter",
+  "world_music",
+  "world_animals",
+  "world_mythical",
+  "world_colors",
+  "world_places",
+];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";

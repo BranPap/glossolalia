@@ -2,13 +2,15 @@ import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import borrowed from "../../content/borrowed_words.json" with { type: "json" };
 import oz from "../../content/pack_oz.json" with { type: "json" };
+import animals from "../../content/pack_world_animals.json" with { type: "json" };
 import starter from "../../content/pack_starter.json" with { type: "json" };
 import lexicon from "../../content/scene_words.es.json" with { type: "json" };
-import scenes from "../../content/scenes_music.es.json" with { type: "json" };
+import scenes from "../../content/sentences.es.json" with { type: "json" };
 
 const allWords: { english: string; emoji?: string; translations: { es: { word: string } } }[] = [
   ...starter.words,
   ...oz.words,
+  ...animals.words,
   ...borrowed,
 ];
 
@@ -376,6 +378,13 @@ test("too few coins says how many more", async ({ page }) => {
   await expect(page.getByText("30 coins · 20 more to go.")).toBeVisible();
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(page.getByText("30 coins · 20 more to go.")).toHaveCount(0);
+});
+
+test("the world packs are free, even in an older save, and five words fill a round", async ({ page }) => {
+  await openAt(page, noon, { packId: "world_animals" });
+  await expect(page.getByText("0/5")).toBeVisible();
+  await playRound(page);
+  await expect(page.getByText("6 of 6 right")).toBeVisible();
 });
 
 /** Answers the stop on screen, right or wrong, and goes on. */

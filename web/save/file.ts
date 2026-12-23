@@ -1,6 +1,6 @@
 import { packs, starterPackFor } from "../content";
 import type { CoinEntry } from "../engine/coins";
-import { maxLevel, maxSatiation } from "../engine/constants";
+import { freePacks, maxLevel, maxSatiation } from "../engine/constants";
 import { type Species, sleepWindows } from "../engine/mood";
 import type { Game, Look, Resting } from "../engine/play";
 import type { WordState } from "../engine/repetition";
@@ -8,7 +8,7 @@ import { items, type Slot, slots } from "../engine/shop";
 import { tutorialSteps } from "../engine/tutorial";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 3;
+export const saveVersion = 4;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -38,7 +38,15 @@ function upgrade(game: unknown, version: number): unknown {
   // Version 1 had only Hop.
   if (version < 2) upgraded = { ...upgraded, resting: {} };
   if (version < 3) upgraded = addShop(upgraded);
+  if (version < 4) upgraded = addFreePacks(upgraded);
   return upgraded;
+}
+
+/** Version 3 had only Basics for free. */
+function addFreePacks(game: Fields): Fields {
+  const { ownedPacks } = game;
+  if (!Array.isArray(ownedPacks)) return game;
+  return { ...game, ownedPacks: [...new Set([...ownedPacks, ...freePacks])] };
 }
 
 /**

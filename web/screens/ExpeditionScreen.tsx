@@ -3,19 +3,19 @@ import { Creature, CreatureBack } from "../art/Creature";
 import { CloseIcon, CoinIcon, MarkIcon, StrikeIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { SceneArt } from "../art/scenes/SceneArt";
-import { fill, languages, lexicon, musicExpedition, ui } from "../content";
+import { fill, languages, ui } from "../content";
 import { coinsPerExpedition, strikesAllowed } from "../engine/constants";
 import {
   answerStop,
   type Expedition,
   outcomeOf,
   payForExpedition,
-  startExpedition,
   type Stop,
 } from "../engine/expedition";
 import type { Game } from "../engine/play";
 import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
+import { setOut } from "./expeditions";
 import "./RoundScreen.css";
 
 interface ExpeditionScreenProps {
@@ -25,10 +25,9 @@ interface ExpeditionScreenProps {
 }
 
 const text = ui.placeholder.expedition;
-const setOut = () => startExpedition(musicExpedition, lexicon, Math.random);
 
 export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenProps) {
-  const [expedition, setExpedition] = useState(setOut);
+  const [expedition, setExpedition] = useState(() => setOut(game));
   /** What the player chose here. The expedition itself has already moved past the stop. */
   const [choice, setChoice] = useState<string | null>(null);
   const watcher = useRef<SVGGElement>(null);
@@ -86,7 +85,7 @@ export function ExpeditionScreen({ game, onChange, onDone }: ExpeditionScreenPro
       <Ending
         game={game}
         expedition={expedition}
-        onAgain={() => setExpedition(setOut())}
+        onAgain={() => setExpedition(setOut(game))}
         onDone={onDone}
       />
     );

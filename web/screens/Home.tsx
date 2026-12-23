@@ -4,7 +4,6 @@ import {
   creatures,
   fill,
   languages,
-  musicExpedition,
   packs,
   starterPackFor,
   ui,
@@ -19,6 +18,7 @@ import { displayedStreak } from "../engine/streak";
 import { markSeen, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
+import { expeditionTheme } from "./expeditions";
 import "./Home.css";
 import { useNow, useSize } from "./hooks";
 import { Packs } from "./Packs";
@@ -173,7 +173,7 @@ export function Home({
       <button className="card set-out" onClick={onExpedition}>
         <span>
           <b>{ui.placeholder.expedition.setOut}</b>
-          <small>{fill(ui.placeholder.expedition.theme, { stops: musicExpedition.length })}</small>
+          <small>{expeditionTheme(game)}</small>
         </span>
         <ForwardIcon />
       </button>

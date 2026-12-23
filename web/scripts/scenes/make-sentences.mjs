@@ -1,134 +1,8 @@
-// Drafts scene sentences from frames, for a person to check. Never runs in the game:
-// only sentences a speaker has approved may ship.
-// Each draft has the words and picture the game needs, so an approved one only lacks its
-// wrong translations. Usage: node scripts/scenes/make-sentences.mjs > drafts.json
+// The first batch, 42 sentences picked by hand from frames. All are checked; new ones come
+// from make-batch.mjs. IDs follow the order, so don't reorder.
+// Usage: node scripts/scenes/make-sentences.mjs
 
-const agents = {
-  hombre: ['m', 'man'],
-  mujer: ['f', 'woman'],
-  persona: ['f', 'person'],
-  sirena: ['f', 'mermaid'],
-  perro: ['m', 'dog'],
-  gato: ['m', 'cat'],
-  pájaro: ['m', 'bird'],
-  rana: ['f', 'frog'],
-  araña: ['f', 'spider'],
-  oveja: ['f', 'sheep'],
-}
-const props = {
-  piano: ['m', 'piano'],
-  música: ['f', 'music'],
-  canción: ['f', 'song'],
-  ritmo: ['m', 'rhythm'],
-  pelota: ['f', 'ball'],
-  mochila: ['f', 'backpack'],
-  camisa: ['f', 'shirt'],
-  vestido: ['m', 'dress'],
-  pantalones: ['mp', 'pants'],
-  libro: ['m', 'book'],
-}
-const places = {
-  río: ['m', 'river', 'in'],
-  cueva: ['f', 'cave', 'in'],
-  granja: ['f', 'farm', 'on'],
-  luna: ['f', 'moon', 'on'],
-  bosque: ['m', 'forest', 'in'],
-}
-const nouns = { ...agents, ...props, ...places }
-
-const colours = {
-  rojo: 'red',
-  azul: 'blue',
-  verde: 'green',
-  negro: 'black',
-  blanco: 'white',
-  amarillo: 'yellow',
-  rosa: 'pink',
-  naranja: 'orange',
-  gris: 'gray',
-}
-const verbs = {
-  escuchar: ['escucha', 'escuchan', 'listens to', 'listen to'],
-  nadar: ['nada', 'nadan', 'swims', 'swim'],
-  tocar: ['toca', 'tocan', 'plays', 'play'],
-  leer: ['lee', 'leen', 'reads', 'read'],
-  llevar: ['lleva', 'llevan', 'wears', 'wear'],
-}
-const people = ['hombre', 'mujer', 'persona']
-const articles = { m: 'el', f: 'la', mp: 'los' }
-const indefinite = { m: 'un', f: 'una', mp: 'unos' }
-
-function agree(colour, gender) {
-  if (colour.endsWith('o')) return colour.slice(0, -1) + { m: 'o', f: 'a', mp: 'os' }[gender]
-  if (gender !== 'mp') return colour
-  return colour + (/[aeiou]$/.test(colour) ? 's' : 'es')
-}
-
-// A phrase is written "noun" or "noun colour".
-function phrase(text, { some = false } = {}) {
-  const [noun, colour] = text.split(' ')
-  if (!nouns[noun]) throw new Error(`Unknown noun: ${noun}`)
-  if (colour && !colours[colour]) throw new Error(`Unknown colour: ${colour}`)
-  // "El hombre negro", "la persona amarilla" and so on read as race, not paint.
-  if (colour && people.includes(noun)) throw new Error(`No colours on people: ${text}`)
-  const [gender, english] = nouns[noun]
-  const article = (some ? indefinite : articles)[gender]
-  const englishArticle = some ? (gender === 'mp' ? '' : 'a') : 'the'
-  return {
-    es: [article, noun, colour && agree(colour, gender)].filter(Boolean).join(' '),
-    en: [englishArticle, colour && colours[colour], english].filter(Boolean).join(' '),
-    words: { [noun]: noun, ...(colour && { [agree(colour, gender)]: colour }) },
-    part: { id: noun, ...(colour && { colour }) },
-  }
-}
-
-const withA = (es) => (es.startsWith('el ') ? `al ${es.slice(3)}` : `a ${es}`)
-const sentence = (parts) => {
-  const text = parts.filter(Boolean).join(' ')
-  return `${text[0].toUpperCase()}${text.slice(1)}.`
-}
-
-function build(spec) {
-  const who = [spec.who].flat().map((text) => phrase(text))
-  const plural = who.length > 1
-  const [one, many, englishOne, englishMany] = verbs[spec.verb]
-  const what = spec.what && phrase(spec.what, { some: spec.some })
-  const hears = what && agents[spec.what.split(' ')[0]]
-  const beside = spec.with && phrase(spec.with)
-  const where = spec.where && phrase(spec.where)
-  const englishVerb = spec.en ?? (plural ? englishMany : englishOne)
-  return {
-    sentence: sentence([
-      who.map((w) => w.es).join(' y '),
-      plural ? many : one,
-      what && (hears ? withA(what.es) : what.es),
-      beside && `con ${beside.es}`,
-      where && `en ${where.es}`,
-    ]),
-    english: sentence([
-      who.map((w) => w.en).join(' and '),
-      englishVerb,
-      what?.en,
-      beside && `with ${beside.en}`,
-      where && `${places[spec.where.split(' ')[0]][2]} ${where.en}`,
-    ]),
-    words: Object.assign(
-      {},
-      ...who.map((w) => w.words),
-      { [plural ? many : one]: spec.verb },
-      ...[what, beside, where].map((p) => p?.words),
-    ),
-    picture: {
-      who: who.map((w) => w.part),
-      verb: spec.verb,
-      ...(what && { what: what.part }),
-      ...(beside && { with: beside.part }),
-      ...(where && { where: where.part }),
-    },
-    feel: spec.feel,
-    note: spec.note ?? '',
-  }
-}
+import { build } from './grammar.mjs'
 
 const n = 'Normal'
 const f = 'Funky'
@@ -181,8 +55,5 @@ const specs = [
 
 const drafts = specs.map((spec, i) => ({ id: `es-${String(i + 1).padStart(3, '0')}`, ...build(spec) }))
 if (new Set(drafts.map((d) => d.sentence)).size !== drafts.length) throw new Error('Two drafts are the same')
-const used = new Set(drafts.flatMap((d) => Object.values(d.words)))
-for (const word of [...Object.keys(nouns), ...Object.keys(colours), ...Object.keys(verbs)])
-  if (!used.has(word)) throw new Error(`Never used: ${word}`)
 
 console.log(JSON.stringify(drafts, null, 2))

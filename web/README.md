@@ -36,12 +36,28 @@ everyone: MOTHERLODE adds 500 coins.
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
 
-An expedition's stops are in `content/scenes_music.es.json`. The game never makes up a sentence: each
-one there was approved by a speaker first. `node scripts/scenes/make-sentences.mjs` drafts new ones
-for checking. A stop's `picture` names the parts to draw, and the script writes it along with the sentence.
+## Expedition sentences
+
+The game never makes up a sentence. Every one it can use is in `content/sentences.es.json`, and a
+speaker approved each of them first. `engine/expedition.ts` picks five the player is ready for: at most
+one word is new, and it's from a pack they own. Until there are five, a fixed demo plays.
+
+To add more, from this folder:
+
+1. `node scripts/scenes/make-batch.mjs 3 100 201 > batch-3.csv` drafts 100 sentences from
+   es-201 on, with wrong answers and pictures. It saves them in `scripts/scenes/batches/` and
+   prints a sheet to check. The frame is agent (colour) + verb + object (colour) + place, and the
+   words and grammar are in `scripts/scenes/grammar.mjs`.
+2. A speaker marks each row Approve, Fix or Reject. Correct the Fix rows in the batch file.
+3. `node scripts/scenes/approve.mjs scripts/scenes/batches/batch-3.json verdicts.json` adds the approved
+   rows to the game. `verdicts.json` lists them by id: `{ "es-201": "Approve" }`.
+
+A new word needs a pack that teaches it, a line in `content/scene_words.es.json` with that word's
+`wordId`, its grammar, and a drawing. The tests say what's missing. `make-sentences.mjs` drafted
+the first batch, es-001 to es-042.
 
 Scenes are templates, not single drawings. Each verb has one in `art/scenes/templates.tsx`, which
-places any character from `Cast.tsx`, any thing from `Sound.tsx` and any backdrop from
+places any character from `Cast.tsx`, any thing the verb can act on from `Sound.tsx` and any backdrop from
 `Backdrops.tsx`, each painted with the sentence's colour words from `paint.ts`. So a new drawing
 works in every sentence with that word, and a new verb needs one template.
 

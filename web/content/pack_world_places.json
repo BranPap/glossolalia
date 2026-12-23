@@ -1,0 +1,51 @@
+{
+  "id": "world_places",
+  "title": "Places",
+  "emoji": "🗺️",
+  "summary": "Five places to explore.",
+  "rarity": "common",
+  "level": "Gentle",
+  "borrows": [
+    "forest",
+    "moon",
+    "farm"
+  ],
+  "words": [
+    {
+      "id": "river",
+      "english": "river",
+      "emoji": "🏞️",
+      "category": "places",
+      "tags": [
+        "place",
+        "nature",
+        "landscape",
+        "fresh-water",
+        "outdoors"
+      ],
+      "translations": {
+        "es": {
+          "word": "el río"
+        }
+      }
+    },
+    {
+      "id": "beach",
+      "english": "beach",
+      "emoji": "🏖️",
+      "category": "places",
+      "tags": [
+        "place",
+        "nature",
+        "landscape",
+        "ocean",
+        "outdoors"
+      ],
+      "translations": {
+        "es": {
+          "word": "la playa"
+        }
+      }
+    }
+  ]
+}

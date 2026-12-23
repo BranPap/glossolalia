@@ -8,11 +8,23 @@
       "The woman listens to the blue piano.",
       "The woman plays the gray piano."
     ],
-    "words": { "mujer": "mujer", "toca": "tocar", "piano": "piano", "azul": "azul" },
+    "words": {
+      "mujer": "mujer",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul"
+    },
     "picture": {
-      "who": [{ "id": "mujer" }],
+      "who": [
+        {
+          "id": "mujer"
+        }
+      ],
       "verb": "tocar",
-      "what": { "id": "piano", "colour": "azul" }
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
     }
   },
   {
@@ -32,10 +44,21 @@
       "granja": "granja"
     },
     "picture": {
-      "who": [{ "id": "mujer" }, { "id": "hombre" }],
+      "who": [
+        {
+          "id": "mujer"
+        },
+        {
+          "id": "hombre"
+        }
+      ],
       "verb": "escuchar",
-      "what": { "id": "música" },
-      "where": { "id": "granja" }
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "granja"
+      }
     }
   },
   {
@@ -55,10 +78,19 @@
       "luna": "luna"
     },
     "picture": {
-      "who": [{ "id": "oveja", "colour": "negro" }],
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "negro"
+        }
+      ],
       "verb": "tocar",
-      "what": { "id": "piano" },
-      "where": { "id": "luna" }
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
     }
   },
   {
@@ -78,10 +110,19 @@
       "azul": "azul"
     },
     "picture": {
-      "who": [{ "id": "sirena" }],
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
       "verb": "escuchar",
-      "what": { "id": "ritmo" },
-      "where": { "id": "bosque", "colour": "azul" }
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque",
+        "colour": "azul"
+      }
     }
   },
   {
@@ -101,10 +142,49 @@
       "cueva": "cueva"
     },
     "picture": {
-      "who": [{ "id": "perro" }, { "id": "rana" }],
+      "who": [
+        {
+          "id": "perro"
+        },
+        {
+          "id": "rana"
+        }
+      ],
       "verb": "escuchar",
-      "what": { "id": "ritmo" },
-      "where": { "id": "cueva" }
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "cueva"
+      }
+    }
+  },
+  {
+    "id": "es-035",
+    "sentence": "La sirena escucha la música azul.",
+    "english": "The mermaid listens to the blue music.",
+    "wrongEnglish": [
+      "The blue mermaid listens to the music.",
+      "The mermaid listens to the blue piano.",
+      "The mermaid listens to the gray music."
+    ],
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      }
     }
   }
 ]
