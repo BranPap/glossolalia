@@ -2,13 +2,18 @@ import { useState } from "react";
 import { NightSky } from "../art/NightSky";
 import { newGame } from "../engine/play";
 import { useGame } from "../save/useGame";
+import { ExpeditionScreen } from "./ExpeditionScreen";
 import { Home } from "./Home";
 import { RoundScreen } from "./RoundScreen";
 import { Shop, type ShopTab } from "./Shop";
 import { UnreadableSave } from "./UnreadableSave";
 import { Welcome } from "./Welcome";
 
-type Screen = { name: "home" } | { name: "round" } | { name: "shop"; tab: ShopTab };
+type Screen =
+  | { name: "home" }
+  | { name: "round" }
+  | { name: "expedition" }
+  | { name: "shop"; tab: ShopTab };
 
 export function App() {
   const { loaded, change, startOver } = useGame();
@@ -35,6 +40,8 @@ export function App() {
     switch (screen.name) {
       case "round":
         return <RoundScreen game={game} onChange={change} onDone={goHome} />;
+      case "expedition":
+        return <ExpeditionScreen game={game} onChange={change} onDone={goHome} />;
       case "shop":
         return <Shop game={game} startTab={screen.tab} onChange={change} onDone={goHome} />;
       case "home":
@@ -44,6 +51,7 @@ export function App() {
             isSaving={isSaving}
             onChange={change}
             onFeed={() => setScreen({ name: "round" })}
+            onExpedition={() => setScreen({ name: "expedition" })}
             onShop={(tab) => setScreen({ name: "shop", tab })}
             onStartOver={startOver}
           />

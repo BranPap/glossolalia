@@ -22,7 +22,8 @@ You need Node 22.12 or newer. From this folder:
 - `engine/`: the game rules. They never import from `screens/`, and the time and random numbers
   are passed in, so they can be tested without a browser
 - `save/`: progress kept in the browser, and the copies players save and load
-- `art/`: drawings, as SVG components
+- `art/`: drawings, as SVG components. `art/scenes/` holds the parts that expedition scenes are
+  put together from, all placeholders until the artist's
 - `sound/`: the chimes
 - `screens/`: what the player sees
 - `tests/`: fast tests, with the browser tests in `tests/site/`
@@ -34,6 +35,15 @@ everyone: MOTHERLODE adds 500 coins.
 
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
+
+An expedition's stops are in `content/scenes_music.es.json`. The game never makes up a sentence: each
+one there was approved by a speaker first. `node scripts/scenes/make-sentences.mjs` drafts new ones
+for checking. A stop's `picture` names the parts to draw, and the script writes it along with the sentence.
+
+Scenes are templates, not single drawings. Each verb has one in `art/scenes/templates.tsx`, which
+places any character from `Cast.tsx`, any thing from `Sound.tsx` and any backdrop from
+`Backdrops.tsx`, each painted with the sentence's colour words from `paint.ts`. So a new drawing
+works in every sentence with that word, and a new verb needs one template.
 
 Emoji are shown as bundled [Noto Emoji](https://github.com/googlefonts/noto-emoji) pictures, so
 they look the same everywhere. A word with a new emoji needs its SVG in `content/emoji/`, named by

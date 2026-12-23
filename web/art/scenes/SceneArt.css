@@ -1,0 +1,141 @@
+.scene-art {
+  display: block;
+  width: 100%;
+}
+
+.scene-notes {
+  color: #ffe9b8;
+  fill: #ffe9b8;
+}
+
+/* Characters move from their feet, at 0, 0. Everything else moves around its own middle. */
+.scene-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scene-tail,
+.scene-wag {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+.scene-pulse {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-sway {
+    animation: scene-sway 0.8s ease-in-out infinite alternate;
+  }
+
+  .scene-press {
+    animation: scene-press 0.24s ease-in-out infinite alternate;
+  }
+
+  .scene-rise {
+    animation: scene-rise 3.2s linear infinite;
+  }
+
+  .scene-bob {
+    animation: scene-bob 0.8s ease-in-out infinite alternate;
+  }
+
+  .scene-beat {
+    animation: scene-beat 0.4s ease-in-out infinite alternate;
+  }
+
+  .scene-pulse {
+    animation: scene-pulse 1.6s ease-out infinite;
+  }
+
+  .scene-pulse-late {
+    animation-delay: -0.8s;
+  }
+
+  .scene-wag {
+    animation: scene-wag 0.2s ease-in-out infinite alternate;
+  }
+
+  .scene-tail {
+    animation: scene-tail 1.6s ease-in-out infinite alternate;
+  }
+
+  .scene-glow {
+    animation: scene-glow 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes scene-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg) scale(1.02, 0.97);
+  }
+}
+
+@keyframes scene-press {
+  to {
+    transform: translate(5px, 5px);
+  }
+}
+
+@keyframes scene-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  30%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(10px, -26px) rotate(12deg);
+  }
+}
+
+@keyframes scene-bob {
+  to {
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+
+@keyframes scene-beat {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+@keyframes scene-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes scene-wag {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes scene-tail {
+  to {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes scene-glow {
+  to {
+    opacity: 0.55;
+  }
+}

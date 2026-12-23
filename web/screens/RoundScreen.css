@@ -146,6 +146,7 @@
 /* Number keys work everywhere, but only show where a keyboard is likely. */
 .option kbd {
   display: none;
+  flex: none;
   place-items: center;
   width: 1.7rem;
   height: 1.7rem;

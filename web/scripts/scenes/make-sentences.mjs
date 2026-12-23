@@ -1,6 +1,7 @@
 // Drafts scene sentences from frames, for a person to check. Never runs in the game:
 // only sentences a speaker has approved may ship.
-// Usage: node scripts/scenes/make-sentences.mjs > drafts.json
+// Each draft has the words and picture the game needs, so an approved one only lacks its
+// wrong translations. Usage: node scripts/scenes/make-sentences.mjs > drafts.json
 
 const agents = {
   hombre: ['m', 'man'],
@@ -76,7 +77,8 @@ function phrase(text, { some = false } = {}) {
   return {
     es: [article, noun, colour && agree(colour, gender)].filter(Boolean).join(' '),
     en: [englishArticle, colour && colours[colour], english].filter(Boolean).join(' '),
-    words: [noun, colour].filter(Boolean),
+    words: { [noun]: noun, ...(colour && { [agree(colour, gender)]: colour }) },
+    part: { id: noun, ...(colour && { colour }) },
   }
 }
 
@@ -96,24 +98,35 @@ function build(spec) {
   const where = spec.where && phrase(spec.where)
   const englishVerb = spec.en ?? (plural ? englishMany : englishOne)
   return {
-    es: sentence([
+    sentence: sentence([
       who.map((w) => w.es).join(' y '),
       plural ? many : one,
       what && (hears ? withA(what.es) : what.es),
       beside && `con ${beside.es}`,
       where && `en ${where.es}`,
     ]),
-    en: sentence([
+    english: sentence([
       who.map((w) => w.en).join(' and '),
       englishVerb,
       what?.en,
       beside && `with ${beside.en}`,
       where && `${places[spec.where.split(' ')[0]][2]} ${where.en}`,
     ]),
-    words: [...new Set([...who.flatMap((w) => w.words), spec.verb, ...[what, beside, where].flatMap((p) => p?.words ?? [])])],
+    words: Object.assign(
+      {},
+      ...who.map((w) => w.words),
+      { [plural ? many : one]: spec.verb },
+      ...[what, beside, where].map((p) => p?.words),
+    ),
+    picture: {
+      who: who.map((w) => w.part),
+      verb: spec.verb,
+      ...(what && { what: what.part }),
+      ...(beside && { with: beside.part }),
+      ...(where && { where: where.part }),
+    },
     feel: spec.feel,
     note: spec.note ?? '',
-    scene: { who: [spec.who].flat(), verb: spec.verb, what: spec.what, with: spec.with, where: spec.where },
   }
 }
 
@@ -144,8 +157,8 @@ const specs = [
 
   { who: 'oveja negro', verb: 'tocar', what: 'piano', where: 'luna', feel: f, note: 'Also the "black sheep" idiom' },
   { who: 'pájaro rosa', verb: 'tocar', what: 'piano blanco', feel: f },
-  { who: 'sirena', verb: 'tocar', what: 'ritmo', where: 'bosque azul', feel: f, note: 'Is "toca el ritmo" natural to you?' },
-  { who: ['perro', 'rana'], verb: 'tocar', what: 'ritmo', where: 'cueva', feel: f, note: 'Is "tocan el ritmo" natural to you?' },
+  { who: 'sirena', verb: 'escuchar', what: 'ritmo', where: 'bosque azul', feel: f, note: 'Bran changed "toca" to "escucha"' },
+  { who: ['perro', 'rana'], verb: 'escuchar', what: 'ritmo', where: 'cueva', feel: f, note: 'Bran changed "tocan" to "escuchan"' },
   { who: 'gato gris', verb: 'leer', what: 'libro', where: 'cueva', feel: f },
   { who: 'sirena', verb: 'leer', what: 'libro azul', where: 'luna', feel: f },
   { who: 'oveja', verb: 'leer', what: 'libro verde', where: 'granja rojo', feel: f },
@@ -167,8 +180,8 @@ const specs = [
 ]
 
 const drafts = specs.map((spec, i) => ({ id: `es-${String(i + 1).padStart(3, '0')}`, ...build(spec) }))
-if (new Set(drafts.map((d) => d.es)).size !== drafts.length) throw new Error('Two drafts are the same')
-const used = new Set(drafts.flatMap((d) => d.words))
+if (new Set(drafts.map((d) => d.sentence)).size !== drafts.length) throw new Error('Two drafts are the same')
+const used = new Set(drafts.flatMap((d) => Object.values(d.words)))
 for (const word of [...Object.keys(nouns), ...Object.keys(colours), ...Object.keys(verbs)])
   if (!used.has(word)) throw new Error(`Never used: ${word}`)
 

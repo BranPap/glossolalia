@@ -6,12 +6,19 @@ type Point = readonly [x: number, y: number];
 // Things creatures wear, by shop item id. They're drawn on the creature's own
 // canvas and placed from its head and centre, so each fits every creature.
 
-export function Hat({ id, top: [x, y], width }: { id: string; top: Point; width: number }) {
-  return id === "hat.gcap" ? <GCap x={x} y={y} w={width} /> : null;
+interface HatProps {
+  id: string;
+  top: Point;
+  width: number;
+  fromBehind?: boolean;
+}
+
+export function Hat({ id, top: [x, y], width, fromBehind = false }: HatProps) {
+  return id === "hat.gcap" ? <GCap x={x} y={y} w={width} fromBehind={fromBehind} /> : null;
 }
 
 /** From GCapArt in HatArt.swift: a plum cap with a gold G, its bill toward the viewer. */
-function GCap({ x, y, w }: { x: number; y: number; w: number }) {
+function GCap({ x, y, w, fromBehind }: { x: number; y: number; w: number; fromBehind: boolean }) {
   // Drawn around the middle of the brim, where the crown meets the head.
   const rx = w * 0.36;
   const ry = w * 0.34;
@@ -47,24 +54,37 @@ function GCap({ x, y, w }: { x: number; y: number; w: number }) {
         />
         <ellipse cy={-ry - w * 0.005} rx={w * 0.035} ry={w * 0.025} fill="#3E1B62" />
       </g>
-      <path
-        transform={letter}
-        d={`M${onArc(35)}A${r} ${r} 0 1 1 ${onArc(330)}M${r * 0.05} ${r * 0.05}H${r * 0.98}V${r * 0.62}`}
-        fill="none"
-        stroke="#F7C76E"
-        strokeWidth={w * 0.034}
-      />
-      <g transform="rotate(-4)">
-        <path transform={`translate(0 ${billY})`} d={crescent(w * 0.12, w * 0.035)} fill="#2A1245" />
-        <path d={crescent(w * 0.09, w * 0.02)} fill="#3E1B62" />
+      {fromBehind ? (
         <path
-          d={`M${rx * 0.96} ${w * 0.026}A${rx * 1.02} ${w * 0.07} 0 0 1 ${-rx * 0.96} ${w * 0.026}`}
-          fill="none"
-          stroke="white"
-          strokeOpacity="0.18"
-          strokeWidth={w * 0.015}
+          transform="rotate(-4)"
+          d={`M${-rx * 0.36} 0A${rx * 0.36} ${ry * 0.42} 0 0 1 ${rx * 0.36} 0`}
+          fill="#2A1245"
+          fillOpacity="0.6"
+          stroke="#3E1B62"
+          strokeWidth={w * 0.03}
         />
-      </g>
+      ) : (
+        <>
+          <path
+            transform={letter}
+            d={`M${onArc(35)}A${r} ${r} 0 1 1 ${onArc(330)}M${r * 0.05} ${r * 0.05}H${r * 0.98}V${r * 0.62}`}
+            fill="none"
+            stroke="#F7C76E"
+            strokeWidth={w * 0.034}
+          />
+          <g transform="rotate(-4)">
+            <path transform={`translate(0 ${billY})`} d={crescent(w * 0.12, w * 0.035)} fill="#2A1245" />
+            <path d={crescent(w * 0.09, w * 0.02)} fill="#3E1B62" />
+            <path
+              d={`M${rx * 0.96} ${w * 0.026}A${rx * 1.02} ${w * 0.07} 0 0 1 ${-rx * 0.96} ${w * 0.026}`}
+              fill="none"
+              stroke="white"
+              strokeOpacity="0.18"
+              strokeWidth={w * 0.015}
+            />
+          </g>
+        </>
+      )}
     </g>
   );
 }

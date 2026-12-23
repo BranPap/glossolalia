@@ -1,3 +1,4 @@
+import type { Lexicon, SceneSentence } from "../engine/expedition";
 import type { Species } from "../engine/mood";
 import type { Pack, PackEntry } from "../engine/words";
 import borrowedWords from "./borrowed_words.json";
@@ -7,9 +8,15 @@ import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
 import octopusStarter from "./pack_sampler_octopus.json";
 import starter from "./pack_starter.json";
+import sceneWords from "./scene_words.es.json";
+import musicScenes from "./scenes_music.es.json";
 import ui from "./ui.en.json";
 
 export { ui };
+
+export const lexicon: Lexicon = sceneWords;
+/** The music expedition's stops, in order: two everyday scenes, then three stranger ones. */
+export const musicExpedition: readonly SceneSentence[] = musicScenes as unknown as SceneSentence[];
 
 type PackFile = Omit<Pack, "rarity" | "sampler"> & {
   rarity: string;

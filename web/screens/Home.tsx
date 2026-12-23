@@ -1,6 +1,14 @@
 import { useRef, useState } from "react";
 import { CoinIcon, FlameIcon, ForwardIcon, GearIcon, SwapIcon } from "../art/icons";
-import { creatures, fill, languages, packs, starterPackFor, ui } from "../content";
+import {
+  creatures,
+  fill,
+  languages,
+  musicExpedition,
+  packs,
+  starterPackFor,
+  ui,
+} from "../content";
 import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
 import { captionAt, moodAt, sleepWindows } from "../engine/mood";
@@ -25,6 +33,7 @@ interface HomeProps {
   isSaving: boolean;
   onChange: (game: Game) => void;
   onFeed: () => void;
+  onExpedition: () => void;
   onShop: (tab: ShopTab) => void;
   onStartOver: () => void;
 }
@@ -38,7 +47,15 @@ const tutorialTargets: Record<TutorialStep, SpotlightTarget> = {
   switchPack: "packs",
 };
 
-export function Home({ game, isSaving, onChange, onFeed, onShop, onStartOver }: HomeProps) {
+export function Home({
+  game,
+  isSaving,
+  onChange,
+  onFeed,
+  onExpedition,
+  onShop,
+  onStartOver,
+}: HomeProps) {
   const text = ui.home;
   const now = useNow();
   const strip = useRef<HTMLDivElement>(null);
@@ -152,6 +169,14 @@ export function Home({ game, isSaving, onChange, onFeed, onShop, onStartOver }: 
           </div>
         </div>
       </Scene>
+
+      <button className="card set-out" onClick={onExpedition}>
+        <span>
+          <b>{ui.placeholder.expedition.setOut}</b>
+          <small>{fill(ui.placeholder.expedition.theme, { stops: musicExpedition.length })}</small>
+        </span>
+        <ForwardIcon />
+      </button>
 
       <button
         className={`card pack ${pulse("packs")}`}
