@@ -1,17 +1,18 @@
 // Drafts a varied batch of sentences for a speaker to check, from the frame
 //   agent (colour) + verb + object (colour) + place
-// where the object of "escuchar" can be another agent ("escucha a la ballena").
+// where the object can be another agent ("escucha a la ballena") or a place ("visita el museo").
 // Nothing a batch holds reaches the game until approve.mjs brings it in.
 //
 // Usage: node scripts/scenes/make-batch.mjs <batch number> <size> <first id> ["<pack>"]
-// With a pack, every sentence has one of its agents, playing, listening or being heard, and a third use only words that the
-// intro has taught by the time the pack can be bought.
+// With a pack, every sentence has one of its agents, doing something or having it done to them, and a
+// third use only words that the intro has taught by the time the pack can be bought. For Basics
+// itself, that third is what the first expedition is made from.
 // Writes batches/batch-<number>.json, and a .csv of it for the checking sheet to stdout.
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { build, colours, nouns } from './grammar.mjs'
-import { world, wrongEnglishFor } from './wrong-answers.mjs'
+import { verbsFor, world, wrongEnglishFor } from './wrong-answers.mjs'
 
 const here = import.meta.dirname
 const [number, size, firstId] = process.argv.slice(2, 5).map(Number)
@@ -20,7 +21,7 @@ if (!number || !size || !firstId) throw new Error('Give a batch number, a size a
 const file = `${here}/batches/batch-${number}.json`
 if (existsSync(file)) throw new Error(`${file} exists. A batch is never remade: its ids are on a sheet.`)
 
-const { agentsByPack, places, paints } = world
+const { agentsByPack, things, places, paints } = world
 if (pack && !agentsByPack[pack]) throw new Error(`No pack called ${pack}`)
 const agents = pack ? agentsByPack[pack] : Object.values(agentsByPack).flat()
 /** The words the intro teaches. */
@@ -28,22 +29,22 @@ const read = (path) => JSON.parse(readFileSync(`${here}/../../${path}`, 'utf8'))
 const lexicon = read('content/scene_words.es.json')
 const introWords = read('content/pack_basics.json').words.slice(0, 10).map(({ id }) => id)
 const isIntroWord = (word) => introWords.includes(lexicon[word].wordId)
-/** What each verb takes. "Tocar el ritmo" isn't natural, says Bran. */
-const objects = { escuchar: ['música', 'ritmo', 'piano'], tocar: ['piano'] }
 
 const none = undefined
-const everyone = Object.values(agentsByPack).flat()
-/** Who can hear whom. With a pack, one of the two is always an old friend from another. */
+/** Everyone has Basics, so its sentences stay clear of the creatures in other packs. */
+const everyone =
+  pack === 'Basics' ? agentsByPack.Basics : Object.values(agentsByPack).flat()
+/** Who can meet whom. With another pack, one of the two is always an old friend from elsewhere. */
 const pairs = everyone.flatMap((agent) =>
   everyone
     .filter((heard) =>
-      pack ? agents.includes(agent) !== agents.includes(heard) : agent !== heard,
+      pack && pack !== 'Basics' ? agents.includes(agent) !== agents.includes(heard) : agent !== heard,
     )
-    .map((heard) => [agent, 'escuchar', heard]),
+    .flatMap((heard) => verbsFor(heard).map((verb) => [agent, verb, heard])),
 )
 const actions = [
   ...agents.flatMap((agent) =>
-    Object.entries(objects).flatMap(([verb, things]) => things.map((thing) => [agent, verb, thing])),
+    [...things, ...places].flatMap((thing) => verbsFor(thing).map((verb) => [agent, verb, thing])),
   ),
   ...pairs,
 ]
@@ -55,6 +56,8 @@ for (const [agent, verb, thing] of actions)
       for (const place of [none, ...places]) {
         // The same colour twice would leave nothing to tell apart.
         if (agentColour && agentColour === thingColour) continue
+        // Nobody visits the moon in the museum.
+        if (place && places.includes(thing)) continue
         everything.push({ agent, agentColour, verb, thing, thingColour, place })
       }
 
@@ -63,11 +66,23 @@ for (const [agent, verb, thing] of actions)
 const share = {
   agent: () => 1 / agents.length,
   agentColour: (colour) => (colour ? 0.09 : 0.55),
-  action: (action) => ({ 'tocar piano': 0.35, 'escuchar a': 0.2 })[action] ?? 0.15,
+  // Tocar and escuchar have earlier batches, so adorar and visitar come up more.
+  action: (action) =>
+    ({
+      'adorar thing': 0.17,
+      'adorar someone': 0.09,
+      'adorar place': 0.07,
+      'visitar place': 0.17,
+      'visitar someone': 0.13,
+      'tocar thing': 0.19,
+      'escuchar thing': 0.11,
+      'escuchar someone': 0.07,
+    })[action],
+  thing: () => 1 / (things.length + places.length),
   friend: () => 1 / everyone.length,
   role: () => 1 / 2,
   thingColour: (colour) => (colour ? 0.08 : 0.6),
-  place: (place) => (place ? 0.17 : 0.15),
+  place: (place) => (place ? 0.14 : 0.44),
 }
 const features = (s) => {
   const isPair = everyone.includes(s.thing)
@@ -75,7 +90,8 @@ const features = (s) => {
   return {
     agent: isHeard ? s.thing : s.agent,
     agentColour: s.agentColour,
-    action: isPair ? 'escuchar a' : `${s.verb} ${s.thing}`,
+    action: `${s.verb} ${isPair ? 'someone' : places.includes(s.thing) ? 'place' : 'thing'}`,
+    ...(!isPair && { thing: s.thing }),
     thingColour: s.thingColour,
     place: s.place,
     ...(isPair && { friend: isHeard ? s.agent : s.thing, role: isHeard }),
@@ -102,9 +118,9 @@ const taken = new Set(earlier.map(({ sentence }) => sentence))
 
 const usedEarly = {}
 const usedLater = {}
-/** Whether it's within reach right after the intro, with only the pack's agent new. */
+/** Whether it's within reach right after the intro, with only a later pack's agent new. */
 const isEarly = (s) =>
-  Object.values(s).every((word) => !word || (pack && agents.includes(word)) || isIntroWord(word))
+  Object.values(s).every((word) => !word || (pack !== 'Basics' && pack && agents.includes(word)) || isIntroWord(word))
 const early = everything.filter(isEarly)
 const packsOf = ({ agent, thing }) =>
   Object.keys(agentsByPack).filter(
@@ -144,7 +160,7 @@ while (batch.length < size) {
     id,
     sentence,
     english,
-    wrongEnglish: wrongEnglishFor(picture, random),
+    wrongEnglish: wrongEnglishFor(picture, random, everyone),
     words,
     picture,
     packs: packsOf(best.spec),
@@ -155,9 +171,10 @@ batch.sort((a, b) => b.isEarly - a.isEarly || a.id.localeCompare(b.id))
 batch.forEach((draft, i) => (draft.id = `es-${firstId + i}`))
 
 writeFileSync(file, `${JSON.stringify(batch, null, 2)}\n`)
+const whenEarly = pack === 'Basics' ? 'First expedition' : 'Right after the intro'
 const cell = (text) => `"${text.replaceAll('"', '""')}"`
 const rows = batch.map(({ id, sentence, english, wrongEnglish, isEarly }) =>
-  [id, sentence, '', '', english, wrongEnglish.join('\n'), isEarly ? 'Right after the intro' : 'Later'].map(cell).join(','),
+  [id, sentence, '', '', english, wrongEnglish.join('\n'), isEarly ? whenEarly : 'Later'].map(cell).join(','),
 )
 const header = ['ID', 'Spanish', 'Verdict', 'Your version', 'English', 'Wrong answers', 'Can come up']
 console.log([header.map(cell).join(','), ...rows].join('\n'))

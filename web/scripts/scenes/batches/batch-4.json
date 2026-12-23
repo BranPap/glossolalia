@@ -1,0 +1,3338 @@
+[
+  {
+    "id": "es-301",
+    "sentence": "El dragón adora a la momia en el teatro.",
+    "english": "The dragon adores the mummy in the theater.",
+    "wrongEnglish": [
+      "The mummy adores the dragon in the theater.",
+      "The dragon listens to the mummy in the theater.",
+      "The lion adores the mummy in the theater."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "momia": "momia",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "momia"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-302",
+    "sentence": "El zombi azul adora el teatro.",
+    "english": "The blue zombie adores the theater.",
+    "wrongEnglish": [
+      "The zombie adores the blue theater.",
+      "The blue zombie visits the theater.",
+      "The blue lion adores the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "azul": "azul",
+      "adora": "adorar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-303",
+    "sentence": "La momia adora la música azul en el museo.",
+    "english": "The mummy adores the blue music in the museum.",
+    "wrongEnglish": [
+      "The blue mummy adores the music in the museum.",
+      "The mummy listens to the blue music in the museum.",
+      "The mummy adores the red music in the museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "música": "música",
+      "azul": "azul",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-304",
+    "sentence": "La momia visita el museo.",
+    "english": "The mummy visits the museum.",
+    "wrongEnglish": [
+      "The mummy adores the museum.",
+      "The unicorn visits the museum.",
+      "The mummy visits the moon."
+    ],
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-305",
+    "sentence": "El zombi visita al dragón en el museo.",
+    "english": "The zombie visits the dragon in the museum.",
+    "wrongEnglish": [
+      "The dragon visits the zombie in the museum.",
+      "The zombie adores the dragon in the museum.",
+      "The zombie visits the unicorn in the museum."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "visita": "visitar",
+      "dragón": "dragón",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "dragón"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-306",
+    "sentence": "El dragón adora el piano en el teatro.",
+    "english": "The dragon adores the piano in the theater.",
+    "wrongEnglish": [
+      "The dragon plays the piano in the theater.",
+      "The dragon adores the piano on the moon.",
+      "The mummy adores the piano in the theater."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "piano": "piano",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-307",
+    "sentence": "La momia visita al zombi.",
+    "english": "The mummy visits the zombie.",
+    "wrongEnglish": [
+      "The zombie visits the mummy.",
+      "The mummy listens to the zombie.",
+      "The mummy visits the lion."
+    ],
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "zombi": "zombi"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zombi"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-308",
+    "sentence": "El zombi visita el teatro.",
+    "english": "The zombie visits the theater.",
+    "wrongEnglish": [
+      "The zombie adores the theater.",
+      "The zombie visits the moon.",
+      "The phoenix visits the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-309",
+    "sentence": "El dragón azul visita el museo.",
+    "english": "The blue dragon visits the museum.",
+    "wrongEnglish": [
+      "The dragon visits the blue museum.",
+      "The blue dragon adores the museum.",
+      "The blue dragon visits the zoo."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "azul": "azul",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-310",
+    "sentence": "El dragón adora el piano azul.",
+    "english": "The dragon adores the blue piano.",
+    "wrongEnglish": [
+      "The blue dragon adores the piano.",
+      "The dragon listens to the blue piano.",
+      "The zombie adores the blue piano."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-311",
+    "sentence": "La momia adora al zombi.",
+    "english": "The mummy adores the zombie.",
+    "wrongEnglish": [
+      "The zombie adores the mummy.",
+      "The mummy listens to the zombie.",
+      "The mummy adores the phoenix."
+    ],
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "zombi": "zombi"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "zombi"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-312",
+    "sentence": "El zombi adora la música en el museo.",
+    "english": "The zombie adores the music in the museum.",
+    "wrongEnglish": [
+      "The zombie listens to the music in the museum.",
+      "The zombie adores the piano in the museum.",
+      "The dragon adores the music in the museum."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-313",
+    "sentence": "El dragón visita a la momia en el teatro.",
+    "english": "The dragon visits the mummy in the theater.",
+    "wrongEnglish": [
+      "The mummy visits the dragon in the theater.",
+      "The dragon adores the mummy in the theater.",
+      "The phoenix visits the mummy in the theater."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "visita": "visitar",
+      "momia": "momia",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "momia"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-314",
+    "sentence": "La momia adora el teatro.",
+    "english": "The mummy adores the theater.",
+    "wrongEnglish": [
+      "The mummy visits the theater.",
+      "The mummy adores the museum.",
+      "The robot adores the theater."
+    ],
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-315",
+    "sentence": "El zombi visita el museo.",
+    "english": "The zombie visits the museum.",
+    "wrongEnglish": [
+      "The zombie adores the museum.",
+      "The unicorn visits the museum.",
+      "The zombie visits the moon."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-316",
+    "sentence": "La momia azul adora la música.",
+    "english": "The blue mummy adores the music.",
+    "wrongEnglish": [
+      "The mummy adores the blue music.",
+      "The blue mummy listens to the music.",
+      "The blue cat adores the music."
+    ],
+    "words": {
+      "momia": "momia",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-317",
+    "sentence": "El zombi adora al dragón en el museo.",
+    "english": "The zombie adores the dragon in the museum.",
+    "wrongEnglish": [
+      "The dragon adores the zombie in the museum.",
+      "The zombie visits the dragon in the museum.",
+      "The cat adores the dragon in the museum."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "dragón": "dragón",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "dragón"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-318",
+    "sentence": "La momia visita el museo azul.",
+    "english": "The mummy visits the blue museum.",
+    "wrongEnglish": [
+      "The blue mummy visits the museum.",
+      "The mummy adores the blue museum.",
+      "The mummy visits the gray museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "museo": "museo",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-319",
+    "sentence": "El dragón visita a la momia.",
+    "english": "The dragon visits the mummy.",
+    "wrongEnglish": [
+      "The mummy visits the dragon.",
+      "The dragon adores the mummy.",
+      "The unicorn visits the mummy."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "visita": "visitar",
+      "momia": "momia"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "momia"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-320",
+    "sentence": "El zombi adora el teatro.",
+    "english": "The zombie adores the theater.",
+    "wrongEnglish": [
+      "The zombie visits the theater.",
+      "The zombie adores the moon.",
+      "The lion adores the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-321",
+    "sentence": "El zombi adora la música en el teatro.",
+    "english": "The zombie adores the music in the theater.",
+    "wrongEnglish": [
+      "The zombie listens to the music in the theater.",
+      "The zombie adores the music at the zoo.",
+      "The zombie adores the piano in the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-322",
+    "sentence": "La momia azul visita al dragón en el museo.",
+    "english": "The blue mummy visits the dragon in the museum.",
+    "wrongEnglish": [
+      "The dragon visits the blue mummy in the museum.",
+      "The mummy visits the blue dragon in the museum.",
+      "The blue mummy listens to the dragon in the museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "azul": "azul",
+      "visita": "visitar",
+      "dragón": "dragón",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "dragón"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-323",
+    "sentence": "El dragón visita el teatro.",
+    "english": "The dragon visits the theater.",
+    "wrongEnglish": [
+      "The dragon adores the theater.",
+      "The phoenix visits the theater.",
+      "The dragon visits the museum."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-324",
+    "sentence": "El dragón adora el piano.",
+    "english": "The dragon adores the piano.",
+    "wrongEnglish": [
+      "The dragon listens to the piano.",
+      "The dragon adores the music.",
+      "The zombie adores the piano."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-325",
+    "sentence": "El zombi visita el museo azul.",
+    "english": "The zombie visits the blue museum.",
+    "wrongEnglish": [
+      "The blue zombie visits the museum.",
+      "The zombie adores the blue museum.",
+      "The dragon visits the blue museum."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "visita": "visitar",
+      "museo": "museo",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-326",
+    "sentence": "La momia visita al zombi en el teatro.",
+    "english": "The mummy visits the zombie in the theater.",
+    "wrongEnglish": [
+      "The zombie visits the mummy in the theater.",
+      "The mummy listens to the zombie in the theater.",
+      "The lion visits the zombie in the theater."
+    ],
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "zombi": "zombi",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zombi"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-327",
+    "sentence": "El dragón adora el teatro.",
+    "english": "The dragon adores the theater.",
+    "wrongEnglish": [
+      "The dragon visits the theater.",
+      "The cat adores the theater.",
+      "The dragon adores the moon."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-328",
+    "sentence": "La momia adora el piano en el museo.",
+    "english": "The mummy adores the piano in the museum.",
+    "wrongEnglish": [
+      "The mummy listens to the piano in the museum.",
+      "The robot adores the piano in the museum.",
+      "The mummy adores the rhythm in the museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "piano": "piano",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-329",
+    "sentence": "El zombi adora al dragón en el teatro.",
+    "english": "The zombie adores the dragon in the theater.",
+    "wrongEnglish": [
+      "The dragon adores the zombie in the theater.",
+      "The zombie listens to the dragon in the theater.",
+      "The zombie adores the mummy in the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "dragón": "dragón",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "dragón"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-330",
+    "sentence": "El dragón visita a la momia azul.",
+    "english": "The dragon visits the blue mummy.",
+    "wrongEnglish": [
+      "The blue mummy visits the dragon.",
+      "The blue dragon visits the mummy.",
+      "The dragon adores the blue mummy."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "visita": "visitar",
+      "momia": "momia",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "momia",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-331",
+    "sentence": "El zombi adora el piano.",
+    "english": "The zombie adores the piano.",
+    "wrongEnglish": [
+      "The zombie plays the piano.",
+      "The zombie adores the music.",
+      "The mummy adores the piano."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-332",
+    "sentence": "El dragón azul visita el teatro.",
+    "english": "The blue dragon visits the theater.",
+    "wrongEnglish": [
+      "The dragon visits the blue theater.",
+      "The blue dragon adores the theater.",
+      "The red dragon visits the theater."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "azul": "azul",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-333",
+    "sentence": "La momia visita al dragón en el museo.",
+    "english": "The mummy visits the dragon in the museum.",
+    "wrongEnglish": [
+      "The dragon visits the mummy in the museum.",
+      "The mummy adores the dragon in the museum.",
+      "The cat visits the dragon in the museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "dragón": "dragón",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "dragón"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-334",
+    "sentence": "El dragón adora al zombi.",
+    "english": "The dragon adores the zombie.",
+    "wrongEnglish": [
+      "The zombie adores the dragon.",
+      "The dragon listens to the zombie.",
+      "The dragon adores the robot."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "zombi": "zombi"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "zombi"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-335",
+    "sentence": "El dragón visita el museo.",
+    "english": "The dragon visits the museum.",
+    "wrongEnglish": [
+      "The dragon adores the museum.",
+      "The dragon visits the theater.",
+      "The mummy visits the museum."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-336",
+    "sentence": "El león escucha al fénix azul en el museo.",
+    "english": "The lion listens to the blue phoenix in the museum.",
+    "wrongEnglish": [
+      "The blue phoenix listens to the lion in the museum.",
+      "The blue lion listens to the phoenix in the museum.",
+      "The lion visits the blue phoenix in the museum."
+    ],
+    "words": {
+      "león": "león",
+      "escucha": "escuchar",
+      "fénix": "fénix",
+      "azul": "azul",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "fénix",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-337",
+    "sentence": "La momia verde escucha el piano.",
+    "english": "The green mummy listens to the piano.",
+    "wrongEnglish": [
+      "The mummy listens to the green piano.",
+      "The green mummy adores the piano.",
+      "The red mummy listens to the piano."
+    ],
+    "words": {
+      "momia": "momia",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-338",
+    "sentence": "El robot amarillo adora la guitarra gris en el zoológico.",
+    "english": "The yellow robot adores the gray guitar at the zoo.",
+    "wrongEnglish": [
+      "The gray robot adores the yellow guitar at the zoo.",
+      "The yellow robot listens to the gray guitar at the zoo.",
+      "The yellow robot adores the gray piano at the zoo."
+    ],
+    "words": {
+      "robot": "robot",
+      "amarillo": "amarillo",
+      "adora": "adorar",
+      "guitarra": "guitarra",
+      "gris": "gris",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "guitarra",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-339",
+    "sentence": "El unicornio azul visita al león verde en el teatro.",
+    "english": "The blue unicorn visits the green lion in the theater.",
+    "wrongEnglish": [
+      "The green lion visits the blue unicorn in the theater.",
+      "The green unicorn visits the blue lion in the theater.",
+      "The blue unicorn listens to the green lion in the theater."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "azul": "azul",
+      "visita": "visitar",
+      "león": "león",
+      "verde": "verde",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "león",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-340",
+    "sentence": "El gato rojo adora el zoológico.",
+    "english": "The red cat adores the zoo.",
+    "wrongEnglish": [
+      "The cat adores the red zoo.",
+      "The red cat visits the zoo.",
+      "The red cat adores the moon."
+    ],
+    "words": {
+      "gato": "gato",
+      "rojo": "rojo",
+      "adora": "adorar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-341",
+    "sentence": "El zombi adora al unicornio rojo en la luna.",
+    "english": "The zombie adores the red unicorn on the moon.",
+    "wrongEnglish": [
+      "The red unicorn adores the zombie on the moon.",
+      "The red zombie adores the unicorn on the moon.",
+      "The zombie visits the red unicorn on the moon."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "unicornio": "unicornio",
+      "rojo": "rojo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "unicornio",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-342",
+    "sentence": "El dragón adora la música amarilla en la luna.",
+    "english": "The dragon adores the yellow music on the moon.",
+    "wrongEnglish": [
+      "The yellow dragon adores the music on the moon.",
+      "The dragon listens to the yellow music on the moon.",
+      "The lion adores the yellow music on the moon."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "música": "música",
+      "amarilla": "amarillo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-343",
+    "sentence": "El fénix gris visita el museo rojo.",
+    "english": "The gray phoenix visits the red museum.",
+    "wrongEnglish": [
+      "The red phoenix visits the gray museum.",
+      "The gray phoenix adores the red museum.",
+      "The gray phoenix visits the gray museum."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "visita": "visitar",
+      "museo": "museo",
+      "rojo": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo",
+        "colour": "rojo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-344",
+    "sentence": "El león rojo visita el teatro.",
+    "english": "The red lion visits the theater.",
+    "wrongEnglish": [
+      "The lion visits the red theater.",
+      "The red lion adores the theater.",
+      "The green lion visits the theater."
+    ],
+    "words": {
+      "león": "león",
+      "rojo": "rojo",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-345",
+    "sentence": "El robot azul toca la guitarra en el teatro.",
+    "english": "The blue robot plays the guitar in the theater.",
+    "wrongEnglish": [
+      "The robot plays the blue guitar in the theater.",
+      "The blue robot listens to the guitar in the theater.",
+      "The blue dragon plays the guitar in the theater."
+    ],
+    "words": {
+      "robot": "robot",
+      "azul": "azul",
+      "toca": "tocar",
+      "guitarra": "guitarra",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "guitarra"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-346",
+    "sentence": "El gato visita al zombi en el museo.",
+    "english": "The cat visits the zombie in the museum.",
+    "wrongEnglish": [
+      "The zombie visits the cat in the museum.",
+      "The cat adores the zombie in the museum.",
+      "The cat visits the unicorn in the museum."
+    ],
+    "words": {
+      "gato": "gato",
+      "visita": "visitar",
+      "zombi": "zombi",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zombi"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-347",
+    "sentence": "La momia escucha el piano en el zoológico.",
+    "english": "The mummy listens to the piano at the zoo.",
+    "wrongEnglish": [
+      "The mummy plays the piano at the zoo.",
+      "The mummy listens to the piano in the museum.",
+      "The mummy listens to the guitar at the zoo."
+    ],
+    "words": {
+      "momia": "momia",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-348",
+    "sentence": "El fénix adora el ritmo.",
+    "english": "The phoenix adores the rhythm.",
+    "wrongEnglish": [
+      "The phoenix listens to the rhythm.",
+      "The robot adores the rhythm.",
+      "The phoenix adores the music."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "adora": "adorar",
+      "ritmo": "ritmo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "ritmo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-349",
+    "sentence": "El dragón gris adora al gato amarillo.",
+    "english": "The gray dragon adores the yellow cat.",
+    "wrongEnglish": [
+      "The yellow cat adores the gray dragon.",
+      "The yellow dragon adores the gray cat.",
+      "The gray dragon visits the yellow cat."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "gris": "gris",
+      "adora": "adorar",
+      "gato": "gato",
+      "amarillo": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "gris"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "gato",
+        "colour": "amarillo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-350",
+    "sentence": "El zombi amarillo visita el zoológico azul.",
+    "english": "The yellow zombie visits the blue zoo.",
+    "wrongEnglish": [
+      "The blue zombie visits the yellow zoo.",
+      "The yellow zombie adores the blue zoo.",
+      "The yellow zombie visits the gray zoo."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "amarillo": "amarillo",
+      "visita": "visitar",
+      "zoológico": "zoológico",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-351",
+    "sentence": "El unicornio adora la luna verde.",
+    "english": "The unicorn adores the green moon.",
+    "wrongEnglish": [
+      "The green unicorn adores the moon.",
+      "The unicorn visits the green moon.",
+      "The unicorn adores the red moon."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "adora": "adorar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-352",
+    "sentence": "El gato verde escucha al robot en la luna.",
+    "english": "The green cat listens to the robot on the moon.",
+    "wrongEnglish": [
+      "The robot listens to the green cat on the moon.",
+      "The cat listens to the green robot on the moon.",
+      "The green cat adores the robot on the moon."
+    ],
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "robot": "robot",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "robot"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-353",
+    "sentence": "La momia toca el piano gris en el museo.",
+    "english": "The mummy plays the gray piano in the museum.",
+    "wrongEnglish": [
+      "The gray mummy plays the piano in the museum.",
+      "The mummy listens to the gray piano in the museum.",
+      "The mummy plays the gray guitar in the museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "toca": "tocar",
+      "piano": "piano",
+      "gris": "gris",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-354",
+    "sentence": "El león visita el museo.",
+    "english": "The lion visits the museum.",
+    "wrongEnglish": [
+      "The lion adores the museum.",
+      "The lion visits the zoo.",
+      "The robot visits the museum."
+    ],
+    "words": {
+      "león": "león",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-355",
+    "sentence": "El zombi rojo escucha el ritmo en el zoológico.",
+    "english": "The red zombie listens to the rhythm at the zoo.",
+    "wrongEnglish": [
+      "The zombie listens to the red rhythm at the zoo.",
+      "The red zombie adores the rhythm at the zoo.",
+      "The red mummy listens to the rhythm at the zoo."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-356",
+    "sentence": "El unicornio azul toca la guitarra en el teatro.",
+    "english": "The blue unicorn plays the guitar in the theater.",
+    "wrongEnglish": [
+      "The unicorn plays the blue guitar in the theater.",
+      "The blue unicorn listens to the guitar in the theater.",
+      "The blue phoenix plays the guitar in the theater."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "azul": "azul",
+      "toca": "tocar",
+      "guitarra": "guitarra",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "guitarra"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-357",
+    "sentence": "El fénix adora la música azul.",
+    "english": "The phoenix adores the blue music.",
+    "wrongEnglish": [
+      "The blue phoenix adores the music.",
+      "The phoenix listens to the blue music.",
+      "The lion adores the blue music."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "adora": "adorar",
+      "música": "música",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-358",
+    "sentence": "El gato visita al dragón en el zoológico.",
+    "english": "The cat visits the dragon at the zoo.",
+    "wrongEnglish": [
+      "The dragon visits the cat at the zoo.",
+      "The cat adores the dragon at the zoo.",
+      "The cat visits the dragon in the theater."
+    ],
+    "words": {
+      "gato": "gato",
+      "visita": "visitar",
+      "dragón": "dragón",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "dragón"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-359",
+    "sentence": "El dragón gris visita a la momia en el museo.",
+    "english": "The gray dragon visits the mummy in the museum.",
+    "wrongEnglish": [
+      "The mummy visits the gray dragon in the museum.",
+      "The dragon visits the gray mummy in the museum.",
+      "The gray dragon listens to the mummy in the museum."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "gris": "gris",
+      "visita": "visitar",
+      "momia": "momia",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "momia"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-360",
+    "sentence": "El robot verde adora el ritmo rojo.",
+    "english": "The green robot adores the red rhythm.",
+    "wrongEnglish": [
+      "The red robot adores the green rhythm.",
+      "The green robot listens to the red rhythm.",
+      "The green robot adores the green rhythm."
+    ],
+    "words": {
+      "robot": "robot",
+      "verde": "verde",
+      "adora": "adorar",
+      "ritmo": "ritmo",
+      "rojo": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot",
+          "colour": "verde"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "ritmo",
+        "colour": "rojo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-361",
+    "sentence": "El zombi amarillo toca la guitarra verde en la luna.",
+    "english": "The yellow zombie plays the green guitar on the moon.",
+    "wrongEnglish": [
+      "The green zombie plays the yellow guitar on the moon.",
+      "The yellow zombie adores the green guitar on the moon.",
+      "The yellow zombie plays the green guitar in the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "amarillo": "amarillo",
+      "toca": "tocar",
+      "guitarra": "guitarra",
+      "verde": "verde",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "guitarra",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-362",
+    "sentence": "El robot visita el teatro gris.",
+    "english": "The robot visits the gray theater.",
+    "wrongEnglish": [
+      "The gray robot visits the theater.",
+      "The robot adores the gray theater.",
+      "The dragon visits the gray theater."
+    ],
+    "words": {
+      "robot": "robot",
+      "visita": "visitar",
+      "teatro": "teatro",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro",
+        "colour": "gris"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-363",
+    "sentence": "El fénix escucha la música en el zoológico.",
+    "english": "The phoenix listens to the music at the zoo.",
+    "wrongEnglish": [
+      "The phoenix adores the music at the zoo.",
+      "The phoenix listens to the piano at the zoo.",
+      "The phoenix listens to the music in the museum."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "escucha": "escuchar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-364",
+    "sentence": "El fénix visita la luna.",
+    "english": "The phoenix visits the moon.",
+    "wrongEnglish": [
+      "The phoenix adores the moon.",
+      "The zombie visits the moon.",
+      "The phoenix visits the zoo."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-365",
+    "sentence": "El dragón adora a la momia en la luna.",
+    "english": "The dragon adores the mummy on the moon.",
+    "wrongEnglish": [
+      "The mummy adores the dragon on the moon.",
+      "The dragon listens to the mummy on the moon.",
+      "The dragon adores the mummy in the museum."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "momia": "momia",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "momia"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-366",
+    "sentence": "La momia toca el piano amarillo en el teatro.",
+    "english": "The mummy plays the yellow piano in the theater.",
+    "wrongEnglish": [
+      "The yellow mummy plays the piano in the theater.",
+      "The mummy adores the yellow piano in the theater.",
+      "The mummy plays the yellow piano at the zoo."
+    ],
+    "words": {
+      "momia": "momia",
+      "toca": "tocar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-367",
+    "sentence": "El león visita al gato en el museo.",
+    "english": "The lion visits the cat in the museum.",
+    "wrongEnglish": [
+      "The cat visits the lion in the museum.",
+      "The lion adores the cat in the museum.",
+      "The lion visits the dragon in the museum."
+    ],
+    "words": {
+      "león": "león",
+      "visita": "visitar",
+      "gato": "gato",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "gato"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-368",
+    "sentence": "El unicornio adora al fénix en el teatro.",
+    "english": "The unicorn adores the phoenix in the theater.",
+    "wrongEnglish": [
+      "The phoenix adores the unicorn in the theater.",
+      "The unicorn listens to the phoenix in the theater.",
+      "The unicorn adores the phoenix at the zoo."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "adora": "adorar",
+      "fénix": "fénix",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "fénix"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-369",
+    "sentence": "El león adora el teatro gris.",
+    "english": "The lion adores the gray theater.",
+    "wrongEnglish": [
+      "The gray lion adores the theater.",
+      "The lion visits the gray theater.",
+      "The lion adores the gray museum."
+    ],
+    "words": {
+      "león": "león",
+      "adora": "adorar",
+      "teatro": "teatro",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "teatro",
+        "colour": "gris"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-370",
+    "sentence": "El zombi rojo adora el ritmo en la luna.",
+    "english": "The red zombie adores the rhythm on the moon.",
+    "wrongEnglish": [
+      "The zombie adores the red rhythm on the moon.",
+      "The red zombie listens to the rhythm on the moon.",
+      "The red unicorn adores the rhythm on the moon."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "rojo": "rojo",
+      "adora": "adorar",
+      "ritmo": "ritmo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-371",
+    "sentence": "El unicornio amarillo visita el zoológico azul.",
+    "english": "The yellow unicorn visits the blue zoo.",
+    "wrongEnglish": [
+      "The blue unicorn visits the yellow zoo.",
+      "The yellow unicorn adores the blue zoo.",
+      "The yellow zombie visits the blue zoo."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "amarillo": "amarillo",
+      "visita": "visitar",
+      "zoológico": "zoológico",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-372",
+    "sentence": "El robot escucha al dragón.",
+    "english": "The robot listens to the dragon.",
+    "wrongEnglish": [
+      "The dragon listens to the robot.",
+      "The robot visits the dragon.",
+      "The mummy listens to the dragon."
+    ],
+    "words": {
+      "robot": "robot",
+      "escucha": "escuchar",
+      "dragón": "dragón"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "dragón"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-373",
+    "sentence": "El gato azul toca la guitarra en el zoológico.",
+    "english": "The blue cat plays the guitar at the zoo.",
+    "wrongEnglish": [
+      "The cat plays the blue guitar at the zoo.",
+      "The blue cat adores the guitar at the zoo.",
+      "The blue cat plays the guitar in the museum."
+    ],
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "toca": "tocar",
+      "guitarra": "guitarra",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "guitarra"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-374",
+    "sentence": "La momia verde visita la luna.",
+    "english": "The green mummy visits the moon.",
+    "wrongEnglish": [
+      "The mummy visits the green moon.",
+      "The green mummy adores the moon.",
+      "The yellow mummy visits the moon."
+    ],
+    "words": {
+      "momia": "momia",
+      "verde": "verde",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-375",
+    "sentence": "El león gris escucha la música amarilla en el teatro.",
+    "english": "The gray lion listens to the yellow music in the theater.",
+    "wrongEnglish": [
+      "The yellow lion listens to the gray music in the theater.",
+      "The gray lion adores the yellow music in the theater.",
+      "The gray lion listens to the yellow guitar in the theater."
+    ],
+    "words": {
+      "león": "león",
+      "gris": "gris",
+      "escucha": "escuchar",
+      "música": "música",
+      "amarilla": "amarillo",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "gris"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-376",
+    "sentence": "El dragón adora el piano en la luna.",
+    "english": "The dragon adores the piano on the moon.",
+    "wrongEnglish": [
+      "The dragon plays the piano on the moon.",
+      "The dragon adores the music on the moon.",
+      "The dragon adores the piano in the museum."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-377",
+    "sentence": "El fénix adora la luna roja.",
+    "english": "The phoenix adores the red moon.",
+    "wrongEnglish": [
+      "The red phoenix adores the moon.",
+      "The phoenix visits the red moon.",
+      "The phoenix adores the green moon."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "adora": "adorar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-378",
+    "sentence": "La momia azul visita el museo verde.",
+    "english": "The blue mummy visits the green museum.",
+    "wrongEnglish": [
+      "The green mummy visits the blue museum.",
+      "The blue mummy adores the green museum.",
+      "The green mummy visits the green museum."
+    ],
+    "words": {
+      "momia": "momia",
+      "azul": "azul",
+      "visita": "visitar",
+      "museo": "museo",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo",
+        "colour": "verde"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-379",
+    "sentence": "El unicornio escucha al zombi en el museo.",
+    "english": "The unicorn listens to the zombie in the museum.",
+    "wrongEnglish": [
+      "The zombie listens to the unicorn in the museum.",
+      "The unicorn visits the zombie in the museum.",
+      "The unicorn listens to the dragon in the museum."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "escucha": "escuchar",
+      "zombi": "zombi",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "zombi"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-380",
+    "sentence": "El gato escucha el ritmo en el zoológico.",
+    "english": "The cat listens to the rhythm at the zoo.",
+    "wrongEnglish": [
+      "The cat adores the rhythm at the zoo.",
+      "The cat listens to the rhythm on the moon.",
+      "The cat listens to the guitar at the zoo."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-381",
+    "sentence": "El zombi amarillo toca el piano en el teatro.",
+    "english": "The yellow zombie plays the piano in the theater.",
+    "wrongEnglish": [
+      "The zombie plays the yellow piano in the theater.",
+      "The yellow zombie adores the piano in the theater.",
+      "The yellow dragon plays the piano in the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "amarillo": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-382",
+    "sentence": "El dragón verde visita al unicornio.",
+    "english": "The green dragon visits the unicorn.",
+    "wrongEnglish": [
+      "The unicorn visits the green dragon.",
+      "The dragon visits the green unicorn.",
+      "The green dragon listens to the unicorn."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "verde": "verde",
+      "visita": "visitar",
+      "unicornio": "unicornio"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "unicornio"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-383",
+    "sentence": "El robot gris adora la guitarra verde en el museo.",
+    "english": "The gray robot adores the green guitar in the museum.",
+    "wrongEnglish": [
+      "The green robot adores the gray guitar in the museum.",
+      "The gray robot listens to the green guitar in the museum.",
+      "The gray phoenix adores the green guitar in the museum."
+    ],
+    "words": {
+      "robot": "robot",
+      "gris": "gris",
+      "adora": "adorar",
+      "guitarra": "guitarra",
+      "verde": "verde",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot",
+          "colour": "gris"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "guitarra",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-384",
+    "sentence": "El robot rojo visita el museo.",
+    "english": "The red robot visits the museum.",
+    "wrongEnglish": [
+      "The robot visits the red museum.",
+      "The red robot adores the museum.",
+      "The red unicorn visits the museum."
+    ],
+    "words": {
+      "robot": "robot",
+      "rojo": "rojo",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-385",
+    "sentence": "El unicornio adora la música en el teatro.",
+    "english": "The unicorn adores the music in the theater.",
+    "wrongEnglish": [
+      "The unicorn listens to the music in the theater.",
+      "The robot adores the music in the theater.",
+      "The unicorn adores the guitar in the theater."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-386",
+    "sentence": "El fénix adora el teatro gris.",
+    "english": "The phoenix adores the gray theater.",
+    "wrongEnglish": [
+      "The gray phoenix adores the theater.",
+      "The phoenix visits the gray theater.",
+      "The phoenix adores the gray museum."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "adora": "adorar",
+      "teatro": "teatro",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "teatro",
+        "colour": "gris"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-387",
+    "sentence": "El dragón adora al robot azul.",
+    "english": "The dragon adores the blue robot.",
+    "wrongEnglish": [
+      "The blue robot adores the dragon.",
+      "The blue dragon adores the robot.",
+      "The dragon listens to the blue robot."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "robot": "robot",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "robot",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-388",
+    "sentence": "La momia visita el zoológico.",
+    "english": "The mummy visits the zoo.",
+    "wrongEnglish": [
+      "The mummy adores the zoo.",
+      "The mummy visits the moon.",
+      "The phoenix visits the zoo."
+    ],
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-389",
+    "sentence": "El león toca la guitarra en la luna.",
+    "english": "The lion plays the guitar on the moon.",
+    "wrongEnglish": [
+      "The lion listens to the guitar on the moon.",
+      "The lion plays the guitar in the theater.",
+      "The lion plays the piano on the moon."
+    ],
+    "words": {
+      "león": "león",
+      "toca": "tocar",
+      "guitarra": "guitarra",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "guitarra"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-390",
+    "sentence": "El zombi verde visita al león rojo en el zoológico.",
+    "english": "The green zombie visits the red lion at the zoo.",
+    "wrongEnglish": [
+      "The red lion visits the green zombie at the zoo.",
+      "The red zombie visits the green lion at the zoo.",
+      "The green zombie listens to the red lion at the zoo."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "verde": "verde",
+      "visita": "visitar",
+      "león": "león",
+      "rojo": "rojo",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "león",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-391",
+    "sentence": "El gato escucha la música amarilla en el museo.",
+    "english": "The cat listens to the yellow music in the museum.",
+    "wrongEnglish": [
+      "The yellow cat listens to the music in the museum.",
+      "The cat adores the yellow music in the museum.",
+      "The cat listens to the yellow music on the moon."
+    ],
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "música": "música",
+      "amarilla": "amarillo",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-392",
+    "sentence": "El dragón adora el ritmo.",
+    "english": "The dragon adores the rhythm.",
+    "wrongEnglish": [
+      "The dragon listens to the rhythm.",
+      "The phoenix adores the rhythm.",
+      "The dragon adores the music."
+    ],
+    "words": {
+      "dragón": "dragón",
+      "adora": "adorar",
+      "ritmo": "ritmo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "ritmo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-393",
+    "sentence": "El robot rojo toca el piano en el zoológico.",
+    "english": "The red robot plays the piano at the zoo.",
+    "wrongEnglish": [
+      "The robot plays the red piano at the zoo.",
+      "The red robot adores the piano at the zoo.",
+      "The gray robot plays the piano at the zoo."
+    ],
+    "words": {
+      "robot": "robot",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "robot",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-394",
+    "sentence": "La momia azul visita el zoológico.",
+    "english": "The blue mummy visits the zoo.",
+    "wrongEnglish": [
+      "The mummy visits the blue zoo.",
+      "The blue mummy adores the zoo.",
+      "The blue mummy visits the moon."
+    ],
+    "words": {
+      "momia": "momia",
+      "azul": "azul",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-395",
+    "sentence": "El gato amarillo visita al fénix en el teatro.",
+    "english": "The yellow cat visits the phoenix in the theater.",
+    "wrongEnglish": [
+      "The phoenix visits the yellow cat in the theater.",
+      "The cat visits the yellow phoenix in the theater.",
+      "The yellow cat adores the phoenix in the theater."
+    ],
+    "words": {
+      "gato": "gato",
+      "amarillo": "amarillo",
+      "visita": "visitar",
+      "fénix": "fénix",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "fénix"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-396",
+    "sentence": "El unicornio gris adora al gato en la luna.",
+    "english": "The gray unicorn adores the cat on the moon.",
+    "wrongEnglish": [
+      "The cat adores the gray unicorn on the moon.",
+      "The unicorn adores the gray cat on the moon.",
+      "The gray unicorn visits the cat on the moon."
+    ],
+    "words": {
+      "unicornio": "unicornio",
+      "gris": "gris",
+      "adora": "adorar",
+      "gato": "gato",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "unicornio",
+          "colour": "gris"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "gato"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-397",
+    "sentence": "El león toca el piano rojo.",
+    "english": "The lion plays the red piano.",
+    "wrongEnglish": [
+      "The red lion plays the piano.",
+      "The lion listens to the red piano.",
+      "The lion plays the blue piano."
+    ],
+    "words": {
+      "león": "león",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-398",
+    "sentence": "El fénix escucha la música azul en el museo.",
+    "english": "The phoenix listens to the blue music in the museum.",
+    "wrongEnglish": [
+      "The blue phoenix listens to the music in the museum.",
+      "The phoenix adores the blue music in the museum.",
+      "The phoenix listens to the blue music at the zoo."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "escucha": "escuchar",
+      "música": "música",
+      "azul": "azul",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "museo"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-399",
+    "sentence": "El zombi toca la guitarra en el teatro.",
+    "english": "The zombie plays the guitar in the theater.",
+    "wrongEnglish": [
+      "The zombie adores the guitar in the theater.",
+      "The zombie plays the guitar on the moon.",
+      "The zombie plays the piano in the theater."
+    ],
+    "words": {
+      "zombi": "zombi",
+      "toca": "tocar",
+      "guitarra": "guitarra",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "guitarra"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-400",
+    "sentence": "El fénix adora la luna verde.",
+    "english": "The phoenix adores the green moon.",
+    "wrongEnglish": [
+      "The green phoenix adores the moon.",
+      "The phoenix visits the green moon.",
+      "The phoenix adores the red moon."
+    ],
+    "words": {
+      "fénix": "fénix",
+      "adora": "adorar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    },
+    "packs": [
+      "Basics"
+    ],
+    "isEarly": false
+  }
+]

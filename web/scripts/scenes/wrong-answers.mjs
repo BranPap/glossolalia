@@ -8,17 +8,26 @@ const others = (words, not) => words.filter((word) => word !== not)
 /** The world so far. Add words here, and to grammar.mjs, as packs grow. */
 export const world = {
   agentsByPack: {
-    Basics: ['rana', 'perro', 'gato', 'oveja', 'nutria', 'sirena', 'fénix', 'zombi', 'momia', 'dragón'],
-    'Animals 1': ['araña', 'canguro', 'conejo', 'cangrejo', 'ballena', 'pulpo', 'león', 'serpiente', 'murciélago', 'hormiga'],
+    Basics: ['gato', 'fénix', 'zombi', 'momia', 'dragón', 'león', 'unicornio', 'robot'],
+    'Animals 1': ['araña', 'canguro', 'conejo', 'cangrejo', 'ballena', 'pulpo', 'serpiente', 'murciélago', 'hormiga'],
   },
-  places: ['río', 'bosque', 'luna', 'granja', 'playa'],
+  things: ['música', 'ritmo', 'piano', 'guitarra'],
+  places: ['museo', 'teatro', 'zoológico', 'luna'],
   paints: ['rojo', 'azul', 'gris', 'verde', 'amarillo'],
 }
-const { agentsByPack, places, paints: colours } = world
-const agents = Object.values(agentsByPack).flat()
-const things = ['música', 'ritmo', 'piano']
+const { agentsByPack, things, places, paints: colours } = world
+const everyone = Object.values(agentsByPack).flat()
+const instruments = ['piano', 'guitarra']
 
-export function wrongEnglishFor(picture, random) {
+/** The verbs that can take this as their object. "Tocar el ritmo" isn't natural, says Bran. */
+export function verbsFor(id) {
+  if (places.includes(id)) return ['adorar', 'visitar']
+  if (everyone.includes(id)) return ['adorar', 'visitar', 'escuchar']
+  return ['adorar', 'escuchar', ...(instruments.includes(id) ? ['tocar'] : [])]
+}
+
+/** `agents` are the creatures a wrong answer can name: those of packs the player surely has. */
+export function wrongEnglishFor(picture, random, agents) {
   const pick = (words) => words[Math.floor(random() * words.length)]
   const { who: [agent], verb, what, where } = picture
 
@@ -27,12 +36,15 @@ export function wrongEnglishFor(picture, random) {
   const changes = []
   if (agent.colour || what.colour)
     changes.push({ who: [{ ...agent, colour: what.colour }], what: { ...what, colour: agent.colour } })
-  const isHeard = agents.includes(what.id)
-  if (isHeard) changes.unshift({ who: [what], what: agent })
-  if (what.id === 'piano') changes.push({ verb: verb === 'tocar' ? 'escuchar' : 'tocar' })
+  const isSomeone = everyone.includes(what.id)
+  if (isSomeone) changes.unshift({ who: [what], what: agent })
+  changes.push({ verb: pick(others(verbsFor(what.id), verb)) })
+  const like = (isSomeone ? someoneElse : others(places.includes(what.id) ? places : things, what.id)).filter(
+    (id) => verbsFor(id).includes(verb),
+  )
   const rest = [
     { who: [{ ...agent, id: pick(someoneElse) }] },
-    ...(verb === 'escuchar' ? [{ what: { ...what, id: pick(isHeard ? someoneElse : others(things, what.id)) } }] : []),
+    { what: { ...what, id: pick(like) } },
     ...(where ? [{ where: { ...where, id: pick(others(places, where.id)) } }] : []),
     ...(agent.colour ? [{ who: [{ ...agent, colour: pick(others(colours, agent.colour)) }] }] : []),
     ...(what.colour ? [{ what: { ...what, colour: pick(others(colours, what.colour)) } }] : []),

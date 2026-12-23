@@ -26,6 +26,8 @@ const agents = {
   serpiente: ['f', 'snake'],
   murciélago: ['m', 'bat'],
   hormiga: ['f', 'ant'],
+  unicornio: ['m', 'unicorn'],
+  robot: ['m', 'robot'],
 }
 const props = {
   piano: ['m', 'piano'],
@@ -38,6 +40,7 @@ const props = {
   vestido: ['m', 'dress'],
   pantalones: ['mp', 'pants'],
   libro: ['m', 'book'],
+  guitarra: ['f', 'guitar'],
 }
 const places = {
   río: ['m', 'river', 'in'],
@@ -46,6 +49,9 @@ const places = {
   luna: ['f', 'moon', 'on'],
   bosque: ['m', 'forest', 'in'],
   playa: ['f', 'beach', 'on'],
+  museo: ['m', 'museum', 'in'],
+  teatro: ['m', 'theater', 'in'],
+  zoológico: ['m', 'zoo', 'at'],
 }
 export const nouns = { ...agents, ...props, ...places }
 
@@ -66,6 +72,8 @@ export const verbs = {
   tocar: ['toca', 'tocan', 'plays', 'play'],
   leer: ['lee', 'leen', 'reads', 'read'],
   llevar: ['lleva', 'llevan', 'wears', 'wear'],
+  adorar: ['adora', 'adoran', 'adores', 'adore'],
+  visitar: ['visita', 'visitan', 'visits', 'visit'],
 }
 const people = ['hombre', 'mujer', 'persona']
 const articles = { m: 'el', f: 'la', mp: 'los' }
@@ -106,7 +114,7 @@ export function build(spec) {
   const plural = who.length > 1
   const [one, many, englishOne, englishMany] = verbs[spec.verb]
   const what = spec.what && phrase(spec.what, { some: spec.some })
-  const hears = what && agents[spec.what.split(' ')[0]]
+  const isSomeone = what && agents[spec.what.split(' ')[0]]
   const beside = spec.with && phrase(spec.with)
   const where = spec.where && phrase(spec.where)
   const englishVerb = spec.en ?? (plural ? englishMany : englishOne)
@@ -114,7 +122,7 @@ export function build(spec) {
     sentence: sentence([
       who.map((w) => w.es).join(' y '),
       plural ? many : one,
-      what && (hears ? withA(what.es) : what.es),
+      what && (isSomeone ? withA(what.es) : what.es),
       beside && `con ${beside.es}`,
       where && `en ${where.es}`,
     ]),
