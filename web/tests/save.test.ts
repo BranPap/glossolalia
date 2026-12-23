@@ -26,7 +26,7 @@ test("a save with both creatures loads back exactly", () => {
 });
 
 /** The parts that every version of a save has had. */
-const { resting: _, ownedPacks: _p, ownedItems: _i, tutorial: _t, ...kept } = game;
+const { resting: _, ownedPacks: _p, ownedItems: _i, tutorial: _t, wordsOff: _w, ...kept } = game;
 const { look: _l, pronouns: _n, ...hop } = game.creature;
 
 test("a save from before Oli keeps everything, and skips the tutorial", () => {
@@ -77,6 +77,13 @@ test("the five world packs become Basics, with their words' progress and the sho
   });
 });
 
+test("words turned off stay off in a copy, and older saves have every word on", () => {
+  const withOff = { ...game, wordsOff: { es: ["dog"] } };
+  expect(readSaveText(JSON.stringify(toSave(withOff)))).toEqual({ ok: true, game: withOff });
+  const { wordsOff: _, ...old } = game;
+  expect(readSave({ app: "glossolalia", version: 6, game: old })).toEqual({ ok: true, game });
+});
+
 test("a save from before pronouns calls everyone they", () => {
   const old = {
     ...game,
@@ -108,6 +115,7 @@ test.each([
   ["a hat nobody bought", JSON.stringify(toSave({ ...game, creature: { ...game.creature, look: { hat: "hat.gcap" } } }))],
   ["a pack nobody owns", JSON.stringify(toSave({ ...game, packId: "oz" }))],
   ["a broken word", JSON.stringify(toSave({ ...game, progress: { es: { hello: state({ level: 9 }) } } }))],
+  ["a broken list of words", JSON.stringify(toSave({ ...game, wordsOff: { es: [3] as never } }))],
   ["missing coins", JSON.stringify({ ...toSave(game), game: { ...game, coins: undefined } })],
 ])("a damaged copy is refused: %s", (_, text) => {
   expect(readSaveText(text)).toEqual({ ok: false, reason: "damaged" });

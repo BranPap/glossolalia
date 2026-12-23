@@ -37,6 +37,10 @@ The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The W
 Oz, Greetings and the creatures' starter packs are left out of the alpha: add their ids there to sell
 them again. With no pack to sell, the tutorial ends at the G cap.
 
+The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the player has. A word turned
+off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are
+in `engine/parchment.ts` and `screens/vocabulary.ts`. Anything new that shows words should check `isOn`.
+
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
 

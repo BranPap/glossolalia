@@ -12,6 +12,7 @@ import {
 import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
 import { captionAt, moodAt, sleepWindows } from "../engine/mood";
+import { isOn } from "../engine/parchment";
 import { coinCount, type Game, isIntro, progressOf } from "../engine/play";
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
@@ -19,7 +20,7 @@ import { displayedStreak } from "../engine/streak";
 import { markSeen, newestPack, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
-import { canSetOut, expeditionTheme } from "./expeditions";
+import { canSetOut, expeditionTheme, isHeldBack } from "./expeditions";
 import "./Home.css";
 import { useNow, useSize } from "./hooks";
 import { Packs } from "./Packs";
@@ -28,6 +29,7 @@ import { Scene } from "./Scene";
 import { Settings } from "./Settings";
 import type { ShopTab } from "./Shop";
 import { Spotlight, type SpotlightTarget } from "./Spotlight";
+import { canFeed, packWordsOn, roundWords } from "./vocabulary";
 
 interface HomeProps {
   game: Game;
@@ -35,6 +37,7 @@ interface HomeProps {
   onChange: (game: Game) => void;
   onFeed: () => void;
   onExpedition: () => void;
+  onParchment: () => void;
   onShop: (tab: ShopTab) => void;
   onStartOver: () => void;
 }
@@ -55,6 +58,7 @@ export function Home({
   onChange,
   onFeed,
   onExpedition,
+  onParchment,
   onShop,
   onStartOver,
 }: HomeProps) {
@@ -73,6 +77,8 @@ export function Home({
   const hungerTime = timeUntilHungry(game.creature, now);
   const pack = packs[game.packId]!;
   const progress = summarize(wordsIn(pack, game.language), progressOf(game), now);
+  const due = summarize(packWordsOn(game), progressOf(game), now).due;
+  const canPlay = canFeed(game);
   const streak = displayedStreak(game.streak, now);
   const coins = coinCount(game);
 
@@ -165,10 +171,14 @@ export function Home({
             <button
               className={`gold-button feed-button ${pulse("feed")}`}
               data-spotlight="feed"
-              onClick={use("feed", onFeed)}
+              onClick={canPlay ? use("feed", onFeed) : onParchment}
             >
               {isTooFull(satiation) ? text.practise : fillFor(game.creature, text.feed)}
-              <small>{roundPreview(progress)}</small>
+              <small>
+                {canPlay
+                  ? roundPreview(summarize(roundWords(game), progressOf(game), now))
+                  : ui.placeholder.parchment.feedLocked}
+              </small>
             </button>
           </div>
         </div>
@@ -177,8 +187,8 @@ export function Home({
       <button
         className={`card set-out ${pulse("expedition")}`}
         data-spotlight="expedition"
-        disabled={!canSetOut(game)}
-        onClick={use("expedition", onExpedition)}
+        disabled={!canSetOut(game) && !isHeldBack(game)}
+        onClick={isHeldBack(game) ? onParchment : use("expedition", onExpedition)}
       >
         <span>
           <b>{ui.placeholder.expedition.setOut}</b>
@@ -196,8 +206,8 @@ export function Home({
         <span className="pack-name">
           <b>{pack.title}</b>
           <small>
-            {progress.due > 0
-              ? fill(text.packDue, { count: progress.due })
+            {due > 0
+              ? fill(text.packDue, { count: due })
               : fill(text.packWords, { count: progress.total })}
           </small>
         </span>
@@ -210,6 +220,12 @@ export function Home({
         <span className="count">
           <b>{progress.mastered}</b> {text.mastered}
         </span>
+        <ForwardIcon />
+      </button>
+
+      <button className="card open-parchment" onClick={onParchment}>
+        <Picture emoji="📜" />
+        <b>{ui.placeholder.parchment.title}</b>
         <ForwardIcon />
       </button>
 
@@ -283,7 +299,11 @@ function roundPreview({ due, met, total }: PackProgress): string {
 function Greeting({ game, asleep, now }: { game: Game; asleep: boolean; now: number }) {
   const [showsEnglish, setShowsEnglish] = useState(false);
   const progress = progressOf(game);
-  const id = greetingId(new Date(now).getHours(), asleep, (wordId) => wordId in progress);
+  const id = greetingId(
+    new Date(now).getHours(),
+    asleep,
+    (wordId) => wordId in progress && isOn(game, wordId),
+  );
   const word = wordsIn(packs.starter!, game.language).find((candidate) => candidate.id === id);
   if (!word) return null;
 

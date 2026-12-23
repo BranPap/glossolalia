@@ -108,14 +108,26 @@ export function pickStops(
   return picked.sort((a, b) => difficulty(a) - difficulty(b));
 }
 
+/** Whether an English sentence has this word in it: "the dogs listen" has "dog" and "to listen to". */
+export function mentions(text: string, english: string): boolean {
+  const stem = english.replace(/^to /, "").split(" ")[0]!;
+  return new RegExp(`\\b${stem}(s|es)?\\b`, "i").test(text);
+}
+
+/** `lexicon` is the words that can be answers. `hidden` is English that must not be in any. */
 export function startExpedition(
   scenes: readonly SceneSentence[],
   lexicon: Lexicon,
   random: Random,
+  hidden: readonly string[] = [],
 ): Expedition {
-  const stops = scenes.map((scene) =>
-    random() < 0.5 ? askSentence(scene, random) : askWord(scene, lexicon, random),
-  );
+  const stops = scenes.map((scene) => {
+    const namesHidden = scene.wrongEnglish.some((text) =>
+      hidden.some((english) => mentions(text, english)),
+    );
+    const asksSentence = random() < 0.5 && !namesHidden;
+    return asksSentence ? askSentence(scene, random) : askWord(scene, lexicon, random);
+  });
   return { stops, index: 0, strikes: 0 };
 }
 
@@ -126,13 +138,17 @@ function askSentence(scene: SceneSentence, random: Random): Stop {
 
 /** The wrong options are the same kind of word, so grammar alone doesn't give it away. */
 function askWord(scene: SceneSentence, lexicon: Lexicon, random: Random): Stop {
-  const words = Object.entries(scene.words);
+  const othersLike = ({ kind, english }: SceneWord) =>
+    Object.values(lexicon)
+      .filter((word) => word.kind === kind && word.english !== english)
+      .map((word) => word.english);
+  // With words turned off, some kinds can have too few left. There are always enough verbs.
+  const words = Object.entries(scene.words).filter(
+    ([, id]) => othersLike(lexicon[id]!).length >= optionCount - 1,
+  );
   const [form, id] = words[randomBelow(words.length, random)]!;
-  const { kind, english: answer } = lexicon[id]!;
-  const others = Object.values(lexicon)
-    .filter((word) => word.kind === kind && word.english !== answer)
-    .map((word) => word.english);
-  const wrong = shuffled(others, random).slice(0, optionCount - 1);
+  const answer = lexicon[id]!.english;
+  const wrong = shuffled(othersLike(lexicon[id]!), random).slice(0, optionCount - 1);
   return { scene, asked: { form, id }, answer, options: shuffled([answer, ...wrong], random) };
 }
 

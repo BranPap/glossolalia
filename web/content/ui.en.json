@@ -240,6 +240,26 @@
       "body": "I'm {name}, your Tutor Daemon. This is a weird and wacky world, and I'll teach you the words to describe it. Each one you get right is a snack for me.",
       "goal": "Feed me twice and you'll know ten words: enough for us to set out on your first expedition."
     },
-    "shopLocked": "{coins} coins. The shop opens after your first expedition"
+    "shopLocked": "{coins} coins. The shop opens after your first expedition",
+    "parchment": {
+      "title": "Parchment of Polyglossia",
+      "back": "Back",
+      "learned": "{met} of {total} words learned, {mastered} mastered",
+      "explained": "Turn a word off and you won't see it anywhere in Polyglossia. It keeps its level until you turn it back on.",
+      "explainedIntro": "Every word you learn is written here. After your first expedition, you can turn words on and off.",
+      "oneSentence": "sentence from these words",
+      "manySentences": "sentences from these words",
+      "tooFewSentences": "An expedition needs at least {needed}.",
+      "tooFewWords": "Feeding needs at least {needed} words on.",
+      "allOn": "Turn all on",
+      "allOff": "Turn all off",
+      "packOn": "Turn {pack} on",
+      "packOff": "Turn {pack} off",
+      "level": "Level {level} of {max}",
+      "mastered": "Mastered",
+      "notLearned": "Not learned yet",
+      "setOutLocked": "Too few words are on. Tap to turn more on",
+      "feedLocked": "Too few words are on"
+    }
   }
 }

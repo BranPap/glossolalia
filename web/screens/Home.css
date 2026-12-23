@@ -230,3 +230,21 @@
   color: var(--ink);
   font-size: 1.05rem;
 }
+
+.open-parchment {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding-block: 0.7rem;
+  text-align: left;
+}
+
+.open-parchment > .picture {
+  font-size: 1.8rem;
+}
+
+.open-parchment b {
+  flex: 1;
+  font-size: 1.05rem;
+}
