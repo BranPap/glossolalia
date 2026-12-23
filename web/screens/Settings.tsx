@@ -6,6 +6,7 @@ import { addMotherlode } from "../engine/shop";
 import { downloadSave } from "../save/download";
 import { readSaveText, toSave } from "../save/file";
 import { playChime } from "../sound/chimes";
+import { About } from "./About";
 import { CoinBadge, PronounPicker, Sheet } from "./parts";
 import "./Settings.css";
 
@@ -41,6 +42,7 @@ export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps
 
           <PronounSettings game={game} onChange={onChange} />
           <SavedProgress game={game} onChange={onChange} />
+          <AboutSection />
           <Support />
           <StartOver onStartOver={onStartOver} />
           <DevTools game={game} onChange={onChange} />
@@ -152,6 +154,21 @@ function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChang
           </div>
         )}
       </div>
+    </section>
+  );
+}
+
+function AboutSection() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <section>
+      <h2>{ui.placeholder.aboutTitle}</h2>
+      <div className="card">
+        <button className="quiet-button" onClick={() => setIsOpen(true)}>
+          {ui.about.title}
+        </button>
+      </div>
+      {isOpen && <About onClose={() => setIsOpen(false)} />}
     </section>
   );
 }

@@ -82,7 +82,15 @@ export function Sheet({ title, onClose, children }: SheetProps) {
   const close = () => dialog.current?.close();
 
   return (
-    <dialog ref={dialog} className="sheet" aria-labelledby={titleId} onClose={onClose}>
+    <dialog
+      ref={dialog}
+      className="sheet"
+      aria-labelledby={titleId}
+      // React also passes on the close of a sheet opened from inside this one.
+      onClose={({ target, currentTarget }) => {
+        if (target === currentTarget) onClose();
+      }}
+    >
       <header>
         <h1 id={titleId}>{title}</h1>
         <button className="done" onClick={close}>
