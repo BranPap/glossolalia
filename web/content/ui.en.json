@@ -260,6 +260,13 @@
       "notLearned": "Not learned yet",
       "setOutLocked": "Too few words are on. Tap to turn more on",
       "feedLocked": "Too few words are on"
+    },
+    "expeditionGuide": {
+      "title": "The peculiar sights of Polyglossia",
+      "intro": "We're about to set off on an expedition to see the peculiar sights of Polyglossia. At each stop, you'll see a scene and a sentence in {language} that describes it.",
+      "task": "You may be asked to translate the whole sentence, or just a part of it. Use the words you know to deduce its meaning as best you can. This mimics how we acquire language in the wild!",
+      "rules": "There are {stops} stops. Each wrong answer is a strike, and after {strikes} strikes we head home.",
+      "go": "Let's go"
     }
   }
 }

@@ -2,6 +2,23 @@
   max-width: 34rem;
 }
 
+.expedition-guide {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.expedition-guide .creature {
+  width: min(12rem, 45%);
+  margin: 0 auto;
+}
+
+.expedition-guide h1 {
+  font-size: 1.9rem;
+}
+
 .trail {
   flex: 1;
   display: flex;

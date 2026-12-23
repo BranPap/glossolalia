@@ -311,6 +311,10 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   // A lost expedition doesn't open the shop; a won one does.
   const known = new Set(basics.words.slice(0, 10).map(({ id }) => id));
   await setOut.click();
+  await expect(page.getByText("a sentence in Spanish that describes it")).toBeVisible();
+  await page.getByRole("button", { name: "Leave the expedition" }).click();
+  await setOut.click(); // leaving doesn't count as reading it
+  await page.getByRole("button", { name: "Let's go" }).click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false, known);
   await expect(page.getByText("Learn more words!")).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
@@ -459,6 +463,7 @@ async function playStop(page: Page, isRight: boolean, known?: Set<string>) {
 test("five stops with fewer than three strikes win 5 coins", async ({ page }) => {
   await openAt(page, noon, { progress: metWords });
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
   for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
   await expect(page.getByRole("heading", { name: "Hop made it!" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Hop" }).click();
@@ -469,6 +474,7 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
 test("three strikes end the expedition without coins", async ({ page }) => {
   await openAt(page, noon, { progress: metWords });
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false);
   await expect(page.getByRole("heading", { name: "Three strikes!" })).toBeVisible();
   await page.getByRole("button", { name: "Set out again" }).click();
@@ -505,5 +511,6 @@ test("words turned off in the Parchment stay out of the game until they're on ag
   expect(await count()).toBe(everything);
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
   await expect(page.getByRole("img", { name: "Stop 1 of 5" })).toBeVisible();
 });
