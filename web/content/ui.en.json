@@ -235,6 +235,9 @@
     "unreadable": "It may come from a newer version, so try reloading first. You can keep a copy of the file before starting over.",
     "reload": "Reload",
     "credits": "Credits",
+    "supportTitle": "Support Glossolalia",
+    "supportExplained": "Glossolalia is free and open source. Donations help keep the world of Polyglossia populated with glowing creatures and grammatical constructions.",
+    "support": "Donate on Ko-fi",
     "story": {
       "title": "Welcome to Polyglossia!",
       "body": "I'm {name}, your Tutor Daemon. This is a weird and wacky world, and I'll teach you the words to describe it. Each one you get right is a snack for me.",
