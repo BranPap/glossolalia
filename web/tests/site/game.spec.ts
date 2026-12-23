@@ -22,6 +22,17 @@ async function openNew(page: Page, time: Date) {
   await expect(page.getByRole("heading", { name: "Welcome to Glossolalia!" })).toBeVisible();
 }
 
+/** From the title to choosing a creature, past the page on why this isn't a usual course. */
+async function begin(page: Page) {
+  await page.getByRole("button", { name: "Begin" }).click();
+  await expect(page.getByRole("heading", { name: /^Why Aren't We Starting/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "See if your library has Mango" })).toHaveAttribute(
+    "href",
+    "https://www.mangolanguages.com/find-mango",
+  );
+  await page.getByRole("button", { name: "Meet the Tutor Daemons" }).click();
+}
+
 /** Opens a game that is past the tutorial and learning Greetings, saved by an older version. */
 async function openAt(page: Page, time: Date, changes: object = {}) {
   await openNew(page, time);
@@ -171,7 +182,7 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
 
   await page.getByRole("button", { name: "Reset everything…" }).click();
   await page.getByRole("button", { name: "Delete everything" }).click();
-  await page.getByRole("button", { name: "Begin" }).click();
+  await begin(page);
   await page.getByRole("button", { name: "Adopt Hop" }).click();
   await page.getByRole("button", { name: "Feed Hop" }).click();
   await page.getByRole("button", { name: "Close" }).click();
@@ -208,7 +219,7 @@ test("the game still plays when the browser blocks saving", async ({ page }) => 
     };
   });
   await openNew(page, noon);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await begin(page);
   await page.getByRole("button", { name: "Adopt Hop" }).click();
   await playRound(page);
   await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
@@ -278,7 +289,7 @@ const coins = (amount: number) => [{ amount, reason: "motherlode", date: noon.ge
 
 test("a new player learns ten words, wins an expedition with them, then shops", async ({ page }) => {
   await openNew(page, noon);
-  await page.getByRole("button", { name: "Begin" }).click();
+  await begin(page);
   await page.getByText("Octopus Daemon", { exact: true }).click();
   await expect(page.getByText("Eats star pearls")).toBeVisible();
   await page.getByText("Kangaroo Daemon", { exact: true }).click();
