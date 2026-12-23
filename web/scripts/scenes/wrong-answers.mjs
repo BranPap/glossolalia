@@ -4,10 +4,19 @@
 import { build } from './grammar.mjs'
 
 const others = (words, not) => words.filter((word) => word !== not)
-const agents = ['rana', 'perro', 'gato', 'oveja', 'nutria', 'sirena', 'fénix', 'zombi', 'momia', 'dragón']
+
+/** The world so far. Add words here, and to grammar.mjs, as packs grow. */
+export const world = {
+  agentsByPack: {
+    Basics: ['rana', 'perro', 'gato', 'oveja', 'nutria', 'sirena', 'fénix', 'zombi', 'momia', 'dragón'],
+    'Animals 1': ['araña', 'canguro', 'conejo', 'cangrejo', 'ballena', 'pulpo', 'león', 'serpiente', 'murciélago', 'hormiga'],
+  },
+  places: ['río', 'bosque', 'luna', 'granja', 'playa'],
+  paints: ['rojo', 'azul', 'gris', 'verde', 'amarillo'],
+}
+const { agentsByPack, places, paints: colours } = world
+const agents = Object.values(agentsByPack).flat()
 const things = ['música', 'ritmo', 'piano']
-const places = ['río', 'bosque', 'luna', 'granja', 'playa']
-const colours = ['rojo', 'azul', 'gris', 'verde', 'amarillo']
 
 export function wrongEnglishFor(picture, random) {
   const pick = (words) => words[Math.floor(random() * words.length)]

@@ -105,13 +105,13 @@ function Actor({ part, x, isListening }: { part: ScenePart; x: number; isListeni
   );
 }
 
-/** Two arms from the player on the left to the instrument's keys, taking turns. */
+/** The arms, or tail, from the player on the left to the instrument's keys, taking turns. */
 function Hands({ part }: { part: ScenePart }) {
-  const { hands, natural } = cast[part.id]!;
+  const { hands, natural, handCount = 2 } = cast[part.id]!;
   const colour = hands ?? paint(part.colour, natural).soft;
   return (
     <>
-      {[0, 1].map((hand) => (
+      {[0, 1].slice(0, handCount).map((hand) => (
         <g key={hand} className="scene-press" style={{ animationDelay: `${-0.24 * hand}s` }}>
           <path
             d={`M-78-50Q-62-${40 + hand * 6} ${-42 + hand * 14}-54`}

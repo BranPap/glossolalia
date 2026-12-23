@@ -1,0 +1,190 @@
+{
+  "id": "animals_1",
+  "title": "Animals 1",
+  "emoji": "🐾",
+  "summary": "Ten new animals to run into on your expeditions.",
+  "rarity": "common",
+  "level": "Gentle",
+  "words": [
+    {
+      "id": "spider",
+      "english": "spider",
+      "emoji": "🕷️",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "creepy-crawly",
+        "predator",
+        "underground",
+        "menagerie"
+      ],
+      "translations": {
+        "es": {
+          "word": "la araña"
+        }
+      }
+    },
+    {
+      "id": "kangaroo",
+      "english": "kangaroo",
+      "emoji": "🦘",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "mammal",
+        "herbivore",
+        "australia",
+        "menagerie"
+      ],
+      "translations": {
+        "es": {
+          "word": "el canguro"
+        }
+      }
+    },
+    {
+      "id": "rabbit",
+      "english": "rabbit",
+      "emoji": "🐰",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "mammal",
+        "pet",
+        "herbivore",
+        "underground"
+      ],
+      "translations": {
+        "es": {
+          "word": "el conejo"
+        }
+      }
+    },
+    {
+      "id": "crab",
+      "english": "crab",
+      "emoji": "🦀",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "sea-life",
+        "ocean",
+        "omnivore",
+        "menagerie"
+      ],
+      "translations": {
+        "es": {
+          "word": "el cangrejo"
+        }
+      }
+    },
+    {
+      "id": "whale",
+      "english": "whale",
+      "emoji": "🐳",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "mammal",
+        "sea-life",
+        "ocean",
+        "giant"
+      ],
+      "translations": {
+        "es": {
+          "word": "la ballena"
+        }
+      }
+    },
+    {
+      "id": "octopus",
+      "english": "octopus",
+      "emoji": "🐙",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "sea-life",
+        "ocean",
+        "predator",
+        "menagerie"
+      ],
+      "translations": {
+        "es": {
+          "word": "el pulpo"
+        }
+      }
+    },
+    {
+      "id": "lion",
+      "english": "lion",
+      "emoji": "🦁",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "mammal",
+        "predator",
+        "savanna",
+        "oz"
+      ],
+      "translations": {
+        "es": {
+          "word": "el león"
+        }
+      }
+    },
+    {
+      "id": "snake",
+      "english": "snake",
+      "emoji": "🐍",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "reptile",
+        "forest",
+        "predator",
+        "menagerie"
+      ],
+      "translations": {
+        "es": {
+          "word": "la serpiente"
+        }
+      }
+    },
+    {
+      "id": "bat",
+      "english": "bat",
+      "emoji": "🦇",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "mammal",
+        "wild",
+        "night",
+        "underground"
+      ],
+      "translations": {
+        "es": {
+          "word": "el murciélago"
+        }
+      }
+    },
+    {
+      "id": "ant",
+      "english": "ant",
+      "emoji": "🐜",
+      "category": "animals",
+      "tags": [
+        "animal",
+        "insect",
+        "creepy-crawly",
+        "underground",
+        "garden"
+      ],
+      "translations": {
+        "es": {
+          "word": "la hormiga"
+        }
+      }
+    }
+  ]
+}

@@ -325,14 +325,23 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByRole("button", { name: /G cap.*Wearing/ })).toBeVisible();
 
-  // There's no pack to sell yet, so the tutorial ends here and the shop opens.
-  await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeEnabled();
-  await page.getByRole("button", { name: "Packs", exact: true }).click();
-  await expect(page.getByRole("button", { name: /Basics.*Learning now/ })).toBeVisible();
+  await page.getByRole("button", { name: "See the packs" }).click();
   await expect(page.getByRole("button", { name: /Oz|Greetings|Starter/ })).toHaveCount(0);
-  await expect(page.getByText("New ones are on their way!")).toBeVisible();
-  await page.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Pip" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "5 coins, was 50" })).toBeVisible();
+  await page.getByRole("button", { name: "See all 10 words" }).click();
+  await expect(page.getByText("el murciélago")).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Buy for 5 coins" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
+  await expect(page.getByText("The whole shop is open now.")).toBeVisible();
+  await page.getByRole("button", { name: "Back to Pip" }).click();
+
+  await expect(page.getByRole("dialog", { name: "Animals 1 is yours!" })).toBeVisible();
+  await page.getByRole("button", { name: /Basics.*words met/ }).click();
+  await page.getByRole("button", { name: /Animals 1/ }).click();
+  await expect(page.getByText("0/10")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("0/10")).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 

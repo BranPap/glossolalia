@@ -53,15 +53,15 @@ the iOS app use it.
 
 To add more, from this folder:
 
-1. `node scripts/scenes/make-batch.mjs 3 100 201 > batch-3.csv` drafts 100 sentences from
-   es-201 on, with wrong answers and pictures. It saves them in `scripts/scenes/batches/` and
+1. `node scripts/scenes/make-batch.mjs 4 100 301 "Animals 1" > batch-4.csv` drafts 100 sentences from
+   es-301 on, about that pack's creatures (or everyone's, if you leave the pack out), with wrong answers and pictures. It saves them in `scripts/scenes/batches/` and
    prints a sheet to check. The frame is agent (colour) + verb + object (colour) + place, and the
    words and grammar are in `scripts/scenes/grammar.mjs`.
 2. A speaker marks each row Approve, Fix or Reject. Correct the Fix rows in the batch file.
-3. `node scripts/scenes/approve.mjs scripts/scenes/batches/batch-3.json verdicts.json` adds the approved
-   rows to the game. `verdicts.json` lists them by id: `{ "es-201": "Approve" }`.
+3. `node scripts/scenes/approve.mjs scripts/scenes/batches/batch-4.json verdicts.json` adds the approved
+   rows to the game. `verdicts.json` lists them by id: `{ "es-301": "Approve" }`.
 
-A new word needs a pack that teaches it, a line in `content/scene_words.es.json` with that word's
+A new word needs a pack that teaches it, a place in `world` in `scripts/scenes/wrong-answers.mjs`, a line in `content/scene_words.es.json` with that word's
 `wordId`, its grammar, and a drawing. The tests say what's missing. `make-sentences.mjs` drafted
 the first batch, es-001 to es-042.
 

@@ -49,7 +49,7 @@ export const freePacks: readonly string[] = ["basics"];
  * starter packs are left out; players who already have them keep them. The tutorial ends with
  * buying a first pack, once there's one here that isn't free.
  */
-export const shopPackIds: readonly string[] = ["basics"];
+export const shopPackIds: readonly string[] = ["basics", "animals_1"];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";

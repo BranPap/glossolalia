@@ -1,0 +1,3568 @@
+[
+  {
+    "id": "es-201",
+    "sentence": "La serpiente escucha el piano azul.",
+    "english": "The snake listens to the blue piano.",
+    "wrongEnglish": [
+      "The blue snake listens to the piano.",
+      "The snake plays the blue piano.",
+      "The mummy listens to the blue piano."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-202",
+    "sentence": "El cangrejo azul toca el piano en la granja.",
+    "english": "The blue crab plays the piano on the farm.",
+    "wrongEnglish": [
+      "The crab plays the blue piano on the farm.",
+      "The blue crab listens to the piano on the farm.",
+      "The blue crab plays the piano on the beach."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-203",
+    "sentence": "El pulpo toca el piano en el bosque.",
+    "english": "The octopus plays the piano in the forest.",
+    "wrongEnglish": [
+      "The octopus listens to the piano in the forest.",
+      "The octopus plays the piano on the beach.",
+      "The rabbit plays the piano in the forest."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-204",
+    "sentence": "El canguro toca el piano en la granja.",
+    "english": "The kangaroo plays the piano on the farm.",
+    "wrongEnglish": [
+      "The kangaroo listens to the piano on the farm.",
+      "The kangaroo plays the piano in the river.",
+      "The sheep plays the piano on the farm."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-205",
+    "sentence": "La hormiga escucha el piano en el bosque.",
+    "english": "The ant listens to the piano in the forest.",
+    "wrongEnglish": [
+      "The ant plays the piano in the forest.",
+      "The sheep listens to the piano in the forest.",
+      "The ant listens to the rhythm in the forest."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-206",
+    "sentence": "La ballena toca el piano.",
+    "english": "The whale plays the piano.",
+    "wrongEnglish": [
+      "The whale listens to the piano.",
+      "The snake plays the piano.",
+      "The ant plays the piano."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-207",
+    "sentence": "El león toca el piano en el bosque.",
+    "english": "The lion plays the piano in the forest.",
+    "wrongEnglish": [
+      "The lion listens to the piano in the forest.",
+      "The mermaid plays the piano in the forest.",
+      "The lion plays the piano on the beach."
+    ],
+    "words": {
+      "león": "león",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-208",
+    "sentence": "La araña escucha el piano en la granja.",
+    "english": "The spider listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The spider plays the piano on the farm.",
+      "The frog listens to the piano on the farm.",
+      "The spider listens to the rhythm on the farm."
+    ],
+    "words": {
+      "araña": "araña",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-209",
+    "sentence": "El murciélago azul toca el piano.",
+    "english": "The blue bat plays the piano.",
+    "wrongEnglish": [
+      "The bat plays the blue piano.",
+      "The blue bat listens to the piano.",
+      "The blue cat plays the piano."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-210",
+    "sentence": "El conejo toca el piano azul en el bosque.",
+    "english": "The rabbit plays the blue piano in the forest.",
+    "wrongEnglish": [
+      "The blue rabbit plays the piano in the forest.",
+      "The rabbit listens to the blue piano in the forest.",
+      "The rabbit plays the gray piano in the forest."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-211",
+    "sentence": "El pulpo escucha el piano en la granja.",
+    "english": "The octopus listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The octopus plays the piano on the farm.",
+      "The frog listens to the piano on the farm.",
+      "The octopus listens to the rhythm on the farm."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-212",
+    "sentence": "El león toca el piano.",
+    "english": "The lion plays the piano.",
+    "wrongEnglish": [
+      "The lion listens to the piano.",
+      "The bat plays the piano.",
+      "The crab plays the piano."
+    ],
+    "words": {
+      "león": "león",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-213",
+    "sentence": "La araña toca el piano en la granja.",
+    "english": "The spider plays the piano on the farm.",
+    "wrongEnglish": [
+      "The spider listens to the piano on the farm.",
+      "The dragon plays the piano on the farm.",
+      "The spider plays the piano in the forest."
+    ],
+    "words": {
+      "araña": "araña",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-214",
+    "sentence": "El canguro escucha el piano en el bosque.",
+    "english": "The kangaroo listens to the piano in the forest.",
+    "wrongEnglish": [
+      "The kangaroo plays the piano in the forest.",
+      "The crab listens to the piano in the forest.",
+      "The kangaroo listens to the piano on the farm."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-215",
+    "sentence": "El murciélago toca el piano.",
+    "english": "The bat plays the piano.",
+    "wrongEnglish": [
+      "The bat listens to the piano.",
+      "The snake plays the piano.",
+      "The lion plays the piano."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-216",
+    "sentence": "La serpiente azul toca el piano en el bosque.",
+    "english": "The blue snake plays the piano in the forest.",
+    "wrongEnglish": [
+      "The snake plays the blue piano in the forest.",
+      "The blue snake listens to the piano in the forest.",
+      "The blue octopus plays the piano in the forest."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-217",
+    "sentence": "El conejo escucha el piano en la granja.",
+    "english": "The rabbit listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The rabbit plays the piano on the farm.",
+      "The rabbit listens to the piano on the moon.",
+      "The dog listens to the piano on the farm."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-218",
+    "sentence": "La hormiga toca el piano azul en el bosque.",
+    "english": "The ant plays the blue piano in the forest.",
+    "wrongEnglish": [
+      "The blue ant plays the piano in the forest.",
+      "The ant listens to the blue piano in the forest.",
+      "The ant plays the blue piano on the farm."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-219",
+    "sentence": "El cangrejo escucha el piano en la granja.",
+    "english": "The crab listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The crab plays the piano on the farm.",
+      "The crab listens to the piano on the moon.",
+      "The crab listens to the music on the farm."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-220",
+    "sentence": "La araña toca el piano.",
+    "english": "The spider plays the piano.",
+    "wrongEnglish": [
+      "The spider listens to the piano.",
+      "The frog plays the piano.",
+      "The rabbit plays the piano."
+    ],
+    "words": {
+      "araña": "araña",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-221",
+    "sentence": "La hormiga escucha el piano en la granja.",
+    "english": "The ant listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The ant plays the piano on the farm.",
+      "The ant listens to the piano on the moon.",
+      "The ant listens to the rhythm on the farm."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-222",
+    "sentence": "El conejo azul toca el piano en el bosque.",
+    "english": "The blue rabbit plays the piano in the forest.",
+    "wrongEnglish": [
+      "The rabbit plays the blue piano in the forest.",
+      "The blue rabbit listens to the piano in the forest.",
+      "The blue rabbit plays the piano on the moon."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-223",
+    "sentence": "El cangrejo toca el piano.",
+    "english": "The crab plays the piano.",
+    "wrongEnglish": [
+      "The crab listens to the piano.",
+      "The rabbit plays the piano.",
+      "The mummy plays the piano."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-224",
+    "sentence": "La serpiente escucha el piano en la granja.",
+    "english": "The snake listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The snake plays the piano on the farm.",
+      "The cat listens to the piano on the farm.",
+      "The snake listens to the piano on the moon."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-225",
+    "sentence": "La ballena toca el piano azul en el bosque.",
+    "english": "The whale plays the blue piano in the forest.",
+    "wrongEnglish": [
+      "The blue whale plays the piano in the forest.",
+      "The whale listens to the blue piano in the forest.",
+      "The whale plays the blue piano on the farm."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-226",
+    "sentence": "El murciélago toca el piano en la granja.",
+    "english": "The bat plays the piano on the farm.",
+    "wrongEnglish": [
+      "The bat listens to the piano on the farm.",
+      "The lion plays the piano on the farm.",
+      "The bat plays the piano in the river."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-227",
+    "sentence": "El canguro escucha el piano.",
+    "english": "The kangaroo listens to the piano.",
+    "wrongEnglish": [
+      "The kangaroo plays the piano.",
+      "The kangaroo listens to the music.",
+      "The whale listens to the piano."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-228",
+    "sentence": "El león azul toca el piano en la granja.",
+    "english": "The blue lion plays the piano on the farm.",
+    "wrongEnglish": [
+      "The lion plays the blue piano on the farm.",
+      "The blue lion listens to the piano on the farm.",
+      "The blue snake plays the piano on the farm."
+    ],
+    "words": {
+      "león": "león",
+      "azul": "azul",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "azul"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-229",
+    "sentence": "El cangrejo escucha el piano en el bosque.",
+    "english": "The crab listens to the piano in the forest.",
+    "wrongEnglish": [
+      "The crab plays the piano in the forest.",
+      "The frog listens to the piano in the forest.",
+      "The crab listens to the rhythm in the forest."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-230",
+    "sentence": "El pulpo toca el piano.",
+    "english": "The octopus plays the piano.",
+    "wrongEnglish": [
+      "The octopus listens to the piano.",
+      "The sheep plays the piano.",
+      "The bat plays the piano."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-231",
+    "sentence": "La serpiente toca el piano en el bosque.",
+    "english": "The snake plays the piano in the forest.",
+    "wrongEnglish": [
+      "The snake listens to the piano in the forest.",
+      "The spider plays the piano in the forest.",
+      "The snake plays the piano on the beach."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-232",
+    "sentence": "El canguro escucha el piano en la granja.",
+    "english": "The kangaroo listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The kangaroo plays the piano on the farm.",
+      "The kangaroo listens to the piano on the beach.",
+      "The kangaroo listens to the music on the farm."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-233",
+    "sentence": "La araña toca el piano azul.",
+    "english": "The spider plays the blue piano.",
+    "wrongEnglish": [
+      "The blue spider plays the piano.",
+      "The spider listens to the blue piano.",
+      "The zombie plays the blue piano."
+    ],
+    "words": {
+      "araña": "araña",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-234",
+    "sentence": "El león azul escucha el piano en el bosque.",
+    "english": "The blue lion listens to the piano in the forest.",
+    "wrongEnglish": [
+      "The lion listens to the blue piano in the forest.",
+      "The blue lion plays the piano in the forest.",
+      "The blue frog listens to the piano in the forest."
+    ],
+    "words": {
+      "león": "león",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-235",
+    "sentence": "La araña escucha el piano en el bosque.",
+    "english": "The spider listens to the piano in the forest.",
+    "wrongEnglish": [
+      "The spider plays the piano in the forest.",
+      "The phoenix listens to the piano in the forest.",
+      "The spider listens to the rhythm in the forest."
+    ],
+    "words": {
+      "araña": "araña",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-236",
+    "sentence": "La araña azul escucha el piano en la granja.",
+    "english": "The blue spider listens to the piano on the farm.",
+    "wrongEnglish": [
+      "The spider listens to the blue piano on the farm.",
+      "The blue spider plays the piano on the farm.",
+      "The blue crab listens to the piano on the farm."
+    ],
+    "words": {
+      "araña": "araña",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-237",
+    "sentence": "La hormiga toca el piano azul.",
+    "english": "The ant plays the blue piano.",
+    "wrongEnglish": [
+      "The blue ant plays the piano.",
+      "The ant listens to the blue piano.",
+      "The ant plays the red piano."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-238",
+    "sentence": "El canguro toca el piano en el bosque.",
+    "english": "The kangaroo plays the piano in the forest.",
+    "wrongEnglish": [
+      "The kangaroo listens to the piano in the forest.",
+      "The ant plays the piano in the forest.",
+      "The kangaroo plays the piano on the moon."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-239",
+    "sentence": "El conejo toca el piano en la granja.",
+    "english": "The rabbit plays the piano on the farm.",
+    "wrongEnglish": [
+      "The rabbit listens to the piano on the farm.",
+      "The kangaroo plays the piano on the farm.",
+      "The rabbit plays the piano on the moon."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "toca": "tocar",
+      "piano": "piano",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": true
+  },
+  {
+    "id": "es-240",
+    "sentence": "El león rojo toca el piano gris.",
+    "english": "The red lion plays the gray piano.",
+    "wrongEnglish": [
+      "The gray lion plays the red piano.",
+      "The red lion listens to the gray piano.",
+      "The red crab plays the gray piano."
+    ],
+    "words": {
+      "león": "león",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-241",
+    "sentence": "El pulpo azul escucha la música roja en el río.",
+    "english": "The blue octopus listens to the red music in the river.",
+    "wrongEnglish": [
+      "The red octopus listens to the blue music in the river.",
+      "The blue octopus listens to the gray music in the river.",
+      "The gray octopus listens to the red music in the river."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "música": "música",
+      "roja": "rojo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-242",
+    "sentence": "El cangrejo escucha el piano azul en la playa.",
+    "english": "The crab listens to the blue piano on the beach.",
+    "wrongEnglish": [
+      "The blue crab listens to the piano on the beach.",
+      "The crab plays the blue piano on the beach.",
+      "The kangaroo listens to the blue piano on the beach."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "azul": "azul",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-243",
+    "sentence": "La ballena amarilla escucha el ritmo verde en la granja.",
+    "english": "The yellow whale listens to the green rhythm on the farm.",
+    "wrongEnglish": [
+      "The green whale listens to the yellow rhythm on the farm.",
+      "The yellow whale listens to the green music on the farm.",
+      "The blue whale listens to the green rhythm on the farm."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "amarilla": "amarillo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "verde": "verde",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-244",
+    "sentence": "La hormiga gris toca el piano en la luna.",
+    "english": "The gray ant plays the piano on the moon.",
+    "wrongEnglish": [
+      "The ant plays the gray piano on the moon.",
+      "The gray ant listens to the piano on the moon.",
+      "The blue ant plays the piano on the moon."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-245",
+    "sentence": "La serpiente verde escucha la música en el río.",
+    "english": "The green snake listens to the music in the river.",
+    "wrongEnglish": [
+      "The snake listens to the green music in the river.",
+      "The green snake listens to the rhythm in the river.",
+      "The blue snake listens to the music in the river."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "música": "música",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-246",
+    "sentence": "El murciélago escucha el ritmo amarillo en la granja.",
+    "english": "The bat listens to the yellow rhythm on the farm.",
+    "wrongEnglish": [
+      "The yellow bat listens to the rhythm on the farm.",
+      "The bat listens to the green rhythm on the farm.",
+      "The bat listens to the yellow rhythm on the beach."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "amarillo": "amarillo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-247",
+    "sentence": "El conejo escucha el ritmo en el bosque.",
+    "english": "The rabbit listens to the rhythm in the forest.",
+    "wrongEnglish": [
+      "The zombie listens to the rhythm in the forest.",
+      "The rabbit listens to the rhythm in the river.",
+      "The rabbit listens to the music in the forest."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-248",
+    "sentence": "El canguro amarillo toca el piano verde en la playa.",
+    "english": "The yellow kangaroo plays the green piano on the beach.",
+    "wrongEnglish": [
+      "The green kangaroo plays the yellow piano on the beach.",
+      "The yellow kangaroo listens to the green piano on the beach.",
+      "The blue kangaroo plays the green piano on the beach."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "amarillo": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "verde": "verde",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-249",
+    "sentence": "El canguro rojo escucha la música en la luna.",
+    "english": "The red kangaroo listens to the music on the moon.",
+    "wrongEnglish": [
+      "The kangaroo listens to the red music on the moon.",
+      "The gray kangaroo listens to the music on the moon.",
+      "The red kangaroo listens to the music in the river."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-250",
+    "sentence": "La hormiga escucha el piano en la luna.",
+    "english": "The ant listens to the piano on the moon.",
+    "wrongEnglish": [
+      "The ant plays the piano on the moon.",
+      "The ant listens to the piano on the farm.",
+      "The ant listens to the rhythm on the moon."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-251",
+    "sentence": "El murciélago toca el piano en la playa.",
+    "english": "The bat plays the piano on the beach.",
+    "wrongEnglish": [
+      "The bat listens to the piano on the beach.",
+      "The bat plays the piano in the forest.",
+      "The rabbit plays the piano on the beach."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-252",
+    "sentence": "El león verde toca el piano azul en el río.",
+    "english": "The green lion plays the blue piano in the river.",
+    "wrongEnglish": [
+      "The blue lion plays the green piano in the river.",
+      "The green lion listens to the blue piano in the river.",
+      "The green crab plays the blue piano in the river."
+    ],
+    "words": {
+      "león": "león",
+      "verde": "verde",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "verde"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-253",
+    "sentence": "La araña azul escucha la música amarilla en la granja.",
+    "english": "The blue spider listens to the yellow music on the farm.",
+    "wrongEnglish": [
+      "The yellow spider listens to the blue music on the farm.",
+      "The green spider listens to the yellow music on the farm.",
+      "The blue spider listens to the yellow music on the beach."
+    ],
+    "words": {
+      "araña": "araña",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "música": "música",
+      "amarilla": "amarillo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-254",
+    "sentence": "La serpiente gris escucha el piano rojo en el bosque.",
+    "english": "The gray snake listens to the red piano in the forest.",
+    "wrongEnglish": [
+      "The red snake listens to the gray piano in the forest.",
+      "The gray snake plays the red piano in the forest.",
+      "The gray snake listens to the red music in the forest."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "gris": "gris",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "gris"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-255",
+    "sentence": "La ballena toca el piano gris.",
+    "english": "The whale plays the gray piano.",
+    "wrongEnglish": [
+      "The gray whale plays the piano.",
+      "The whale listens to the gray piano.",
+      "The whale plays the blue piano."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "toca": "tocar",
+      "piano": "piano",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-256",
+    "sentence": "El conejo escucha el ritmo en el río.",
+    "english": "The rabbit listens to the rhythm in the river.",
+    "wrongEnglish": [
+      "The rabbit listens to the rhythm on the beach.",
+      "The rabbit listens to the piano in the river.",
+      "The zombie listens to the rhythm in the river."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-257",
+    "sentence": "El cangrejo rojo toca el piano en el bosque.",
+    "english": "The red crab plays the piano in the forest.",
+    "wrongEnglish": [
+      "The crab plays the red piano in the forest.",
+      "The red crab listens to the piano in the forest.",
+      "The gray crab plays the piano in the forest."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-258",
+    "sentence": "El canguro escucha el ritmo en la luna.",
+    "english": "The kangaroo listens to the rhythm on the moon.",
+    "wrongEnglish": [
+      "The kangaroo listens to the rhythm in the forest.",
+      "The kangaroo listens to the piano on the moon.",
+      "The spider listens to the rhythm on the moon."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-259",
+    "sentence": "La serpiente toca el piano en la playa.",
+    "english": "The snake plays the piano on the beach.",
+    "wrongEnglish": [
+      "The snake listens to the piano on the beach.",
+      "The snake plays the piano in the forest.",
+      "The bat plays the piano on the beach."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-260",
+    "sentence": "El león gris escucha la música.",
+    "english": "The gray lion listens to the music.",
+    "wrongEnglish": [
+      "The lion listens to the gray music.",
+      "The gray lion listens to the piano.",
+      "The gray bat listens to the music."
+    ],
+    "words": {
+      "león": "león",
+      "gris": "gris",
+      "escucha": "escuchar",
+      "música": "música"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "gris"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-261",
+    "sentence": "La ballena toca el piano en la playa.",
+    "english": "The whale plays the piano on the beach.",
+    "wrongEnglish": [
+      "The whale listens to the piano on the beach.",
+      "The bat plays the piano on the beach.",
+      "The whale plays the piano on the farm."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-262",
+    "sentence": "El pulpo escucha el piano gris en el río.",
+    "english": "The octopus listens to the gray piano in the river.",
+    "wrongEnglish": [
+      "The gray octopus listens to the piano in the river.",
+      "The octopus plays the gray piano in the river.",
+      "The octopus listens to the red piano in the river."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "gris": "gris",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-263",
+    "sentence": "El conejo verde escucha el ritmo en la luna.",
+    "english": "The green rabbit listens to the rhythm on the moon.",
+    "wrongEnglish": [
+      "The rabbit listens to the green rhythm on the moon.",
+      "The green phoenix listens to the rhythm on the moon.",
+      "The red rabbit listens to the rhythm on the moon."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-264",
+    "sentence": "El murciélago amarillo escucha la música roja en la granja.",
+    "english": "The yellow bat listens to the red music on the farm.",
+    "wrongEnglish": [
+      "The red bat listens to the yellow music on the farm.",
+      "The yellow cat listens to the red music on the farm.",
+      "The yellow bat listens to the red music in the river."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "música": "música",
+      "roja": "rojo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-265",
+    "sentence": "El cangrejo toca el piano amarillo en el bosque.",
+    "english": "The crab plays the yellow piano in the forest.",
+    "wrongEnglish": [
+      "The yellow crab plays the piano in the forest.",
+      "The crab listens to the yellow piano in the forest.",
+      "The crab plays the red piano in the forest."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "toca": "tocar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-266",
+    "sentence": "La serpiente escucha el piano verde en el río.",
+    "english": "The snake listens to the green piano in the river.",
+    "wrongEnglish": [
+      "The green snake listens to the piano in the river.",
+      "The snake plays the green piano in the river.",
+      "The snake listens to the green music in the river."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "verde": "verde",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-267",
+    "sentence": "El conejo escucha la música en la granja.",
+    "english": "The rabbit listens to the music on the farm.",
+    "wrongEnglish": [
+      "The snake listens to the music on the farm.",
+      "The rabbit listens to the rhythm on the farm.",
+      "The rabbit listens to the music in the forest."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "escucha": "escuchar",
+      "música": "música",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-268",
+    "sentence": "La araña verde escucha el ritmo en la luna.",
+    "english": "The green spider listens to the rhythm on the moon.",
+    "wrongEnglish": [
+      "The spider listens to the green rhythm on the moon.",
+      "The green dog listens to the rhythm on the moon.",
+      "The green spider listens to the music on the moon."
+    ],
+    "words": {
+      "araña": "araña",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-269",
+    "sentence": "El murciélago rojo toca el piano en la playa.",
+    "english": "The red bat plays the piano on the beach.",
+    "wrongEnglish": [
+      "The bat plays the red piano on the beach.",
+      "The red bat listens to the piano on the beach.",
+      "The yellow bat plays the piano on the beach."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-270",
+    "sentence": "La hormiga escucha la música.",
+    "english": "The ant listens to the music.",
+    "wrongEnglish": [
+      "The ant listens to the rhythm.",
+      "The snake listens to the music.",
+      "The octopus listens to the music."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "escucha": "escuchar",
+      "música": "música"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-271",
+    "sentence": "La ballena gris toca el piano en la playa.",
+    "english": "The gray whale plays the piano on the beach.",
+    "wrongEnglish": [
+      "The whale plays the gray piano on the beach.",
+      "The gray whale listens to the piano on the beach.",
+      "The yellow whale plays the piano on the beach."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-272",
+    "sentence": "El león amarillo escucha el ritmo en el río.",
+    "english": "The yellow lion listens to the rhythm in the river.",
+    "wrongEnglish": [
+      "The lion listens to the yellow rhythm in the river.",
+      "The yellow bat listens to the rhythm in the river.",
+      "The yellow lion listens to the piano in the river."
+    ],
+    "words": {
+      "león": "león",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-273",
+    "sentence": "El pulpo azul escucha el piano amarillo en la granja.",
+    "english": "The blue octopus listens to the yellow piano on the farm.",
+    "wrongEnglish": [
+      "The yellow octopus listens to the blue piano on the farm.",
+      "The blue octopus plays the yellow piano on the farm.",
+      "The blue octopus listens to the yellow music on the farm."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-274",
+    "sentence": "El cangrejo escucha la música verde en el bosque.",
+    "english": "The crab listens to the green music in the forest.",
+    "wrongEnglish": [
+      "The green crab listens to the music in the forest.",
+      "The crab listens to the green music in the river.",
+      "The whale listens to the green music in the forest."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "música": "música",
+      "verde": "verde",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-275",
+    "sentence": "El león toca el piano rojo en la luna.",
+    "english": "The lion plays the red piano on the moon.",
+    "wrongEnglish": [
+      "The red lion plays the piano on the moon.",
+      "The lion listens to the red piano on the moon.",
+      "The spider plays the red piano on the moon."
+    ],
+    "words": {
+      "león": "león",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-276",
+    "sentence": "El cangrejo escucha el ritmo azul.",
+    "english": "The crab listens to the blue rhythm.",
+    "wrongEnglish": [
+      "The blue crab listens to the rhythm.",
+      "The crab listens to the red rhythm.",
+      "The spider listens to the blue rhythm."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "azul"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-277",
+    "sentence": "El pulpo escucha el piano gris en la granja.",
+    "english": "The octopus listens to the gray piano on the farm.",
+    "wrongEnglish": [
+      "The gray octopus listens to the piano on the farm.",
+      "The octopus plays the gray piano on the farm.",
+      "The octopus listens to the gray music on the farm."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "gris": "gris",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-278",
+    "sentence": "El canguro rojo toca el piano en el río.",
+    "english": "The red kangaroo plays the piano in the river.",
+    "wrongEnglish": [
+      "The kangaroo plays the red piano in the river.",
+      "The red kangaroo listens to the piano in the river.",
+      "The red zombie plays the piano in the river."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "rojo": "rojo",
+      "toca": "tocar",
+      "piano": "piano",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-279",
+    "sentence": "La hormiga escucha la música en la playa.",
+    "english": "The ant listens to the music on the beach.",
+    "wrongEnglish": [
+      "The sheep listens to the music on the beach.",
+      "The ant listens to the rhythm on the beach.",
+      "The ant listens to the music on the farm."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "escucha": "escuchar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-280",
+    "sentence": "La ballena verde escucha el piano en la luna.",
+    "english": "The green whale listens to the piano on the moon.",
+    "wrongEnglish": [
+      "The whale listens to the green piano on the moon.",
+      "The green whale plays the piano on the moon.",
+      "The green dragon listens to the piano on the moon."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-281",
+    "sentence": "El conejo azul escucha el ritmo en el bosque.",
+    "english": "The blue rabbit listens to the rhythm in the forest.",
+    "wrongEnglish": [
+      "The rabbit listens to the blue rhythm in the forest.",
+      "The blue rabbit listens to the rhythm in the river.",
+      "The gray rabbit listens to the rhythm in the forest."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-282",
+    "sentence": "El murciélago gris toca el piano.",
+    "english": "The gray bat plays the piano.",
+    "wrongEnglish": [
+      "The bat plays the gray piano.",
+      "The gray bat listens to the piano.",
+      "The gray rabbit plays the piano."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-283",
+    "sentence": "La serpiente toca el piano rojo en la playa.",
+    "english": "The snake plays the red piano on the beach.",
+    "wrongEnglish": [
+      "The red snake plays the piano on the beach.",
+      "The snake listens to the red piano on the beach.",
+      "The snake plays the red piano in the river."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-284",
+    "sentence": "La araña amarilla toca el piano azul en el bosque.",
+    "english": "The yellow spider plays the blue piano in the forest.",
+    "wrongEnglish": [
+      "The blue spider plays the yellow piano in the forest.",
+      "The yellow spider listens to the blue piano in the forest.",
+      "The yellow dog plays the blue piano in the forest."
+    ],
+    "words": {
+      "araña": "araña",
+      "amarilla": "amarillo",
+      "toca": "tocar",
+      "piano": "piano",
+      "azul": "azul",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-285",
+    "sentence": "La araña escucha el ritmo en la granja.",
+    "english": "The spider listens to the rhythm on the farm.",
+    "wrongEnglish": [
+      "The kangaroo listens to the rhythm on the farm.",
+      "The spider listens to the music on the farm.",
+      "The spider listens to the rhythm on the beach."
+    ],
+    "words": {
+      "araña": "araña",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-286",
+    "sentence": "El conejo escucha la música en la luna.",
+    "english": "The rabbit listens to the music on the moon.",
+    "wrongEnglish": [
+      "The mermaid listens to the music on the moon.",
+      "The rabbit listens to the piano on the moon.",
+      "The rabbit listens to the music on the farm."
+    ],
+    "words": {
+      "conejo": "conejo",
+      "escucha": "escuchar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "conejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-287",
+    "sentence": "El pulpo toca el piano gris en el río.",
+    "english": "The octopus plays the gray piano in the river.",
+    "wrongEnglish": [
+      "The gray octopus plays the piano in the river.",
+      "The octopus listens to the gray piano in the river.",
+      "The ant plays the gray piano in the river."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "toca": "tocar",
+      "piano": "piano",
+      "gris": "gris",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "gris"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-288",
+    "sentence": "El cangrejo escucha el piano amarillo en la luna.",
+    "english": "The crab listens to the yellow piano on the moon.",
+    "wrongEnglish": [
+      "The yellow crab listens to the piano on the moon.",
+      "The crab plays the yellow piano on the moon.",
+      "The crab listens to the yellow rhythm on the moon."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-289",
+    "sentence": "La ballena toca el piano verde en la playa.",
+    "english": "The whale plays the green piano on the beach.",
+    "wrongEnglish": [
+      "The green whale plays the piano on the beach.",
+      "The whale listens to the green piano on the beach.",
+      "The whale plays the blue piano on the beach."
+    ],
+    "words": {
+      "ballena": "ballena",
+      "toca": "tocar",
+      "piano": "piano",
+      "verde": "verde",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-290",
+    "sentence": "La hormiga gris toca el piano en el bosque.",
+    "english": "The gray ant plays the piano in the forest.",
+    "wrongEnglish": [
+      "The ant plays the gray piano in the forest.",
+      "The gray ant listens to the piano in the forest.",
+      "The gray kangaroo plays the piano in the forest."
+    ],
+    "words": {
+      "hormiga": "hormiga",
+      "gris": "gris",
+      "toca": "tocar",
+      "piano": "piano",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga",
+          "colour": "gris"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-291",
+    "sentence": "El canguro amarillo escucha el ritmo en el río.",
+    "english": "The yellow kangaroo listens to the rhythm in the river.",
+    "wrongEnglish": [
+      "The kangaroo listens to the yellow rhythm in the river.",
+      "The yellow otter listens to the rhythm in the river.",
+      "The green kangaroo listens to the rhythm in the river."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "amarillo": "amarillo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-292",
+    "sentence": "El murciélago rojo escucha el ritmo.",
+    "english": "The red bat listens to the rhythm.",
+    "wrongEnglish": [
+      "The bat listens to the red rhythm.",
+      "The gray bat listens to the rhythm.",
+      "The red bat listens to the music."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "ritmo": "ritmo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-293",
+    "sentence": "El león escucha la música gris.",
+    "english": "The lion listens to the gray music.",
+    "wrongEnglish": [
+      "The gray lion listens to the music.",
+      "The lion listens to the gray piano.",
+      "The sheep listens to the gray music."
+    ],
+    "words": {
+      "león": "león",
+      "escucha": "escuchar",
+      "música": "música",
+      "gris": "gris"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "gris"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-294",
+    "sentence": "El pulpo verde toca el piano en la playa.",
+    "english": "The green octopus plays the piano on the beach.",
+    "wrongEnglish": [
+      "The octopus plays the green piano on the beach.",
+      "The green octopus listens to the piano on the beach.",
+      "The green mummy plays the piano on the beach."
+    ],
+    "words": {
+      "pulpo": "pulpo",
+      "verde": "verde",
+      "toca": "tocar",
+      "piano": "piano",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "verde"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "playa"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-295",
+    "sentence": "El canguro azul escucha la música en la luna.",
+    "english": "The blue kangaroo listens to the music on the moon.",
+    "wrongEnglish": [
+      "The kangaroo listens to the blue music on the moon.",
+      "The blue kangaroo listens to the music in the river.",
+      "The blue kangaroo listens to the rhythm on the moon."
+    ],
+    "words": {
+      "canguro": "canguro",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-296",
+    "sentence": "El león toca el piano rojo en el río.",
+    "english": "The lion plays the red piano in the river.",
+    "wrongEnglish": [
+      "The red lion plays the piano in the river.",
+      "The lion listens to the red piano in the river.",
+      "The dragon plays the red piano in the river."
+    ],
+    "words": {
+      "león": "león",
+      "toca": "tocar",
+      "piano": "piano",
+      "rojo": "rojo",
+      "río": "río"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "tocar",
+      "what": {
+        "id": "piano",
+        "colour": "rojo"
+      },
+      "where": {
+        "id": "río"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-297",
+    "sentence": "El cangrejo escucha el piano amarillo en la granja.",
+    "english": "The crab listens to the yellow piano on the farm.",
+    "wrongEnglish": [
+      "The yellow crab listens to the piano on the farm.",
+      "The crab plays the yellow piano on the farm.",
+      "The crab listens to the green piano on the farm."
+    ],
+    "words": {
+      "cangrejo": "cangrejo",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "amarillo": "amarillo",
+      "granja": "granja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "cangrejo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      },
+      "where": {
+        "id": "granja"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-298",
+    "sentence": "La araña escucha el ritmo verde en el bosque.",
+    "english": "The spider listens to the green rhythm in the forest.",
+    "wrongEnglish": [
+      "The green spider listens to the rhythm in the forest.",
+      "The spider listens to the blue rhythm in the forest.",
+      "The spider listens to the green rhythm in the river."
+    ],
+    "words": {
+      "araña": "araña",
+      "escucha": "escuchar",
+      "ritmo": "ritmo",
+      "verde": "verde",
+      "bosque": "bosque"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "ritmo",
+        "colour": "verde"
+      },
+      "where": {
+        "id": "bosque"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-299",
+    "sentence": "El murciélago rojo escucha la música azul en la luna.",
+    "english": "The red bat listens to the blue music on the moon.",
+    "wrongEnglish": [
+      "The blue bat listens to the red music on the moon.",
+      "The red bat listens to the blue piano on the moon.",
+      "The gray bat listens to the blue music on the moon."
+    ],
+    "words": {
+      "murciélago": "murciélago",
+      "rojo": "rojo",
+      "escucha": "escuchar",
+      "música": "música",
+      "azul": "azul",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música",
+        "colour": "azul"
+      },
+      "where": {
+        "id": "luna"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  },
+  {
+    "id": "es-300",
+    "sentence": "La serpiente gris escucha la música.",
+    "english": "The gray snake listens to the music.",
+    "wrongEnglish": [
+      "The snake listens to the gray music.",
+      "The gray snake listens to the rhythm.",
+      "The red snake listens to the music."
+    ],
+    "words": {
+      "serpiente": "serpiente",
+      "gris": "gris",
+      "escucha": "escuchar",
+      "música": "música"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "gris"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      }
+    },
+    "packs": [
+      "Basics",
+      "Animals 1"
+    ],
+    "isEarly": false
+  }
+]
