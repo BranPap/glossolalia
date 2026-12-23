@@ -310,3 +310,15 @@ input:focus-visible {
   height: 0.8em;
   color: var(--ink-soft);
 }
+
+/* Something the Tutor Daemon says, with its portrait. */
+.spoken {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spoken .creature {
+  flex: none;
+  width: 4rem;
+}

@@ -126,7 +126,7 @@ function Adoption({ onAdopt }: { onAdopt: (species: Species, name: string) => vo
         <div className="card name-card">
           <p>{fill(text.commit, { name, coins: friendPrice })}</p>
           <label>
-            <span>{fill(text.nameLabel, { creature: displayName.toLowerCase() })}</span>
+            <span>{fill(text.nameLabel, { creature: displayName })}</span>
             <input
               value={typed}
               placeholder={defaultName}

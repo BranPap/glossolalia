@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Creature } from "../art/Creature";
 import { CoinIcon, FlameIcon, ForwardIcon, GearIcon, SwapIcon } from "../art/icons";
 import {
   creatures,
@@ -240,6 +241,7 @@ export function Home({
         <Spotlight
           key={step}
           target={target}
+          speaker={<Creature species={species} face="happy" look={look} />}
           title={fill(ui.placeholder.tutorial[step].title, { name, pack: newPackTitle })}
           onGotIt={() => onChange(markSeen(game, step))}
         >

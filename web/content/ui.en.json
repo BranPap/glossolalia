@@ -6,10 +6,10 @@
   "welcome": {
     "welcomeTo": "Welcome to",
     "begin": "Begin",
-    "choose": "Choose your creature",
+    "choose": "Choose your Tutor Daemon",
     "eats": "Eats {snacks}",
     "sleeps": "Sleeps {hours} · {note}",
-    "commit": "Choose with your heart: {name} will be your only companion until you save {coins} coins to adopt a friend in the shop.",
+    "commit": "Choose with your heart: {name} will be your only guide to Polyglossia until you save {coins} coins to adopt a friend in the shop.",
     "nameLabel": "Name your {creature}",
     "adopt": "Adopt {name}"
   },
@@ -19,11 +19,11 @@
     "wokenByHunger": "{name}'s stomach started rumbling and they woke up!"
   },
   "home": {
-    "learning": "{creature} · learning {language}",
+    "learning": "{creature} · teaching {language}",
     "streak": "Day streak: {days}",
     "coins": "{coins} coins",
     "settings": "Settings",
-    "swap": "Swap creature",
+    "swap": "Swap Daemon",
     "says": "{name} says {line}",
     "showEnglish": "Shows the English",
     "satiation": "Satiation",
@@ -78,7 +78,7 @@
     "back": "Back to {name}"
   },
   "creatures": {
-    "title": "Your creatures",
+    "title": "Your Tutor Daemons",
     "withYou": "With you now"
   },
   "packs": {
@@ -124,11 +124,11 @@
     "learn": "Learn this pack",
     "withYou": "With you now",
     "adopted": "Adopted",
-    "friendsIntro": "Adopt a friend for {price} coins. You can switch between your creatures for free.",
+    "friendsIntro": "Adopt another Tutor Daemon for {price} coins. You can switch between your Daemons for free.",
     "theCreature": "{name} the {creature}",
     "adoptFor": "Adopt for {price} coins",
     "confirmAdopt": "Adopt {name} the {creature} for {price} coins?",
-    "adoptDetails": "You can switch between your creatures any time, for free.",
+    "adoptDetails": "You can switch between your Daemons any time, for free.",
     "switchTo": "Switch to {name}",
     "switchNow": "Switch to {name} now",
     "later": "Later",
@@ -151,24 +151,24 @@
     "tutorial": {
       "gotIt": "Got it",
       "feed": {
-        "title": "Feed {name}",
-        "body": "Learn some words to describe {name}'s weird and wacky world. Each right answer is a snack."
+        "title": "Feed me!",
+        "body": "Learn some words to describe Polyglossia. Each right answer is a snack for me."
       },
       "feedMore": {
         "title": "One more round",
-        "body": "A few more words, and you'll know enough to set out into {name}'s world."
+        "body": "A few more words, and you'll know enough for me to show you around Polyglossia."
       },
       "expedition": {
         "title": "Time to set out!",
-        "body": "You know ten words now. Your first expedition is made entirely from them, and the shop opens when {name} makes it to the end."
+        "body": "You know ten words now. Your first expedition is made entirely from them, and I'll be with you all the way. The shop opens when we make it to the end."
       },
       "coins": {
-        "title": "{name} has room for more",
-        "body": "Coins come when {name} is full. Another round should do it."
+        "title": "I have room for more",
+        "body": "Coins come when I'm full. Another round should do it."
       },
       "cap": {
         "title": "The shop is open!",
-        "body": "You made it, and you've earned some coins. Oh wow, it looks like there's a sale! Tap your coins to visit the shop."
+        "body": "We made it, and you've earned some coins. Oh wow, it looks like there's a sale! Tap your coins to visit the shop."
       },
       "starterPack": {
         "title": "You have coins left",
@@ -176,11 +176,11 @@
       },
       "switchPack": {
         "title": "{pack} is yours!",
-        "body": "Tap here to switch packs any time. Basics still has more words for your expeditions."
+        "body": "Tap here to switch packs any time. Basics still has more words for our expeditions."
       }
     },
     "shopGuide": {
-      "feed": "Fill {name} up to earn your first coins. The G cap will be waiting.",
+      "feed": "Fill me up to earn your first coins. The G cap will be waiting.",
       "cap": "Oh wow, it looks like there's a sale! Tap the G cap to try it on.",
       "starterPack": "Look, your first new pack is on sale, and you have enough!",
       "starterPackLink": "See the packs",
@@ -205,20 +205,20 @@
       "wonTitle": "{name} made it!",
       "won": "All {stops} stops, with {strikes} of {limit} strikes.",
       "lostTitle": "Three strikes!",
-      "lost": "{name} heads home from stop {stop} of {stops}. The world will still be there next time.",
+      "lost": "{name} heads home from stop {stop} of {stops}. Polyglossia will still be there next time.",
       "again": "Set out again"
     },
     "locked": "Opens after the tutorial",
     "packsSoon": "You have every pack there is. New ones are on their way!",
     "packWaits": "It will be with your packs, ready whenever you want to switch.",
     "morePacks": "More packs in the shop",
-    "learnSpanish": "You'll learn Spanish together.",
+    "learnSpanish": "In the world of Polyglossia, a magical guide in the form of a pet greets every newcomer. Yours will teach you Spanish.",
     "devTools": "Dev tools",
     "motherlodeExplained": "For testing: adds {coins} coins.",
     "motherlode": "MOTHERLODE",
-    "swapExplained": "Switching is free. Each creature keeps its own name and satiation; your words and coins come along.",
+    "swapExplained": "Switching is free. Each Daemon keeps its own name and satiation; your words and coins come along.",
     "saveTitle": "Your progress",
-    "saveExplained": "Your creatures and words are saved in this browser only. Some browsers clear saved sites you haven't opened for a while, so keep a copy if you'll be away.",
+    "saveExplained": "Your Daemons and words are saved in this browser only. Some browsers clear saved sites you haven't opened for a while, so keep a copy if you'll be away.",
     "saveCopy": "Save a copy",
     "loadCopy": "Load a copy",
     "loadConfirm": "This copy has {met} words met and {coins} coins. Loading it replaces what's here now.",
@@ -226,16 +226,16 @@
     "loaded": "Loaded. Welcome back!",
     "badFile": "That file isn't a Glossolalia save, or it's damaged. Nothing was changed.",
     "newerFile": "That copy comes from a newer version of Glossolalia. Reload this page and try again.",
-    "resetExplained": "This deletes your creatures' progress, your coins and every word's progress in this browser. It can't be undone.",
+    "resetExplained": "This deletes your Daemons' progress, your coins and every word's progress in this browser. It can't be undone.",
     "notSaving": "This browser isn't letting Glossolalia save. You can play, but progress will be lost when you close the page.",
     "unreadableTitle": "Glossolalia can't read your saved progress",
     "unreadable": "It may come from a newer version, so try reloading first. You can keep a copy of the file before starting over.",
     "reload": "Reload",
     "credits": "Credits",
     "story": {
-      "title": "Welcome to {name}'s world!",
-      "body": "It's a weird and wacky place, and you're about to learn the words to describe it. Each word you get right feeds {name}.",
-      "goal": "Feed {name} twice and you'll know ten words: enough to set out on your first expedition."
+      "title": "Welcome to Polyglossia!",
+      "body": "I'm {name}, your Tutor Daemon. This is a weird and wacky world, and I'll teach you the words to describe it. Each one you get right is a snack for me.",
+      "goal": "Feed me twice and you'll know ten words: enough for us to set out on your first expedition."
     },
     "shopLocked": "{coins} coins. The shop opens after your first expedition"
   }
