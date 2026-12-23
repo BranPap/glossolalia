@@ -156,7 +156,7 @@ test("the intro's ten words fill a varied expedition by themselves, and all get 
 test("a new pack's animals can all turn up right after the intro", () => {
   const animals = idsIn("animals_1");
   const met = new Set(basics.slice(0, introWords).map(({ id }) => id));
-  const reach = sentencesWithinReach(batches, lexicon, { met, owned: idsIn("basics", "animals_1") });
+  const reach = sentencesWithinReach(sentences, lexicon, { met, owned: idsIn("basics", "animals_1") });
   const seen = new Set(reach.flatMap(wordIdsOf));
   for (const animal of animals) expect(seen).toContain(animal);
 });
