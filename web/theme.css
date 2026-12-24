@@ -36,9 +36,10 @@
   --ember: var(--amethyst-bright);
   --card: color-mix(in srgb, var(--amethyst-dark) 22%, var(--amethyst-deep));
   --card-border: color-mix(in srgb, var(--amethyst-mid) 40%, transparent);
-  --button: color-mix(in srgb, var(--amethyst-dark) 62%, var(--amethyst-deep));
+  --button: color-mix(in srgb, var(--amethyst-dark) 88%, var(--amethyst-deep));
   --track: var(--ink-black);
   --spell: color-mix(in srgb, var(--citrine-mid) 84%, var(--amethyst-deep));
+  --gold-button: color-mix(in srgb, var(--citrine-mid) 96%, var(--amethyst-deep));
   --spell-edge: color-mix(in srgb, var(--citrine-deep) 72%, var(--amethyst-deep));
   --on-spell: var(--ink-black);
   --right: color-mix(in srgb, var(--emerald-bright) 80%, var(--amethyst-deep));
@@ -154,7 +155,7 @@ input:focus-visible {
   min-height: 3.25rem;
   padding: 0.6rem 1.1rem;
   border-radius: 18px;
-  background: var(--spell);
+  background: var(--gold-button);
   box-shadow:
     0 4px var(--spell-edge),
     0 4px 14px color-mix(in srgb, var(--spell) 15%, transparent);
@@ -219,7 +220,7 @@ input:focus-visible {
   min-height: 2.5rem;
   padding: 0 1.1rem;
   border-radius: 99px;
-  background: var(--spell);
+  background: var(--gold-button);
   color: var(--on-spell);
   font-weight: 800;
 }
