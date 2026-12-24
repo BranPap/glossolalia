@@ -922,5 +922,369 @@
         "id": "teatro"
       }
     }
+  },
+  {
+    "id": "es-441",
+    "frame": "place",
+    "sentence": "El zombi visita la luna roja",
+    "english": "The zombie visits the red moon",
+    "words": {
+      "zombi": "zombi",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-442",
+    "frame": "place",
+    "sentence": "El dragón visita la luna roja",
+    "english": "The dragon visits the red moon",
+    "words": {
+      "dragón": "dragón",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-443",
+    "frame": "place",
+    "sentence": "La momia visita la luna roja",
+    "english": "The mummy visits the red moon",
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-444",
+    "frame": "place",
+    "sentence": "El fénix visita la luna",
+    "english": "The phoenix visits the moon",
+    "words": {
+      "fénix": "fénix",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-445",
+    "frame": "place",
+    "sentence": "El fénix visita la luna roja",
+    "english": "The phoenix visits the red moon",
+    "words": {
+      "fénix": "fénix",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-446",
+    "frame": "place",
+    "sentence": "El fénix visita la luna verde",
+    "english": "The phoenix visits the green moon",
+    "words": {
+      "fénix": "fénix",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-447",
+    "frame": "place",
+    "sentence": "El gato visita la luna",
+    "english": "The cat visits the moon",
+    "words": {
+      "gato": "gato",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-448",
+    "frame": "place",
+    "sentence": "El gato visita la luna roja",
+    "english": "The cat visits the red moon",
+    "words": {
+      "gato": "gato",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-449",
+    "frame": "place",
+    "sentence": "El gato visita la luna verde",
+    "english": "The cat visits the green moon",
+    "words": {
+      "gato": "gato",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-450",
+    "frame": "place",
+    "sentence": "El fénix gris visita la luna",
+    "english": "The grey phoenix visits the moon",
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-451",
+    "frame": "place",
+    "sentence": "El fénix gris visita la luna roja",
+    "english": "The grey phoenix visits the red moon",
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-452",
+    "frame": "place",
+    "sentence": "El fénix gris visita la luna verde",
+    "english": "The grey phoenix visits the green moon",
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-453",
+    "frame": "place",
+    "sentence": "El gato gris visita la luna",
+    "english": "The grey cat visits the moon",
+    "words": {
+      "gato": "gato",
+      "gris": "gris",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-454",
+    "frame": "place",
+    "sentence": "El gato gris visita la luna roja",
+    "english": "The grey cat visits the red moon",
+    "words": {
+      "gato": "gato",
+      "gris": "gris",
+      "visita": "visitar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-455",
+    "frame": "place",
+    "sentence": "El gato gris visita la luna verde",
+    "english": "The grey cat visits the green moon",
+    "words": {
+      "gato": "gato",
+      "gris": "gris",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
   }
 ]

@@ -57,6 +57,17 @@
   margin: 0 0.5em;
 }
 
+/* Too narrow for one line: two phrases a line, with no dot where it wraps. */
+@media (max-width: 30rem) {
+  .branding {
+    max-width: 18em;
+  }
+
+  .branding li:nth-child(odd)::before {
+    content: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Each letter flashes white, then cools to gold. */
   .spell i {
