@@ -2,7 +2,7 @@
   "app": {
     "title": "Glossolalia",
     "tagline": "speak in new tongues",
-    "branding": ["Science-backed", "Ad-free", "Open-source"]
+    "branding": ["Science-backed", "Ad-free", "Open-source", "Human-translated"]
   },
   "welcome": {
     "welcomeTo": "Welcome to",
