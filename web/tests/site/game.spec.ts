@@ -366,6 +366,12 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await expect(page.getByText("3/5")).toBeVisible();
   await expect(page.getByRole("dialog", { name: "Time to set out!" })).toBeVisible();
 
+  // The expedition is the only way on.
+  const packs = page.getByRole("button", { name: /Colors of Creation.*words met/ });
+  const feed = page.getByRole("button", { name: /^(Feed Pip|Practise)/ });
+  await expect(packs).toBeDisabled();
+  await expect(feed).toBeDisabled();
+
   // A lost expedition doesn't open the shop; a won one does.
   const known = new Set([...basics.words.slice(0, 6), ...colors.words.slice(0, 3)].map(({ id }) => id));
   await setOut.click();
@@ -377,14 +383,18 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await expect(page.getByText("Learn more words, of course!")).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(shutShop).toBeDisabled();
+  await expect(packs).toBeDisabled();
+  await expect(feed).toBeDisabled();
   await setOut.click();
   for (let stop = 0; stop < 5; stop++) await playStop(page, true, known);
   await expect(page.getByText("We made it home safely")).toContainText("Learn more words, of course!");
+  await expect(page.getByRole("heading", { name: "We made it back home!" })).toHaveClass("visually-hidden");
   await expect(page.getByRole("button", { name: "Set out again" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
   await expect(page.getByRole("dialog", { name: "The shop is open!" })).toBeVisible();
   await expect(parchment).toBeDisabled();
+  await expect(packs).toBeDisabled();
   await expect(page.getByText("sale")).toHaveCount(0); // the shop announces it
   await page.getByRole("button", { name: "15 coins, shop" }).click();
   await expect(page.getByText("it looks like there's a sale!")).toBeVisible();
@@ -405,6 +415,8 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(parchment).toBeEnabled();
+  await expect(packs).toBeEnabled();
+  await expect(feed).toBeEnabled();
   await expect(page.getByRole("button", { name: "10 coins, shop" })).toBeVisible();
 });
 
@@ -583,7 +595,9 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   await page.getByRole("button", { name: "Let's go" }).click();
   for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
-  await expect(page.getByRole("heading", { name: "Hop made it!" })).toBeVisible();
+  const heading = page.getByRole("heading", { name: "We made it back home!" });
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toHaveClass("visually-hidden");
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "5 coins, shop" })).toBeVisible();

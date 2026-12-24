@@ -22,7 +22,7 @@ import {
   wearLook,
   wears,
 } from "../engine/shop";
-import { isShopLocked, tutorialStep } from "../engine/tutorial";
+import { arePacksLocked, isShopLocked, tutorialStep } from "../engine/tutorial";
 import type { Pronouns } from "../engine/pronouns";
 import { type Pack, type Rarity, wordsIn } from "../engine/words";
 import { playChime } from "../sound/chimes";
@@ -282,6 +282,7 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
   function action(pack: Pack): ReactNode {
     if (pack.id === game.packId) return null;
     if (game.ownedPacks.includes(pack.id)) {
+      if (arePacksLocked(game)) return <p className="detail">{ui.placeholder.locked}</p>;
       return (
         <button className="gold-button" onClick={() => onChange(switchPack(game, pack.id))}>
           {text.learn}
