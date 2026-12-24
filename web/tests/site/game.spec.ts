@@ -111,7 +111,7 @@ test("a round feeds Hop, and progress is still there after closing the page", as
   await expect(page.getByText("Hop is getting peckish")).toBeVisible();
 
   await playRound(page);
-  await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hop ate 6 bites of ambrosia!" })).toBeVisible();
   await expect(page.getByText("6 of 6 right")).toBeVisible();
   await page.getByRole("button", { name: "Back to Hop" }).click();
 
@@ -211,7 +211,7 @@ test("the game still plays when the browser blocks saving", async ({ page }) => 
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByRole("button", { name: "Adopt Hop" }).click();
   await playRound(page);
-  await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hop ate 6 bites of ambrosia!" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await expect(page.getByText("This browser isn't letting Glossolalia save.")).toBeVisible();
 });
@@ -227,7 +227,7 @@ test("Oli has their own satiation, snack and sleep, and Hop waits at home", asyn
   await page.clock.fastForward("06:00:00");
   await expect(page.getByText("Satiation 50%")).toBeVisible();
   await playRound(page, { creature: "Oli" });
-  await expect(page.getByRole("heading", { name: "Oli ate 6 star pearls!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Oli ate 6 bites of ambrosia!" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Oli" }).click();
 
   await page.reload();
@@ -280,7 +280,7 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await openNew(page, noon);
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByText("Octopus Daemon", { exact: true }).click();
-  await expect(page.getByText("Eats star pearls")).toBeVisible();
+  await expect(page.getByText("Eats ambrosia")).toBeVisible();
   await page.getByText("Kangaroo Daemon", { exact: true }).click();
   await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
   await page.getByText("Hyrax Daemon", { exact: true }).click();
@@ -388,7 +388,7 @@ test("MOTHERLODE pays for Oli", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();
   await page.clock.fastForward("06:00:00");
   await playRound(page, { creature: "Oli" });
-  await expect(page.getByRole("heading", { name: "Oli ate 6 star pearls!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Oli ate 6 bites of ambrosia!" })).toBeVisible();
 });
 
 test("pronouns can be changed in settings, for each creature", async ({ page }) => {

@@ -77,6 +77,10 @@ works in every sentence with that word, and a new verb needs one template.
 Players meet the creatures as Tutor Daemons, "Daemon" for short; the code calls them creatures. They speak
 the welcome page and the `tutorial` and `shopGuide` lines themselves, so those say "I".
 
+For now every creature eats ambrosia. Each one's own food is still in `content/snacks.json` and drawn in
+`art/Snack.tsx`: to bring them back, change `snack` in `content/creatures.json` to `moonleaf`, `starPearl` or
+`bismuthBark`. Text that names the food uses `{food}`, so it follows along. The browser tests name ambrosia.
+
 Players pick each creature's pronouns, so text about a creature goes through `fillFor` in
 `content/index.ts`. Write it as for "they", with both verb forms where they differ:
 `{They} {is|are} asleep, with {their} tail tucked in.` The words are in `content/pronouns.json`.
