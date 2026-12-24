@@ -14,6 +14,7 @@ import greetings from "./pack_starter.json";
 import pronouns from "./pronouns.json";
 import sceneWords from "./scene_words.es.json";
 import approvedSentences from "./sentences.es.json";
+import snacks from "./snacks.json";
 import ui from "./ui.en.json";
 
 export { ui };
@@ -53,10 +54,17 @@ export const packs: Record<string, Pack> = Object.fromEntries(
 
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 
-export type CreatureText = (typeof creatures)["hyrax"];
 export { creatures, facts, pronouns };
 
 export const speciesIds = Object.keys(creatures) as Species[];
+
+export type SnackId = keyof typeof snacks;
+
+/** Which snack a creature eats: `snack` in creatures.json, an id from snacks.json. */
+export const snackIdOf = (species: Species) => creatures[species].snack as SnackId;
+
+/** What to call a creature's snack. `food` is the snack in general: "Eats moonleaves". */
+export const snackOf = (species: Species) => snacks[snackIdOf(species)];
 
 /** Fills "{name} ate {snacks}!" from the values given. */
 export function fill(template: string, values: Record<string, string | number>): string {
@@ -89,8 +97,9 @@ export function fillFor(
 const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
 /** "1 moonleaf", "5 moonleaves". */
-export function snackCount(creature: CreatureText, count: number): string {
-  return `${count} ${count === 1 ? creature.snack.one : creature.snack.many}`;
+export function snackCount(species: Species, count: number): string {
+  const { one, many } = snackOf(species);
+  return `${count} ${count === 1 ? one : many}`;
 }
 
 const pictures = import.meta.glob<string>("./emoji/*.svg", {

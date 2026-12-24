@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
-import { creatures, facts, fill, fillFor, languages, snackCount, ui } from "../content";
+import { facts, fill, fillFor, languages, snackCount, snackOf, ui } from "../content";
 import { autoAdvanceDelay, eatingDuration, snackFlightDuration } from "../engine/constants";
 import { moodAt, sleepWindows } from "../engine/mood";
 import {
@@ -53,7 +53,6 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const question = currentQuestion(round);
   const showsIntro = question?.kind === "newWord" && !introSeen;
   const { name, species, look } = game.creature;
-  const creature = creatures[species];
 
   function choose(choice: Word, button: HTMLElement) {
     if (answered) return;
@@ -147,7 +146,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const satiation = satiationAt(game.creature, at);
   const mood = moodAt(satiation, sleepWindows[species], at);
   const face: Face = isEating ? "eating" : mood;
-  const snacks = snackCount(creature, totals.snacks);
+  const snacks = snackCount(species, totals.snacks);
 
   return (
     <main className={`page round ${isWide ? "round-wide" : ""}`}>
@@ -356,7 +355,7 @@ function Feedback({
     message = fill(text.miss, { answer: optionText(question.word, question) });
   } else if (result.ate) {
     message = fillFor(game.creature, text.ate, {
-      snackWithArticle: creatures[species].snack.withArticle,
+      snackWithArticle: snackOf(species).withArticle,
     });
   } else {
     message = result.snack > 0 ? fillFor(game.creature, text.tooFull) : text.practiceRight;

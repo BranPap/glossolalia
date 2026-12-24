@@ -1,0 +1,26 @@
+{
+  "ambrosia": {
+    "food": "ambrosia",
+    "one": "bite of ambrosia",
+    "withArticle": "a bite of ambrosia",
+    "many": "bites of ambrosia"
+  },
+  "moonleaf": {
+    "food": "moonleaves",
+    "one": "moonleaf",
+    "withArticle": "a moonleaf",
+    "many": "moonleaves"
+  },
+  "starPearl": {
+    "food": "star pearls",
+    "one": "star pearl",
+    "withArticle": "a star pearl",
+    "many": "star pearls"
+  },
+  "bismuthBark": {
+    "food": "bismuth bark",
+    "one": "piece of bismuth bark",
+    "withArticle": "a piece of bismuth bark",
+    "many": "pieces of bismuth bark"
+  }
+}

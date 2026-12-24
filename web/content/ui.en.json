@@ -7,7 +7,7 @@
     "welcomeTo": "Welcome to",
     "begin": "Begin",
     "choose": "Choose your Tutor Daemon",
-    "eats": "Eats {snacks}",
+    "eats": "Eats {food}",
     "sleeps": "Sleeps {hours} · {note}",
     "commit": "Choose with your heart: {name} will be your only guide to Polyglossia until you save {coins} coins to adopt a friend in the shop.",
     "nameLabel": "Name your {creature}",
