@@ -347,7 +347,7 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
   await expect(page.getByRole("dialog", { name: "Animals 1 is yours!" })).toBeVisible();
-  await page.getByRole("button", { name: /Basics.*words met/ }).click();
+  await page.getByRole("button", { name: /Cognates of Creation.*words met/ }).click();
   await page.getByRole("button", { name: /Animals 1/ }).click();
   await expect(page.getByText("0/10")).toBeVisible();
   await page.reload();
@@ -450,7 +450,7 @@ test("an older save trades its world packs for Basics", async ({ page }) => {
   await openAt(page, noon, { packId: "world_animals", ownedPacks: ["starter", "world_animals"] });
   await expect(page.getByText("0/25")).toBeVisible();
   await expect(page.getByRole("button", { name: /Set out on an expedition/ })).toBeDisabled();
-  await page.getByRole("button", { name: /Basics.*words met/ }).click();
+  await page.getByRole("button", { name: /Cognates of Creation.*words met/ }).click();
   await expect(page.getByRole("button", { name: /Greetings.*0 of 12 met/ })).toBeVisible();
 });
 
@@ -529,7 +529,7 @@ test("words turned off in the Parchment stay out of the game until they're on ag
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
 
   // The locked button leads back here, and turning them on opens everything again.
-  await page.getByRole("button", { name: "Turn Basics on" }).click();
+  await page.getByRole("button", { name: "Turn Cognates of Creation on" }).click();
   await expect(dog).toBeChecked();
   expect(await count()).toBe(everything);
   await page.getByRole("button", { name: "Back", exact: true }).click();
