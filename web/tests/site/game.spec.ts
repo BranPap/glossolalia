@@ -466,6 +466,7 @@ test("settings open the page on strange sentences, and closing it goes back", as
   await page.getByRole("button", { name: "Why is the Mummy Playing the Piano?" }).click();
   const about = page.getByRole("dialog", { name: "Why is the Mummy Playing the Piano?" });
   await expect(about.getByRole("heading", { name: "About the Developer" })).toBeVisible();
+  await expect(about.getByRole("emphasis")).toHaveText("feel");
   await about.getByRole("button", { name: "Done" }).click();
   await expect(about).toHaveCount(0);
   await expect(page.getByRole("dialog", { name: "Settings" })).toBeVisible();
