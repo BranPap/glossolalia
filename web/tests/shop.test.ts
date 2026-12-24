@@ -16,7 +16,7 @@ import {
   toggled,
   wearLook,
 } from "../engine/shop";
-import { isParchmentLocked, markSeen, tutorialStep } from "../engine/tutorial";
+import { arePacksLocked, isParchmentLocked, markSeen, tutorialStep } from "../engine/tutorial";
 import { canSetOut } from "../screens/expeditions";
 import { roundWords } from "../screens/vocabulary";
 import { introWordIds, noon, state } from "./support";
@@ -122,6 +122,21 @@ test("a player who had the cap before the packs went isn't stuck", () => {
   expect(tutorialStep(capped)).toBe("coins");
   onSale.ids = ["basics", "colors"];
   expect(tutorialStep(capped)).toBe("parchment");
+});
+
+test("packs lock again after the color lesson, until the tutorial is over", () => {
+  onSale.ids = ["basics", "colors"];
+  const ready: Game = { ...fresh, packId: "colors", progress: met(9) };
+  expect(tutorialStep(ready)).toBe("expedition");
+  const won = payForExpedition(ready, noon);
+  const capped = wearLook(won, capOn, noon);
+  for (const game of [ready, won, capped]) {
+    expect(arePacksLocked(game)).toBe(true);
+    expect(switchPack(game, "basics")).toBe(game);
+  }
+  const over = markSeen(capped, "parchment");
+  expect(arePacksLocked(over)).toBe(false);
+  expect(switchPack(over, "basics").packId).toBe("basics");
 });
 
 test("the Parchment stays shut until its step, and is open to anyone past the tutorial", () => {

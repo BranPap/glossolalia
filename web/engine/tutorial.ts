@@ -52,6 +52,12 @@ export function tutorialStep(game: Game): TutorialStep | null {
   return "parchment";
 }
 
+/** The player can switch packs for the second lesson, then not again until the tutorial is over. */
+export function arePacksLocked(game: Game): boolean {
+  const step = tutorialStep(game);
+  return step !== null && step !== "swapPacks" && step !== "feedMore" && step !== "switchPack";
+}
+
 export const isParchmentLocked = (game: Game) =>
   game.tutorial !== null && tutorialStep(game) !== "parchment";
 

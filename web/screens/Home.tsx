@@ -14,11 +14,11 @@ import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
 import { captionAt, moodAt, sleepWindows } from "../engine/mood";
 import { isOn } from "../engine/parchment";
-import { coinCount, type Game, isFirstLesson, isIntro, progressOf } from "../engine/play";
+import { coinCount, type Game, isIntro, progressOf } from "../engine/play";
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
-import { isParchmentLocked, markSeen, newestPack, tutorialStep, type TutorialStep } from "../engine/tutorial";
+import { arePacksLocked, isParchmentLocked, markSeen, newestPack, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
 import { canSetOut, expeditionTheme, isHeldBack } from "./expeditions";
@@ -176,7 +176,7 @@ export function Home({
             <button
               className={`gold-button feed-button ${pulse("feed")}`}
               data-spotlight="feed"
-              disabled={step === "swapPacks"}
+              disabled={step === "swapPacks" || (step === "expedition" && canSetOut(game))}
               onClick={canPlay ? use("feed", onFeed) : onParchment}
             >
               {isTooFull(satiation) ? text.practise : fillFor(game.creature, text.feed)}
@@ -206,7 +206,7 @@ export function Home({
       <button
         className={`card pack ${pulse("packs")}`}
         data-spotlight="packs"
-        disabled={isFirstLesson(game)}
+        disabled={arePacksLocked(game)}
         onClick={use("packs", () => setShowsPacks(true))}
       >
         <Picture emoji={pack.emoji} />
@@ -227,7 +227,7 @@ export function Home({
         <span className="count">
           <b>{progress.mastered}</b> {text.mastered}
         </span>
-        {!isFirstLesson(game) && <ForwardIcon />}
+        {arePacksLocked(game) ? <Picture emoji="🔒" /> : <ForwardIcon />}
       </button>
 
       <button

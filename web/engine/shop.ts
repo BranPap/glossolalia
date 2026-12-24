@@ -10,9 +10,9 @@ import {
   tutorialPrice,
 } from "./constants";
 import type { Species } from "./mood";
-import { type Game, hasAdopted, isFirstLesson, isIntro, type Look } from "./play";
+import { type Game, hasAdopted, isIntro, type Look } from "./play";
 import type { Pronouns } from "./pronouns";
-import { isShopLocked, newestPack } from "./tutorial";
+import { arePacksLocked, isShopLocked, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
 export const slots = ["hat", "aura"] as const;
@@ -115,9 +115,9 @@ export function buyPack(game: Game, pack: Pack, at: number): Game {
   return game.tutorial ? bought : switchPack(bought, pack.id);
 }
 
-/** Starts on another owned pack, once the first lesson is over. */
+/** Starts on another owned pack, unless the tutorial has them locked. */
 export const switchPack = (game: Game, packId: string): Game =>
-  game.ownedPacks.includes(packId) && !isFirstLesson(game) ? { ...game, packId } : game;
+  game.ownedPacks.includes(packId) && !arePacksLocked(game) ? { ...game, packId } : game;
 
 /** A new friend waits at home, well fed. */
 export function adoptFriend(
