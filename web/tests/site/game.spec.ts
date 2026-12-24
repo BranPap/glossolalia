@@ -350,6 +350,8 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await expect(setOut).toContainText("Opens when you know 9 words (6 so far)");
   const shutShop = page.getByRole("button", { name: /The shop opens after your first expedition/ });
   await expect(shutShop).toBeDisabled();
+  const parchment = page.getByRole("button", { name: /Parchment of Polyglossia/ });
+  await expect(parchment).toBeDisabled();
 
   // The second lesson waits for the colors.
   await swap.getByRole("button", { name: "Got it" }).click();
@@ -372,15 +374,17 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await setOut.click(); // leaving doesn't count as reading it
   await page.getByRole("button", { name: "Let's go" }).click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false, known);
-  await expect(page.getByText("Learn more words!")).toHaveCount(0);
+  await expect(page.getByText("Learn more words, of course!")).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(shutShop).toBeDisabled();
   await setOut.click();
   for (let stop = 0; stop < 5; stop++) await playStop(page, true, known);
-  await expect(page.getByText("The only remedy? Learn more words!")).toBeVisible();
+  await expect(page.getByText("We made it home safely")).toContainText("Learn more words, of course!");
+  await expect(page.getByRole("button", { name: "Set out again" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
   await expect(page.getByRole("dialog", { name: "The shop is open!" })).toBeVisible();
+  await expect(parchment).toBeDisabled();
   await expect(page.getByText("sale")).toHaveCount(0); // the shop announces it
   await page.getByRole("button", { name: "15 coins, shop" }).click();
   await expect(page.getByText("it looks like there's a sale!")).toBeVisible();
@@ -391,11 +395,16 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByRole("button", { name: /G cap.*Wearing/ })).toBeVisible();
 
-  // With no other pack on sale, the cap ends the tutorial.
+  // With no other pack on sale, only the Parchment is left.
   await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeEnabled();
   await expect(page.getByRole("button", { name: "See the packs" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "The Parchment of Polyglossia" })).toBeVisible();
+  await parchment.click();
+  await expect(page.getByText("9 of 26 words learned")).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(parchment).toBeEnabled();
   await expect(page.getByRole("button", { name: "10 coins, shop" })).toBeVisible();
 });
 

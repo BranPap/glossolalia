@@ -244,7 +244,28 @@
   font-size: 1.8rem;
 }
 
-.open-parchment b {
+.open-parchment > span {
   flex: 1;
+}
+
+.open-parchment b,
+.open-parchment small {
+  display: block;
+}
+
+.open-parchment b {
   font-size: 1.05rem;
+}
+
+.open-parchment small,
+.open-parchment:disabled b {
+  color: var(--ink-soft);
+}
+
+.open-parchment small {
+  font-size: 0.85rem;
+}
+
+.open-parchment:disabled {
+  cursor: default;
 }

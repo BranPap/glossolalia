@@ -113,6 +113,7 @@ function Guide({
       }
       break;
     case "switchPack":
+    case "parchment":
       line = text.done;
       action = (
         <button className="gold-button" onClick={onDone}>

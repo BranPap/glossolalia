@@ -3,7 +3,7 @@ import { ui } from "../content";
 import "./Spotlight.css";
 
 /** Elements a spotlight can point at carry this name in `data-spotlight`. */
-export type SpotlightTarget = "feed" | "expedition" | "shop" | "packs";
+export type SpotlightTarget = "feed" | "expedition" | "shop" | "packs" | "parchment";
 
 interface SpotlightProps {
   target: SpotlightTarget;

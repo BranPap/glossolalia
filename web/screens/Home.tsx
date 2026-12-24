@@ -18,7 +18,7 @@ import { coinCount, type Game, isFirstLesson, isIntro, progressOf } from "../eng
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
-import { markSeen, newestPack, tutorialStep, type TutorialStep } from "../engine/tutorial";
+import { isParchmentLocked, markSeen, newestPack, tutorialStep, type TutorialStep } from "../engine/tutorial";
 import { wordsIn } from "../engine/words";
 import { Creatures } from "./Creatures";
 import { canSetOut, expeditionTheme, isHeldBack } from "./expeditions";
@@ -53,6 +53,7 @@ const tutorialTargets: Record<TutorialStep, SpotlightTarget> = {
   cap: "shop",
   starterPack: "shop",
   switchPack: "packs",
+  parchment: "parchment",
 };
 
 export function Home({
@@ -229,10 +230,18 @@ export function Home({
         {!isFirstLesson(game) && <ForwardIcon />}
       </button>
 
-      <button className="card open-parchment" onClick={onParchment}>
+      <button
+        className={`card open-parchment ${pulse("parchment")}`}
+        data-spotlight="parchment"
+        disabled={isParchmentLocked(game)}
+        onClick={use("parchment", onParchment)}
+      >
         <Picture emoji="📜" />
-        <b>{ui.placeholder.parchment.title}</b>
-        <ForwardIcon />
+        <span>
+          <b>{ui.placeholder.parchment.title}</b>
+          {isParchmentLocked(game) && <small>{ui.placeholder.locked}</small>}
+        </span>
+        {isParchmentLocked(game) ? <Picture emoji="🔒" /> : <ForwardIcon />}
       </button>
 
       {showsCreatures && (

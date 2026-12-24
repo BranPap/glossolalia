@@ -76,7 +76,7 @@
     "oneMastered": "1 word mastered (+{coins} coins)",
     "manyMastered": "{count} words mastered (+{coins} coins)",
     "didYouKnow": "Did you know?",
-    "learnMore": "Of course, you only know a few words, so even this wacky world might start to look pretty similar after a while. The only remedy? Learn more words!",
+    "firstExpedition": "We made it home safely, and you got to see a small sampling of what the world of Polyglossia looks like. But with only nine words, the parts of Polyglossia I can show you are fairly limited. The solution? Learn more words, of course!",
     "back": "Back to {name}"
   },
   "creatures": {
@@ -187,7 +187,7 @@
       },
       "cap": {
         "title": "The shop is open!",
-        "body": "We made it, and you've earned some coins. Tap your coins to visit the shop."
+        "body": "You've earned some coins. Tap them to visit the shop."
       },
       "starterPack": {
         "title": "You have coins left",
@@ -196,6 +196,10 @@
       "switchPack": {
         "title": "{pack} is yours!",
         "body": "Tap here to switch packs any time. Cognates of Creation still has more words for our expeditions."
+      },
+      "parchment": {
+        "title": "The Parchment of Polyglossia",
+        "body": "Every word you learn is written here. Tap it to see them all, and to turn words on and off."
       }
     },
     "shopGuide": {

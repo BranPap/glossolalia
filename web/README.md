@@ -35,7 +35,8 @@ everyone: MOTHERLODE adds 500 coins.
 
 The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
 Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 is
-until it has sentences: add their ids there to sell them again. With no pack to sell, the tutorial ends at the G cap.
+until it has sentences: add their ids there to sell them again. With no pack to
+sell, the tutorial goes from the G cap straight to the Parchment, which opens last.
 
 The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the player has. A word turned
 off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are

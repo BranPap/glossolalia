@@ -310,6 +310,8 @@ interface EndingProps {
 function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
   const { species, look } = game.creature;
   const hasWon = outcomeOf(expedition) === "won";
+  // The win is already paid for here, so the first one counts as 1.
+  const isTutorialWin = hasWon && game.tutorial !== null && expeditionsWon(game) === 1;
   const values = {
     stop: expedition.index,
     stops: expedition.stops.length,
@@ -332,14 +334,15 @@ function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
           <CoinIcon />+{coinsPerExpedition}
         </span>
       )}
-      {/* The win is already paid for here, so the first one counts as 1. */}
-      {hasWon && expeditionsWon(game) === 1 && <p className="card">{ui.summary.learnMore}</p>}
+      {isTutorialWin && <p className="card">{ui.summary.firstExpedition}</p>}
       <button className="gold-button" autoFocus onClick={onDone}>
         {fillFor(game.creature, ui.summary.back)}
       </button>
-      <button className="quiet-button" onClick={onAgain}>
-        {text.again}
-      </button>
+      {!isTutorialWin && (
+        <button className="quiet-button" onClick={onAgain}>
+          {text.again}
+        </button>
+      )}
     </main>
   );
 }
