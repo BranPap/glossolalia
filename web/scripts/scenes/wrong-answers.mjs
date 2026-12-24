@@ -9,7 +9,7 @@ const others = (words, not) => words.filter((word) => word !== not)
 export const world = {
   agentsByPack: {
     Basics: ['rana', 'perro', 'gato', 'oveja', 'nutria', 'sirena', 'fénix', 'zombi', 'momia', 'dragón'],
-    'Animals 1': ['araña', 'canguro', 'conejo', 'cangrejo', 'ballena', 'pulpo', 'león', 'serpiente', 'murciélago', 'hormiga'],
+    'Terran Creatures 1': ['araña', 'canguro', 'conejo', 'cangrejo', 'ballena', 'pulpo', 'león', 'serpiente', 'murciélago', 'hormiga'],
   },
   places: ['río', 'bosque', 'luna', 'granja', 'playa'],
   paints: ['rojo', 'azul', 'gris', 'verde', 'amarillo'],

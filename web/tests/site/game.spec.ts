@@ -346,9 +346,9 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await expect(page.getByText("The whole shop is open now.")).toBeVisible();
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
-  await expect(page.getByRole("dialog", { name: "Animals 1 is yours!" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Terran Creatures 1 is yours!" })).toBeVisible();
   await page.getByRole("button", { name: /Basics.*words met/ }).click();
-  await page.getByRole("button", { name: /Animals 1/ }).click();
+  await page.getByRole("button", { name: /Terran Creatures 1/ }).click();
   await expect(page.getByText("0/10")).toBeVisible();
   await page.reload();
   await expect(page.getByText("0/10")).toBeVisible();

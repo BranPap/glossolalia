@@ -10,7 +10,7 @@ import { canFeed, ownedSections, roundWords } from "../screens/vocabulary";
 import { basics, noon, seeds, state } from "./support";
 
 const allIds = ["basics", "animals_1"].flatMap((id) => packs[id]!.words.map((word) => word.id));
-/** Past the tutorial, with Basics and Animals 1 all learned. */
+/** Past the tutorial, with Basics and Terran Creatures 1 all learned. */
 const game: Game = {
   ...newGame("hyrax", "Hop", noon),
   tutorial: null,
