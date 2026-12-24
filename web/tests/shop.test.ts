@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { freePacks, introCognates } from "../engine/constants";
+import { freePacks, introCognates, miniPackIds } from "../engine/constants";
 import { packs } from "../content";
 import { payForExpedition } from "../engine/expedition";
 import { beginRound, coinCount, type Game, newGame, progressOf, switchCreature } from "../engine/play";
@@ -12,13 +12,15 @@ import {
   gCap,
   goldSparkles,
   packPrice,
+  packsInShop,
   switchPack,
   toggled,
   wearLook,
 } from "../engine/shop";
 import { arePacksLocked, isParchmentLocked, markSeen, tutorialStep } from "../engine/tutorial";
 import { canSetOut } from "../screens/expeditions";
-import { roundWords } from "../screens/vocabulary";
+import { readSave, toSave } from "../save/file";
+import { ownedSections, roundWords } from "../screens/vocabulary";
 import { introWordIds, noon, state } from "./support";
 
 /** What the shop sells, so these tests don't change with the alpha's packs. */
@@ -44,28 +46,28 @@ const withCoins = (game: Game, amount: number): Game => ({
 const met = (count: number) => ({
   es: Object.fromEntries(introWordIds.slice(0, count).map((id) => [id, state()])),
 });
-/** Knows nine words and has won the first expedition, but earned nothing else. */
-const home = payForExpedition({ ...fresh, progress: met(9) }, noon);
+/** Knows ten words and has won the first expedition, but earned nothing else. */
+const home = payForExpedition({ ...fresh, progress: met(10) }, noon);
 const capOn = toggled({}, gCap);
 const adoptOli = (game: Game) => adoptFriend(game, "octopus", "Oli", "she", noon);
 /** Past the tutorial, with 500 coins. */
 const rich = addMotherlode({ ...fresh, tutorial: null }, noon);
 
-test("nine words open the first expedition, and winning it opens the shop", () => {
+test("ten words open the first expedition, and winning it opens the shop", () => {
   expect(tutorialStep(fresh)).toBe("feed");
-  const ready = { ...withCoins(fresh, 10), progress: met(9) };
+  const ready = { ...withCoins(fresh, 10), progress: met(10) };
   expect(tutorialStep(ready)).toBe("expedition");
   expect(wearLook(ready, capOn, noon)).toBe(ready);
   expect(buyPack(ready, oz, noon)).toBe(ready);
   expect(adoptOli(ready)).toBe(ready);
 
   const won = payForExpedition(ready, noon);
-  expect(tutorialStep(won)).toBe("cap");
-  const capped = wearLook(won, capOn, noon);
-  expect(capped.creature.look).toEqual({ hat: "hat.gcap" });
-  expect(tutorialStep(capped)).toBe("starterPack");
-
-  const done = buyPack(capped, oz, noon);
+  expect(tutorialStep(won)).toBe("starterPack");
+  expect(wearLook(won, capOn, noon)).toBe(won); // the pack comes first
+  const packed = buyPack(won, oz, noon);
+  expect(tutorialStep(packed)).toBe("cap");
+  const done = wearLook(packed, capOn, noon);
+  expect(done.creature.look).toEqual({ hat: "hat.gcap" });
   expect(coinCount(done)).toBe(5);
   expect(done.packId).toBe("basics"); // the player switches when they like
   expect(tutorialStep(done)).toBe("switchPack");
@@ -77,21 +79,21 @@ test("nine words open the first expedition, and winning it opens the shop", () =
 
 test("the second lesson waits until the player switches to the colours", () => {
   // The first lesson comes first, even if it's left early.
-  const early = { ...fresh, progress: met(introCognates - 1) };
+  const early = { ...fresh, progress: met(introCognates.length - 1) };
   expect(tutorialStep(early)).toBe("feed");
   expect(switchPack(early, "colors")).toBe(early);
 
-  const taught = { ...fresh, progress: met(introCognates) };
+  const taught = { ...fresh, progress: met(introCognates.length) };
   expect(tutorialStep(taught)).toBe("swapPacks");
   const switched = switchPack(taught, "colors");
   expect(tutorialStep(switched)).toBe("feedMore");
-  expect(tutorialStep({ ...switched, progress: met(8) })).toBe("feedMore");
+  expect(tutorialStep({ ...switched, progress: met(9) })).toBe("feedMore");
   expect(tutorialStep(switchPack(switched, "basics"))).toBe("swapPacks");
 });
 
-test("a player who never filled Hop up can afford the cap, then feeds for the pack", () => {
-  expect(tutorialStep(home)).toBe("cap");
-  expect(tutorialStep(wearLook(home, capOn, noon))).toBe("coins");
+test("a player who never filled Hop up can afford the pack, then feeds for the cap", () => {
+  expect(tutorialStep(home)).toBe("starterPack");
+  expect(tutorialStep(buyPack(home, oz, noon))).toBe("coins");
 });
 
 test("nothing else is for sale until both tutorial buys are made", () => {
@@ -118,15 +120,18 @@ test("with no pack to sell, the cap opens the shop, then the Parchment ends the 
 });
 
 test("a player who had the cap before the packs went isn't stuck", () => {
+  onSale.ids = ["basics", "colors"];
   const capped = wearLook(home, capOn, noon);
+  onSale.ids = ["basics", "colors", "oz"];
   expect(tutorialStep(capped)).toBe("coins");
+  expect(tutorialStep(withCoins(capped, 5))).toBe("starterPack");
   onSale.ids = ["basics", "colors"];
   expect(tutorialStep(capped)).toBe("parchment");
 });
 
 test("packs lock again after the color lesson, until the tutorial is over", () => {
   onSale.ids = ["basics", "colors"];
-  const ready: Game = { ...fresh, packId: "colors", progress: met(9) };
+  const ready: Game = { ...fresh, packId: "colors", progress: met(10) };
   expect(tutorialStep(ready)).toBe("expedition");
   const won = payForExpedition(ready, noon);
   const capped = wearLook(won, capOn, noon);
@@ -141,7 +146,7 @@ test("packs lock again after the color lesson, until the tutorial is over", () =
 
 test("the Parchment stays shut until its step, and is open to anyone past the tutorial", () => {
   onSale.ids = ["basics", "colors"];
-  for (const game of [fresh, { ...fresh, progress: met(9) }, home]) {
+  for (const game of [fresh, { ...fresh, progress: met(10) }, home]) {
     expect(isParchmentLocked(game)).toBe(true);
   }
   const capped = wearLook(home, capOn, noon);
@@ -156,10 +161,35 @@ test("the tutorial's first pack costs 5, whichever it is, and the next its full 
   expect(packPrice(oz, rich)).toBe(150);
 });
 
-test("the first pack can come before the cap", () => {
-  const game = buyPack(home, oz, noon);
-  expect(game.ownedPacks).toContain("oz");
-  expect(tutorialStep(withCoins(game, 5))).toBe("cap");
+test("choosing a mini-pack merges the others into Rejected Vocab, for 10 coins once the cap is bought", () => {
+  onSale.ids = ["basics", "colors", ...miniPackIds];
+  const won = withCoins(home, 10);
+  expect(packsInShop(won)).toEqual(onSale.ids);
+  for (const chosen of miniPackIds) {
+    const rejected = packs[`rejected_${chosen}`]!;
+    expect(buyPack(won, rejected, noon)).toBe(won); // nothing is rejected yet
+    const game = buyPack(won, packs[chosen]!, noon);
+    expect(coinCount(game)).toBe(10);
+    expect(packsInShop(game)).toEqual(["basics", "colors", chosen, rejected.id]);
+    for (const other of miniPackIds) expect(buyPack(game, packs[other]!, noon)).toBe(game);
+    expect(buyPack(game, rejected, noon)).toBe(game); // the cap comes first
+
+    const capped = wearLook(game, capOn, noon);
+    expect(coinCount(capped)).toBe(5);
+    expect(buyPack(capped, rejected, noon)).toBe(capped); // 5 coins short
+    const all = buyPack(withCoins(capped, 5), rejected, noon);
+    expect(coinCount(all)).toBe(0);
+    expect(ownedSections(all).flatMap(({ words }) => words)).toHaveLength(27 + 15);
+    expect(readSave(toSave(all))).toEqual({ ok: true, game: all });
+  }
+});
+
+test("a mini-pack is 5 coins after the tutorial too, and none is for sale before all are", () => {
+  onSale.ids = ["basics", "colors", ...miniPackIds];
+  expect(packPrice(packs.daily_1!, rich)).toBe(5);
+  onSale.ids = ["basics", "colors"];
+  expect(buyPack(rich, packs.daily_1!, noon)).toBe(rich);
+  expect(packsInShop({ ...rich, ownedPacks: [...freePacks, "colors_2"] })).toEqual(onSale.ids);
 });
 
 test("prices follow the iOS tiers", () => {
@@ -212,7 +242,9 @@ test("someone who was partway through the ten-word intro can still set out", () 
   const oldOrder = ["zombie", "to_adore", "piano", "museum", "dragon", "mummy", "to_visit", "to_observe", "theater", "blue"];
   for (let count = 0; count <= oldOrder.length; count++) {
     const progress = { es: Object.fromEntries(oldOrder.slice(0, count).map((id) => [id, state()])) };
-    let game: Game = { ...fresh, progress };
+    const old = readSave({ app: "glossolalia", version: 10, game: { ...fresh, progress, packId: count > 6 ? "colors" : "basics" } });
+    if (!old.ok) throw new Error(old.reason);
+    let { game } = old;
     for (let lesson = 0; tutorialStep(game) !== "expedition"; lesson++) {
       expect(lesson, `${count} words met`).toBeLessThan(3);
       if (tutorialStep(game) === "swapPacks") game = switchPack(game, "colors");

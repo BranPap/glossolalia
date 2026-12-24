@@ -11,7 +11,7 @@ import { tutorialSteps } from "../engine/tutorial";
 import { type HistoryFile, readHistory } from "./history";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 10;
+export const saveVersion = 11;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -52,6 +52,7 @@ function upgrade(game: unknown, version: number): unknown {
   if (version < 9) upgraded = addColours(upgraded);
   // Before version 10, the sentences couldn't be scried.
   if (version < 10) upgraded = { ...upgraded, sawScryWarning: false };
+  if (version < 11) upgraded = restartIntro(keepColours(upgraded));
   return upgraded;
 }
 
@@ -76,6 +77,25 @@ function addColours(game: Fields): Fields {
   const { ownedPacks } = game;
   if (!Array.isArray(ownedPacks)) return game;
   return { ...game, ownedPacks: [...freePacks, ...ownedPacks.filter((id) => !freePacks.includes(id))] };
+}
+
+/**
+ * Before version 11, grey and yellow were in Colors of Creation. They're in Colors of Creation 2 now,
+ * so players who learned either, or are past the tutorial, get that too.
+ */
+function keepColours(game: Fields): Fields {
+  const { ownedPacks, progress, tutorial } = game;
+  if (!Array.isArray(ownedPacks) || ownedPacks.includes("colors_2")) return game;
+  const words = isRecord(progress) && isRecord(progress.es) ? progress.es : {};
+  if (tutorial !== null && !("gray" in words) && !("yellow" in words)) return game;
+  return { ...game, ownedPacks: [...ownedPacks, "colors_2"] };
+}
+
+/** Version 11's intro starts with other words. Whoever is still in it goes back to the first pack for any they lack. */
+function restartIntro(game: Fields): Fields {
+  const { tutorial, coins } = game;
+  const hasWon = Array.isArray(coins) && coins.some((entry) => isRecord(entry) && entry.reason === "expedition");
+  return tutorial === null || hasWon ? game : { ...game, packId: "basics" };
 }
 
 /**

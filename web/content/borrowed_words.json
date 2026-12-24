@@ -102,7 +102,7 @@
     ],
     "translations": {
       "es": {
-        "word": "café"
+        "word": "marrón"
       }
     }
   },
@@ -354,6 +354,114 @@
     "translations": {
       "es": {
         "word": "la rana"
+      }
+    }
+  },
+  {
+    "id": "yellow",
+    "english": "yellow",
+    "emoji": "🟨",
+    "category": "colours",
+    "tags": [
+      "colour",
+      "adjective",
+      "describing",
+      "rainbow",
+      "warm-colour"
+    ],
+    "translations": {
+      "es": {
+        "word": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "gray",
+    "english": "grey",
+    "emoji": "🩶",
+    "category": "colours",
+    "tags": [
+      "colour",
+      "adjective",
+      "describing",
+      "metal",
+      "weather"
+    ],
+    "translations": {
+      "es": {
+        "word": "gris"
+      }
+    }
+  },
+  {
+    "id": "orange",
+    "english": "orange (color)",
+    "emoji": "🟧",
+    "category": "colours",
+    "tags": [
+      "colour",
+      "adjective",
+      "describing",
+      "rainbow",
+      "warm-colour"
+    ],
+    "translations": {
+      "es": {
+        "word": "naranja"
+      }
+    }
+  },
+  {
+    "id": "pink",
+    "english": "pink",
+    "emoji": "🩷",
+    "category": "colours",
+    "tags": [
+      "colour",
+      "adjective",
+      "describing",
+      "flower",
+      "warm-colour"
+    ],
+    "translations": {
+      "es": {
+        "word": "rosa"
+      }
+    }
+  },
+  {
+    "id": "orange_fruit",
+    "english": "orange (fruit)",
+    "emoji": "🍊",
+    "category": "food & drink",
+    "tags": [
+      "food",
+      "fruit",
+      "plant",
+      "sweet",
+      "everyday"
+    ],
+    "translations": {
+      "es": {
+        "word": "la naranja"
+      }
+    }
+  },
+  {
+    "id": "to_see",
+    "english": "to see",
+    "emoji": "👀",
+    "category": "actions",
+    "tags": [
+      "verb",
+      "action",
+      "sight",
+      "senses",
+      "everyday"
+    ],
+    "translations": {
+      "es": {
+        "word": "ver"
       }
     }
   }

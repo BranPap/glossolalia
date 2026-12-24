@@ -25,6 +25,40 @@
       }
     },
     {
+      "id": "mummy",
+      "english": "mummy",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "character",
+        "underground",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "la momia"
+        }
+      }
+    },
+    {
+      "id": "to_observe",
+      "english": "to observe",
+      "category": "actions",
+      "tags": [
+        "verb",
+        "action",
+        "sight",
+        "science",
+        "everyday"
+      ],
+      "translations": {
+        "es": {
+          "word": "observar"
+        }
+      }
+    },
+    {
       "id": "to_visit",
       "english": "to visit",
       "category": "travel",
@@ -74,40 +108,6 @@
       "translations": {
         "es": {
           "word": "el dragón"
-        }
-      }
-    },
-    {
-      "id": "to_observe",
-      "english": "to observe",
-      "category": "actions",
-      "tags": [
-        "verb",
-        "action",
-        "sight",
-        "science",
-        "everyday"
-      ],
-      "translations": {
-        "es": {
-          "word": "observar"
-        }
-      }
-    },
-    {
-      "id": "mummy",
-      "english": "mummy",
-      "category": "mythical",
-      "tags": [
-        "mythical",
-        "magic",
-        "character",
-        "underground",
-        "story"
-      ],
-      "translations": {
-        "es": {
-          "word": "la momia"
         }
       }
     },

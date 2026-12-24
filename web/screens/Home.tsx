@@ -56,6 +56,12 @@ const tutorialTargets: Record<TutorialStep, SpotlightTarget> = {
   parchment: "parchment",
 };
 
+function tipFor(step: TutorialStep, game: Game) {
+  const tips = ui.placeholder.tutorial;
+  if (step !== "cap" && step !== "starterPack") return tips[step];
+  return newestPack(game) || game.ownedItems.length > 0 ? tips.secondBuy : tips.firstBuy;
+}
+
 export function Home({
   game,
   isSaving,
@@ -275,12 +281,12 @@ export function Home({
           key={step}
           target={target}
           speaker={<Creature species={species} face="happy" look={look} />}
-          title={fillFor(game.creature, ui.placeholder.tutorial[step].title, {
+          title={fillFor(game.creature, tipFor(step, game).title, {
             pack: newPackTitle,
           })}
           onGotIt={() => onChange(markSeen(game, step))}
         >
-          {fillFor(game.creature, ui.placeholder.tutorial[step].body)}
+          {fillFor(game.creature, tipFor(step, game).body)}
         </Spotlight>
       )}
     </main>

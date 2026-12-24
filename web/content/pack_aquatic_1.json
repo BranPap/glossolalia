@@ -1,0 +1,17 @@
+{
+  "id": "aquatic_1",
+  "title": "Aquatic Adventures 1",
+  "emoji": "🌊",
+  "summary": "Five words from the sea and the shore.",
+  "rarity": "common",
+  "price": 10,
+  "level": "Gentle",
+  "borrows": [
+    "mermaid",
+    "whale",
+    "beach",
+    "sun",
+    "sea"
+  ],
+  "words": []
+}

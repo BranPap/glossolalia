@@ -2,8 +2,8 @@ import { coloursPackId, freePacks, gCapId, shopPackIds, tutorialPrice } from "./
 import { coinCount, type Game, introWordsLeft, isFirstLesson, isIntro } from "./play";
 
 // The strict tutorial: feed once to learn some cognates, switch to the colours, feed again to
-// learn a few, win an expedition made from all of those words, then spend the coins on the G cap
-// and a first pack of their choice. Each part of the game opens when its step comes, and the
+// learn those, win an expedition made from all of those words, then spend the coins on a first
+// pack of their choice and the G cap. Each part of the game opens when its step comes, and the
 // Parchment is last.
 
 export const tutorialSteps = [
@@ -15,9 +15,9 @@ export const tutorialSteps = [
   "expedition",
   /** Too few coins for what's left to buy. */
   "coins",
-  "cap",
   /** Buy a first pack. Saves keep these names, so this one stays from when it was a starter pack. */
   "starterPack",
+  "cap",
   "switchPack",
   /** The Parchment opens. */
   "parchment",
@@ -29,12 +29,13 @@ const ownsCap = (game: Game) => game.ownedItems.includes(gCapId);
 export const newestPack = (game: Game) =>
   game.ownedPacks.findLast((id) => !freePacks.includes(id));
 
-/** With none, the cap is the only thing to buy. */
-const hasPacksForSale = () => shopPackIds.some((id) => !freePacks.includes(id));
+/** The tutorial's first purchase. With no pack to sell, the cap is the only one. */
+export const needsFirstPack = (game: Game) =>
+  game.tutorial !== null && newestPack(game) === undefined && shopPackIds.some((id) => !freePacks.includes(id));
 
 /** Until the tutorial's buys are made, nothing else in the shop is for sale. */
 export const isShopLocked = (game: Game) =>
-  game.tutorial !== null && !(ownsCap(game) && (newestPack(game) !== undefined || !hasPacksForSale()));
+  game.tutorial !== null && (needsFirstPack(game) || !ownsCap(game));
 
 /** What the player should do next, or null once the tutorial is over. */
 export function tutorialStep(game: Game): TutorialStep | null {
@@ -46,7 +47,7 @@ export function tutorialStep(game: Game): TutorialStep | null {
   }
   if (isShopLocked(game)) {
     if (coinCount(game) < tutorialPrice) return "coins";
-    return ownsCap(game) ? "starterPack" : "cap";
+    return needsFirstPack(game) ? "starterPack" : "cap";
   }
   if (newestPack(game) && !game.tutorial.seen.includes("switchPack")) return "switchPack";
   return "parchment";

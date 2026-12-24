@@ -33,7 +33,8 @@ test("files that can't read gems.css still use its colors", () => {
 });
 
 test("the color squares match what the words look like in scenes", () => {
-  const squares = { rojo: "1f7e5", azul: "1f7e6", amarillo: "1f7e8", verde: "1f7e9" };
+  const squares = { rojo: "1f7e5", azul: "1f7e6", amarillo: "1f7e8", verde: "1f7e9",
+    blanco: "2b1c", negro: "2b1b", naranja: "1f7e7", morado: "1f7ea", marrón: "1f7eb" };
   for (const [word, file] of Object.entries(squares)) {
     const gem = paints[word]!.match(/--([\w-]+)/)![1]!;
     expect(hexes(read(`content/emoji/${file}.svg`)), word).toContain(gems.get(gem));

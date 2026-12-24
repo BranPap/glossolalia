@@ -102,10 +102,11 @@ export const isIntro = (game: Game) =>
   game.tutorial !== null && expeditionsWon(game) === 0;
 export const expeditionsWon = (game: Game) =>
   game.coins.filter(({ reason }) => reason === "expedition").length;
-const wordsMet = (game: Game) => Object.keys(progressOf(game)).length;
-export const introWordsLeft = (game: Game) => Math.max(0, introWords - wordsMet(game));
+const countUnmet = (ids: readonly string[], game: Game) => ids.filter((id) => !(id in progressOf(game))).length;
+/** Counted by word, because someone who began with an older version's words needs these too. */
+export const introWordsLeft = (game: Game) => countUnmet(introWords, game);
 /** Until the intro's cognates are met. The other pack has to wait. */
-export const isFirstLesson = (game: Game) => isIntro(game) && wordsMet(game) < introCognates;
+export const isFirstLesson = (game: Game) => isIntro(game) && countUnmet(introCognates, game) > 0;
 
 export const coinCount = (game: Game) => balance(game.coins);
 
@@ -143,7 +144,7 @@ export function setPronouns(game: Game, species: Species, pronouns: Pronouns): G
 /** The intro's lessons teach all their words, so the first expedition has enough. */
 function newWordsPromised(game: Game): number {
   if (!isIntro(game)) return 0;
-  return isFirstLesson(game) ? introCognates - wordsMet(game) : introWordsLeft(game);
+  return isFirstLesson(game) ? countUnmet(introCognates, game) : introWordsLeft(game);
 }
 
 export function beginRound(

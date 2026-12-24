@@ -76,7 +76,7 @@
     "oneMastered": "1 word mastered (+{coins} coins)",
     "manyMastered": "{count} words mastered (+{coins} coins)",
     "didYouKnow": "Did you know?",
-    "firstExpedition": "We made it home safely, and you got to see a small sampling of what the world of Polyglossia looks like. But with only nine words, the parts of Polyglossia I can show you are fairly limited. The solution? Learn more words, of course!",
+    "firstExpedition": "We're back from our adventure! Now, you may think after our sightseeing tour that the denizens of Polyglossia are all obsessed with the moon, always visiting and watching it! But in reality, the world of Polyglossia has many more varied scenes to be discovered — but they can only be unlocked by learning more words!",
     "back": "Back to {name}"
   },
   "creatures": {
@@ -179,19 +179,19 @@
       },
       "expedition": {
         "title": "Time to set out!",
-        "body": "You know nine words now. Your first expedition is made entirely from them, and I'll be with you all the way. The shop opens when we make it to the end."
+        "body": "You know ten words now. Your first expedition is made entirely from them, and I'll be with you all the way. The shop opens when we make it to the end."
       },
       "coins": {
         "title": "I have room for more",
         "body": "Coins come when I'm full. Another round should do it."
       },
-      "cap": {
+      "firstBuy": {
         "title": "The shop is open!",
         "body": "You've earned some coins. Tap them to visit the shop."
       },
-      "starterPack": {
+      "secondBuy": {
         "title": "You have coins left",
-        "body": "You have enough for your first new pack. Tap your coins to go back to the shop."
+        "body": "There's one more thing on sale. Tap your coins to go back to the shop."
       },
       "switchPack": {
         "title": "{pack} is yours!",
@@ -202,17 +202,24 @@
         "body": "Every word you learn is written here. Tap it to see them all, and to turn words on and off."
       }
     },
+    "rejectedPack": {
+      "title": "Rejected Vocab",
+      "emoji": "📦",
+      "summary": "The ten words you didn't pick.",
+      "merged": "Well, isn't that just like Polyglossia! The packs you didn't pick appear to have magically merged; if you want to get those words, you'll have to buy it later after earning some more coins."
+    },
     "shopGuide": {
-      "feed": "Fill me up to earn your first coins. The G cap will be waiting.",
+      "feed": "Fill me up to earn more coins. The shop will be waiting.",
       "cap": "Oh wow, it looks like there's a sale! Tap the G cap to try it on.",
-      "starterPack": "Look, your first new pack is on sale, and you have enough!",
+      "capLink": "See the G cap",
+      "starterPack": "Glossolalia is a choose-your-own-vocabulary game, so if you want to start experimenting with a more vibrant world, go for the colors; if you want to explore a new theme, go for Aquatic Adventures; if you want your “first 100 words” kind of vibe, go for Daily Dictionary 1.",
       "starterPackLink": "See the packs",
       "done": "The whole shop is open now."
     },
     "expedition": {
       "setOut": "Set out on an expedition",
       "theme": "{stops} stops, made from words you know",
-      "firstTheme": "{stops} stops, made from your first nine words",
+      "firstTheme": "{stops} stops, made from your first ten words",
       "lockedIntro": "Opens when you know {total} words ({met} so far)",
       "locked": "Learn more words from Cognates of Creation to set out",
       "leave": "Leave the expedition",
@@ -264,7 +271,7 @@
     "story": {
       "title": "Welcome to Polyglossia!",
       "body": "I'm {name}, your Tutor Daemon. This is a weird and wacky world, and I'll teach you the words to describe it. Each one you get right is a snack for me.",
-      "goal": "Feed me twice and you'll know nine words: enough for us to set out on your first expedition."
+      "goal": "Feed me twice and you'll know ten words: enough for us to set out on your first expedition."
     },
     "shopLocked": "{coins} coins. The shop opens after your first expedition",
     "parchment": {

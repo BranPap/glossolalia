@@ -133,7 +133,8 @@ const subjectOf = ({ picture }: SceneSentence) => picture.who.map(({ id }) => id
 
 /**
  * Three sentences whose translations are wrong for this one, or null if there are too few. They
- * share its frame, and one or two share its subject, so spotting one word isn't enough.
+ * share its frame, and one or two share its subject, so spotting one word isn't enough. A subject
+ * with no other sentence in the frame only gets asked about word by word.
  */
 function pickOthers(
   scene: SceneSentence,
@@ -151,6 +152,7 @@ function pickOthers(
   });
   const alike = pool.filter((each) => subjectOf(each) === subjectOf(scene));
   const others = pool.filter((each) => subjectOf(each) !== subjectOf(scene));
+  if (alike.length === 0) return null;
   const alikeCount = 1 + randomBelow(2, random);
   const picked = [...alike.slice(0, alikeCount), ...others, ...alike.slice(alikeCount)];
   return picked.length < optionCount - 1 ? null : picked.slice(0, optionCount - 1);

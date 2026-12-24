@@ -20,13 +20,16 @@ const frames = {
 }
 const kinds = { who: 'character', someone: 'character', thing: 'thing', place: 'place', in: 'place' }
 /** Places that can also be a thing to look at: "observa la luna". */
-const placesAsThings = ['luna']
+const placesAsThings = ['casa', 'luna', 'mar', 'playa', 'sol']
+/** Nouns whose dictionary word has its article, because another word looks the same: naranja is also a colour. */
+const nounIds = { naranja: 'la naranja' }
 /** Verbs as they appear in a sentence. Add a line for each new verb. */
 const verbForms = {
   adora: 'adorar',
   escucha: 'escuchar',
   observa: 'observar',
   toca: 'tocar',
+  ve: 'ver',
   visita: 'visitar',
 }
 const colourForms = { roja: 'rojo', amarilla: 'amarillo', negra: 'negro', blanca: 'blanco' }
@@ -40,6 +43,7 @@ function parse(sentence, frame) {
   const take = (...options) => (options.includes(forms[0]) ? forms.shift() : fail(options.join(' or ')))
   const add = (id) => {
     const form = forms.shift()
+    if (words[form] && words[form] !== id) throw new Error(`“${sentence}”: “${form}” has two meanings`)
     words[form] = id
     return id
   }
@@ -49,8 +53,9 @@ function parse(sentence, frame) {
     if (role === 'someone' && take('al', 'a') === 'a') take('la')
     else if (role !== 'someone') take('el', 'la')
     const isThing = role === 'thing' && placesAsThings.includes(forms[0])
-    if (!isThing && lexicon[forms[0]]?.kind !== kinds[role]) fail(`a ${kinds[role]}`)
-    const id = add(forms[0])
+    const word = nounIds[forms[0]] ?? forms[0]
+    if (!isThing && lexicon[word]?.kind !== kinds[role]) fail(`a ${kinds[role]}`)
+    const id = add(word)
     const colour = colourForms[forms[0]] ?? forms[0]
     return lexicon[colour]?.kind === 'colour' ? { id, colour: add(colour) } : { id }
   }
