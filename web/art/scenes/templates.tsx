@@ -4,6 +4,7 @@ import type { Coat } from "../colour";
 import { backdrops, FullMoon } from "./Backdrops";
 import { cast } from "./Cast";
 import { Footprints, Magnifier, RaisedMagnifier, RisingHearts } from "./Marks";
+import { objects } from "./Objects";
 import { paint } from "./paint";
 import { instruments, RisingNotes, sounds } from "./Sound";
 
@@ -101,11 +102,23 @@ const near = (Mark: ComponentType): Template["Staging"] =>
             <sound.Art coat={paint(what.colour, sound.natural)} />
           </g>
         )}
+        {objects[what.id] && <Standing part={what} x={294} />}
         {instruments[what.id] && <Instrument part={what} x={304} isSilent />}
         {cast[what.id] && <Actor part={what} x={292} isListening={false} />}
       </>
     );
   };
+
+/** A little nearer than the characters, so what belongs on the road is by it. */
+function Standing({ part, x }: { part: ScenePart; x: number }) {
+  const { Art, natural } = objects[part.id]!;
+  return (
+    <g transform={`translate(${x} 16)`}>
+      <Shadow width={58} />
+      <Art coat={paint(part.colour, natural)} />
+    </g>
+  );
+}
 
 const ObserveNearby = near(Magnifier);
 const ObserveAbove = near(RaisedMagnifier);
@@ -145,7 +158,7 @@ export const sky: Record<string, { Art: ComponentType<{ coat: Coat }>; natural: 
   luna: { Art: FullMoon, natural: backdrops.luna!.natural },
 };
 
-const anything = { ...sounds, ...instruments, ...cast, ...backdrops };
+const anything = { ...sounds, ...instruments, ...objects, ...cast, ...backdrops };
 
 /** Every verb that has a template. */
 export const templates: Record<string, Template> = {

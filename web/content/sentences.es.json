@@ -1470,5 +1470,189 @@
         "colour": "azul"
       }
     }
+  },
+  {
+    "id": "es-464",
+    "frame": "thing",
+    "sentence": "La momia observa el carro",
+    "english": "The mummy observes the car",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "carro": "carro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro"
+      }
+    }
+  },
+  {
+    "id": "es-465",
+    "frame": "thing",
+    "sentence": "El zombi observa el carro",
+    "english": "The zombie observes the car",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "carro": "carro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro"
+      }
+    }
+  },
+  {
+    "id": "es-466",
+    "frame": "thing",
+    "sentence": "El dragón observa el carro",
+    "english": "The dragon observes the car",
+    "words": {
+      "dragón": "dragón",
+      "observa": "observar",
+      "carro": "carro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro"
+      }
+    }
+  },
+  {
+    "id": "es-467",
+    "frame": "thing",
+    "sentence": "El fénix observa el carro",
+    "english": "The phoenix observes the car",
+    "words": {
+      "fénix": "fénix",
+      "observa": "observar",
+      "carro": "carro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro"
+      }
+    }
+  },
+  {
+    "id": "es-468",
+    "frame": "thing",
+    "sentence": "La momia observa el carro azul",
+    "english": "The mummy observes the blue car",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "carro": "carro",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-469",
+    "frame": "thing",
+    "sentence": "El zombi observa el carro azul",
+    "english": "The zombie observes the blue car",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "carro": "carro",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-470",
+    "frame": "thing",
+    "sentence": "El dragón observa el carro azul",
+    "english": "The dragon observes the blue car",
+    "words": {
+      "dragón": "dragón",
+      "observa": "observar",
+      "carro": "carro",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-471",
+    "frame": "thing",
+    "sentence": "El fénix observa el carro azul",
+    "english": "The phoenix observes the blue car",
+    "words": {
+      "fénix": "fénix",
+      "observa": "observar",
+      "carro": "carro",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "carro",
+        "colour": "azul"
+      }
+    }
   }
 ]

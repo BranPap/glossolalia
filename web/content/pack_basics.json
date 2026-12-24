@@ -2,7 +2,7 @@
   "id": "basics",
   "title": "Cognates of Creation",
   "emoji": "🌱",
-  "summary": "The first 21 cognates you need to start building the world of Polyglossia.",
+  "summary": "The first 22 cognates you need to start building the world of Polyglossia.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -180,6 +180,24 @@
       "translations": {
         "es": {
           "word": "el teatro"
+        }
+      }
+    },
+    {
+      "id": "car",
+      "english": "car",
+      "emoji": "🚗",
+      "category": "travel",
+      "tags": [
+        "vehicle",
+        "travel",
+        "city",
+        "street",
+        "everyday"
+      ],
+      "translations": {
+        "es": {
+          "word": "el carro"
         }
       }
     },

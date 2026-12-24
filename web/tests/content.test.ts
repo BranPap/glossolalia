@@ -21,9 +21,9 @@ test("Greetings is the iOS app's twelve greetings and courtesies", () => {
   ]);
 });
 
-test("the starting packs are 21 cognates and five colours, all of them drawn in expeditions", () => {
-  expect(basics).toHaveLength(21);
-  expect(packs.basics!.summary).toContain("first 21 cognates");
+test("the starting packs are 22 cognates and five colours, all of them drawn in expeditions", () => {
+  expect(basics).toHaveLength(22);
+  expect(packs.basics!.summary).toContain("first 22 cognates");
   expect(colours).toHaveLength(5);
   const drawn = new Set(Object.values(lexicon).map(({ wordId }) => wordId));
   for (const { id } of [...basics, ...colours]) expect(drawn).toContain(id);

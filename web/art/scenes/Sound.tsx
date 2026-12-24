@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { Coat } from "../colour";
 
-interface Thing {
+export interface Thing {
   Art: ComponentType<{ coat: Coat }>;
   /** The colour when the sentence doesn't name one. */
   natural: string;
