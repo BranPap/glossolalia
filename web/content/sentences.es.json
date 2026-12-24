@@ -2478,5 +2478,421 @@
         "id": "luna"
       }
     }
+  },
+  {
+    "id": "es-507",
+    "frame": "thing",
+    "sentence": "La momia observa la casa",
+    "english": "The mummy observes the house",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "casa": "casa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "casa"
+      }
+    }
+  },
+  {
+    "id": "es-508",
+    "frame": "thing",
+    "sentence": "La momia observa la casa azul",
+    "english": "The mummy observes the blue house",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "casa": "casa",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "casa",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-509",
+    "frame": "thing",
+    "sentence": "La momia observa el piano blanco",
+    "english": "The mummy observes the white piano",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "piano": "piano",
+      "blanco": "blanco"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "blanco"
+      }
+    }
+  },
+  {
+    "id": "es-510",
+    "frame": "thing",
+    "sentence": "La momia observa el piano negro",
+    "english": "The mummy observes the black piano",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "piano": "piano",
+      "negro": "negro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "negro"
+      }
+    }
+  },
+  {
+    "id": "es-511",
+    "frame": "thing",
+    "sentence": "El perro ve la casa azul",
+    "english": "The dog sees the blue house",
+    "words": {
+      "perro": "perro",
+      "ve": "ver",
+      "casa": "casa",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "ver",
+      "what": {
+        "id": "casa",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-512",
+    "frame": "thing",
+    "sentence": "El perro ve la luna",
+    "english": "The dog sees the moon",
+    "words": {
+      "perro": "perro",
+      "ve": "ver",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "ver",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-513",
+    "frame": "thing",
+    "sentence": "El perro ve la casa",
+    "english": "The dog sees the house",
+    "words": {
+      "perro": "perro",
+      "ve": "ver",
+      "casa": "casa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "ver",
+      "what": {
+        "id": "casa"
+      }
+    }
+  },
+  {
+    "id": "es-514",
+    "frame": "thing",
+    "sentence": "El perro ve la casa rosa",
+    "english": "The dog sees the pink house",
+    "words": {
+      "perro": "perro",
+      "ve": "ver",
+      "casa": "casa",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "ver",
+      "what": {
+        "id": "casa",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-515",
+    "frame": "thing",
+    "sentence": "La ballena observa el sol",
+    "english": "The whale observes the sun",
+    "words": {
+      "ballena": "ballena",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-516",
+    "frame": "thing",
+    "sentence": "La momia observa el sol",
+    "english": "The mummy observes the sun",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-517",
+    "frame": "thing",
+    "sentence": "La sirena observa el mar",
+    "english": "The mermaid observes the sea",
+    "words": {
+      "sirena": "sirena",
+      "observa": "observar",
+      "mar": "mar"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "mar"
+      }
+    }
+  },
+  {
+    "id": "es-518",
+    "frame": "thing",
+    "sentence": "La momia observa el mar",
+    "english": "The mummy observes the sea",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "mar": "mar"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "mar"
+      }
+    }
+  },
+  {
+    "id": "es-519",
+    "frame": "thing",
+    "sentence": "La momia observa el piano amarillo",
+    "english": "The mummy observes the yellow piano",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "piano": "piano",
+      "amarillo": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "es-520",
+    "frame": "thing",
+    "sentence": "La momia observa el piano marrón",
+    "english": "The mummy observes the brown piano",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "piano": "piano",
+      "marrón": "marrón"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "marrón"
+      }
+    }
+  },
+  {
+    "id": "es-521",
+    "frame": "thing",
+    "sentence": "El zombi observa el piano amarillo",
+    "english": "The zombie observes the yellow piano",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "piano": "piano",
+      "amarillo": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "es-522",
+    "frame": "thing",
+    "sentence": "El zombi observa el piano marrón",
+    "english": "The zombie observes the brown piano",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "piano": "piano",
+      "marrón": "marrón"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "marrón"
+      }
+    }
+  },
+  {
+    "id": "es-523",
+    "frame": "thing",
+    "sentence": "La momia escucha el piano rosa",
+    "english": "The mummy listens to the pink piano",
+    "words": {
+      "momia": "momia",
+      "escucha": "escuchar",
+      "piano": "piano",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-524",
+    "frame": "place",
+    "sentence": "La ballena visita la playa",
+    "english": "The whale visits the beach",
+    "words": {
+      "ballena": "ballena",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
   }
 ]

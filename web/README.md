@@ -39,10 +39,8 @@ Oz, Greetings and the creatures' starter packs are left out of the alpha, and Te
 until it has sentences: add their ids there to sell them again.
 
 Everyone's first purchase is one of three mini-packs (`miniPackIds`). The two they don't choose merge
-into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. The mini-packs
-wait until Bran has written sentences for all their words: add `...miniPackIds` to `shopPackIds` to
-sell them, and a test says if a word still has none. Until then the tutorial goes from the G cap
-straight to the Parchment, which opens last.
+into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. A test says if a
+mini-pack's word has no sentence it can come up in. After the pack comes the G cap, then the Parchment.
 
 The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the player has. A word turned
 off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are

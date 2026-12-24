@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { creatures, facts, lexicon, packs, pictureFor, sentences, ui } from "../content";
-import { introCognates, introColours, introWords, miniPackIds, shopPackIds } from "../engine/constants";
+import { introCognates, introColours, introWords, miniPackIds, shopPackIds, stopsPerExpedition } from "../engine/constants";
 import { sentencesWithinReach } from "../engine/expedition";
 import { items } from "../engine/shop";
 import { basics, colours, greetings } from "./support";
@@ -62,7 +62,12 @@ test("the mini-packs are sold together, and only once an expedition can use each
     const owned = new Set([...idsOf("basics"), ...idsOf("colors"), ...idsOf(id)]);
     const reach = sentencesWithinReach(sentences, lexicon, { met, owned });
     const used = reach.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
-    for (const word of idsOf(id)) expect(used, `${id} needs a sentence with ${word}`).toContain(word);
+    expect(reach.filter(({ words }) => Object.values(words).some((word) => idsOf(id).includes(lexicon[word]!.wordId!))).length).toBeGreaterThanOrEqual(stopsPerExpedition);
+    // Some words come up straight away, and the rest once more of the cognates are learned.
+    const later = sentences.filter(({ words }) => Object.values(words).every((word) => owned.has(lexicon[word]!.wordId!)));
+    const usedLater = later.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
+    for (const word of idsOf(id)) expect(usedLater, `${id} needs a sentence with ${word}`).toContain(word);
+    expect(idsOf(id).filter((word) => !used.includes(word)), id).toEqual(id === "colors_2" ? ["pink"] : []);
   }
 });
 

@@ -54,12 +54,11 @@ export const miniPackIds: readonly string[] = ["colors_2", "aquatic_1", "daily_1
 export const rejectedPackId = (chosen: string) => `rejected_${chosen}`;
 /**
  * The packs in the shop, in order. For the alpha, The Wizard of Oz, Greetings and the creatures'
- * starter packs are left out; players who already have them keep them. Terran Creatures 1
- * (animals_1) and the mini-packs wait until they have sentences: add `...miniPackIds` to sell
- * those, all together. The tutorial has the player buy a first pack, once there's one here that
- * isn't free.
+ * starter packs are left out, and so is Terran Creatures 1 (animals_1) until it has sentences;
+ * players who already have them keep them. The mini-packs are sold all together or not at all.
+ * The tutorial has the player buy a first pack, if there's one here that isn't free.
  */
-export const shopPackIds: readonly string[] = ["basics", "colors"];
+export const shopPackIds: readonly string[] = ["basics", "colors", ...miniPackIds];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";
