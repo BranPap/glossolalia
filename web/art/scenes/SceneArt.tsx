@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
 import type { ScenePicture } from "../../engine/expedition";
-import { backdrops, stage } from "./Backdrops";
+import { backdrops, stage, street } from "./Backdrops";
 import { paint } from "./paint";
 import "./SceneArt.css";
-import { fitsTemplate, templates } from "./templates";
+import { fitsTemplate, sky, templates } from "./templates";
 
-/** Where a picture is set: the place it names, which can be what the verb acts on. */
-const settingOf = ({ what, where }: ScenePicture) => (what.id in backdrops ? what : where);
+/**
+ * Where a picture is set: the place it names, which can be what the verb acts on. Someone who
+ * visits the moon is on it, but someone who observes it isn't.
+ */
+const settingOf = ({ verb, what, where }: ScenePicture) =>
+  what.id in backdrops && !(templates[verb]?.isFromAfar && what.id in sky) ? what : where;
 
 /** Whether every part of a picture has a drawing. There's room for one place. */
 export const canDraw = (picture: ScenePicture) =>
@@ -21,8 +25,8 @@ export const canDraw = (picture: ScenePicture) =>
 export function SceneArt({ picture, children }: { picture: ScenePicture; children?: ReactNode }) {
   const { who, verb, what } = picture;
   const setting = settingOf(picture);
-  const place = setting ? backdrops[setting.id]! : stage;
-  const { Staging } = templates[verb]!;
+  const { Staging, isFromAfar } = templates[verb]!;
+  const place = setting ? backdrops[setting.id]! : isFromAfar ? street : stage;
   return (
     <svg className="scene-art" viewBox="0 0 360 240" aria-hidden="true">
       <place.Art coat={paint(setting?.colour, place.natural)} />

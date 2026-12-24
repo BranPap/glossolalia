@@ -13,7 +13,7 @@ interface Backdrop {
 
 const Canvas = ({ fill }: { fill: string }) => <rect width="360" height="240" fill={fill} />;
 
-/** Where a sentence names no place. */
+/** Where a sentence names no place, unless its verb belongs in the street. */
 function Stage({ coat }: { coat: Coat }) {
   return (
     <>
@@ -32,6 +32,46 @@ function Stage({ coat }: { coat: Coat }) {
     </>
   );
 }
+
+/** Where something is observed, if the sentence names no place. The sky has room for the moon. */
+function Street({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="var(--amethyst-deep)" />
+      {[[24, 26, 2.4], [104, 40, 2], [168, 18, 2.6], [222, 44, 2], [346, 24, 2.2]].map(([x, y, size]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${size})`}>
+          <Sparkle fill="var(--citrine-pale)" />
+        </g>
+      ))}
+      {[[-6, 82, 92], [76, 74, 72], [150, 84, 98], [234, 70, 66], [304, 64, 80]].map(([x, width, height], i) => (
+        <g key={x} transform={`translate(${x} 172)`}>
+          <path d={`M0 0V${-height!}H${width}V0Z`} fill={i % 2 ? coat.light : coat.base} />
+          <path d={`M-3 ${-height!}H${width! + 3}`} stroke={coat.dark} strokeWidth="6" />
+          {[0.26, 0.74].map((across) => (
+            <rect key={across} x={width! * across - 7} y={16 - height!} width="14" height="18" fill="var(--citrine-pale)" />
+          ))}
+          <path d={`M${width! / 2 - 8} 0V-28H${width! / 2 + 8}V0Z`} fill={coat.dark} />
+        </g>
+      ))}
+      <path d="M0 172H360V216H0Z" fill="var(--slate-bright)" />
+      <path d="M40 172L28 216M112 172L104 216M184 172V216M256 172L264 216M328 172L340 216" stroke="var(--slate-mid)" strokeWidth="2" />
+      <path d="M0 216H360V240H0Z" fill="var(--slate-dark)" />
+      <path d="M0 216H360" stroke="var(--slate-mid)" strokeWidth="5" />
+      <path d="M10 230H350" stroke="var(--amber-pale)" strokeWidth="3" strokeDasharray="26 18" />
+    </>
+  );
+}
+
+/** The moon as something to look at, centred on 0, 0. As a place, it's the ground. */
+export const FullMoon = ({ coat }: { coat: Coat }) => (
+  <>
+    <circle r="37" fill={coat.lighter} opacity="0.22" />
+    <circle r="30" fill={coat.base} />
+    {[[-10, -9, 7], [11, 3, 9], [-7, 14, 5], [9, -17, 4]].map(([x, y, r]) => (
+      <circle key={x} cx={x} cy={y} r={r} fill={coat.dark} />
+    ))}
+  </>
+);
 
 function Farm({ coat }: { coat: Coat }) {
   return (
@@ -280,6 +320,7 @@ function Zoo({ coat }: { coat: Coat }) {
 }
 
 export const stage: Backdrop = { Art: Stage, natural: "var(--amethyst-mid)" };
+export const street: Backdrop = { Art: Street, natural: "var(--slate-dark)" };
 
 /** Every place that has a drawing, by its word. */
 export const backdrops: Record<string, Backdrop> = {

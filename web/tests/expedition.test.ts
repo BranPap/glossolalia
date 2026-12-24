@@ -1,7 +1,8 @@
-import { createElement } from "react";
+import { type ComponentType, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import { backdrops } from "../art/scenes/Backdrops";
+import { type Coat, coatFrom } from "../art/colour";
+import { backdrops, FullMoon, street } from "../art/scenes/Backdrops";
 import { cast } from "../art/scenes/Cast";
 import { paints } from "../art/scenes/paint";
 import { canDraw, SceneArt } from "../art/scenes/SceneArt";
@@ -80,6 +81,32 @@ test("every character, colour, thing and backdrop fits every verb's template", (
       }
     }
   }
+});
+
+test("what's observed is seen from the street, with the moon in the sky", () => {
+  const draw = (verb: string, what: string, where?: string) =>
+    renderToStaticMarkup(
+      createElement(SceneArt, {
+        picture: { who: [{ id: "momia" }], verb, what: { id: what }, ...(where && { where: { id: where } }) },
+      }),
+    );
+  const drawingOf = (Art: ComponentType<{ coat: Coat }>, natural: string) =>
+    renderToStaticMarkup(createElement(Art, { coat: coatFrom(natural) }));
+  const streetArt = drawingOf(street.Art, street.natural);
+  const moonGround = drawingOf(backdrops.luna!.Art, backdrops.luna!.natural);
+  const moonInSky = drawingOf(FullMoon, backdrops.luna!.natural);
+
+  for (const verb of ["observar", "ver"]) {
+    expect(draw(verb, "piano")).toContain(streetArt);
+    expect(draw(verb, "luna")).toContain(streetArt);
+    expect(draw(verb, "luna")).toContain(moonInSky);
+    // A named place still wins.
+    expect(draw(verb, "piano", "museo")).not.toContain(streetArt);
+    expect(draw(verb, "luna", "museo")).toContain(moonInSky);
+    expect(draw(verb, "museo")).not.toContain(streetArt);
+  }
+  expect(draw("visitar", "luna")).toContain(moonGround);
+  expect(draw("adorar", "piano")).not.toContain(streetArt);
 });
 
 const wordIdsOf = ({ words }: SceneSentence) =>

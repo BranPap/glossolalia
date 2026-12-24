@@ -102,6 +102,9 @@ places any character from `Cast.tsx`, any thing the verb can act on from `Sound.
 `Backdrops.tsx`, each painted with the sentence's colour words from `paint.ts`. So a new drawing
 works in every sentence with that word, and a new verb needs one template, or a mark in `Marks.tsx`.
 
+A sentence that names no place is set on a stage, or in a plain street if its verb is `observar` or `ver`.
+There, things stand on the ground, except those listed in `sky` in `templates.tsx`, such as the moon.
+
 Players meet the creatures as Tutor Daemons, "Daemon" for short; the code calls them creatures. They speak
 the welcome page and the `tutorial` and `shopGuide` lines themselves, so those say "I".
 

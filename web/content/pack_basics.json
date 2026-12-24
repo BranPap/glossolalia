@@ -78,20 +78,19 @@
       }
     },
     {
-      "id": "theater",
-      "english": "theatre",
-      "emoji": "🎭",
-      "category": "places",
+      "id": "to_observe",
+      "english": "to observe",
+      "category": "actions",
       "tags": [
-        "place",
-        "building",
-        "city",
-        "art",
-        "fun"
+        "verb",
+        "action",
+        "sight",
+        "science",
+        "everyday"
       ],
       "translations": {
         "es": {
-          "word": "el teatro"
+          "word": "observar"
         }
       }
     },
@@ -167,19 +166,20 @@
       }
     },
     {
-      "id": "to_observe",
-      "english": "to observe",
-      "category": "actions",
+      "id": "theater",
+      "english": "theatre",
+      "emoji": "🎭",
+      "category": "places",
       "tags": [
-        "verb",
-        "action",
-        "sight",
-        "science",
-        "everyday"
+        "place",
+        "building",
+        "city",
+        "art",
+        "fun"
       ],
       "translations": {
         "es": {
-          "word": "observar"
+          "word": "el teatro"
         }
       }
     },

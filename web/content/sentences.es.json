@@ -1286,5 +1286,189 @@
         "colour": "verde"
       }
     }
+  },
+  {
+    "id": "es-456",
+    "frame": "thing",
+    "sentence": "La momia observa la luna",
+    "english": "The mummy observes the moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-457",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna",
+    "english": "The zombie observes the moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-458",
+    "frame": "thing",
+    "sentence": "El dragón observa la luna",
+    "english": "The dragon observes the moon",
+    "words": {
+      "dragón": "dragón",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-459",
+    "frame": "thing",
+    "sentence": "El fénix observa la luna",
+    "english": "The phoenix observes the moon",
+    "words": {
+      "fénix": "fénix",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-460",
+    "frame": "thing",
+    "sentence": "La momia observa la luna azul",
+    "english": "The mummy observes the blue moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-461",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna azul",
+    "english": "The zombie observes the blue moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-462",
+    "frame": "thing",
+    "sentence": "El dragón observa la luna azul",
+    "english": "The dragon observes the blue moon",
+    "words": {
+      "dragón": "dragón",
+      "observa": "observar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-463",
+    "frame": "thing",
+    "sentence": "El fénix observa la luna azul",
+    "english": "The phoenix observes the blue moon",
+    "words": {
+      "fénix": "fénix",
+      "observa": "observar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
   }
 ]
