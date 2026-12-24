@@ -9,8 +9,11 @@ const game = {
   coins: [{ amount: 10, reason: "fill-up", date: noon } as const],
 };
 
+/** What a copy without a learning history loads with. */
+const noHistory = { answers: [], sentences: [] };
+
 test("a saved copy loads back exactly", () => {
-  expect(readSaveText(JSON.stringify(toSave(game)))).toEqual({ ok: true, game });
+  expect(readSaveText(JSON.stringify(toSave(game)))).toEqual({ ok: true, game, history: noHistory });
 });
 
 test("a save with both creatures loads back exactly", () => {
@@ -22,7 +25,7 @@ test("a save with both creatures loads back exactly", () => {
     packId: "sampler_octopus",
     tutorial: null,
   };
-  expect(readSaveText(JSON.stringify(toSave(both)))).toEqual({ ok: true, game: both });
+  expect(readSaveText(JSON.stringify(toSave(both)))).toEqual({ ok: true, game: both, history: noHistory });
 });
 
 /** The parts that every version of a save has had. */
@@ -79,14 +82,14 @@ test("the five world packs become Basics, with their words' progress and the sho
 
 test("words turned off stay off in a copy, and older saves have every word on", () => {
   const withOff = { ...game, wordsOff: { es: ["dog"] } };
-  expect(readSaveText(JSON.stringify(toSave(withOff)))).toEqual({ ok: true, game: withOff });
+  expect(readSaveText(JSON.stringify(toSave(withOff)))).toEqual({ ok: true, game: withOff, history: noHistory });
   const { wordsOff: _, ...old } = game;
   expect(readSave({ app: "glossolalia", version: 6, game: old })).toEqual({ ok: true, game });
 });
 
 test("the expedition guide is shown once, also to players with an older save", () => {
   const read = { ...game, sawExpeditionGuide: true };
-  expect(readSaveText(JSON.stringify(toSave(read)))).toEqual({ ok: true, game: read });
+  expect(readSaveText(JSON.stringify(toSave(read)))).toEqual({ ok: true, game: read, history: noHistory });
   const { sawExpeditionGuide: _, ...old } = game;
   expect(readSave({ app: "glossolalia", version: 7, game: old })).toEqual({ ok: true, game });
 });
