@@ -589,7 +589,7 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   await page.getByRole("button", { name: "Let's go" }).click();
   for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
-  await expect(page.getByRole("heading", { name: "Hop made it!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "We made it back home!" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "5 coins, shop" })).toBeVisible();

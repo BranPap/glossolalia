@@ -225,7 +225,7 @@
       "miss": "Strike! It's “{answer}”.",
       "onward": "Onward",
       "finish": "Finish",
-      "wonTitle": "{name} made it!",
+      "wonTitle": "We made it back home!",
       "won": "All {stops} stops, with {strikes} of {limit} strikes.",
       "lostTitle": "Three strikes!",
       "lost": "{name} heads home from stop {stop} of {stops}. Polyglossia will still be there next time.",
