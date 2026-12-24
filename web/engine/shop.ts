@@ -12,7 +12,7 @@ import {
 import type { Species } from "./mood";
 import { type Game, hasAdopted, isFirstLesson, isIntro, type Look } from "./play";
 import type { Pronouns } from "./pronouns";
-import { endIfNoPacks, isShopLocked, newestPack } from "./tutorial";
+import { isShopLocked, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
 export const slots = ["hat", "aura"] as const;
@@ -94,12 +94,12 @@ export function wearLook(game: Game, look: Look, at: number): Game {
     at,
   );
   if (!coins) return game;
-  return endIfNoPacks({
+  return {
     ...game,
     coins,
     ownedItems: [...game.ownedItems, ...basket.map(({ id }) => id)],
     creature: { ...game.creature, look },
-  });
+  };
 }
 
 /** Buys a pack and starts on it. In the tutorial the player stays on the pack they have until they switch. */

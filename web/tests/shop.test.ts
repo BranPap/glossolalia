@@ -16,7 +16,7 @@ import {
   toggled,
   wearLook,
 } from "../engine/shop";
-import { markSeen, tutorialStep } from "../engine/tutorial";
+import { isParchmentLocked, markSeen, tutorialStep } from "../engine/tutorial";
 import { canSetOut } from "../screens/expeditions";
 import { roundWords } from "../screens/vocabulary";
 import { introWordIds, noon, state } from "./support";
@@ -70,7 +70,9 @@ test("nine words open the first expedition, and winning it opens the shop", () =
   expect(done.packId).toBe("basics"); // the player switches when they like
   expect(tutorialStep(done)).toBe("switchPack");
   expect(switchPack(done, "oz").packId).toBe("oz");
-  expect(markSeen(done, "switchPack").tutorial).toBeNull();
+  const switched = markSeen(done, "switchPack");
+  expect(tutorialStep(switched)).toBe("parchment");
+  expect(markSeen(switched, "parchment").tutorial).toBeNull();
 });
 
 test("the second lesson waits until the player switches to the colours", () => {
@@ -105,12 +107,13 @@ test("nothing else is for sale until both tutorial buys are made", () => {
   expect(adoptOli(open).resting.octopus).toBeDefined();
 });
 
-test("with no pack to sell, the tutorial ends with the cap and the shop opens", () => {
+test("with no pack to sell, the cap opens the shop, then the Parchment ends the tutorial", () => {
   onSale.ids = ["basics", "colors"];
   expect(tutorialStep(home)).toBe("cap");
   expect(adoptOli(addMotherlode(home, noon)).resting.octopus).toBeUndefined();
   const capped = wearLook(addMotherlode(home, noon), capOn, noon);
-  expect(capped.tutorial).toBeNull();
+  expect(tutorialStep(capped)).toBe("parchment");
+  expect(markSeen(capped, "parchment").tutorial).toBeNull();
   expect(adoptOli(capped).resting.octopus).toBeDefined();
 });
 
@@ -118,7 +121,18 @@ test("a player who had the cap before the packs went isn't stuck", () => {
   const capped = wearLook(home, capOn, noon);
   expect(tutorialStep(capped)).toBe("coins");
   onSale.ids = ["basics", "colors"];
-  expect(tutorialStep(capped)).toBeNull();
+  expect(tutorialStep(capped)).toBe("parchment");
+});
+
+test("the Parchment stays shut until its step, and is open to anyone past the tutorial", () => {
+  onSale.ids = ["basics", "colors"];
+  for (const game of [fresh, { ...fresh, progress: met(9) }, home]) {
+    expect(isParchmentLocked(game)).toBe(true);
+  }
+  const capped = wearLook(home, capOn, noon);
+  expect(isParchmentLocked(capped)).toBe(false);
+  expect(isParchmentLocked(markSeen(capped, "parchment"))).toBe(false);
+  expect(isParchmentLocked(rich)).toBe(false);
 });
 
 test("the tutorial's first pack costs 5, whichever it is, and the next its full price", () => {
