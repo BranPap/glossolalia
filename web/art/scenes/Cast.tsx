@@ -619,6 +619,48 @@ function Ant({ coat, isListening }: CharacterProps) {
   );
 }
 
+function Unicorn({ coat, isListening }: CharacterProps) {
+  const mane = "#C98BE0";
+  return (
+    <>
+      <path className="scene-wag scene-slow" d="M20-20Q44-22 42-50Q54-34 46-8" fill={mane} />
+      <path d="M-14-24V-4M14-24V-4" stroke={coat.dark} strokeWidth="11" strokeLinecap="round" />
+      <path d="M-14-4v0M14-4v0" stroke={coat.darker} strokeWidth="12" strokeLinecap="round" />
+      <ellipse cy="-36" rx="25" ry="20" fill={coat.base} />
+      <path d="M0-126L-7-98H7Z" fill="#F7C76E" />
+      <path d="M-5-106L5-110M-6-101L6-105" stroke="#C98B2E" strokeWidth="1.8" />
+      <path d="M-22-86L-25-106L-9-96ZM22-86L25-106L9-96Z" fill={coat.soft} />
+      <ellipse cy="-76" rx="23" ry="24" fill={coat.base} />
+      <path d="M-4-100Q-30-98-30-70Q-34-52-26-44Q-18-56-20-72Q-16-88 2-92Q12-94 8-100Z" fill={mane} />
+      <ellipse cy="-62" rx="15" ry="11" fill={coat.lighter} />
+      <path d="M-5-65v1M5-65v1" stroke={ink} strokeWidth="2.6" strokeLinecap="round" />
+      <Face y={-80} gap={11} isListening={isListening} />
+      <Smile y={-59} w={4} />
+    </>
+  );
+}
+
+function Robot({ coat, isListening }: CharacterProps) {
+  return (
+    <>
+      <path d="M-12-18V-5M12-18V-5" stroke={coat.darker} strokeWidth="8" />
+      <path d="M-22-6H-4V0H-22ZM4-6H22V0H4Z" fill={coat.dark} />
+      <path d="M-24-50Q-38-46-36-28M24-50Q38-46 36-28" fill="none" stroke={coat.darker} strokeWidth="6" strokeLinecap="round" />
+      <rect x="-24" y="-60" width="48" height="44" rx="8" fill={coat.base} />
+      <rect x="-14" y="-50" width="28" height="20" rx="4" fill={coat.lighter} />
+      <circle className="scene-glow" cx="-6" cy="-40" r="3.6" fill="#F0607E" />
+      <circle cx="6" cy="-40" r="3.6" fill="#F7C76E" />
+      <path d="M0-104V-116" stroke={coat.darker} strokeWidth="4" />
+      <circle className="scene-glow" cy="-119" r="5.5" fill="#F7C76E" />
+      <path d="M-32-88h6v14h-6ZM26-88h6v14h-6Z" fill={coat.dark} />
+      <rect x="-27" y="-104" width="54" height="42" rx="11" fill={coat.soft} />
+      <rect x="-21" y="-97" width="42" height="28" rx="8" fill="#EAF6F5" />
+      <Face y={-85} gap={10} isListening={isListening} />
+      <Smile y={-76} w={5} />
+    </>
+  );
+}
+
 /** Everyone who has a drawing, by their word. */
 export const cast: Record<string, Character> = {
   mujer: { Body: Woman, natural: "#2FA39A", hands: womanSkin },
@@ -644,4 +686,6 @@ export const cast: Record<string, Character> = {
   serpiente: { Body: Snake, natural: "#C9705A", handCount: 1 },
   murciélago: { Body: Bat, natural: "#74588C" },
   hormiga: { Body: Ant, natural: "#8A5744" },
+  unicornio: { Body: Unicorn, natural: "#F6EDF4" },
+  robot: { Body: Robot, natural: "#6FA9AE" },
 };

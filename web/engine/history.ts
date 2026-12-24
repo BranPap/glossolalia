@@ -28,8 +28,9 @@ export interface AnswerRecord {
   /** The `id` of a `SentenceRecord`, or null in feeding rounds. */
   sentence: string | null;
   /**
-   * What was offered, in the order shown: word ids, or for a whole sentence, 0 for the right
-   * translation and 1 to 3 for the wrong ones in the order of `wrongEnglish`.
+   * What was offered, in the order shown: word ids, or for a whole sentence, the `id`s of the
+   * `SentenceRecord`s whose translations they were. Older answers have numbers
+   * instead: 0 for the right translation and 1 to 3 for the wrong ones, as in `wrongEnglish`.
    */
   options: readonly string[] | readonly number[];
   /** Which option the player chose, counting from 0. */
@@ -48,7 +49,8 @@ export interface SentenceRecord {
   id: string;
   sentence: string;
   english: string;
-  wrongEnglish: readonly string[];
+  /** Only in older records, from when each sentence came with its own wrong translations. */
+  wrongEnglish?: readonly string[];
   /** Word ids by how they appear in the sentence. Grammatical words are left out. */
   words: Readonly<Record<string, string>>;
 }
@@ -61,7 +63,8 @@ export interface History {
 /** What one answer adds to the history. */
 export interface HistoryEntry {
   answer: AnswerRecord;
-  sentence?: SentenceRecord;
+  /** The sentence asked about and any others whose translations were offered. */
+  sentences: readonly SentenceRecord[];
 }
 
 /** When the round or expedition began, when the answer came, and how long it took. */
@@ -100,6 +103,7 @@ export function recordFeeding(
       choice: options.findIndex(({ id }) => id === choice.id),
       correct: choice.id === word.id,
     },
+    sentences: [],
   };
 }
 
@@ -108,7 +112,7 @@ export const historyId = (lexicon: Lexicon, word: string) => lexicon[word]!.word
 
 export function recordStop(
   game: Game,
-  { scene, asked, answer, options }: Stop,
+  { scene, asked, answer, options, offered }: Stop,
   choice: string,
   lexicon: Lexicon,
   timing: Timing,
@@ -133,21 +137,21 @@ export function recordStop(
       sentence: sentence.id,
       options: asked
         ? options.map((english) => historyId(lexicon, wordFor(english)))
-        : options.map((english) => [scene.english, ...scene.wrongEnglish].indexOf(english)),
+        : offered.map((each) => sentenceRecord(each, lexicon).id),
       choice: options.indexOf(choice),
       correct: choice === answer,
     },
-    sentence,
+    sentences: asked ? [sentence] : offered.map((each) => sentenceRecord(each, lexicon)),
   };
 }
 
 function sentenceRecord(scene: SceneSentence, lexicon: Lexicon): SentenceRecord {
-  const { id, sentence, english, wrongEnglish } = scene;
+  const { id, sentence, english } = scene;
   const words = Object.fromEntries(
     Object.entries(scene.words).map(([form, word]) => [form, historyId(lexicon, word)]),
   );
-  const mark = shortHash(JSON.stringify([sentence, english, wrongEnglish, words]));
-  return { id: `${id}.${mark}`, sentence, english, wrongEnglish, words };
+  const mark = shortHash(JSON.stringify([sentence, english, words]));
+  return { id: `${id}.${mark}`, sentence, english, words };
 }
 
 /** FNV-1a, 32 bits: up to seven letters and digits. */

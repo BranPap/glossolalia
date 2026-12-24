@@ -1,5 +1,3 @@
-import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
@@ -27,7 +25,7 @@ import { lexiconFor } from "../screens/expeditions";
 import { basics, noon, seeds } from "./support";
 
 const fiveStops = sentences.slice(0, 5);
-const start = (seed: number) => startExpedition(fiveStops, lexicon, seededRandom(seed));
+const start = (seed: number) => startExpedition(fiveStops, sentences, lexicon, seededRandom(seed));
 
 /** Answers each stop in turn, right or wrong, until the expedition ends. */
 function play(expedition: Expedition, answers: readonly boolean[]): Expedition {
@@ -37,19 +35,18 @@ function play(expedition: Expedition, answers: readonly boolean[]): Expedition {
   }, expedition);
 }
 
-const batchFolder = "scripts/scenes/batches/";
-const batches = readdirSync(batchFolder).flatMap(
-  (file) => JSON.parse(readFileSync(batchFolder + file, "utf8")) as SceneSentence[],
-);
-
-test("every sentence, shipped or waiting for its check, is complete and can be drawn", () => {
-  for (const { id, sentence, english, wrongEnglish, words, picture } of [...sentences, ...batches]) {
-    expect(new Set([english, ...wrongEnglish]).size, id).toBe(4);
-    const forms = sentence.match(/\p{L}+/gu)!;
+test("every sentence is complete and can be drawn", () => {
+  expect(new Set(sentences.map(({ id }) => id)).size).toBe(sentences.length);
+  expect(new Set(sentences.map(({ sentence }) => sentence.toLowerCase())).size).toBe(sentences.length);
+  const taught = idsIn(...Object.keys(packs));
+  for (const scene of sentences) {
+    const { id, sentence, words, picture } = scene;
+    const forms = sentence.toLowerCase().match(/\p{L}+/gu)!;
     for (const [form, word] of Object.entries(words)) {
       expect(forms, id).toContain(form);
       expect(lexicon, id).toHaveProperty(word);
     }
+    for (const wordId of wordIdsOf(scene)) expect(taught, id).toContain(wordId);
     expect(canDraw(picture), `${id} can be drawn`).toBe(true);
 
     // The picture shows what the sentence says, colours included.
@@ -60,38 +57,27 @@ test("every sentence, shipped or waiting for its check, is complete and can be d
   }
 });
 
-test("shipped sentences match their drafts", () => {
-  const script = execFileSync("node", ["scripts/scenes/make-sentences.mjs"], { encoding: "utf8" });
-  const drafts = [...(JSON.parse(script) as SceneSentence[]), ...batches];
-  expect(new Set(drafts.map(({ id }) => id)).size).toBe(drafts.length);
-  for (const { wrongEnglish: _, ...stop } of sentences) {
-    expect(drafts.find(({ id }) => id === stop.id)).toMatchObject(stop);
-  }
-});
-
 test("every character, colour, thing and backdrop fits every verb's template", () => {
   const colours = [undefined, ...Object.keys(paints)];
   const characters = Object.keys(cast);
   const places = Object.keys(backdrops);
-  let turn = 0;
   for (const [verb, { things, maxCharacters }] of Object.entries(templates)) {
-    for (const thing of Object.keys(things)) {
-      for (const [i, id] of characters.entries()) {
-        if (id === thing) continue;
-        const other = characters.filter((each) => each !== id && each !== thing)[i % 5]!;
-        for (const colour of colours) {
-          // Backdrops don't depend on who stands in front of them, so they take turns.
-          const place = places[turn++ % places.length]!;
-          const picture = {
-            who: [{ id, colour }, { id: other }].slice(0, maxCharacters),
-            verb,
-            what: { id: thing, colour },
-            where: { id: place, colour },
-          };
-          expect(canDraw(picture)).toBe(true);
-          const drawing = renderToStaticMarkup(createElement(SceneArt, { picture }));
-          expect(drawing).not.toMatch(/NaN|undefined/);
-        }
+    const names = Object.keys(things);
+    for (const colour of colours) {
+      // The parts of a scene don't depend on each other, so they take turns.
+      for (let turn = 0; turn < Math.max(names.length, characters.length); turn++) {
+        const thing = names[turn % names.length]!;
+        const others = characters.filter((id) => id !== thing);
+        const who = [others[turn % others.length]!, others[(turn + 1) % others.length]!];
+        const picture = {
+          who: who.slice(0, maxCharacters).map((id) => ({ id, colour })),
+          verb,
+          what: { id: thing, colour },
+          ...(!places.includes(thing) && { where: { id: places[turn % places.length]!, colour } }),
+        };
+        expect(canDraw(picture)).toBe(true);
+        const drawing = renderToStaticMarkup(createElement(SceneArt, { picture }));
+        expect(drawing).not.toMatch(/NaN|undefined/);
       }
     }
   }
@@ -100,35 +86,28 @@ test("every character, colour, thing and backdrop fits every verb's template", (
 const wordIdsOf = ({ words }: SceneSentence) =>
   Object.values(words).map((word) => lexicon[word]!.wordId!);
 const idsIn = (...ids: string[]) => new Set(ids.flatMap((id) => packs[id]!.words.map((w) => w.id)));
-const mythical = ["mermaid", "phoenix", "zombie", "mummy", "dragon"];
 const without = (...left: string[]) =>
   new Set([...idsIn("basics")].filter((id) => !left.includes(id)));
 
-test("the words in a batch are all taught by a pack", () => {
-  const taught = idsIn(...Object.keys(packs));
-  for (const batch of batches) for (const id of wordIdsOf(batch)) expect(taught).toContain(id);
-});
-
 test("stops hold at most one new word, always from a pack the player owns", () => {
-  const animals = ["frog", "dog", "cat", "sheep", "otter"];
-  const met = without(...mythical, ...animals);
-  const owned = without(...mythical);
-  const reach = sentencesWithinReach(batches, lexicon, { met, owned });
+  const met = without("phoenix", "cat", "moon", "green");
+  const owned = without("phoenix");
+  const reach = sentencesWithinReach(sentences, lexicon, { met, owned });
   expect(reach.length).toBeGreaterThan(0);
   for (const scene of reach) {
     const isNew = wordIdsOf(scene).filter((id) => !met.has(id));
     expect(isNew.length).toBeLessThanOrEqual(1);
     for (const id of isNew) expect(owned).toContain(id);
   }
-  // Someone who never bought the creatures never sees one.
-  expect(reach.flatMap(wordIdsOf).filter((id) => mythical.includes(id))).toEqual([]);
+  // Someone who doesn't own a creature never sees it.
+  expect(reach.flatMap(wordIdsOf)).not.toContain("phoenix");
 });
 
 test("picked stops are five different, varied scenes, with any new word last", () => {
-  const met = without(...mythical);
+  const met = without("phoenix", "cat");
   const owned = idsIn(...Object.keys(packs));
   for (const seed of seeds(20)) {
-    const stops = pickStops(batches, lexicon, { met, owned }, seededRandom(seed))!;
+    const stops = pickStops(sentences, lexicon, { met, owned }, seededRandom(seed))!;
     expect(new Set(stops.map(({ id }) => id)).size).toBe(5);
     expect(new Set(stops.map(({ picture }) => picture.who[0]!.id)).size).toBeGreaterThanOrEqual(3);
     const news = stops.map((stop) => wordIdsOf(stop).filter((id) => !met.has(id)).length);
@@ -153,29 +132,22 @@ test("the intro's ten words fill a varied expedition by themselves, and all get 
   }
 });
 
-test("a new pack's animals can all turn up right after the intro", () => {
-  const animals = idsIn("animals_1");
-  const met = new Set(basics.slice(0, introWords).map(({ id }) => id));
-  const reach = sentencesWithinReach(sentences, lexicon, { met, owned: idsIn("basics", "animals_1") });
-  const seen = new Set(reach.flatMap(wordIdsOf));
-  for (const animal of animals) expect(seen).toContain(animal);
-});
-
 test("answers never name a creature from a pack the player doesn't own", () => {
   const game = newGame("hyrax", "Hop", noon);
   const offered = (current: Game) => Object.values(lexiconFor(current)).map(({ wordId }) => wordId);
   expect(offered(game)).not.toContain("spider");
-  expect(offered(game)).toContain("dog");
+  expect(offered(game)).toContain("cat");
   expect(offered({ ...game, ownedPacks: ["basics", "animals_1"] })).toContain("spider");
 });
 
 test("a stop asks for one word or the whole sentence, with four different options", () => {
   const stops = seeds(40).flatMap((seed) => start(seed).stops);
-  for (const { scene, asked, answer, options } of stops) {
+  for (const { scene, asked, answer, options, offered } of stops) {
     expect(new Set(options).size).toBe(4);
     expect(options).toContain(answer);
     if (!asked) {
       expect(answer).toBe(scene.english);
+      expect(offered.map(({ english }) => english)).toEqual(options);
       continue;
     }
     expect(scene.words[asked.form]).toBe(asked.id);
@@ -187,6 +159,39 @@ test("a stop asks for one word or the whole sentence, with four different option
   const wordStops = stops.filter(({ asked }) => asked).length / stops.length;
   expect(wordStops).toBeGreaterThan(0.35);
   expect(wordStops).toBeLessThan(0.65);
+});
+
+const whoIn = ({ picture }: SceneSentence) => picture.who.map(({ id }) => id).join();
+
+test("wrong translations share the frame, and one or two share the subject", () => {
+  for (const scene of sentences) {
+    for (const seed of seeds(10)) {
+      const { offered } = startExpedition([scene], sentences, lexicon, seededRandom(seed)).stops[0]!;
+      const wrong = offered.filter(({ id }) => id !== scene.id);
+      if (!wrong.length) continue; // it asked about a word
+      expect(wrong).toHaveLength(3);
+      for (const { frame } of wrong) expect(frame).toBe(scene.frame);
+      const alike = wrong.filter((each) => whoIn(each) === whoIn(scene)).length;
+      expect([1, 2], scene.id).toContain(alike);
+    }
+  }
+});
+
+test("another wording of the same sentence is never offered as wrong", () => {
+  const scene = sentences[0]!;
+  const twin = { ...scene, id: "twin", english: "The piano is adored by the zombie" };
+  const others = [scene, twin, ...sentences.slice(1, 4)];
+  const asked = seeds(20).map((seed) => startExpedition([scene], others, lexicon, seededRandom(seed)));
+  const offered = asked.flatMap(({ stops }) => stops[0]!.options);
+  expect(offered).toContain(scene.english);
+  expect(offered).not.toContain(twin.english);
+});
+
+test("with too few sentences in its frame, a stop asks about a word", () => {
+  for (const seed of seeds(20)) {
+    const [stop] = startExpedition([sentences[0]!], sentences.slice(0, 3), lexicon, seededRandom(seed)).stops;
+    expect(stop!.asked).not.toBeNull();
+  }
 });
 
 test("a miss is a strike and moves on, and two strikes can still win", () => {

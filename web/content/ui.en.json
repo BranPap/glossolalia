@@ -189,7 +189,7 @@
       },
       "switchPack": {
         "title": "{pack} is yours!",
-        "body": "Tap here to switch packs any time. Basics still has more words for our expeditions."
+        "body": "Tap here to switch packs any time. Cognates of Creation still has more words for our expeditions."
       }
     },
     "shopGuide": {
@@ -204,7 +204,7 @@
       "theme": "{stops} stops, made from words you know",
       "firstTheme": "{stops} stops, made from your first ten words",
       "lockedIntro": "Opens when you know {total} words ({met} so far)",
-      "locked": "Learn more words from Basics to set out",
+      "locked": "Learn more words from Cognates of Creation to set out",
       "leave": "Leave the expedition",
       "stop": "Stop {stop} of {stops}",
       "strikes": "Strikes: {strikes} of {limit}",

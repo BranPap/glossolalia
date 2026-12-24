@@ -25,7 +25,7 @@ const vocabularyOf = (game: Game): Vocabulary => ({
   owned: isIntro(game) ? new Set() : wordsOn(game),
 });
 
-/** The approved sentences an expedition could use now. */
+/** The sentences an expedition could use now. */
 export const sentenceCount = (game: Game): number =>
   sentencesWithinReach(sentences, lexicon, vocabularyOf(game)).length;
 
@@ -61,8 +61,5 @@ export function expeditionTheme(game: Game): string {
 /** An expedition from the words the player knows. Only for a player who can set out. */
 export function setOut(game: Game): Expedition {
   const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random)!;
-  const hidden = Object.values(lexicon)
-    .filter(({ wordId }) => wordId && !isOn(game, wordId))
-    .map(({ english }) => english);
-  return startExpedition(stops, lexiconFor(game), Math.random, hidden);
+  return startExpedition(stops, sentences, lexiconFor(game), Math.random);
 }

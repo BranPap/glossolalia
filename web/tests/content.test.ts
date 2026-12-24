@@ -21,8 +21,8 @@ test("Greetings is the iOS app's twelve greetings and courtesies", () => {
   ]);
 });
 
-test("Basics is 25 words, all of them drawn in expeditions", () => {
-  expect(basics).toHaveLength(25);
+test("Cognates of Creation is 26 words, all of them drawn in expeditions", () => {
+  expect(basics).toHaveLength(26);
   const drawn = new Set(Object.values(lexicon).map(({ wordId }) => wordId));
   for (const { id } of basics) expect(drawn).toContain(id);
 });

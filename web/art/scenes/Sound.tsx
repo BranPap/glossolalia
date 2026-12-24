@@ -118,6 +118,24 @@ function Rhythm({ coat }: { coat: Coat }) {
   );
 }
 
+/** A guitar on a stand, its strings toward the player on its left. Drawn from its feet at 0, 0. */
+function Guitar({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <path d="M-20 0L0-34L24 0" fill="none" stroke="#5B4A66" strokeWidth="5" strokeLinecap="round" />
+      <g transform="rotate(8 0 -40)">
+        <rect x="-4.5" y="-112" width="9" height="56" fill={coat.darker} />
+        <path d="M-7-126H7L6-110H-6Z" fill={coat.dark} />
+        <path d="M-10-122h4M-10-115h4M6-122h4M6-115h4" stroke="#F7C76E" strokeWidth="3" />
+        <path d="M0-72C-22-74-22-52-15-48C-34-42-32-8 0-8S34-42 15-48C22-52 22-74 0-72Z" fill={coat.base} stroke={coat.dark} strokeWidth="3" />
+        <circle cy="-46" r="8.5" fill={coat.darker} />
+        <path d="M-10-22H10" stroke={coat.darker} strokeWidth="5" strokeLinecap="round" />
+        <path d="M-2.4-122V-22M0-122V-22M2.4-122V-22" stroke="#FFF6E6" strokeWidth="0.9" />
+      </g>
+    </>
+  );
+}
+
 /** Things a character can listen to, by their word. */
 export const sounds: Record<string, Thing> = {
   música: { Art: Music, natural: "#6A3A9C" },
@@ -127,4 +145,5 @@ export const sounds: Record<string, Thing> = {
 /** Things a character can play, by their word. */
 export const instruments: Record<string, Thing> = {
   piano: { Art: Piano, natural: "#8A5A3C" },
+  guitarra: { Art: Guitar, natural: "#C98448" },
 };

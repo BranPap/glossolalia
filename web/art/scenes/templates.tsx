@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { ScenePart, ScenePicture } from "../../engine/expedition";
+import { backdrops } from "./Backdrops";
 import { cast } from "./Cast";
+import { Footprints, Magnifier, RisingHearts } from "./Marks";
 import { paint } from "./paint";
 import { instruments, RisingNotes, sounds } from "./Sound";
 
@@ -8,7 +10,7 @@ import { instruments, RisingNotes, sounds } from "./Sound";
 // character, in any colour, in front of any backdrop, fits every one of them.
 
 interface Template {
-  /** What the verb can act on: the words that have a drawing for it. */
+  /** What the verb can act on: the words that have a drawing for it. A place is the backdrop. */
   things: Record<string, unknown>;
   maxCharacters: number;
   /** Draws everything but the backdrop. The ground is at y = 0, and x runs from 0 to 360. */
@@ -73,24 +75,60 @@ function Play({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
   );
 }
 
-function Instrument({ part, x, children }: { part: ScenePart; x: number; children?: ReactNode }) {
+/**
+ * For verbs that only need someone near something. `Mark` shows the verb. It's drawn around each
+ * character's feet, and is all that tells adoring from observing.
+ */
+const near = (Mark: ComponentType): Template["Staging"] =>
+  function Near({ who, what }) {
+    const sound = sounds[what.id];
+    const spots = who.length > 1 ? [138, 214] : [168];
+    return (
+      <>
+        {who.map((part, i) => (
+          <g key={part.id}>
+            <Actor part={part} x={spots[i]!} isListening={false} />
+            <g transform={`translate(${spots[i]} 0)`}>
+              <Mark />
+            </g>
+          </g>
+        ))}
+        {sound && (
+          <g transform="translate(284 -120) scale(0.6)">
+            <sound.Art coat={paint(what.colour, sound.natural)} />
+          </g>
+        )}
+        {instruments[what.id] && <Instrument part={what} x={304} isSilent />}
+        {cast[what.id] && <Actor part={what} x={292} isListening={false} />}
+      </>
+    );
+  };
+
+function Instrument({ part, x, isSilent, children }: { part: ScenePart; x: number; isSilent?: boolean; children?: ReactNode }) {
   const { Art, natural } = instruments[part.id]!;
   return (
     <g transform={`translate(${x} 0)`}>
       <Shadow width={46} />
       <Art coat={paint(part.colour, natural)} />
-      <g transform="translate(6 -112)">
-        <RisingNotes />
-      </g>
+      {!isSilent && (
+        <g transform="translate(6 -112)">
+          <RisingNotes />
+        </g>
+      )}
       {children}
     </g>
   );
 }
 
+const anything = { ...sounds, ...instruments, ...cast, ...backdrops };
+
 /** Every verb that has a template. */
 export const templates: Record<string, Template> = {
   escuchar: { things: { ...sounds, ...instruments, ...cast }, maxCharacters: 2, Staging: Listen },
   tocar: { things: instruments, maxCharacters: 1, Staging: Play },
+  adorar: { things: anything, maxCharacters: 2, Staging: near(RisingHearts) },
+  observar: { things: anything, maxCharacters: 2, Staging: near(Magnifier) },
+  visitar: { things: { ...cast, ...backdrops }, maxCharacters: 2, Staging: near(Footprints) },
 };
 
 /** Whether the verb's template has room and drawings for these characters and this thing. */
