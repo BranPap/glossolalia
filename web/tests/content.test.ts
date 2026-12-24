@@ -63,11 +63,7 @@ test("the mini-packs are sold together, and only once an expedition can use each
     const reach = sentencesWithinReach(sentences, lexicon, { met, owned });
     const used = reach.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
     expect(reach.filter(({ words }) => Object.values(words).some((word) => idsOf(id).includes(lexicon[word]!.wordId!))).length).toBeGreaterThanOrEqual(stopsPerExpedition);
-    // Some words come up straight away, and the rest once more of the cognates are learned.
-    const later = sentences.filter(({ words }) => Object.values(words).every((word) => owned.has(lexicon[word]!.wordId!)));
-    const usedLater = later.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
-    for (const word of idsOf(id)) expect(usedLater, `${id} needs a sentence with ${word}`).toContain(word);
-    expect(idsOf(id).filter((word) => !used.includes(word)), id).toEqual(id === "colors_2" ? ["pink"] : []);
+    for (const word of idsOf(id)) expect(used, `${id} needs a sentence with ${word}`).toContain(word);
   }
 });
 

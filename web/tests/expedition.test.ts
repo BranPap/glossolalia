@@ -146,13 +146,11 @@ test("too few sentences within reach pick nothing", () => {
   expect(pickStops(sentences, lexicon, nobody, seededRandom(1))).toBeNull();
 });
 
-test("the intro's ten words fill an expedition by themselves", () => {
+test("the intro's ten words fill an expedition by themselves, and all get used", () => {
   const met = new Set(introWordIds);
   const vocabulary = { met, owned: new Set<string>() };
   const reach = sentencesWithinReach(sentences, lexicon, vocabulary);
-  // Bran's sentences with white and black are still to come.
-  const used = new Set([...reach.flatMap(wordIdsOf), "white", "black"]);
-  expect(used).toEqual(met);
+  expect(new Set(reach.flatMap(wordIdsOf))).toEqual(met);
   for (const seed of seeds(20)) {
     const stops = pickStops(sentences, lexicon, vocabulary, seededRandom(seed))!;
     for (const stop of stops) for (const id of wordIdsOf(stop)) expect(met).toContain(id);

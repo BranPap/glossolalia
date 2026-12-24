@@ -2894,5 +2894,149 @@
         "id": "playa"
       }
     }
+  },
+  {
+    "id": "es-525",
+    "frame": "thing",
+    "sentence": "La momia observa la luna rosa",
+    "english": "The mummy observes the pink moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-526",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna rosa",
+    "english": "The zombie observes the pink moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-527",
+    "frame": "thing",
+    "sentence": "La momia observa la luna blanca",
+    "english": "The mummy observes the white moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "blanca": "blanco"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "blanco"
+      }
+    }
+  },
+  {
+    "id": "es-528",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna blanca",
+    "english": "The zombie observes the white moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "blanca": "blanco"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "blanco"
+      }
+    }
+  },
+  {
+    "id": "es-529",
+    "frame": "thing",
+    "sentence": "La momia observa la luna negra",
+    "english": "The mummy observes the black moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "negra": "negro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "negro"
+      }
+    }
+  },
+  {
+    "id": "es-530",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna negra",
+    "english": "The zombie observes the black moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "negra": "negro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "negro"
+      }
+    }
   }
 ]
