@@ -1,7 +1,8 @@
 {
   "app": {
     "title": "Glossolalia",
-    "tagline": "speak in new tongues"
+    "tagline": "speak in new tongues",
+    "branding": ["Science-backed", "Ad-free", "Open-source"]
   },
   "welcome": {
     "welcomeTo": "Welcome to",
