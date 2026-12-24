@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Creature } from "../art/Creature";
 import { BackIcon, CoinIcon } from "../art/icons";
 import { creatures, fill, fillFor, packs, speciesIds, snackOf, ui } from "../content";
-import { friendPrice, miniPackIds } from "../engine/constants";
+import { friendPrice, gCapId, miniPackIds } from "../engine/constants";
 import type { Species } from "../engine/mood";
 import { coinCount, type Game, hasAdopted, switchCreature } from "../engine/play";
 import {
@@ -23,7 +23,7 @@ import {
   wearLook,
   wears,
 } from "../engine/shop";
-import { arePacksLocked, isShopLocked, tutorialStep } from "../engine/tutorial";
+import { arePacksLocked, isShopLocked, type TutorialStep, tutorialStep } from "../engine/tutorial";
 import type { Pronouns } from "../engine/pronouns";
 import { type Pack, type Rarity, wordsIn } from "../engine/words";
 import { playChime } from "../sound/chimes";
@@ -31,10 +31,23 @@ import { PackMerge } from "./PackMerge";
 import { PackWords } from "./Packs";
 import { CoinBadge, Confirm, Picture, PronounPicker } from "./parts";
 import "./Shop.css";
+import { Spotlight, type ShopTarget } from "./Spotlight";
 import { sleepSummary } from "./Welcome";
 
 const tabs = ["dressUp", "packs", "friends"] as const;
 export type ShopTab = (typeof tabs)[number];
+
+const tabTargets: Partial<Record<ShopTab, ShopTarget>> = { dressUp: "dressUpTab", packs: "packsTab" };
+
+/** Where the tutorial's next purchase is. */
+const tabForStep: Partial<Record<TutorialStep, ShopTab>> = { starterPack: "packs", cap: "dressUp" };
+
+/** What the tutorial points at: the tab with the next purchase, then the purchase. */
+function targetIn(step: TutorialStep | null, tab: ShopTab): ShopTarget | null {
+  if (step === "starterPack") return tab === "packs" ? "miniPacks" : "packsTab";
+  if (step === "cap") return tab === "dressUp" ? "gCap" : "dressUpTab";
+  return null;
+}
 
 interface ShopProps {
   game: Game;
@@ -46,6 +59,16 @@ interface ShopProps {
 export function Shop({ game, startTab, onChange, onDone }: ShopProps) {
   const text = ui.shop;
   const [tab, setTab] = useState(startTab);
+  /** The purchases already pointed out. The tabs stay lit up until they're used. */
+  const [seen, setSeen] = useState<readonly ShopTarget[]>([]);
+  /** The mini-pack just bought, while the others merge. */
+  const [chosen, setChosen] = useState<string | null>(null);
+
+  const step = tutorialStep(game);
+  const target = targetIn(step, tab);
+  const isLit = target !== null && !seen.includes(target) && chosen === null;
+  const neededTab = step && tabForStep[step];
+  const see = (used: ShopTarget) => setSeen([...seen, used]);
 
   function buy(bought: Game) {
     onChange(bought);
@@ -63,38 +86,85 @@ export function Shop({ game, startTab, onChange, onDone }: ShopProps) {
       </header>
       <nav className="tabs">
         {tabs.map((id) => (
-          <button key={id} aria-pressed={id === tab} onClick={() => setTab(id)}>
+          <button
+            key={id}
+            aria-pressed={id === tab}
+            data-spotlight={tabTargets[id]}
+            disabled={neededTab != null && id !== neededTab && id !== tab}
+            onClick={() => setTab(id)}
+          >
             {text[id]}
           </button>
         ))}
       </nav>
 
-      <Guide game={game} tab={tab} onSeeTab={setTab} onDone={onDone} />
+      {!isLit && <Guide game={game} step={step} onDone={onDone} />}
 
       {tab === "dressUp" && (
         // A new key when another creature comes out, so the fitting room starts from its look.
-        <DressUp key={game.creature.species} game={game} onChange={onChange} onBuy={buy} />
+        <DressUp
+          key={game.creature.species}
+          game={game}
+          onChange={onChange}
+          onBuy={buy}
+          onTryCap={() => see("gCap")}
+        />
       )}
-      {tab === "packs" && <PackShelf game={game} onChange={onChange} onBuy={buy} />}
+      {tab === "packs" && <PackShelf
+          game={game}
+          onChange={onChange}
+          onBuy={buy}
+          onLook={() => see("miniPacks")}
+          onChoose={setChosen}
+        />}
       {tab === "friends" && <Friends game={game} onChange={onChange} onBuy={buy} />}
+      {chosen && <PackMerge chosen={chosen} game={game} onClose={() => setChosen(null)} />}
+      {isLit && (
+        <Tip key={target} target={target} game={game} onSeePacks={() => setTab("packs")} onGotIt={() => see(target)} />
+      )}
     </main>
   );
 }
 
-/** What to do next in the shop, while the tutorial is on. */
-function Guide({
-  game,
-  tab,
-  onSeeTab,
-  onDone,
-}: {
+interface TipProps {
+  target: ShopTarget;
   game: Game;
-  tab: ShopTab;
-  onSeeTab: (tab: ShopTab) => void;
-  onDone: () => void;
-}) {
+  onSeePacks: () => void;
+  onGotIt: () => void;
+}
+
+/** Points out the next purchase, or the tab it's in. */
+function Tip({ target, game, onSeePacks, onGotIt }: TipProps) {
   const text = ui.placeholder.shopGuide;
-  const step = tutorialStep(game);
+  const { species, look } = game.creature;
+  const { title, body } = {
+    packsTab: text.sale,
+    miniPacks: text.miniPacks,
+    dressUpTab: text.dressUp,
+    gCap: text.cap,
+  }[target];
+  const button = {
+    packsTab: { action: text.seePacks, onGotIt: onSeePacks },
+    dressUpTab: {}, // The player goes there by themselves.
+    miniPacks: { onGotIt },
+    gCap: { onGotIt },
+  }[target];
+  return (
+    <Spotlight
+      target={target}
+      title={title}
+      speaker={<Creature species={species} face="happy" look={look} />}
+      isLong={target === "miniPacks"}
+      {...button}
+    >
+      {body}
+    </Spotlight>
+  );
+}
+
+/** What to do next in the shop, while the tutorial is on and nothing is lit up. */
+function Guide({ game, step, onDone }: { game: Game; step: TutorialStep | null; onDone: () => void }) {
+  const text = ui.placeholder.shopGuide;
   if (!step) return null;
   const { species, look } = game.creature;
 
@@ -102,24 +172,10 @@ function Guide({
   let action: ReactNode = null;
   switch (step) {
     case "cap":
-      line = text.cap;
-      if (tab !== "dressUp") {
-        action = (
-          <button className="gold-button" onClick={() => onSeeTab("dressUp")}>
-            {text.capLink}
-          </button>
-        );
-      }
+      line = text.cap.body;
       break;
     case "starterPack":
-      line = text.starterPack;
-      if (tab !== "packs") {
-        action = (
-          <button className="gold-button" onClick={() => onSeeTab("packs")}>
-            {text.starterPackLink}
-          </button>
-        );
-      }
+      line = text.miniPacks.body;
       break;
     case "switchPack":
     case "parchment":
@@ -152,7 +208,7 @@ interface SectionProps {
 }
 
 /** A fitting room: try anything on, then buy what's new, or wear it if it's all owned. */
-function DressUp({ game, onChange, onBuy }: SectionProps) {
+function DressUp({ game, onChange, onBuy, onTryCap }: SectionProps & { onTryCap: () => void }) {
   const text = ui.shop;
   const { name, species, look: worn } = game.creature;
   const [look, setLook] = useState(worn);
@@ -197,7 +253,10 @@ function DressUp({ game, onChange, onBuy }: SectionProps) {
                   look={wears(look, item) ? look : toggled(look, item)}
                 />
               }
-              onToggle={() => setLook(toggled(look, item))}
+              onToggle={() => {
+                setLook(toggled(look, item));
+                if (item.id === gCapId) onTryCap();
+              }}
             />
           ))}
         </div>
@@ -211,7 +270,7 @@ function DressUp({ game, onChange, onBuy }: SectionProps) {
                 {text.wear}
               </button>
             ) : coinCount(game) >= total ? (
-              <button className="gold-button" onClick={() => setIsConfirming(true)}>
+              <button className={`gold-button ${step === "cap" ? "pulse" : ""}`} onClick={() => setIsConfirming(true)}>
                 {buyLabel}
               </button>
             ) : (
@@ -257,6 +316,7 @@ function ItemTile({ item, game, isTried, pulses, preview, onToggle }: ItemTilePr
     <button
       className={`card tile ${pulses ? "pulse" : ""}`}
       aria-pressed={isTried}
+      data-spotlight={item.id === gCapId ? "gCap" : undefined}
       disabled={isLocked}
       onClick={onToggle}
     >
@@ -271,14 +331,22 @@ function ItemTile({ item, game, isTried, pulses, preview, onToggle }: ItemTilePr
 
 const itemName = (id: string) => ui.shop.items[id as keyof typeof ui.shop.items];
 
-function PackShelf({ game, onChange, onBuy }: SectionProps) {
+interface PackShelfProps extends SectionProps {
+  /** Looked closer at a mini-pack in the tutorial. */
+  onLook: () => void;
+  /** Bought this mini-pack. */
+  onChoose: (packId: string) => void;
+}
+
+function PackShelf({ game, onChange, onBuy, onLook, onChoose }: PackShelfProps) {
   const text = ui.shop;
   const ids = packsInShop(game);
   const [openId, setOpenId] = useState<string | null>(null);
   const [reading, setReading] = useState<Pack | null>(null);
   const [confirming, setConfirming] = useState<Pack | null>(null);
-  /** The mini-pack just bought. */
-  const [chosen, setChosen] = useState<string | null>(null);
+  const isChoosing = tutorialStep(game) === "starterPack";
+  /** In the tutorial, the packs to choose from come first, by themselves. */
+  const choices = isChoosing ? ids.filter((id) => miniPackIds.includes(id)) : [];
 
   function status(pack: Pack): ReactNode {
     if (pack.id === game.packId) return <span className="good">{ui.packs.learningNow}</span>;
@@ -301,13 +369,52 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
     if (isPackLocked(game)) return <p className="detail">{ui.placeholder.locked}</p>;
     const price = packPrice(pack, game);
     return coinCount(game) >= price ? (
-      <button className="gold-button" onClick={() => setConfirming(pack)}>
+      <button className={`gold-button ${isChoosing ? "pulse" : ""}`} onClick={() => setConfirming(pack)}>
         {fill(text.buy, { price })}
       </button>
     ) : (
       <MoreToGo price={price} game={game} />
     );
   }
+
+  const shelf = (shown: readonly string[], className?: string) => (
+    <ExpandingTiles
+      ids={shown}
+      openId={openId}
+      onOpen={setOpenId}
+      className={className}
+      pulses={(id) => choices.includes(id) && openId === null}
+      tile={(id) => {
+        const pack = packs[id]!;
+        const isOnSale = !game.ownedPacks.includes(id) && packPrice(pack, game) < fullPackPrice(pack);
+        return (
+          <>
+            {isOnSale && <span className="sale">{text.sale}</span>}
+            <Picture emoji={pack.emoji} />
+            <b>{pack.title}</b>
+            <span className="soft">
+              {fill(ui.packs.words, { count: wordsIn(pack, game.language).length })}
+            </span>
+            <RarityBadge rarity={pack.rarity} />
+            {status(pack)}
+          </>
+        );
+      }}
+      details={(id) => {
+        const pack = packs[id]!;
+        return (
+          <>
+            <h2>{pack.title}</h2>
+            <p>{pack.summary}</p>
+            <button className="link" onClick={() => setReading(pack)}>
+              {fill(text.seeWords, { count: wordsIn(pack, game.language).length })}
+            </button>
+            {action(pack)}
+          </>
+        );
+      }}
+    />
+  );
 
   return (
     <>
@@ -316,38 +423,12 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
           ? ui.placeholder.packsSoon
           : text.packsIntro}
       </p>
-      <ExpandingTiles
-        ids={ids}
-        openId={openId}
-        onOpen={setOpenId}
-        tile={(id) => {
-          const pack = packs[id]!;
-          return (
-            <>
-              <Picture emoji={pack.emoji} />
-              <b>{pack.title}</b>
-              <span className="soft">
-                {fill(ui.packs.words, { count: wordsIn(pack, game.language).length })}
-              </span>
-              <RarityBadge rarity={pack.rarity} />
-              {status(pack)}
-            </>
-          );
-        }}
-        details={(id) => {
-          const pack = packs[id]!;
-          return (
-            <>
-              <h2>{pack.title}</h2>
-              <p>{pack.summary}</p>
-              <button className="link" onClick={() => setReading(pack)}>
-                {fill(text.seeWords, { count: wordsIn(pack, game.language).length })}
-              </button>
-              {action(pack)}
-            </>
-          );
-        }}
-      />
+      {isChoosing && (
+        <div data-spotlight="miniPacks" onClick={onLook}>
+          {shelf(choices, "trio")}
+        </div>
+      )}
+      {shelf(ids.filter((id) => !choices.includes(id)))}
       {reading && <PackWords pack={reading} game={game} onClose={() => setReading(null)} />}
       {confirming && (
         <Confirm
@@ -357,12 +438,11 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
           cancel={ui.settings.cancel}
           onConfirm={() => {
             onBuy(buyPack(game, confirming, Date.now()));
-            if (miniPackIds.includes(confirming.id)) setChosen(confirming.id);
+            if (miniPackIds.includes(confirming.id)) onChoose(confirming.id);
           }}
           onClose={() => setConfirming(null)}
         />
       )}
-      {chosen && <PackMerge chosen={chosen} game={game} onClose={() => setChosen(null)} />}
     </>
   );
 }
@@ -486,6 +566,8 @@ interface ExpandingTilesProps<Id extends string> {
   onOpen: (id: Id | null) => void;
   tile: (id: Id) => ReactNode;
   details: (id: Id) => ReactNode;
+  className?: string;
+  pulses?: (id: Id) => boolean;
 }
 
 /** Tiles that each open into a card under their row. */
@@ -495,19 +577,21 @@ function ExpandingTiles<Id extends string>({
   onOpen,
   tile,
   details,
+  className = "",
+  pulses,
 }: ExpandingTilesProps<Id>) {
   const card = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (openId) card.current?.scrollIntoView({ block: "nearest" });
   }, [openId]);
   return (
-    <div className="tiles">
+    <div className={`tiles ${className}`}>
       {ids.flatMap((id) => {
         const isOpen = id === openId;
         return [
           <button
             key={id}
-            className="card tile"
+            className={`card tile ${pulses?.(id) ? "pulse" : ""}`}
             aria-expanded={isOpen}
             onClick={() => onOpen(isOpen ? null : id)}
           >

@@ -125,7 +125,7 @@ export function Home({
           data-spotlight="shop"
           aria-label={fill(isIntro(game) ? ui.placeholder.shopLocked : text.shop, { coins })}
           disabled={isIntro(game)}
-          onClick={use("shop", () => onShop(step === "starterPack" ? "packs" : "dressUp"))}
+          onClick={use("shop", () => onShop("dressUp"))}
         >
           <CoinIcon />
           {coins}

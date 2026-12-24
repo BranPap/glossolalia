@@ -25,6 +25,17 @@
   border-color: var(--gold);
   box-shadow: 0 4px 24px color-mix(in srgb, var(--ink-black) 35%, transparent);
   outline: none;
+  /* Where there's little room, the words scroll and the button stays in view. */
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.spotlight-card.is-long {
+  --width: min(32rem, 100vw - 2rem);
+}
+
+.spotlight-card > .spoken {
+  align-items: safe center;
+  overflow-y: auto;
 }
 
 .spotlight-card h2 {
