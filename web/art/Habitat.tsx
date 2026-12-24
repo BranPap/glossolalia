@@ -1,7 +1,7 @@
 import { type ComponentType, useId } from "react";
 import type { Species } from "../engine/mood";
 import { BismuthForest } from "./BismuthForest";
-import { mix, plum } from "./colour";
+import { mix, shade } from "./colour";
 import { Kopje } from "./Kopje";
 import { Sparkle } from "./Sparkle";
 import { TidePool } from "./TidePool";
@@ -20,7 +20,7 @@ export const scene = { width: 360, height: 232 };
 export interface GroundProps {
   time: TimeOfDay;
   /** Dims a daytime colour to suit the time of day. */
-  tone: (hex: string) => string;
+  tone: (colour: string) => string;
 }
 
 /** Each creature's home, and the line it stands on there. */
@@ -31,9 +31,9 @@ export const habitats = {
 } satisfies Record<Species, { Ground: ComponentType<GroundProps>; groundY: number }>;
 
 const skies = {
-  day: ["#9CCFEA", "#F6E3CC"],
-  dusk: ["#E98F6A", "#F5CFA4"],
-  night: ["#1E0F3F", "#4B2B7A"],
+  day: ["var(--sapphire-bright)", "var(--sapphire-pale)"],
+  dusk: ["var(--ruby-bright)", "var(--amber-bright)"],
+  night: ["var(--amethyst-deep)", "var(--amethyst-dark)"],
 } as const;
 const dimming = { day: 0, dusk: 0.18, night: 0.5 };
 const stars = [
@@ -58,7 +58,7 @@ interface HabitatProps {
 export function Habitat({ species, time, visibleRight }: HabitatProps) {
   const { Ground } = habitats[species];
   const sky = useId();
-  const tone = (hex: string) => mix(hex, plum, dimming[time]);
+  const tone = (colour: string) => mix(colour, shade, dimming[time]);
   const [top, bottom] = skies[time];
   return (
     <>
@@ -80,15 +80,15 @@ function SkyLight({ time, shift }: { time: TimeOfDay; shift: number }) {
     case "day":
       return (
         <g transform={moved}>
-          <circle cx="300" cy="48" r="36" fill="#FFF4C8" opacity="0.45" />
-          <circle cx="300" cy="48" r="20" fill="#FFE08A" />
+          <circle cx="300" cy="48" r="36" fill="var(--citrine-pale)" opacity="0.45" />
+          <circle cx="300" cy="48" r="20" fill="var(--citrine-pale)" />
         </g>
       );
     case "dusk":
       return (
         <g transform={moved}>
-          <circle cx="292" cy="96" r="48" fill="#FFC07A" opacity="0.4" />
-          <circle cx="292" cy="96" r="28" fill="#FFB45E" />
+          <circle cx="292" cy="96" r="48" fill="var(--citrine-pale)" opacity="0.4" />
+          <circle cx="292" cy="96" r="28" fill="var(--citrine-mid)" />
         </g>
       );
     case "night":
@@ -102,7 +102,7 @@ function SkyLight({ time, shift }: { time: TimeOfDay; shift: number }) {
           <g transform={moved}>
             <path
               d="M298.75 29.05A17 17 0 1 0 315.17 53.67A15 15 0 0 1 298.75 29.05Z"
-              fill="#FFF1D0"
+              fill="var(--citrine-pale)"
             />
           </g>
         </>

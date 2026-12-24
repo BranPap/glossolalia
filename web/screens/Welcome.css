@@ -30,7 +30,7 @@
   font-family: var(--font-storybook);
   font-size: 1.7rem;
   font-style: italic;
-  text-shadow: 0 0 10px rgb(247 199 110 / 0.55);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--citrine-mid) 55%, transparent);
 }
 
 .spell span {

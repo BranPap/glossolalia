@@ -2,9 +2,9 @@ import { useId } from "react";
 import type { GroundProps } from "./Habitat";
 
 const water = {
-  day: [["#6FB6D2", 0.92], "#3B6E9E"],
-  dusk: [["#C9887A", 0.9], "#5A4A86"],
-  night: [["#34327A", 0.95], "#1B1446"],
+  day: [["var(--sapphire-bright)", 0.92], "var(--sapphire-dark)"],
+  dusk: [["var(--ruby-bright)", 0.9], "var(--amethyst-dark)"],
+  night: [["var(--sapphire-dark)", 0.95], "var(--sapphire-deep)"],
 } as const;
 const waves = Array.from({ length: 9 }, (_, i) => `q20 ${i % 2 === 0 ? -6 : 6} 40 0`).join("");
 const seaweed = [
@@ -36,10 +36,10 @@ export function TidePool({ time, tone }: GroundProps) {
         fill="white"
         opacity={time === "night" ? 0.04 : 0.1}
       />
-      <path d="M0 206Q180 186 360 200V900H0Z" fill={tone("#E2C49A")} />
-      <ellipse cx="36" cy="206" rx="38" ry="20" fill={tone("#7C6E86")} />
-      <ellipse cx="330" cy="204" rx="34" ry="22" fill={tone("#7C6E86")} />
-      <ellipse cx="318" cy="196" rx="18" ry="10" fill={tone("#9A8CA6")} />
+      <path d="M0 206Q180 186 360 200V900H0Z" fill={tone("var(--amber-pale)")} />
+      <ellipse cx="36" cy="206" rx="38" ry="20" fill={tone("var(--slate-mid)")} />
+      <ellipse cx="330" cy="204" rx="34" ry="22" fill={tone("var(--slate-mid)")} />
+      <ellipse cx="318" cy="196" rx="18" ry="10" fill={tone("var(--slate-bright)")} />
       <path
         d={seaweed
           .map(
@@ -48,7 +48,7 @@ export function TidePool({ time, tone }: GroundProps) {
           )
           .join("")}
         fill="none"
-        stroke={tone("#5E9E84")}
+        stroke={tone("var(--emerald-mid)")}
         strokeWidth="5"
         strokeLinecap="round"
       />

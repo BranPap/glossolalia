@@ -1,0 +1,60 @@
+/* Every color in the game, defined once. Change one here and it changes everywhere, except in
+   the few files that can't read this one: index.html, public/ and the color squares in
+   content/emoji/. tests/colors.test.ts says which of those are out of step.
+
+   Each gem runs from deep to pale. Ink Black is the darkest shade of all of them. */
+:root {
+  --ink-black: #090911;
+
+  --amethyst-deep: #271851;
+  --amethyst-dark: #5e359b;
+  --amethyst-mid: #8949a9;
+  --amethyst-bright: #c26ee0;
+  --amethyst-pale: #eae6f5;
+
+  --ruby-deep: #521818;
+  --ruby-dark: #c62525;
+  --ruby-mid: #a84848;
+  --ruby-bright: #e06e6e;
+  --ruby-pale: #f5e6e6;
+
+  --amber-deep: #5c2305;
+  --amber-dark: #b84a06;
+  --amber-mid: #f26b0f;
+  --amber-bright: #ff9d45;
+  --amber-pale: #fde8d3;
+
+  --citrine-deep: #b88a18;
+  --citrine-dark: #d4a900;
+  --citrine-mid: #e8bd35;
+  --citrine-bright: #f2c500;
+  --citrine-pale: #f7dd72;
+
+  --emerald-deep: #185220;
+  --emerald-dark: #419c35;
+  --emerald-mid: #48a857;
+  --emerald-bright: #6ee072;
+  --emerald-pale: #e6f5e6;
+
+  --sapphire-deep: #182751;
+  --sapphire-dark: #354f9b;
+  --sapphire-mid: #496ba9;
+  --sapphire-bright: #6e96e0;
+  --sapphire-pale: #e6ebf5;
+
+  /* Slate is waiting for Bran's grays. Until then, these are the game's old ones. */
+  --slate-dark: #40384c;
+  --slate-mid: #9a97a3;
+  --slate-bright: #b9b4c4;
+
+  /* Old colors that no gem can stand in for yet. */
+  --fur: #ce8a6f;
+  --wood: #a66e4a;
+  --wood-dark: #8a5738;
+  --skin-light: #e0a987;
+  --skin-mid: #a8694a;
+  --skin-dark: #8c5a3c;
+  --chalk: #f4efe6;
+  --pink: #ee93b5;
+  --blush: #f28f8f;
+}

@@ -17,7 +17,7 @@ export function FlameIcon({ lit }: { lit: boolean }) {
     <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
       <path
         d="M11 1C11.5 5 16.5 7 16.5 12.5A6.5 6.5 0 0 1 3.5 12.5C3.5 9.5 5 8 6 6.5C6.5 8 7 8.5 8 9C8 6 8.5 3 11 1Z"
-        fill={lit ? "#F28C38" : "var(--ink-soft)"}
+        fill={lit ? "var(--amber-mid)" : "var(--ink-soft)"}
       />
     </svg>
   );

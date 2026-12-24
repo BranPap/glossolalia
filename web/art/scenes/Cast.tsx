@@ -39,7 +39,7 @@ function Face({ x = 0, y, gap, isListening, r = 3.4 }: {
               <circle cx={r * 0.35} cy={-r * 0.4} r={r * 0.36} fill="white" />
             </>
           )}
-          <ellipse cx={Math.sign(side) * 4} cy="8" rx="4.2" ry="2.4" fill="#F28F8F" opacity="0.55" />
+          <ellipse cx={Math.sign(side) * 4} cy="8" rx="4.2" ry="2.4" fill="var(--blush)" opacity="0.55" />
         </g>
       ))}
     </>
@@ -72,22 +72,22 @@ function Smile({ x = 0, y, w = 5 }: { x?: number; y: number; w?: number }) {
   );
 }
 
-const womanSkin = "#A8694A";
-const manSkin = "#E0A987";
-const mermaidSkin = "#8C5A3C";
+const womanSkin = "var(--skin-mid)";
+const manSkin = "var(--skin-light)";
+const mermaidSkin = "var(--skin-dark)";
 
 function Woman({ coat, isListening }: CharacterProps) {
   return (
     <>
       <path d="M-8-14V-3M8-14V-3" stroke={womanSkin} strokeWidth="7" strokeLinecap="round" />
-      <path d="M-14-1h11M3-1h11" stroke="#7A2F4B" strokeWidth="6" strokeLinecap="round" />
-      <path d="M-21-92Q-34-60-25-46H25Q34-60 21-92Z" fill="#3A2030" />
+      <path d="M-14-1h11M3-1h11" stroke="var(--ruby-deep)" strokeWidth="6" strokeLinecap="round" />
+      <path d="M-21-92Q-34-60-25-46H25Q34-60 21-92Z" fill="var(--ink-black)" />
       <path d="M-13-62Q0-68 13-62L18-40 28-13Q0-5-28-13L-18-40Z" fill={coat.base} />
       <path d="M-18-40Q0-34 18-40L20-35Q0-29-20-35Z" fill={coat.dark} />
       <rect x="-5" y="-70" width="10" height="10" rx="4" fill={womanSkin} />
       <circle cy="-85" r="21" fill={womanSkin} />
-      <path d="M-22-83Q-24-110 0-110T22-83Q14-86 8-99Q-4-88-22-83Z" fill="#3A2030" />
-      <circle cx="16" cy="-105" r="5" fill="#F7C76E" />
+      <path d="M-22-83Q-24-110 0-110T22-83Q14-86 8-99Q-4-88-22-83Z" fill="var(--ink-black)" />
+      <circle cx="16" cy="-105" r="5" fill="var(--citrine-mid)" />
       <Face y={-84} gap={8} isListening={isListening} />
       <Smile y={-74} />
     </>
@@ -97,15 +97,15 @@ function Woman({ coat, isListening }: CharacterProps) {
 function Man({ coat, isListening }: CharacterProps) {
   return (
     <>
-      <path d="M-9-34V-6M9-34V-6" stroke="#4A4560" strokeWidth="14" strokeLinecap="round" />
-      <path d="M-17-1h13M4-1h13" stroke="#5B3A2A" strokeWidth="7" strokeLinecap="round" />
+      <path d="M-9-34V-6M9-34V-6" stroke="var(--slate-dark)" strokeWidth="14" strokeLinecap="round" />
+      <path d="M-17-1h13M4-1h13" stroke="var(--amber-deep)" strokeWidth="7" strokeLinecap="round" />
       <path d="M-22-60Q0-72 22-60L20-26Q0-20-20-26Z" fill={coat.base} />
       <path d="M0-62V-24" stroke={coat.dark} strokeWidth="2" />
       <circle cy="-88" r="21" fill={manSkin} />
-      <path d="M-21-86Q-20-64 0-64T21-86Q12-78 0-78T-21-86Z" fill="#7B4A2E" />
-      <path d="M-22-88Q-24-112 0-112T22-88Q18-100 0-101T-22-88Z" fill="#7B4A2E" />
+      <path d="M-21-86Q-20-64 0-64T21-86Q12-78 0-78T-21-86Z" fill="var(--amber-deep)" />
+      <path d="M-22-88Q-24-112 0-112T22-88Q18-100 0-101T-22-88Z" fill="var(--amber-deep)" />
       <Face y={-89} gap={8} isListening={isListening} />
-      <path d="M-5-75q5 5 10 0Z" fill="#F6E3D2" />
+      <path d="M-5-75q5 5 10 0Z" fill="var(--amber-pale)" />
     </>
   );
 }
@@ -116,10 +116,10 @@ const wool = [
 ] as const;
 
 function Sheep({ coat, isListening }: CharacterProps) {
-  const face = "#E6CDB4";
+  const face = "var(--amber-pale)";
   return (
     <>
-      <path d="M-14-12V-3M14-12V-3" stroke="#6B5A66" strokeWidth="9" strokeLinecap="round" />
+      <path d="M-14-12V-3M14-12V-3" stroke="var(--slate-dark)" strokeWidth="9" strokeLinecap="round" />
       {wool.map(([x, y, r]) => (
         <circle key={`${x} ${y}`} cx={x} cy={y} r={r} fill={coat.dark} />
       ))}
@@ -148,11 +148,11 @@ function Sheep({ coat, isListening }: CharacterProps) {
 }
 
 function Mermaid({ coat, isListening }: CharacterProps) {
-  const hair = "#E8705A";
+  const hair = "var(--ruby-bright)";
   return (
     <>
-      <ellipse cx="-2" cy="-7" rx="38" ry="12" fill="#7E7689" />
-      <ellipse cx="-6" cy="-12" rx="28" ry="8" fill="#958DA0" />
+      <ellipse cx="-2" cy="-7" rx="38" ry="12" fill="var(--slate-mid)" />
+      <ellipse cx="-6" cy="-12" rx="28" ry="8" fill="var(--slate-bright)" />
       <path d="M-22-98Q-42-60-24-36Q0-28 24-36Q40-62 22-98Z" fill={hair} />
       <path
         className="scene-tail"
@@ -181,7 +181,7 @@ function Mermaid({ coat, isListening }: CharacterProps) {
       <rect x="-5" y="-70" width="10" height="12" rx="4" fill={mermaidSkin} />
       <circle cy="-86" r="21" fill={mermaidSkin} />
       <path d="M-23-80Q-26-112 0-112T23-80Q16-92 4-101Q-8-90-23-80Z" fill={hair} />
-      <path d="M12-108l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1Z" fill="#F7C76E" />
+      <path d="M12-108l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1Z" fill="var(--citrine-mid)" />
       <Face y={-85} gap={8} isListening={isListening} />
       <Smile y={-75} />
     </>
@@ -245,11 +245,11 @@ function Cat({ coat, isListening }: CharacterProps) {
       <ellipse cx="-11" cy="-4" rx="9" ry="5" fill={coat.lighter} />
       <ellipse cx="11" cy="-4" rx="9" ry="5" fill={coat.lighter} />
       <path d="M-24-80L-23-106L-6-94ZM24-80L23-106L6-94Z" fill={coat.base} />
-      <path d="M-20-86L-19-99L-10-92ZM20-86L19-99L10-92Z" fill="#E8A3A0" />
+      <path d="M-20-86L-19-99L-10-92ZM20-86L19-99L10-92Z" fill="var(--pink)" />
       <ellipse cy="-76" rx="26" ry="21" fill={coat.base} />
       <path d="M-6-96l2 9M0-97v10M6-96l-2 9" stroke={coat.dark} strokeWidth="3" strokeLinecap="round" />
       <ellipse cy="-68" rx="11" ry="8" fill={coat.lighter} />
-      <path d="M-3.5-73h7l-3.5 4Z" fill="#D9707A" />
+      <path d="M-3.5-73h7l-3.5 4Z" fill="var(--ruby-bright)" />
       <Face y={-79} gap={11} isListening={isListening} />
       <path d="M-14-70l-16-3M-14-66l-16 2M14-70l16-3M14-66l16 2" stroke={coat.darker} strokeWidth="1.4" strokeLinecap="round" />
       <Smile y={-67} w={4} />
@@ -281,21 +281,21 @@ function Otter({ coat, isListening }: CharacterProps) {
 }
 
 function Phoenix({ coat, isListening }: CharacterProps) {
-  const flame = "#FFD36B";
+  const flame = "var(--citrine-pale)";
   return (
     <>
       <g className="scene-flicker">
         <path d="M-8-22Q-44-22-50 4Q-34-6-28-1Q-22-10-12-2ZM8-22Q44-22 50 4Q34-6 28-1Q22-10 12-2Z" fill={coat.dark} />
         <path d="M-6-20Q-30-18-34 0Q-22-8-16-2ZM6-20Q30-18 34 0Q22-8 16-2Z" fill={flame} />
       </g>
-      <path d="M-8-8v7M8-8v7" stroke="#C98A2B" strokeWidth="5" strokeLinecap="round" />
+      <path d="M-8-8v7M8-8v7" stroke="var(--citrine-deep)" strokeWidth="5" strokeLinecap="round" />
       <path d="M-23-34Q-24-66 0-68T23-34Q20-8 0-7T-23-34Z" fill={coat.base} />
       <path d="M-22-52Q-40-44-38-16Q-26-18-18-30ZM22-52Q40-44 38-16Q26-18 18-30Z" fill={coat.dark} />
       <path d="M-13-32Q0-24 13-32Q11-14 0-13T-13-32Z" fill={flame} />
       <path className="scene-flicker" d="M-10-96Q-16-112-4-122Q-4-112 2-108Q2-122 14-124Q8-114 14-104Q16-98 10-94Z" fill={flame} />
       <circle cy="-82" r="20" fill={coat.soft} />
       <Face y={-84} gap={9} isListening={isListening} />
-      <path d="M-6-78h12L0-68Z" fill="#C98A2B" />
+      <path d="M-6-78h12L0-68Z" fill="var(--citrine-deep)" />
     </>
   );
 }
@@ -303,16 +303,16 @@ function Phoenix({ coat, isListening }: CharacterProps) {
 function Zombie({ coat, isListening }: CharacterProps) {
   return (
     <>
-      <path d="M-9-30V-6M9-30V-6" stroke="#4B4A6B" strokeWidth="14" strokeLinecap="round" />
-      <path d="M-16-9l4 4 4-4 4 4 3-4M3-9l4 4 4-4 4 4 2-4" stroke="#1F0739" strokeWidth="2" fill="none" opacity="0.4" />
+      <path d="M-9-30V-6M9-30V-6" stroke="var(--sapphire-deep)" strokeWidth="14" strokeLinecap="round" />
+      <path d="M-16-9l4 4 4-4 4 4 3-4M3-9l4 4 4-4 4 4 2-4" stroke="var(--ink-black)" strokeWidth="2" fill="none" opacity="0.4" />
       <path d="M-17-2h13M5-2h12" stroke={coat.dark} strokeWidth="7" strokeLinecap="round" />
-      <path d="M-22-60Q0-70 22-60L20-24L12-29L5-22L-3-29L-11-22L-20-26Z" fill="#8C6A9E" />
+      <path d="M-22-60Q0-70 22-60L20-24L12-29L5-22L-3-29L-11-22L-20-26Z" fill="var(--amethyst-dark)" />
       <path d="M-14-46l9 3-2 6-8-2Z" fill={coat.base} />
       {isListening && (
         <path d="M-21-56Q-31-44-26-32M21-56Q31-44 26-32" stroke={coat.base} strokeWidth="8" fill="none" strokeLinecap="round" />
       )}
       <rect x="-19" y="-107" width="38" height="42" rx="15" fill={coat.base} />
-      <path d="M-20-92Q-22-112 0-111T20-92L13-99L7-93L0-100L-7-93L-13-99Z" fill="#35283F" />
+      <path d="M-20-92Q-22-112 0-111T20-92L13-99L7-93L0-100L-7-93L-13-99Z" fill="var(--ink-black)" />
       <Face y={-86} gap={8.5} isListening={isListening} />
       <path d="M9-104l8 9M11-97l6-4M8-101l5-4" stroke={coat.darker} strokeWidth="1.8" strokeLinecap="round" />
       <path d="M-8-74h16M-4-76v4M1-76v4M6-76v4" stroke={ink} strokeWidth="2" strokeLinecap="round" />
@@ -335,12 +335,12 @@ function Mummy({ coat, isListening }: CharacterProps) {
       )}
       <path className="scene-wag scene-slow" d="M20-32Q36-30 40-16Q46-8 54-12" stroke={coat.base} strokeWidth="6" fill="none" strokeLinecap="round" />
       <ellipse cy="-86" rx="22" ry="25" fill={coat.base} />
-      <rect x="-20" y="-93" width="40" height="17" rx="8" fill="#5B4636" />
+      <rect x="-20" y="-93" width="40" height="17" rx="8" fill="var(--amber-deep)" />
       {[-8.5, 8.5].map((x) =>
         isListening ? (
-          <path key={x} d={`M${x - 5}-83q5-6 10 0`} stroke="#FFE9B8" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path key={x} d={`M${x - 5}-83q5-6 10 0`} stroke="var(--citrine-pale)" strokeWidth="2.6" fill="none" strokeLinecap="round" />
         ) : (
-          <circle key={x} cx={x} cy="-84.5" r="4.4" fill="#FFE9B8" />
+          <circle key={x} cx={x} cy="-84.5" r="4.4" fill="var(--citrine-pale)" />
         ),
       )}
       <path d={wraps.join("")} stroke={coat.dark} strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
@@ -349,7 +349,7 @@ function Mummy({ coat, isListening }: CharacterProps) {
 }
 
 function Dragon({ coat, isListening }: CharacterProps) {
-  const horn = "#FFE9B8";
+  const horn = "var(--citrine-pale)";
   return (
     <>
       <g className="scene-tail">
@@ -416,8 +416,8 @@ function Kangaroo({ coat, isListening }: CharacterProps) {
       )}
       <ellipse cx="-13" cy="-105" rx="7.5" ry="18" transform="rotate(-12 -13 -105)" fill={coat.base} />
       <ellipse cx="13" cy="-105" rx="7.5" ry="18" transform="rotate(12 13 -105)" fill={coat.base} />
-      <ellipse cx="-13" cy="-104" rx="3.6" ry="12" transform="rotate(-12 -13 -104)" fill="#E8A3A0" />
-      <ellipse cx="13" cy="-104" rx="3.6" ry="12" transform="rotate(12 13 -104)" fill="#E8A3A0" />
+      <ellipse cx="-13" cy="-104" rx="3.6" ry="12" transform="rotate(-12 -13 -104)" fill="var(--pink)" />
+      <ellipse cx="13" cy="-104" rx="3.6" ry="12" transform="rotate(12 13 -104)" fill="var(--pink)" />
       <ellipse cy="-80" rx="20" ry="19" fill={coat.base} />
       <ellipse cy="-70" rx="12" ry="9" fill={coat.lighter} />
       <ellipse cy="-74" rx="5" ry="3.6" fill={ink} />
@@ -439,11 +439,11 @@ function Rabbit({ coat, isListening }: CharacterProps) {
         <path d="M-17-44Q-14-32-5-34M17-44Q14-32 5-34" fill="none" stroke={coat.dark} strokeWidth="6" strokeLinecap="round" />
       )}
       <path d="M-16-80Q-24-122-12-124T-3-84Z" fill={coat.base} />
-      <path d="M-13-86Q-18-114-12-116T-7-86Z" fill="#E8A3A0" />
+      <path d="M-13-86Q-18-114-12-116T-7-86Z" fill="var(--pink)" />
       <path d="M3-84Q2-112 12-120Q24-122 34-106Q25-107 20-101Q17-92 16-80Z" fill={coat.base} />
-      <path d="M8-88Q8-106 15-113Q20-112 21-109Q14-102 12-88Z" fill="#E8A3A0" />
+      <path d="M8-88Q8-106 15-113Q20-112 21-109Q14-102 12-88Z" fill="var(--pink)" />
       <ellipse cy="-71" rx="25" ry="20" fill={coat.base} />
-      <path d="M-3.5-70h7l-3.5 4Z" fill="#D9707A" />
+      <path d="M-3.5-70h7l-3.5 4Z" fill="var(--ruby-bright)" />
       <Face y={-75} gap={11} isListening={isListening} />
       <Smile y={-65} w={4} />
       <path d="M-3.5-61h7v6h-7ZM0-61v6" fill="white" stroke={coat.darker} strokeWidth="1" />
@@ -474,8 +474,8 @@ function Crab({ coat, isListening }: CharacterProps) {
       <circle cx="-13" cy="-66" r="10" fill={coat.soft} />
       <circle cx="13" cy="-66" r="10" fill={coat.soft} />
       <Eyes y={-66} gap={13} isListening={isListening} />
-      <ellipse cx="-20" cy="-27" rx="5" ry="3" fill="#F28F8F" opacity="0.7" />
-      <ellipse cx="20" cy="-27" rx="5" ry="3" fill="#F28F8F" opacity="0.7" />
+      <ellipse cx="-20" cy="-27" rx="5" ry="3" fill="var(--blush)" opacity="0.7" />
+      <ellipse cx="20" cy="-27" rx="5" ry="3" fill="var(--blush)" opacity="0.7" />
       <Smile y={-28} w={9} />
     </>
   );
@@ -484,7 +484,7 @@ function Crab({ coat, isListening }: CharacterProps) {
 function Whale({ coat, isListening }: CharacterProps) {
   return (
     <>
-      <path d="M0-92V-104M0-104Q-4-118-17-114M0-104Q4-118 17-114" fill="none" stroke="#9ADBEE" strokeWidth="5" strokeLinecap="round" />
+      <path d="M0-92V-104M0-104Q-4-118-17-114M0-104Q4-118 17-114" fill="none" stroke="var(--sapphire-pale)" strokeWidth="5" strokeLinecap="round" />
       <path className="scene-tail" d="M26-20Q48-14 55-32Q42-42 44-55Q58-54 62-43Q68-53 81-49Q79-34 66-29Q60-2 26-4Z" fill={coat.dark} />
       <path d="M-44-40Q-46-91 0-91T44-40Q44-2 0-2T-44-40Z" fill={coat.base} />
       <path d="M-40-30Q0-16 40-30Q34-2 0-2T-40-30Z" fill={coat.lighter} />
@@ -564,7 +564,7 @@ function Snake({ coat, isListening }: CharacterProps) {
       <path d="M-26-9l5 5M-10-5l4 5M8-5l4 5M22-8l5 4M-17-22l4 5M0-20l3 5M15-21l4 5" stroke={coat.lighter} strokeWidth="3.4" strokeLinecap="round" />
       <path d="M8-28Q22-44 6-54Q-8-62 0-78" fill="none" stroke={coat.base} strokeWidth="19" strokeLinecap="round" />
       <path d="M12-32Q20-44 7-52Q-3-58-3-66" fill="none" stroke={coat.lighter} strokeWidth="6" strokeLinecap="round" />
-      <path d="M0-78v13l-4 7M0-65l4 7" fill="none" stroke="#D9485F" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M0-78v13l-4 7M0-65l4 7" fill="none" stroke="var(--ruby-bright)" strokeWidth="2.6" strokeLinecap="round" />
       <ellipse cy="-87" rx="24" ry="18" fill={coat.base} />
       <path d="M-9-102l4 4M0-104v5M9-102l-4 4" stroke={coat.dark} strokeWidth="3.4" strokeLinecap="round" />
       <Face y={-89} gap={11} isListening={isListening} />
@@ -583,7 +583,7 @@ function Bat({ coat, isListening }: CharacterProps) {
       <path d="M-18-34Q-18-62 0-62T18-34Q16-7 0-7T-18-34Z" fill={coat.base} />
       <path d="M-11-32Q-9-48 0-48T11-32Q10-13 0-13T-11-32Z" fill={coat.lighter} />
       <path d="M-23-74L-28-112L-5-93ZM23-74L28-112L5-93Z" fill={coat.base} />
-      <path d="M-20-82L-23-102L-10-91ZM20-82L23-102L10-91Z" fill="#E8A3A0" />
+      <path d="M-20-82L-23-102L-10-91ZM20-82L23-102L10-91Z" fill="var(--pink)" />
       <ellipse cy="-76" rx="24" ry="20" fill={coat.base} />
       <ellipse cy="-72" rx="16" ry="13" fill={coat.soft} />
       <Face y={-79} gap={9} isListening={isListening} r={4} />
@@ -620,15 +620,15 @@ function Ant({ coat, isListening }: CharacterProps) {
 }
 
 function Unicorn({ coat, isListening }: CharacterProps) {
-  const mane = "#C98BE0";
+  const mane = "var(--amethyst-bright)";
   return (
     <>
       <path className="scene-wag scene-slow" d="M20-20Q44-22 42-50Q54-34 46-8" fill={mane} />
       <path d="M-14-24V-4M14-24V-4" stroke={coat.dark} strokeWidth="11" strokeLinecap="round" />
       <path d="M-14-4v0M14-4v0" stroke={coat.darker} strokeWidth="12" strokeLinecap="round" />
       <ellipse cy="-36" rx="25" ry="20" fill={coat.base} />
-      <path d="M0-126L-7-98H7Z" fill="#F7C76E" />
-      <path d="M-5-106L5-110M-6-101L6-105" stroke="#C98B2E" strokeWidth="1.8" />
+      <path d="M0-126L-7-98H7Z" fill="var(--citrine-mid)" />
+      <path d="M-5-106L5-110M-6-101L6-105" stroke="var(--citrine-deep)" strokeWidth="1.8" />
       <path d="M-22-86L-25-106L-9-96ZM22-86L25-106L9-96Z" fill={coat.soft} />
       <ellipse cy="-76" rx="23" ry="24" fill={coat.base} />
       <path d="M-4-100Q-30-98-30-70Q-34-52-26-44Q-18-56-20-72Q-16-88 2-92Q12-94 8-100Z" fill={mane} />
@@ -648,13 +648,13 @@ function Robot({ coat, isListening }: CharacterProps) {
       <path d="M-24-50Q-38-46-36-28M24-50Q38-46 36-28" fill="none" stroke={coat.darker} strokeWidth="6" strokeLinecap="round" />
       <rect x="-24" y="-60" width="48" height="44" rx="8" fill={coat.base} />
       <rect x="-14" y="-50" width="28" height="20" rx="4" fill={coat.lighter} />
-      <circle className="scene-glow" cx="-6" cy="-40" r="3.6" fill="#F0607E" />
-      <circle cx="6" cy="-40" r="3.6" fill="#F7C76E" />
+      <circle className="scene-glow" cx="-6" cy="-40" r="3.6" fill="var(--ruby-bright)" />
+      <circle cx="6" cy="-40" r="3.6" fill="var(--citrine-mid)" />
       <path d="M0-104V-116" stroke={coat.darker} strokeWidth="4" />
-      <circle className="scene-glow" cy="-119" r="5.5" fill="#F7C76E" />
+      <circle className="scene-glow" cy="-119" r="5.5" fill="var(--citrine-mid)" />
       <path d="M-32-88h6v14h-6ZM26-88h6v14h-6Z" fill={coat.dark} />
       <rect x="-27" y="-104" width="54" height="42" rx="11" fill={coat.soft} />
-      <rect x="-21" y="-97" width="42" height="28" rx="8" fill="#EAF6F5" />
+      <rect x="-21" y="-97" width="42" height="28" rx="8" fill="var(--sapphire-pale)" />
       <Face y={-85} gap={10} isListening={isListening} />
       <Smile y={-76} w={5} />
     </>
@@ -663,29 +663,29 @@ function Robot({ coat, isListening }: CharacterProps) {
 
 /** Everyone who has a drawing, by their word. */
 export const cast: Record<string, Character> = {
-  mujer: { Body: Woman, natural: "#2FA39A", hands: womanSkin },
-  hombre: { Body: Man, natural: "#C9693F", hands: manSkin },
-  oveja: { Body: Sheep, natural: "#EFE8DE" },
-  sirena: { Body: Mermaid, natural: "#35A79C", hands: mermaidSkin },
-  perro: { Body: Dog, natural: "#C58B55" },
-  rana: { Body: Frog, natural: "#6DB35C" },
+  mujer: { Body: Woman, natural: "var(--amethyst-mid)", hands: womanSkin },
+  hombre: { Body: Man, natural: "var(--citrine-deep)", hands: manSkin },
+  oveja: { Body: Sheep, natural: "var(--amethyst-pale)" },
+  sirena: { Body: Mermaid, natural: "var(--amethyst-bright)", hands: mermaidSkin },
+  perro: { Body: Dog, natural: "var(--wood)" },
+  rana: { Body: Frog, natural: "var(--emerald-dark)" },
   // Plain "el dragón" shouldn't look like "el dragón rojo", so these avoid the taught colours.
-  gato: { Body: Cat, natural: "#E3A66F" },
-  nutria: { Body: Otter, natural: "#8F6247" },
-  fénix: { Body: Phoenix, natural: "#F07F3C" },
-  zombi: { Body: Zombie, natural: "#B9B7C9" },
-  momia: { Body: Mummy, natural: "#E9DAC0" },
-  dragón: { Body: Dragon, natural: "#8F62C4" },
-  araña: { Body: Spider, natural: "#7D5570" },
-  canguro: { Body: Kangaroo, natural: "#C08A5E" },
-  conejo: { Body: Rabbit, natural: "#EED9CB" },
-  cangrejo: { Body: Crab, natural: "#EE8347" },
-  ballena: { Body: Whale, natural: "#A58BCB" },
-  pulpo: { Body: Octopus, natural: "#E88FAE" },
-  león: { Body: Lion, natural: "#D39A5F" },
-  serpiente: { Body: Snake, natural: "#C9705A", handCount: 1 },
-  murciélago: { Body: Bat, natural: "#74588C" },
-  hormiga: { Body: Ant, natural: "#8A5744" },
-  unicornio: { Body: Unicorn, natural: "#F6EDF4" },
-  robot: { Body: Robot, natural: "#6FA9AE" },
+  gato: { Body: Cat, natural: "var(--fur)" },
+  nutria: { Body: Otter, natural: "var(--wood-dark)" },
+  fénix: { Body: Phoenix, natural: "var(--amber-bright)" },
+  zombi: { Body: Zombie, natural: "var(--slate-bright)" },
+  momia: { Body: Mummy, natural: "var(--amber-pale)" },
+  dragón: { Body: Dragon, natural: "var(--amethyst-mid)" },
+  araña: { Body: Spider, natural: "var(--amethyst-dark)" },
+  canguro: { Body: Kangaroo, natural: "var(--fur)" },
+  conejo: { Body: Rabbit, natural: "var(--ruby-pale)" },
+  cangrejo: { Body: Crab, natural: "var(--amber-bright)" },
+  ballena: { Body: Whale, natural: "var(--amethyst-bright)" },
+  pulpo: { Body: Octopus, natural: "var(--amethyst-bright)" },
+  león: { Body: Lion, natural: "var(--citrine-deep)" },
+  serpiente: { Body: Snake, natural: "var(--ruby-bright)", handCount: 1 },
+  murciélago: { Body: Bat, natural: "var(--amethyst-mid)" },
+  hormiga: { Body: Ant, natural: "var(--wood-dark)" },
+  unicornio: { Body: Unicorn, natural: "var(--amethyst-pale)" },
+  robot: { Body: Robot, natural: "var(--slate-bright)" },
 };

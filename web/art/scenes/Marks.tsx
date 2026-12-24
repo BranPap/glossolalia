@@ -9,8 +9,8 @@ export function RisingHearts() {
       <g className="scene-rise" style={{ animationDelay: `${-1.07 * i!}s` }}>
         <path
           d="M0 9C-16-2-10-13-4-12Q-1-11 0-7Q1-11 4-12C10-13 16-2 0 9Z"
-          fill="#F0607E"
-          stroke="#FFF6E6"
+          fill="var(--ruby-bright)"
+          stroke="var(--amber-pale)"
           strokeWidth="1.6"
         />
       </g>
@@ -23,8 +23,8 @@ export function Magnifier() {
   return (
     <g transform="translate(44 -58)">
       <g className="scene-bob">
-        <path d="M-12 14L-24 30" stroke="#7A4A2E" strokeWidth="7" strokeLinecap="round" />
-        <circle r="17" fill="#D8F1F7" opacity="0.7" />
+        <path d="M-12 14L-24 30" stroke="var(--wood-dark)" strokeWidth="7" strokeLinecap="round" />
+        <circle r="17" fill="var(--sapphire-pale)" opacity="0.7" />
         <circle r="17" fill="none" stroke={ink} strokeWidth="4.5" />
         <path d="M-9-4Q-6-11 1-11" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" />
       </g>
@@ -41,7 +41,7 @@ export function Footprints() {
       cy={i % 2 ? 12 : 3}
       rx="6"
       ry="2.8"
-      fill="#FFF6E6"
+      fill="var(--amber-pale)"
       stroke={ink}
       strokeWidth="1"
       opacity={0.95 - i * 0.18}

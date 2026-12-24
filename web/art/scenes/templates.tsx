@@ -144,7 +144,7 @@ export function fitsTemplate({ who, verb, what }: ScenePicture): boolean {
 }
 
 const Shadow = ({ width = 32 }: { width?: number }) => (
-  <ellipse rx={width} ry="6" fill="#1F0739" opacity="0.28" />
+  <ellipse rx={width} ry="6" fill="var(--ink-black)" opacity="0.28" />
 );
 
 function Actor({ part, x, isListening }: { part: ScenePart; x: number; isListening: boolean }) {

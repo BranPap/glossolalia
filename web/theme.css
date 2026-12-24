@@ -1,3 +1,5 @@
+@import "./gems.css";
+
 /* Fonts are bundled so the game looks the same on every device. These files cover
    Spanish and Finnish; Greek needs the -greek- files from the same packages. */
 @font-face {
@@ -23,25 +25,28 @@
     format("woff2");
 }
 
-/* The "Moonlit menagerie" palette, from the iOS app's Theme.swift. */
+/* What each color does in the interface. Scenes and creatures use the gems at full strength;
+   the interface shades them down, so it stays in the background. */
 :root {
-  --night: #2d0a51;
-  --night-deep: #1f0739;
-  --ink: #fff1e2;
-  --ink-soft: rgb(255 241 226 / 0.68);
-  --gold: #f7c76e;
-  --ember: #bc764a;
-  --card: #3e1a66;
-  --card-border: rgb(247 199 110 / 0.22);
-  --track: #5a3389;
-  --spell: #f6b85c;
-  --spell-edge: #b8742f;
-  --on-spell: #2d0a51;
-  --right: #8fd9a0;
-  --wrong: #ff9283;
-  --hyrax: #ce8a6f;
-  --octopus: #c37dcd;
-  --kangaroo: #d9704f;
+  --night: color-mix(in srgb, var(--amethyst-deep) 75%, var(--ink-black));
+  --night-deep: var(--ink-black);
+  --ink: var(--amethyst-pale);
+  --ink-soft: color-mix(in srgb, var(--ink) 70%, transparent);
+  --gold: color-mix(in srgb, var(--citrine-mid) 85%, var(--amethyst-pale));
+  --ember: var(--amethyst-bright);
+  --card: color-mix(in srgb, var(--amethyst-dark) 22%, var(--amethyst-deep));
+  --card-border: color-mix(in srgb, var(--amethyst-mid) 40%, transparent);
+  --button: color-mix(in srgb, var(--amethyst-dark) 88%, var(--amethyst-deep));
+  --track: var(--ink-black);
+  --spell: color-mix(in srgb, var(--citrine-mid) 84%, var(--amethyst-deep));
+  --gold-button: color-mix(in srgb, var(--citrine-mid) 96%, var(--amethyst-deep));
+  --spell-edge: color-mix(in srgb, var(--citrine-deep) 72%, var(--amethyst-deep));
+  --on-spell: var(--ink-black);
+  --right: color-mix(in srgb, var(--emerald-bright) 80%, var(--amethyst-deep));
+  --wrong: color-mix(in srgb, var(--ruby-bright) 92%, var(--amethyst-pale));
+  --hyrax: color-mix(in srgb, var(--fur) 85%, var(--amethyst-deep));
+  --octopus: color-mix(in srgb, var(--amethyst-bright) 75%, var(--amethyst-deep));
+  --kangaroo: color-mix(in srgb, var(--amber-mid) 75%, var(--amethyst-deep));
 
   --font-body: "Rounded M+", ui-rounded, system-ui, sans-serif;
   --font-storybook: "Alegreya", ui-serif, Georgia, serif;
@@ -150,10 +155,10 @@ input:focus-visible {
   min-height: 3.25rem;
   padding: 0.6rem 1.1rem;
   border-radius: 18px;
-  background: var(--spell);
+  background: var(--gold-button);
   box-shadow:
     0 4px var(--spell-edge),
-    0 4px 14px rgb(246 184 92 / 0.35);
+    0 4px 14px color-mix(in srgb, var(--spell) 15%, transparent);
   color: var(--on-spell);
   font-weight: 800;
 }
@@ -173,7 +178,7 @@ input:focus-visible {
   padding: 0.4rem 1rem;
   border: 1px solid var(--card-border);
   border-radius: 14px;
-  background: var(--track);
+  background: var(--button);
   font-weight: 800;
 }
 
@@ -186,7 +191,7 @@ input:focus-visible {
   height: 2.75rem;
   border: 1px solid var(--card-border);
   border-radius: 50%;
-  background: var(--track);
+  background: var(--button);
 }
 
 /* A panel over the page */
@@ -201,7 +206,7 @@ input:focus-visible {
 }
 
 .sheet::backdrop {
-  background: rgb(31 7 57 / 0.75);
+  background: color-mix(in srgb, var(--ink-black) 75%, transparent);
 }
 
 .sheet header {
@@ -215,13 +220,18 @@ input:focus-visible {
   min-height: 2.5rem;
   padding: 0 1.1rem;
   border-radius: 99px;
-  background: var(--spell);
+  background: var(--gold-button);
   color: var(--on-spell);
   font-weight: 800;
 }
 
 .danger {
   color: var(--wrong);
+}
+
+/* The usual purple is too close to the red to read. */
+.quiet-button.danger {
+  background: var(--night-deep);
 }
 
 .tag {
@@ -306,7 +316,7 @@ input:focus-visible {
 @keyframes pulse {
   to {
     border-color: var(--gold);
-    outline: 3px solid rgb(247 199 110 / 0.7);
+    outline: 3px solid color-mix(in srgb, var(--citrine-mid) 70%, transparent);
     outline-offset: 2px;
   }
 }

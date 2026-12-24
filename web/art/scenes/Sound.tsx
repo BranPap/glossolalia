@@ -15,13 +15,13 @@ function Piano({ coat }: { coat: Coat }) {
       <rect x="-22" y="-92" width="66" height="86" rx="5" fill={coat.base} />
       <rect x="-27" y="-98" width="76" height="10" rx="4" fill={coat.soft} />
       <rect x="-14" y="-80" width="50" height="26" rx="4" fill={coat.dark} />
-      <rect x="-8" y="-78" width="24" height="20" rx="2" fill="#FFF6E6" />
-      <path d="M-4-73h16M-4-68h16M-4-63h10" stroke="#8D7F95" strokeWidth="1.4" />
+      <rect x="-8" y="-78" width="24" height="20" rx="2" fill="var(--amber-pale)" />
+      <path d="M-4-73h16M-4-68h16M-4-63h10" stroke="var(--slate-mid)" strokeWidth="1.4" />
       <path d="M-14-28H36V-14H-14Z" fill={coat.dark} opacity="0.6" />
       <path d="M-52-46H-14V-32H-48Q-52-32-52-37Z" fill={coat.soft} />
-      <path d="M-50-50H-14V-44H-50Z" fill="#FFF9EF" />
+      <path d="M-50-50H-14V-44H-50Z" fill="var(--amber-pale)" />
       {[-44, -38, -29, -23, -17].map((x) => (
-        <rect key={x} x={x} y="-50" width="3" height="3.6" fill="#2B1530" />
+        <rect key={x} x={x} y="-50" width="3" height="3.6" fill="var(--ink-black)" />
       ))}
     </>
   );
@@ -66,7 +66,7 @@ function Music({ coat }: { coat: Coat }) {
       <path
         d={`M${stave.map((x) => `${x} ${staveY(x)}`).join("L")}`}
         fill="none"
-        stroke="#FFF6E6"
+        stroke="var(--amber-pale)"
         strokeWidth="36"
         opacity="0.9"
       />
@@ -122,15 +122,15 @@ function Rhythm({ coat }: { coat: Coat }) {
 function Guitar({ coat }: { coat: Coat }) {
   return (
     <>
-      <path d="M-20 0L0-34L24 0" fill="none" stroke="#5B4A66" strokeWidth="5" strokeLinecap="round" />
+      <path d="M-20 0L0-34L24 0" fill="none" stroke="var(--slate-dark)" strokeWidth="5" strokeLinecap="round" />
       <g transform="rotate(8 0 -40)">
         <rect x="-4.5" y="-112" width="9" height="56" fill={coat.darker} />
         <path d="M-7-126H7L6-110H-6Z" fill={coat.dark} />
-        <path d="M-10-122h4M-10-115h4M6-122h4M6-115h4" stroke="#F7C76E" strokeWidth="3" />
+        <path d="M-10-122h4M-10-115h4M6-122h4M6-115h4" stroke="var(--citrine-mid)" strokeWidth="3" />
         <path d="M0-72C-22-74-22-52-15-48C-34-42-32-8 0-8S34-42 15-48C22-52 22-74 0-72Z" fill={coat.base} stroke={coat.dark} strokeWidth="3" />
         <circle cy="-46" r="8.5" fill={coat.darker} />
         <path d="M-10-22H10" stroke={coat.darker} strokeWidth="5" strokeLinecap="round" />
-        <path d="M-2.4-122V-22M0-122V-22M2.4-122V-22" stroke="#FFF6E6" strokeWidth="0.9" />
+        <path d="M-2.4-122V-22M0-122V-22M2.4-122V-22" stroke="var(--amber-pale)" strokeWidth="0.9" />
       </g>
     </>
   );
@@ -138,12 +138,12 @@ function Guitar({ coat }: { coat: Coat }) {
 
 /** Things a character can listen to, by their word. */
 export const sounds: Record<string, Thing> = {
-  música: { Art: Music, natural: "#6A3A9C" },
-  ritmo: { Art: Rhythm, natural: "#F7C76E" },
+  música: { Art: Music, natural: "var(--amethyst-dark)" },
+  ritmo: { Art: Rhythm, natural: "var(--citrine-mid)" },
 };
 
 /** Things a character can play, by their word. */
 export const instruments: Record<string, Thing> = {
-  piano: { Art: Piano, natural: "#8A5A3C" },
-  guitarra: { Art: Guitar, natural: "#C98448" },
+  piano: { Art: Piano, natural: "var(--wood-dark)" },
+  guitarra: { Art: Guitar, natural: "var(--wood)" },
 };

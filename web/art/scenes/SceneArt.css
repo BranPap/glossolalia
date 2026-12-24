@@ -4,8 +4,8 @@
 }
 
 .scene-notes {
-  color: #ffe9b8;
-  fill: #ffe9b8;
+  color: var(--amethyst-pale);
+  fill: var(--amethyst-pale);
 }
 
 /* Characters move from their feet, at 0, 0. Everything else moves around its own middle. */

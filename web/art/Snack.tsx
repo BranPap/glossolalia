@@ -5,10 +5,10 @@ import { BismuthCrystal } from "./BismuthForest";
 import { Sparkle } from "./Sparkle";
 
 const drawings: Record<SnackId, { Shape: () => ReactNode; glow: string }> = {
-  ambrosia: { Shape: AmbrosiaShape, glow: "#FFE08A" },
-  moonleaf: { Shape: MoonleafShape, glow: "#D9F0A0" },
-  starPearl: { Shape: StarPearlShape, glow: "#F3E3FF" },
-  bismuthBark: { Shape: BismuthBarkShape, glow: "#BDF0EE" },
+  ambrosia: { Shape: AmbrosiaShape, glow: "var(--citrine-pale)" },
+  moonleaf: { Shape: MoonleafShape, glow: "var(--emerald-bright)" },
+  starPearl: { Shape: StarPearlShape, glow: "var(--amethyst-pale)" },
+  bismuthBark: { Shape: BismuthBarkShape, glow: "var(--sapphire-pale)" },
 };
 
 /** The snack alone, in a 1 × 1 square, for use inside another drawing. */
@@ -39,17 +39,17 @@ function AmbrosiaShape() {
   return (
     <>
       <linearGradient id={shine} x1="0" y1="0" x2="0" y2="1">
-        <stop stopColor="#FFE9A8" />
-        <stop offset="1" stopColor="#E9A23B" />
+        <stop stopColor="var(--citrine-pale)" />
+        <stop offset="1" stopColor="var(--citrine-dark)" />
       </linearGradient>
       <rect x=".14" y=".24" width=".72" height=".62" rx=".2" fill={`url(#${shine})`} />
       <path
         d="M.14.46Q.12.2.36.2H.66Q.88.2.86.48Q.85.6.77.6Q.7.6.69.5Q.68.44.62.44Q.56.44.56.54V.64Q.55.73.48.73Q.41.73.4.64V.52Q.39.44.33.45Q.28.46.27.52Q.25.58.2.57Q.14.56.14.46Z"
-        fill="#C9701E"
+        fill="var(--amber-dark)"
       />
-      <path d="M.28.31Q.4.27.54.29" stroke="#FFE9A8" strokeWidth=".06" strokeLinecap="round" fill="none" />
+      <path d="M.28.31Q.4.27.54.29" stroke="var(--citrine-pale)" strokeWidth=".06" strokeLinecap="round" fill="none" />
       <g transform="translate(.82 .2) scale(.16 .2)">
-        <Sparkle fill="#FFFFFF" />
+        <Sparkle fill="white" />
       </g>
     </>
   );
@@ -58,8 +58,8 @@ function AmbrosiaShape() {
 function MoonleafShape() {
   return (
     <>
-      <path d="M.15.85Q.05.1.88.12Q.9.85.15.85Z" fill="#9ED08A" />
-      <path d="M.15.85L.8.2" stroke="#E8F7C8" strokeWidth=".06" strokeLinecap="round" />
+      <path d="M.15.85Q.05.1.88.12Q.9.85.15.85Z" fill="var(--emerald-mid)" />
+      <path d="M.15.85L.8.2" stroke="var(--emerald-pale)" strokeWidth=".06" strokeLinecap="round" />
     </>
   );
 }
@@ -69,9 +69,9 @@ function StarPearlShape() {
   return (
     <>
       <radialGradient id={shine} cx=".35" cy=".3" r=".714">
-        <stop stopColor="#FFFFFF" />
-        <stop offset=".5" stopColor="#E9D6F7" />
-        <stop offset="1" stopColor="#B99AD8" />
+        <stop stopColor="white" />
+        <stop offset=".5" stopColor="var(--amethyst-pale)" />
+        <stop offset="1" stopColor="var(--amethyst-bright)" />
       </radialGradient>
       <circle cx=".5" cy=".5" r=".35" fill={`url(#${shine})`} />
       <g transform="translate(.76 .24) scale(.16 .2)">
@@ -84,8 +84,8 @@ function StarPearlShape() {
 function BismuthBarkShape() {
   return (
     <>
-      <path d="M.06.5L.92.4L.96.72L.1.84Z" fill="#6E4E3A" />
-      <path d="M.06.5L.92.4L.93.5L.07.6Z" fill="#8A664C" />
+      <path d="M.06.5L.92.4L.96.72L.1.84Z" fill="var(--wood-dark)" />
+      <path d="M.06.5L.92.4L.93.5L.07.6Z" fill="var(--wood)" />
       {[
         [0.28, 0.46, 0.17, 12],
         [0.53, 0.4, 0.21, 32],

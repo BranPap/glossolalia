@@ -24,6 +24,7 @@ You need Node 22.12 or newer. From this folder:
 - `save/`: progress kept in the browser, and the copies players save and load
 - `art/`: drawings, as SVG components. `art/scenes/` holds the parts that expedition scenes are
   put together from, all placeholders until the artist's
+- `gems.css`: every color, by gem. `theme.css` says what each does in the interface
 - `sound/`: the chimes
 - `screens/`: what the player sees
 - `tests/`: fast tests, with the browser tests in `tests/site/`

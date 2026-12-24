@@ -33,8 +33,7 @@
 }
 
 .tabs [aria-pressed="true"] {
-  background: var(--track);
-  color: var(--gold);
+  background: var(--button);
 }
 
 .guide {
@@ -213,11 +212,11 @@
 }
 
 .rarity-common {
-  color: #dba077;
+  color: var(--amber-pale);
 }
 
 .rarity-rare {
-  color: #d5dbe8;
+  color: var(--sapphire-pale);
 }
 
 .rarity-legendary {
