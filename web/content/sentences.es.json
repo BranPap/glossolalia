@@ -1938,5 +1938,545 @@
         "colour": "verde"
       }
     }
+  },
+  {
+    "id": "es-484",
+    "frame": "thing",
+    "sentence": "El gato azul observa el piano verde",
+    "english": "The blue cat observes the green piano",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "observa": "observar",
+      "piano": "piano",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-485",
+    "frame": "thing",
+    "sentence": "El gato verde observa el piano azul",
+    "english": "The green cat observes the blue piano",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "observa": "observar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-486",
+    "frame": "thing",
+    "sentence": "El gato azul observa el piano",
+    "english": "The blue cat observes the piano",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-487",
+    "frame": "thing",
+    "sentence": "El gato verde observa el piano",
+    "english": "The green cat observes the piano",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-488",
+    "frame": "thing",
+    "sentence": "El gato escucha la guitarra",
+    "english": "The cat listens to the guitar",
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-489",
+    "frame": "thing",
+    "sentence": "El gato escucha el piano",
+    "english": "The cat listens to the piano",
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-490",
+    "frame": "thing",
+    "sentence": "El gato azul escucha la guitarra",
+    "english": "The blue cat listens to the guitar",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-491",
+    "frame": "thing",
+    "sentence": "El gato verde escucha la guitarra",
+    "english": "The green cat listens to the guitar",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-492",
+    "frame": "thing",
+    "sentence": "El gato escucha la guitarra verde",
+    "english": "The cat listens to the green guitar",
+    "words": {
+      "gato": "gato",
+      "escucha": "escuchar",
+      "guitarra": "guitarra",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "guitarra",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-493",
+    "frame": "thing",
+    "sentence": "El perro observa la naranja",
+    "english": "The dog observes the orange",
+    "words": {
+      "perro": "perro",
+      "observa": "observar",
+      "naranja": "la naranja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "la naranja"
+      }
+    }
+  },
+  {
+    "id": "es-494",
+    "frame": "thing",
+    "sentence": "El perro observa el piano",
+    "english": "The dog observes the piano",
+    "words": {
+      "perro": "perro",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-495",
+    "frame": "thing",
+    "sentence": "El perro observa el piano azul",
+    "english": "The dog observes the blue piano",
+    "words": {
+      "perro": "perro",
+      "observa": "observar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-496",
+    "frame": "thing",
+    "sentence": "El perro observa la luna",
+    "english": "The dog observes the moon",
+    "words": {
+      "perro": "perro",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-497",
+    "frame": "thing",
+    "sentence": "El perro observa la luna azul",
+    "english": "The dog observes the blue moon",
+    "words": {
+      "perro": "perro",
+      "observa": "observar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-498",
+    "frame": "thing",
+    "sentence": "El perro azul observa la luna",
+    "english": "The blue dog observes the moon",
+    "words": {
+      "perro": "perro",
+      "azul": "azul",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-499",
+    "frame": "thing",
+    "sentence": "El perro morado observa el piano",
+    "english": "The purple dog observes the piano",
+    "words": {
+      "perro": "perro",
+      "morado": "morado",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "morado"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-500",
+    "frame": "thing",
+    "sentence": "El perro morado escucha el piano",
+    "english": "The purple dog listens to the piano",
+    "words": {
+      "perro": "perro",
+      "morado": "morado",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "morado"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-501",
+    "frame": "thing",
+    "sentence": "El perro verde escucha la guitarra",
+    "english": "The green dog listens to the guitar",
+    "words": {
+      "perro": "perro",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-502",
+    "frame": "place",
+    "sentence": "El perro visita la luna",
+    "english": "The dog visits the moon",
+    "words": {
+      "perro": "perro",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-503",
+    "frame": "place",
+    "sentence": "El perro visita la luna verde",
+    "english": "The dog visits the green moon",
+    "words": {
+      "perro": "perro",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-504",
+    "frame": "place",
+    "sentence": "El perro visita el teatro",
+    "english": "The dog visits the theatre",
+    "words": {
+      "perro": "perro",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-505",
+    "frame": "place",
+    "sentence": "El perro visita el museo",
+    "english": "The dog visits the museum",
+    "words": {
+      "perro": "perro",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-506",
+    "frame": "place",
+    "sentence": "El perro morado visita la luna",
+    "english": "The purple dog visits the moon",
+    "words": {
+      "perro": "perro",
+      "morado": "morado",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "morado"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
   }
 ]

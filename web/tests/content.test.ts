@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { creatures, facts, lexicon, packs, pictureFor, sentences, ui } from "../content";
-import { introCognates, introColours, miniPackIds, shopPackIds } from "../engine/constants";
+import { introCognates, introColours, introWords, miniPackIds, shopPackIds } from "../engine/constants";
+import { sentencesWithinReach } from "../engine/expedition";
 import { items } from "../engine/shop";
 import { basics, colours, greetings } from "./support";
 
@@ -55,13 +56,13 @@ test("the orange that's a colour and the one that's a fruit are told apart", () 
 test("the mini-packs are sold together, and only once an expedition can use each of their words", () => {
   const sold = miniPackIds.filter((id) => shopPackIds.includes(id));
   expect([0, miniPackIds.length]).toContain(sold.length);
-  const start = [...basics, ...colours].map(({ id }) => id);
+  const idsOf = (id: string) => packs[id]!.words.map((word) => word.id);
   for (const id of sold) {
-    const words = packs[id]!.words.map((word) => word.id);
-    const reach = sentences
-      .map((sentence) => Object.values(sentence.words).map((word) => lexicon[word]!.wordId!))
-      .filter((ids) => ids.every((each) => start.includes(each) || words.includes(each)));
-    for (const word of words) expect(reach.flat(), `${id} needs a sentence with ${word}`).toContain(word);
+    const met = new Set([...introWords, ...idsOf(id)]);
+    const owned = new Set([...idsOf("basics"), ...idsOf("colors"), ...idsOf(id)]);
+    const reach = sentencesWithinReach(sentences, lexicon, { met, owned });
+    const used = reach.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
+    for (const word of idsOf(id)) expect(used, `${id} needs a sentence with ${word}`).toContain(word);
   }
 });
 
