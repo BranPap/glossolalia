@@ -7,6 +7,7 @@ import creatures from "./creatures.json";
 import facts from "./facts.json";
 import animals1 from "./pack_animals_1.json";
 import basics from "./pack_basics.json";
+import colors from "./pack_colors.json";
 import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
 import octopusStarter from "./pack_sampler_octopus.json";
@@ -32,6 +33,7 @@ type PackFile = Omit<Pack, "rarity" | "sampler"> & {
 
 const packFiles: PackFile[] = [
   basics,
+  colors,
   hyraxStarter,
   octopusStarter,
   greetings,

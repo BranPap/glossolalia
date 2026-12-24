@@ -11,7 +11,7 @@ import { tutorialSteps } from "../engine/tutorial";
 import { type HistoryFile, readHistory } from "./history";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 8;
+export const saveVersion = 9;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -49,6 +49,7 @@ function upgrade(game: unknown, version: number): unknown {
   if (version < 7) upgraded = { ...upgraded, wordsOff: {} };
   // Before version 8, nothing explained expeditions, so everyone gets the guide once.
   if (version < 8) upgraded = { ...upgraded, sawExpeditionGuide: false };
+  if (version < 9) upgraded = addColours(upgraded);
   return upgraded;
 }
 
@@ -66,6 +67,13 @@ function addBasics(game: Fields): Fields {
     packId: isWorldPack(packId) ? "basics" : packId,
     tutorial: null,
   };
+}
+
+/** Before version 9 the colours were in Basics, so everyone who has it gets their pack too. */
+function addColours(game: Fields): Fields {
+  const { ownedPacks } = game;
+  if (!Array.isArray(ownedPacks)) return game;
+  return { ...game, ownedPacks: [...freePacks, ...ownedPacks.filter((id) => !freePacks.includes(id))] };
 }
 
 /**

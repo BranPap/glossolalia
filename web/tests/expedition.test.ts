@@ -18,11 +18,10 @@ import {
   startExpedition,
 } from "../engine/expedition";
 import { type Game, coinCount, newGame } from "../engine/play";
-import { introWords } from "../engine/constants";
 import { seededRandom } from "../engine/random";
 import { readSave, toSave } from "../save/file";
 import { lexiconFor } from "../screens/expeditions";
-import { basics, noon, seeds } from "./support";
+import { introWordIds, noon, seeds } from "./support";
 
 const fiveStops = sentences.slice(0, 5);
 const start = (seed: number) => startExpedition(fiveStops, sentences, lexicon, seededRandom(seed));
@@ -87,7 +86,7 @@ const wordIdsOf = ({ words }: SceneSentence) =>
   Object.values(words).map((word) => lexicon[word]!.wordId!);
 const idsIn = (...ids: string[]) => new Set(ids.flatMap((id) => packs[id]!.words.map((w) => w.id)));
 const without = (...left: string[]) =>
-  new Set([...idsIn("basics")].filter((id) => !left.includes(id)));
+  new Set([...idsIn("basics", "colors")].filter((id) => !left.includes(id)));
 
 test("stops hold at most one new word, always from a pack the player owns", () => {
   const met = without("phoenix", "cat", "moon", "green");
@@ -116,12 +115,12 @@ test("picked stops are five different, varied scenes, with any new word last", (
 });
 
 test("too few sentences within reach pick nothing", () => {
-  const nobody = { met: new Set<string>(), owned: idsIn("basics") };
+  const nobody = { met: new Set<string>(), owned: idsIn("basics", "colors") };
   expect(pickStops(sentences, lexicon, nobody, seededRandom(1))).toBeNull();
 });
 
-test("the intro's ten words fill a varied expedition by themselves, and all get used", () => {
-  const met = new Set(basics.slice(0, introWords).map(({ id }) => id));
+test("the intro's nine words fill a varied expedition by themselves, and all get used", () => {
+  const met = new Set(introWordIds);
   const vocabulary = { met, owned: new Set<string>() };
   const reach = sentencesWithinReach(sentences, lexicon, vocabulary);
   expect(new Set(reach.flatMap(wordIdsOf))).toEqual(met);

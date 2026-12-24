@@ -167,13 +167,17 @@
         "title": "Feed me!",
         "body": "Learn some words to describe Polyglossia. Each right answer is a snack for me."
       },
+      "swapPacks": {
+        "title": "Time to swap packs",
+        "body": "You have a second pack, Colors of Creation. Tap here and pick it for your next lesson."
+      },
       "feedMore": {
         "title": "One more round",
         "body": "A few more words, and you'll know enough for me to show you around Polyglossia."
       },
       "expedition": {
         "title": "Time to set out!",
-        "body": "You know ten words now. Your first expedition is made entirely from them, and I'll be with you all the way. The shop opens when we make it to the end."
+        "body": "You know nine words now. Your first expedition is made entirely from them, and I'll be with you all the way. The shop opens when we make it to the end."
       },
       "coins": {
         "title": "I have room for more",
@@ -202,7 +206,7 @@
     "expedition": {
       "setOut": "Set out on an expedition",
       "theme": "{stops} stops, made from words you know",
-      "firstTheme": "{stops} stops, made from your first ten words",
+      "firstTheme": "{stops} stops, made from your first nine words",
       "lockedIntro": "Opens when you know {total} words ({met} so far)",
       "locked": "Learn more words from Cognates of Creation to set out",
       "leave": "Leave the expedition",
@@ -253,7 +257,7 @@
     "story": {
       "title": "Welcome to Polyglossia!",
       "body": "I'm {name}, your Tutor Daemon. This is a weird and wacky world, and I'll teach you the words to describe it. Each one you get right is a snack for me.",
-      "goal": "Feed me twice and you'll know ten words: enough for us to set out on your first expedition."
+      "goal": "Feed me twice and you'll know nine words: enough for us to set out on your first expedition."
     },
     "shopLocked": "{coins} coins. The shop opens after your first expedition",
     "parchment": {

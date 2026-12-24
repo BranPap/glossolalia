@@ -1,12 +1,14 @@
-import { freePacks, gCapId, shopPackIds, tutorialPrice } from "./constants";
-import { coinCount, type Game, introWordsLeft, isIntro } from "./play";
+import { coloursPackId, freePacks, gCapId, shopPackIds, tutorialPrice } from "./constants";
+import { coinCount, type Game, introWordsLeft, isFirstLesson, isIntro } from "./play";
 
-// The strict tutorial: feed twice to learn ten words, win an expedition made from
-// them, then spend the coins on the G cap and a first pack of their choice.
+// The strict tutorial: feed once to learn some cognates, switch to the colours, feed again to
+// learn a few, win an expedition made from all of those words, then spend the coins on the G cap and a first pack of their choice.
 
 export const tutorialSteps = [
   "feed",
-  /** Not enough words to set out yet. */
+  /** Switch to the colours for the second lesson. */
+  "swapPacks",
+  /** The second lesson. */
   "feedMore",
   "expedition",
   /** Too few coins for what's left to buy. */
@@ -35,7 +37,8 @@ export function tutorialStep(game: Game): TutorialStep | null {
   if (!game.tutorial) return null;
   if (isIntro(game)) {
     if (introWordsLeft(game) === 0) return "expedition";
-    return game.roundsPlayed > 0 ? "feedMore" : "feed";
+    if (isFirstLesson(game)) return "feed";
+    return game.packId === coloursPackId ? "feedMore" : "swapPacks";
   }
   if (isShopLocked(game)) {
     if (coinCount(game) < tutorialPrice) return "coins";

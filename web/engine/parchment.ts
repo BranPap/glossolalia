@@ -7,7 +7,7 @@ export function isOn(game: Game, wordId: string): boolean {
   return !game.wordsOff[game.language]?.includes(wordId);
 }
 
-/** The intro needs its ten words, so they can't be turned off until it's over. */
+/** The intro needs its words, so they can't be turned off until it's over. */
 export const canTurnWords = (game: Game) => !isIntro(game);
 
 /** Turns words on or off in the language being learned. */

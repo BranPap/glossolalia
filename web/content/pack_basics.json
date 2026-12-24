@@ -2,7 +2,7 @@
   "id": "basics",
   "title": "Cognates of Creation",
   "emoji": "🌱",
-  "summary": "The first 26 cognates you need to start building the world of Polyglossia.",
+  "summary": "The first 21 cognates you need to start building the world of Polyglossia.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -21,6 +21,94 @@
       "translations": {
         "es": {
           "word": "el zombi"
+        }
+      }
+    },
+    {
+      "id": "to_visit",
+      "english": "to visit",
+      "category": "travel",
+      "tags": [
+        "verb",
+        "action",
+        "travel",
+        "social",
+        "everyday"
+      ],
+      "translations": {
+        "es": {
+          "word": "visitar"
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "english": "moon",
+      "emoji": "🌕",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "sky",
+        "space",
+        "night",
+        "light"
+      ],
+      "translations": {
+        "es": {
+          "word": "la luna"
+        }
+      }
+    },
+    {
+      "id": "dragon",
+      "english": "dragon",
+      "emoji": "🐉",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "reptile",
+        "giant",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "el dragón"
+        }
+      }
+    },
+    {
+      "id": "theater",
+      "english": "theatre",
+      "emoji": "🎭",
+      "category": "places",
+      "tags": [
+        "place",
+        "building",
+        "city",
+        "art",
+        "fun"
+      ],
+      "translations": {
+        "es": {
+          "word": "el teatro"
+        }
+      }
+    },
+    {
+      "id": "mummy",
+      "english": "mummy",
+      "category": "mythical",
+      "tags": [
+        "mythical",
+        "magic",
+        "character",
+        "underground",
+        "story"
+      ],
+      "translations": {
+        "es": {
+          "word": "la momia"
         }
       }
     },
@@ -79,58 +167,6 @@
       }
     },
     {
-      "id": "dragon",
-      "english": "dragon",
-      "emoji": "🐉",
-      "category": "mythical",
-      "tags": [
-        "mythical",
-        "magic",
-        "reptile",
-        "giant",
-        "story"
-      ],
-      "translations": {
-        "es": {
-          "word": "el dragón"
-        }
-      }
-    },
-    {
-      "id": "mummy",
-      "english": "mummy",
-      "category": "mythical",
-      "tags": [
-        "mythical",
-        "magic",
-        "character",
-        "underground",
-        "story"
-      ],
-      "translations": {
-        "es": {
-          "word": "la momia"
-        }
-      }
-    },
-    {
-      "id": "to_visit",
-      "english": "to visit",
-      "category": "travel",
-      "tags": [
-        "verb",
-        "action",
-        "travel",
-        "social",
-        "everyday"
-      ],
-      "translations": {
-        "es": {
-          "word": "visitar"
-        }
-      }
-    },
-    {
       "id": "to_observe",
       "english": "to observe",
       "category": "actions",
@@ -144,42 +180,6 @@
       "translations": {
         "es": {
           "word": "observar"
-        }
-      }
-    },
-    {
-      "id": "theater",
-      "english": "theatre",
-      "emoji": "🎭",
-      "category": "places",
-      "tags": [
-        "place",
-        "building",
-        "city",
-        "art",
-        "fun"
-      ],
-      "translations": {
-        "es": {
-          "word": "el teatro"
-        }
-      }
-    },
-    {
-      "id": "blue",
-      "english": "blue",
-      "emoji": "🟦",
-      "category": "colours",
-      "tags": [
-        "colour",
-        "adjective",
-        "describing",
-        "rainbow",
-        "sky"
-      ],
-      "translations": {
-        "es": {
-          "word": "azul"
         }
       }
     },
@@ -255,24 +255,6 @@
       }
     },
     {
-      "id": "red",
-      "english": "red",
-      "emoji": "🟥",
-      "category": "colours",
-      "tags": [
-        "colour",
-        "adjective",
-        "describing",
-        "rainbow",
-        "warm-colour"
-      ],
-      "translations": {
-        "es": {
-          "word": "rojo"
-        }
-      }
-    },
-    {
       "id": "cat",
       "english": "cat",
       "emoji": "🐱",
@@ -291,24 +273,6 @@
       }
     },
     {
-      "id": "moon",
-      "english": "moon",
-      "emoji": "🌕",
-      "category": "nature",
-      "tags": [
-        "nature",
-        "sky",
-        "space",
-        "night",
-        "light"
-      ],
-      "translations": {
-        "es": {
-          "word": "la luna"
-        }
-      }
-    },
-    {
       "id": "to_listen",
       "english": "to listen to",
       "emoji": "👂",
@@ -323,24 +287,6 @@
       "translations": {
         "es": {
           "word": "escuchar"
-        }
-      }
-    },
-    {
-      "id": "green",
-      "english": "green",
-      "emoji": "🟩",
-      "category": "colours",
-      "tags": [
-        "colour",
-        "adjective",
-        "describing",
-        "rainbow",
-        "nature"
-      ],
-      "translations": {
-        "es": {
-          "word": "verde"
         }
       }
     },
@@ -398,24 +344,6 @@
       }
     },
     {
-      "id": "gray",
-      "english": "grey",
-      "emoji": "🩶",
-      "category": "colours",
-      "tags": [
-        "colour",
-        "adjective",
-        "describing",
-        "metal",
-        "weather"
-      ],
-      "translations": {
-        "es": {
-          "word": "gris"
-        }
-      }
-    },
-    {
       "id": "robot",
       "english": "robot",
       "emoji": "🤖",
@@ -430,24 +358,6 @@
       "translations": {
         "es": {
           "word": "el robot"
-        }
-      }
-    },
-    {
-      "id": "yellow",
-      "english": "yellow",
-      "emoji": "🟨",
-      "category": "colours",
-      "tags": [
-        "colour",
-        "adjective",
-        "describing",
-        "rainbow",
-        "warm-colour"
-      ],
-      "translations": {
-        "es": {
-          "word": "amarillo"
         }
       }
     },

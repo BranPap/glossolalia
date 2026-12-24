@@ -23,9 +23,10 @@ export const roundLength = 6;
 export const newWordsWhileFewMet = 4;
 export const newWordsAfterwards = 3;
 export const fewWordsMetLimit = 6;
-/** The intro teaches this many words, over two rounds, before the first expedition. */
-export const introWords = 10;
-export const introWordsPerRound = 5;
+/** The intro's first round teaches this many cognates, and its second this many colours. */
+export const introCognates = 6;
+export const introColours = 3;
+export const introWords = introCognates + introColours;
 export const optionCount = 4;
 /** From this level a word with an emoji can be asked by picture alone. */
 export const pictureQuestionsFromLevel = 2;
@@ -43,14 +44,16 @@ export const stopsPerExpedition = 5;
 export const strikesAllowed = 3;
 
 /** The packs everyone has from the start. */
-export const freePacks: readonly string[] = ["basics"];
+export const freePacks: readonly string[] = ["basics", "colors"];
+/** The one the intro has the player switch to for their second round. */
+export const coloursPackId = "colors";
 /**
  * The packs in the shop, in order. For the alpha, The Wizard of Oz, Greetings and the creatures'
  * starter packs are left out, and so is Terran Creatures 1 (animals_1) until it has sentences;
  * players who already have them keep them. The tutorial ends with buying a first pack, once
  * there's one here that isn't free.
  */
-export const shopPackIds: readonly string[] = ["basics"];
+export const shopPackIds: readonly string[] = ["basics", "colors"];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";

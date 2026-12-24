@@ -158,7 +158,12 @@ input:focus-visible {
   font-weight: 800;
 }
 
-.gold-button:active {
+.gold-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.gold-button:active:enabled {
   transform: translateY(4px);
   box-shadow: none;
 }

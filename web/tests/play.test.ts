@@ -2,9 +2,10 @@ import { expect, test } from "vitest";
 import { balance, coinsForFeeding } from "../engine/coins";
 import { beginRound, coinCount, finishRound, type Game, newGame, playAnswer, setPronouns, switchCreature } from "../engine/play";
 import { seededRandom } from "../engine/random";
+import { switchPack } from "../engine/shop";
 import { satiationAt } from "../engine/satiation";
 import { currentQuestion, nextQuestion } from "../engine/round";
-import { basics, greetings, hours, noon, state } from "./support";
+import { basics, colours, greetings, hours, introWordIds, noon, state } from "./support";
 
 const random = seededRandom(1);
 
@@ -23,17 +24,17 @@ function playPerfectRound(start: Game, words = greetings) {
 /** Past the tutorial. */
 const settled: Game = { ...newGame("hyrax", "Hop", noon), tutorial: null };
 
-test("two perfect rounds teach the intro's ten words, fill Hop and pay 10 coins once", () => {
+test("a round of cognates and a round of colours teach the intro's nine words, fill Hop and pay 10 coins once", () => {
   const { game: once } = playPerfectRound(newGame("hyrax", "Hop", noon), basics);
   expect(once.creature.satiation).toBe(75);
-  expect(Object.keys(once.progress.es!)).toHaveLength(5);
+  expect(Object.keys(once.progress.es!)).toHaveLength(6);
 
-  const { game } = playPerfectRound(once, basics);
+  const { game } = playPerfectRound(switchPack(once, "colors"), colours);
   expect(game.creature.satiation).toBe(100);
   expect(coinCount(game)).toBe(10);
   expect(game).toMatchObject({ roundsPlayed: 2, streak: { days: 1 } });
   expect(new Set(Object.keys(game.progress.es!))).toEqual(
-    new Set(basics.slice(0, 10).map(({ id }) => id)),
+    new Set(introWordIds),
   );
 });
 

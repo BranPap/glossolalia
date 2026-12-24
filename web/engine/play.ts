@@ -5,7 +5,7 @@ import {
   coinsForMastery,
   masteryKey,
 } from "./coins";
-import { freePacks, introWords, introWordsPerRound, startingSatiation } from "./constants";
+import { freePacks, introCognates, introWords, startingSatiation } from "./constants";
 import type { Species } from "./mood";
 import type { Pronouns } from "./pronouns";
 import type { Random } from "./random";
@@ -94,13 +94,15 @@ export function newGame(
 
 export const progressOf = (game: Game): Progress => game.progress[game.language] ?? {};
 
-/** Until the first expedition is won: learn ten words, then set out. The shop is shut. */
+/** Until the first expedition is won: learn some cognates, then a few colours, then set out. The shop is shut. */
 export const isIntro = (game: Game) =>
   game.tutorial !== null && expeditionsWon(game) === 0;
 export const expeditionsWon = (game: Game) =>
   game.coins.filter(({ reason }) => reason === "expedition").length;
-export const introWordsLeft = (game: Game) =>
-  Math.max(0, introWords - Object.keys(progressOf(game)).length);
+const wordsMet = (game: Game) => Object.keys(progressOf(game)).length;
+export const introWordsLeft = (game: Game) => Math.max(0, introWords - wordsMet(game));
+/** Until the intro's cognates are met. The other pack has to wait. */
+export const isFirstLesson = (game: Game) => isIntro(game) && wordsMet(game) < introCognates;
 
 export const coinCount = (game: Game) => balance(game.coins);
 
@@ -135,6 +137,12 @@ export function setPronouns(game: Game, species: Species, pronouns: Pronouns): G
   return { ...game, resting: { ...game.resting, [species]: { ...resting, pronouns } } };
 }
 
+/** The intro's lessons teach all their words, so the first expedition has enough. */
+function newWordsPromised(game: Game): number {
+  if (!isIntro(game)) return 0;
+  return isFirstLesson(game) ? introCognates - wordsMet(game) : introWordsLeft(game);
+}
+
 export function beginRound(
   game: Game,
   words: readonly Word[],
@@ -147,7 +155,7 @@ export function beginRound(
     isTooFull(satiationAt(game.creature, at)),
     at,
     random,
-    isIntro(game) ? Math.min(introWordsPerRound, introWordsLeft(game)) : 0,
+    newWordsPromised(game),
   );
 }
 

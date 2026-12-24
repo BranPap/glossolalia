@@ -1,5 +1,5 @@
 import { packs } from "../content";
-import { HOUR } from "../engine/constants";
+import { HOUR, introCognates, introColours } from "../engine/constants";
 import type { WordState } from "../engine/repetition";
 import { type Word, wordsIn } from "../engine/words";
 
@@ -8,6 +8,9 @@ export const noon = Date.UTC(2026, 10, 15, 12);
 export const hours = (count: number) => noon + count * HOUR;
 
 export const basics = wordsIn(packs.basics!, "es");
+export const colours = wordsIn(packs.colors!, "es");
+/** What the intro teaches, in order. */
+export const introWordIds = [...basics.slice(0, introCognates), ...colours.slice(0, introColours)].map(({ id }) => id);
 /** Twelve words, seven of them without a picture. */
 export const greetings = wordsIn(packs.starter!, "es");
 
