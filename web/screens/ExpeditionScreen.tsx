@@ -323,7 +323,10 @@ function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
       <div className="summary-creature">
         <Creature species={species} face={hasWon ? "happy" : "starving"} look={look} halo={hasWon} />
       </div>
-      <h1>{fillFor(game.creature, hasWon ? text.wonTitle : text.lostTitle, values)}</h1>
+      {/* The closing text says the same, so there the heading is only for screen readers. */}
+      <h1 className={isTutorialWin ? "visually-hidden" : ""}>
+        {fillFor(game.creature, hasWon ? text.wonTitle : text.lostTitle, values)}
+      </h1>
       <p className="score">{fillFor(game.creature, hasWon ? text.won : text.lost, values)}</p>
       {hasWon && (
         <span

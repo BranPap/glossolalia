@@ -388,6 +388,7 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await setOut.click();
   for (let stop = 0; stop < 5; stop++) await playStop(page, true, known);
   await expect(page.getByText("We made it home safely")).toContainText("Learn more words, of course!");
+  await expect(page.getByRole("heading", { name: "We made it back home!" })).toHaveClass("visually-hidden");
   await expect(page.getByRole("button", { name: "Set out again" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
@@ -589,7 +590,9 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   await page.getByRole("button", { name: "Let's go" }).click();
   for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
-  await expect(page.getByRole("heading", { name: "We made it back home!" })).toBeVisible();
+  const heading = page.getByRole("heading", { name: "We made it back home!" });
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toHaveClass("visually-hidden");
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "5 coins, shop" })).toBeVisible();
