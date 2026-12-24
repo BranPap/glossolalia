@@ -57,7 +57,7 @@ the iOS app use it.
 
 To add more, from this folder:
 
-1. `node scripts/scenes/make-batch.mjs 4 100 301 "Animals 1" > batch-4.csv` drafts 100 sentences from
+1. `node scripts/scenes/make-batch.mjs 4 100 301 "Terran Creatures 1" > batch-4.csv` drafts 100 sentences from
    es-301 on, about that pack's creatures (or everyone's, if you leave the pack out), with wrong answers and pictures. It saves them in `scripts/scenes/batches/` and
    prints a sheet to check. The frame is agent (colour) + verb + object (colour) + place, and the
    words and grammar are in `scripts/scenes/grammar.mjs`.
