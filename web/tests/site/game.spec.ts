@@ -467,16 +467,21 @@ test("pronouns can be changed in settings, for each creature", async ({ page }) 
   ).toBeChecked();
 });
 
-test("settings link to Ko-fi without loading anything from it", async ({ page }) => {
+test("settings link to Ko-fi and Bran's website without loading anything from them", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
   await openAt(page, noon);
   await page.getByRole("button", { name: "Settings" }).click();
-  const link = page.getByRole("link", { name: "Donate on Ko-fi" });
-  await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute("href", "https://ko-fi.com/drbran");
-  await expect(link).toHaveAttribute("target", "_blank");
-  expect(requests.filter((url) => url.includes("ko-fi"))).toEqual([]);
+  for (const [name, href] of [
+    ["Donate on Ko-fi", "https://ko-fi.com/drbran"],
+    ["Bran's website", "https://branpap.com"],
+  ] as const) {
+    const link = page.getByRole("link", { name });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveAttribute("target", "_blank");
+  }
+  expect(requests.filter((url) => /ko-fi|branpap/.test(url))).toEqual([]);
 });
 
 test("settings open the page on strange sentences, and closing it goes back", async ({ page }) => {

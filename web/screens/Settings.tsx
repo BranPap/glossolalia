@@ -12,6 +12,7 @@ import { CoinBadge, PronounPicker, Sheet } from "./parts";
 import "./Settings.css";
 
 const donateUrl = "https://ko-fi.com/drbran";
+const websiteUrl = "https://branpap.com";
 
 export interface SettingsProps {
   game: Game;
@@ -182,9 +183,14 @@ function Support() {
       <h2>{text.supportTitle}</h2>
       <div className="card">
         <p>{text.supportExplained}</p>
-        <a className="quiet-button" href={donateUrl} target="_blank" rel="noreferrer">
-          {text.support}
-        </a>
+        <div className="buttons">
+          <a className="quiet-button" href={donateUrl} target="_blank" rel="noreferrer">
+            {text.support}
+          </a>
+          <a className="quiet-button" href={websiteUrl} target="_blank" rel="noreferrer">
+            {text.website}
+          </a>
+        </div>
       </div>
     </section>
   );
