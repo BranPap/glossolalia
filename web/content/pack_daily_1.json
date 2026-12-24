@@ -1,0 +1,17 @@
+{
+  "id": "daily_1",
+  "title": "Daily Dictionary 1",
+  "emoji": "🏠",
+  "summary": "Five everyday words.",
+  "rarity": "common",
+  "price": 10,
+  "level": "Gentle",
+  "borrows": [
+    "house",
+    "orange_fruit",
+    "purple",
+    "dog",
+    "to_see"
+  ],
+  "words": []
+}

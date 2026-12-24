@@ -30,14 +30,19 @@ You need Node 22.12 or newer. From this folder:
 - `tests/`: fast tests, with the browser tests in `tests/site/`
 
 Prices are in `engine/constants.ts`, the shop's rules in `engine/shop.ts` and the tutorial's steps in
-`engine/tutorial.ts`. Hats and auras are drawn in `art/DressUp.tsx`. Words that a pack borrows from
-packs the web app doesn't have are in `content/borrowed_words.json`. Settings has dev tools for
+`engine/tutorial.ts`. Hats and auras are drawn in `art/DressUp.tsx`. Words that packs only borrow, such as the
+mini-packs', are in `content/borrowed_words.json`. Settings has dev tools for
 everyone: MOTHERLODE adds 500 coins.
 
 The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
 Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 is
-until it has sentences: add their ids there to sell them again. With no pack to
-sell, the tutorial goes from the G cap straight to the Parchment, which opens last.
+until it has sentences: add their ids there to sell them again.
+
+Everyone's first purchase is one of three mini-packs (`miniPackIds`). The two they don't choose merge
+into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. The mini-packs
+wait until Bran has written sentences for all their words: add `...miniPackIds` to `shopPackIds` to
+sell them, and a test says if a word still has none. Until then the tutorial goes from the G cap
+straight to the Parchment, which opens last.
 
 The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the player has. A word turned
 off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are
@@ -78,8 +83,8 @@ one word is new, and it's from a pack they own. Until there are five, they can't
 
 New players start with two packs: Cognates of Creation, the 22 words of `content/pack_basics.json` (Basics
 in the code), and Colors of Creation, the five of `content/pack_colors.json`. The intro teaches the first
-six cognates and the first three colors, and the first expedition uses only those, so keep enough
-sentences made from them when changing the order. A test checks this. `pack_starter.json` is Greetings;
+five cognates and the five colors, and the first expedition uses only those, so keep enough
+sentences made from them when changing the words. A test checks this. `pack_starter.json` is Greetings;
 its id is still `starter` because progress and the iOS app use it.
 
 Wrong translations aren't written: they're the translations of other sentences in the same frame that
@@ -95,7 +100,8 @@ Bran writes the sentences in a sheet with one tab per frame. To add them, from t
 3. `npm test` says if a translation leaves a word out or something has no drawing.
 
 A new word needs a pack that teaches it, a line in `content/scene_words.es.json` with that word's
-`wordId`, and a drawing. A new verb or frame also needs a line in the script.
+`wordId`, and a drawing. If a noun looks like another word, its key keeps its article: `la naranja` is the
+fruit, `naranja` the color. A new verb or frame also needs a line in the script.
 
 Scenes are templates, not single drawings. Each verb has one in `art/scenes/templates.tsx`, which
 places any character from `Cast.tsx`, any thing the verb can act on from `Sound.tsx` and any backdrop from

@@ -20,10 +20,12 @@ const wordsOn = (game: Game) =>
   );
 
 /** The first expedition has only words the player has met. Later ones can add one to a stop. */
-const vocabularyOf = (game: Game): Vocabulary => ({
-  met: new Set(Object.keys(progressOf(game)).filter((id) => isOn(game, id))),
-  owned: isIntro(game) ? new Set() : wordsOn(game),
-});
+function vocabularyOf(game: Game): Vocabulary {
+  const on = wordsOn(game);
+  // Older saves have progress on words that none of the player's packs have now.
+  const met = new Set(Object.keys(progressOf(game)).filter((id) => on.has(id)));
+  return { met, owned: isIntro(game) ? new Set() : on };
+}
 
 /** The sentences an expedition could use now. */
 export const sentenceCount = (game: Game): number =>
@@ -55,7 +57,7 @@ export function expeditionTheme(game: Game): string {
   if (canSetOut(game)) return fill(isIntro(game) ? firstTheme : theme, { stops: stopsPerExpedition });
   if (isHeldBack(game)) return ui.placeholder.parchment.setOutLocked;
   if (!isIntro(game)) return locked;
-  return fill(lockedIntro, { total: introWords, met: introWords - introWordsLeft(game) });
+  return fill(lockedIntro, { total: introWords.length, met: introWords.length - introWordsLeft(game) });
 }
 
 /** An expedition from the words the player knows. Only for a player who can set out. */

@@ -23,10 +23,11 @@ export const roundLength = 6;
 export const newWordsWhileFewMet = 4;
 export const newWordsAfterwards = 3;
 export const fewWordsMetLimit = 6;
-/** The intro's first round teaches this many cognates, and its second this many colours. */
-export const introCognates = 6;
-export const introColours = 3;
-export const introWords = introCognates + introColours;
+/** What the intro's first round teaches: the first words of Cognates of Creation. */
+export const introCognates: readonly string[] = ["zombie", "mummy", "to_observe", "to_visit", "moon"];
+/** What its second round teaches: all of Colors of Creation. */
+export const introColours: readonly string[] = ["red", "blue", "green", "white", "black"];
+export const introWords: readonly string[] = [...introCognates, ...introColours];
 export const optionCount = 4;
 /** From this level a word with an emoji can be asked by picture alone. */
 export const pictureQuestionsFromLevel = 2;
@@ -47,22 +48,28 @@ export const strikesAllowed = 3;
 export const freePacks: readonly string[] = ["basics", "colors"];
 /** The one the intro has the player switch to for their second round. */
 export const coloursPackId = "colors";
+/** Everyone picks one of these for their first purchase. The others merge into Rejected Vocab. */
+export const miniPackIds: readonly string[] = ["colors_2", "aquatic_1", "daily_1"];
+/** The pack made of the mini-packs that a player who chose this one didn't. */
+export const rejectedPackId = (chosen: string) => `rejected_${chosen}`;
 /**
  * The packs in the shop, in order. For the alpha, The Wizard of Oz, Greetings and the creatures'
- * starter packs are left out, and so is Terran Creatures 1 (animals_1) until it has sentences;
- * players who already have them keep them. The tutorial ends with buying a first pack, once
- * there's one here that isn't free.
+ * starter packs are left out; players who already have them keep them. Terran Creatures 1
+ * (animals_1) and the mini-packs wait until they have sentences: add `...miniPackIds` to sell
+ * those, all together. The tutorial has the player buy a first pack, once there's one here that
+ * isn't free.
  */
 export const shopPackIds: readonly string[] = ["basics", "colors"];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";
-/** The G cap and the first pack, which the intro's coins pay for. */
+/** The G cap, the first pack and any mini-pack. The intro's coins pay for the cap and one pack. */
 export const tutorialPrice = 5;
 /** Shown crossed out on the G cap: the tutorial has it on sale. */
 export const capFullPrice = 10;
 export const friendPrice = 200;
 export const itemPrices = { common: 30, rare: 60, legendary: 90 } as const;
+export const rejectedPackPrice = 10;
 export const packPrices = { common: 50, rare: 100, legendary: 150 } as const;
 /** The dev tools' gift. */
 export const motherlodeCoins = 500;

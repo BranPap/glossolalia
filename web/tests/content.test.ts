@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { creatures, facts, lexicon, packs, pictureFor, ui } from "../content";
-import { shopPackIds } from "../engine/constants";
+import { creatures, facts, lexicon, packs, pictureFor, sentences, ui } from "../content";
+import { introCognates, introColours, miniPackIds, shopPackIds } from "../engine/constants";
 import { items } from "../engine/shop";
 import { basics, colours, greetings } from "./support";
 
@@ -27,6 +27,42 @@ test("the starting packs are 22 cognates and five colours, all of them drawn in 
   expect(colours).toHaveLength(5);
   const drawn = new Set(Object.values(lexicon).map(({ wordId }) => wordId));
   for (const { id } of [...basics, ...colours]) expect(drawn).toContain(id);
+});
+
+test("the intro teaches the first cognates and every colour", () => {
+  expect(basics.slice(0, introCognates.length).map(({ id }) => id)).toEqual(introCognates);
+  expect(colours.map(({ id }) => id)).toEqual(introColours);
+});
+
+test("each mini-pack has five words, and Rejected Vocab the ten from the other two", () => {
+  const ids = (id: string) => packs[id]!.words.map((word) => word.id);
+  for (const chosen of miniPackIds) {
+    expect(ids(chosen)).toHaveLength(5);
+    const others = miniPackIds.filter((id) => id !== chosen).flatMap(ids);
+    expect(ids(`rejected_${chosen}`)).toEqual(others);
+    expect(new Set([...others, ...ids(chosen), ...ids("basics"), ...ids("colors")]).size).toBe(15 + 22 + 5);
+  }
+});
+
+test("the orange that's a colour and the one that's a fruit are told apart", () => {
+  const all = Object.values(packs).flatMap(({ words }) => words);
+  const oranges = ["orange", "orange_fruit"].map((id) => all.find((word) => word.id === id)!);
+  for (const key of ["english", "emoji"] as const) expect(oranges[0]![key]).not.toBe(oranges[1]![key]);
+  expect(oranges.map(({ translations }) => translations.es!.word)).toEqual(["naranja", "la naranja"]);
+  expect([lexicon.naranja!.wordId, lexicon["la naranja"]!.wordId]).toEqual(["orange", "orange_fruit"]);
+});
+
+test("the mini-packs are sold together, and only once an expedition can use each of their words", () => {
+  const sold = miniPackIds.filter((id) => shopPackIds.includes(id));
+  expect([0, miniPackIds.length]).toContain(sold.length);
+  const start = [...basics, ...colours].map(({ id }) => id);
+  for (const id of sold) {
+    const words = packs[id]!.words.map((word) => word.id);
+    const reach = sentences
+      .map((sentence) => Object.values(sentence.words).map((word) => lexicon[word]!.wordId!))
+      .filter((ids) => ids.every((each) => start.includes(each) || words.includes(each)));
+    for (const word of words) expect(reach.flat(), `${id} needs a sentence with ${word}`).toContain(word);
+  }
 });
 
 test("every pack is complete", () => {

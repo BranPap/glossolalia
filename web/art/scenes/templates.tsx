@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { ScenePart, ScenePicture } from "../../engine/expedition";
 import type { Coat } from "../colour";
-import { backdrops, FullMoon } from "./Backdrops";
+import { backdrops, FullMoon, Sun } from "./Backdrops";
 import { cast } from "./Cast";
 import { Footprints, Magnifier, RaisedMagnifier, RisingHearts } from "./Marks";
 import { objects } from "./Objects";
@@ -97,6 +97,8 @@ const near = (Mark: ComponentType): Template["Staging"] =>
             </g>
           </g>
         ))}
+        {/* A place in the sky, such as the moon, is the setting here. Observe has it in the sky. */}
+        {!(what.id in backdrops) && <InTheSky part={what} />}
         {sound && (
           <g transform="translate(284 -120) scale(0.6)">
             <sound.Art coat={paint(what.colour, sound.natural)} />
@@ -120,18 +122,26 @@ function Standing({ part, x }: { part: ScenePart; x: number }) {
   );
 }
 
+function InTheSky({ part }: { part: ScenePart }) {
+  const place = sky[part.id];
+  return (
+    place && (
+      <g transform="translate(290 -158)">
+        <place.Art coat={paint(part.colour, place.natural)} />
+      </g>
+    )
+  );
+}
+
 const ObserveNearby = near(Magnifier);
 const ObserveAbove = near(RaisedMagnifier);
 
 /** What's in the sky is up there. Everything else is on the ground. */
 function Observe({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
-  const inTheSky = sky[what.id];
-  if (!inTheSky) return <ObserveNearby who={who} what={what} />;
+  if (!(what.id in sky)) return <ObserveNearby who={who} what={what} />;
   return (
     <>
-      <g transform="translate(290 -158)">
-        <inTheSky.Art coat={paint(what.colour, inTheSky.natural)} />
-      </g>
+      {what.id in backdrops && <InTheSky part={what} />}
       <ObserveAbove who={who} what={what} />
     </>
   );
@@ -156,9 +166,10 @@ function Instrument({ part, x, isSilent, children }: { part: ScenePart; x: numbe
 /** Places that can be seen from the ground. */
 export const sky: Record<string, { Art: ComponentType<{ coat: Coat }>; natural: string }> = {
   luna: { Art: FullMoon, natural: backdrops.luna!.natural },
+  sol: { Art: Sun, natural: "var(--citrine-bright)" },
 };
 
-const anything = { ...sounds, ...instruments, ...objects, ...cast, ...backdrops };
+const anything = { ...sounds, ...instruments, ...objects, ...cast, ...sky, ...backdrops };
 
 /** Every verb that has a template. */
 export const templates: Record<string, Template> = {

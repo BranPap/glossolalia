@@ -11,6 +11,8 @@ export const paints: Record<string, string> = {
   rosa: "var(--pink)",
   naranja: "var(--amber-mid)",
   gris: "var(--slate-mid)",
+  morado: "var(--amethyst-dark)",
+  marrón: "var(--wood-dark)",
 };
 
 /** The colour the sentence names, or the drawing's own. */

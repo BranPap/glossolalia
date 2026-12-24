@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Creature } from "../art/Creature";
 import { BackIcon, CoinIcon } from "../art/icons";
 import { creatures, fill, fillFor, packs, speciesIds, snackOf, ui } from "../content";
-import { friendPrice, shopPackIds } from "../engine/constants";
+import { friendPrice, miniPackIds } from "../engine/constants";
 import type { Species } from "../engine/mood";
 import { coinCount, type Game, hasAdopted, switchCreature } from "../engine/play";
 import {
@@ -15,6 +15,7 @@ import {
   type Item,
   items,
   packPrice,
+  packsInShop,
   switchPack,
   toggled,
   totalPrice,
@@ -26,6 +27,7 @@ import { arePacksLocked, isShopLocked, tutorialStep } from "../engine/tutorial";
 import type { Pronouns } from "../engine/pronouns";
 import { type Pack, type Rarity, wordsIn } from "../engine/words";
 import { playChime } from "../sound/chimes";
+import { PackMerge } from "./PackMerge";
 import { PackWords } from "./Packs";
 import { CoinBadge, Confirm, Picture, PronounPicker } from "./parts";
 import "./Shop.css";
@@ -67,7 +69,7 @@ export function Shop({ game, startTab, onChange, onDone }: ShopProps) {
         ))}
       </nav>
 
-      <Guide game={game} tab={tab} onSeePacks={() => setTab("packs")} onDone={onDone} />
+      <Guide game={game} tab={tab} onSeeTab={setTab} onDone={onDone} />
 
       {tab === "dressUp" && (
         // A new key when another creature comes out, so the fitting room starts from its look.
@@ -83,12 +85,12 @@ export function Shop({ game, startTab, onChange, onDone }: ShopProps) {
 function Guide({
   game,
   tab,
-  onSeePacks,
+  onSeeTab,
   onDone,
 }: {
   game: Game;
   tab: ShopTab;
-  onSeePacks: () => void;
+  onSeeTab: (tab: ShopTab) => void;
   onDone: () => void;
 }) {
   const text = ui.placeholder.shopGuide;
@@ -101,12 +103,19 @@ function Guide({
   switch (step) {
     case "cap":
       line = text.cap;
+      if (tab !== "dressUp") {
+        action = (
+          <button className="gold-button" onClick={() => onSeeTab("dressUp")}>
+            {text.capLink}
+          </button>
+        );
+      }
       break;
     case "starterPack":
       line = text.starterPack;
       if (tab !== "packs") {
         action = (
-          <button className="gold-button" onClick={onSeePacks}>
+          <button className="gold-button" onClick={() => onSeeTab("packs")}>
             {text.starterPackLink}
           </button>
         );
@@ -264,12 +273,12 @@ const itemName = (id: string) => ui.shop.items[id as keyof typeof ui.shop.items]
 
 function PackShelf({ game, onChange, onBuy }: SectionProps) {
   const text = ui.shop;
-  const step = tutorialStep(game);
-  const [openId, setOpenId] = useState<string | null>(
-    step === "starterPack" ? (shopPackIds.find((id) => !game.ownedPacks.includes(id)) ?? null) : null,
-  );
+  const ids = packsInShop(game);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [reading, setReading] = useState<Pack | null>(null);
   const [confirming, setConfirming] = useState<Pack | null>(null);
+  /** The mini-pack just bought. */
+  const [chosen, setChosen] = useState<string | null>(null);
 
   function status(pack: Pack): ReactNode {
     if (pack.id === game.packId) return <span className="good">{ui.packs.learningNow}</span>;
@@ -303,12 +312,12 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
   return (
     <>
       <p className="detail">
-        {shopPackIds.every((id) => game.ownedPacks.includes(id))
+        {ids.every((id) => game.ownedPacks.includes(id))
           ? ui.placeholder.packsSoon
           : text.packsIntro}
       </p>
       <ExpandingTiles
-        ids={shopPackIds}
+        ids={ids}
         openId={openId}
         onOpen={setOpenId}
         tile={(id) => {
@@ -346,10 +355,14 @@ function PackShelf({ game, onChange, onBuy }: SectionProps) {
           details={game.tutorial ? ui.placeholder.packWaits : fillFor(game.creature, text.startsNow)}
           confirm={fill(text.buy, { price: packPrice(confirming, game) })}
           cancel={ui.settings.cancel}
-          onConfirm={() => onBuy(buyPack(game, confirming, Date.now()))}
+          onConfirm={() => {
+            onBuy(buyPack(game, confirming, Date.now()));
+            if (miniPackIds.includes(confirming.id)) setChosen(confirming.id);
+          }}
           onClose={() => setConfirming(null)}
         />
       )}
+      {chosen && <PackMerge chosen={chosen} game={game} onClose={() => setChosen(null)} />}
     </>
   );
 }

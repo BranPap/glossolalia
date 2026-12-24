@@ -73,6 +73,52 @@ export const FullMoon = ({ coat }: { coat: Coat }) => (
   </>
 );
 
+/** The sun, centred on 0, 0. It's only ever in the sky. */
+export const Sun = ({ coat }: { coat: Coat }) => (
+  <>
+    {Array.from({ length: 12 }, (_, i) => (
+      <path key={i} d="M-4-31L0-41L4-31Z" fill={coat.light} transform={`rotate(${i * 30})`} />
+    ))}
+    <circle r="28" fill={coat.base} />
+    <circle r="20" fill={coat.lighter} opacity="0.5" />
+  </>
+);
+
+/** A house with a garden path. Its walls take the colour. */
+function House({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="var(--sapphire-pale)" />
+      <path d="M0 158Q180 132 360 158V240H0Z" fill="var(--emerald-dark)" />
+      <path d="M200 240Q232 200 238 176H274Q286 200 330 240Z" fill="var(--amber-pale)" />
+      <path d="M308 60V24H328V76Z" fill="var(--wood-dark)" />
+      <path d="M168 178V84H344V178Z" fill={coat.base} />
+      <path d="M150 90L256 16L362 90Z" fill="var(--wood)" stroke="var(--wood-dark)" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M238 178V124H274V178Z" fill="var(--wood-dark)" />
+      <circle cx="267" cy="152" r="2.6" fill="var(--citrine-pale)" />
+      {[202, 310].map((x) => (
+        <g key={x} transform={`translate(${x} 122)`}>
+          <rect x="-16" y="-16" width="32" height="32" fill="var(--citrine-pale)" stroke={coat.darker} strokeWidth="4" />
+          <path d="M0-16V16M-16 0H16" stroke={coat.darker} strokeWidth="3" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Open water to the horizon. */
+function Sea({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="var(--sapphire-pale)" />
+      <path d="M200 40q12-16 28-4q18-10 26 8q14 2 8 12H196q-12-8 4-16Z" fill="white" />
+      <path d="M0 100H360V240H0Z" fill={coat.light} />
+      <path d="M0 140Q90 128 180 140T360 140V240H0Z" fill={coat.soft} />
+      <path d="M40 116h34M130 122h44M236 114h30M306 126h36M96 158h40M220 164h46" stroke={coat.lighter} strokeWidth="3" strokeLinecap="round" />
+    </>
+  );
+}
+
 function Farm({ coat }: { coat: Coat }) {
   return (
     <>
@@ -328,6 +374,8 @@ export const backdrops: Record<string, Backdrop> = {
   luna: { Art: Moon, natural: "var(--slate-bright)" },
   bosque: { Art: Forest, natural: "var(--emerald-dark)" },
   río: { Art: River, Front: RiverFront, natural: "var(--sapphire-mid)" },
+  casa: { Art: House, natural: "var(--ruby-pale)" },
+  mar: { Art: Sea, Front: RiverFront, natural: "var(--sapphire-mid)" },
   playa: { Art: Beach, natural: "var(--amber-pale)" },
   cueva: { Art: Cave, natural: "var(--sapphire-dark)" },
   museo: { Art: Museum, natural: "var(--amethyst-mid)" },

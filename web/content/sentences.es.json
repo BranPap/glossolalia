@@ -1654,5 +1654,289 @@
         "colour": "azul"
       }
     }
+  },
+  {
+    "id": "es-472",
+    "frame": "thing",
+    "sentence": "La momia observa la luna verde",
+    "english": "The mummy observes the green moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-473",
+    "frame": "thing",
+    "sentence": "La momia observa la luna roja",
+    "english": "The mummy observes the red moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-474",
+    "frame": "thing",
+    "sentence": "La momia observa la luna naranja",
+    "english": "The mummy observes the orange moon",
+    "words": {
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna",
+      "naranja": "naranja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "naranja"
+      }
+    }
+  },
+  {
+    "id": "es-475",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna verde",
+    "english": "The zombie observes the green moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-476",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna roja",
+    "english": "The zombie observes the red moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "roja": "rojo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "rojo"
+      }
+    }
+  },
+  {
+    "id": "es-477",
+    "frame": "thing",
+    "sentence": "El zombi observa la luna naranja",
+    "english": "The zombie observes the orange moon",
+    "words": {
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna",
+      "naranja": "naranja"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "naranja"
+      }
+    }
+  },
+  {
+    "id": "es-478",
+    "frame": "place",
+    "sentence": "La sirena visita la playa",
+    "english": "The mermaid visits the beach",
+    "words": {
+      "sirena": "sirena",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-479",
+    "frame": "place",
+    "sentence": "La sirena visita la luna",
+    "english": "The mermaid visits the moon",
+    "words": {
+      "sirena": "sirena",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-480",
+    "frame": "place",
+    "sentence": "La sirena visita la playa rosa",
+    "english": "The mermaid visits the pink beach",
+    "words": {
+      "sirena": "sirena",
+      "visita": "visitar",
+      "playa": "playa",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-481",
+    "frame": "place",
+    "sentence": "La sirena visita la playa verde",
+    "english": "The mermaid visits the green beach",
+    "words": {
+      "sirena": "sirena",
+      "visita": "visitar",
+      "playa": "playa",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-482",
+    "frame": "place",
+    "sentence": "La sirena visita la luna rosa",
+    "english": "The mermaid visits the pink moon",
+    "words": {
+      "sirena": "sirena",
+      "visita": "visitar",
+      "luna": "luna",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-483",
+    "frame": "place",
+    "sentence": "La sirena visita la luna verde",
+    "english": "The mermaid visits the green moon",
+    "words": {
+      "sirena": "sirena",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
   }
 ]

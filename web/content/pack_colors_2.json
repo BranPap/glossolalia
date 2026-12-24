@@ -1,0 +1,17 @@
+{
+  "id": "colors_2",
+  "title": "Colors of Creation 2",
+  "emoji": "🌈",
+  "summary": "Five more colors.",
+  "rarity": "common",
+  "price": 10,
+  "level": "Gentle",
+  "borrows": [
+    "yellow",
+    "gray",
+    "orange",
+    "pink",
+    "brown"
+  ],
+  "words": []
+}

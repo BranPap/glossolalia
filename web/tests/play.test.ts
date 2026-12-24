@@ -24,10 +24,10 @@ function playPerfectRound(start: Game, words = greetings) {
 /** Past the tutorial. */
 const settled: Game = { ...newGame("hyrax", "Hop", noon), tutorial: null };
 
-test("a round of cognates and a round of colours teach the intro's nine words, fill Hop and pay 10 coins once", () => {
+test("a round of cognates and a round of colours teach the intro's ten words, fill Hop and pay 10 coins once", () => {
   const { game: once } = playPerfectRound(newGame("hyrax", "Hop", noon), basics);
   expect(once.creature.satiation).toBe(75);
-  expect(Object.keys(once.progress.es!)).toHaveLength(6);
+  expect(Object.keys(once.progress.es!)).toHaveLength(5);
 
   const { game } = playPerfectRound(switchPack(once, "colors"), colours);
   expect(game.creature.satiation).toBe(100);

@@ -7,24 +7,6 @@
   "level": "Gentle",
   "words": [
     {
-      "id": "blue",
-      "english": "blue",
-      "emoji": "🟦",
-      "category": "colours",
-      "tags": [
-        "colour",
-        "adjective",
-        "describing",
-        "rainbow",
-        "sky"
-      ],
-      "translations": {
-        "es": {
-          "word": "azul"
-        }
-      }
-    },
-    {
       "id": "red",
       "english": "red",
       "emoji": "🟥",
@@ -39,6 +21,24 @@
       "translations": {
         "es": {
           "word": "rojo"
+        }
+      }
+    },
+    {
+      "id": "blue",
+      "english": "blue",
+      "emoji": "🟦",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "sky"
+      ],
+      "translations": {
+        "es": {
+          "word": "azul"
         }
       }
     },
@@ -61,38 +61,38 @@
       }
     },
     {
-      "id": "gray",
-      "english": "grey",
-      "emoji": "🩶",
+      "id": "white",
+      "english": "white",
+      "emoji": "⬜",
       "category": "colours",
       "tags": [
         "colour",
         "adjective",
         "describing",
-        "metal",
+        "light",
         "weather"
       ],
       "translations": {
         "es": {
-          "word": "gris"
+          "word": "blanco"
         }
       }
     },
     {
-      "id": "yellow",
-      "english": "yellow",
-      "emoji": "🟨",
+      "id": "black",
+      "english": "black",
+      "emoji": "⬛",
       "category": "colours",
       "tags": [
         "colour",
         "adjective",
         "describing",
-        "rainbow",
-        "warm-colour"
+        "night",
+        "metal"
       ],
       "translations": {
         "es": {
-          "word": "amarillo"
+          "word": "negro"
         }
       }
     }

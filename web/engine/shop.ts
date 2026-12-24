@@ -5,14 +5,17 @@ import {
   friendStartingSatiation,
   gCapId,
   itemPrices,
+  miniPackIds,
   motherlodeCoins,
   packPrices,
+  rejectedPackId,
+  shopPackIds,
   tutorialPrice,
 } from "./constants";
 import type { Species } from "./mood";
 import { type Game, hasAdopted, isIntro, type Look } from "./play";
 import type { Pronouns } from "./pronouns";
-import { arePacksLocked, isShopLocked, newestPack } from "./tutorial";
+import { arePacksLocked, isShopLocked, needsFirstPack, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
 
 export const slots = ["hat", "aura"] as const;
@@ -45,9 +48,23 @@ export const items: readonly Item[] = [gCap, goldSparkles];
 
 export const fullPackPrice = ({ price, rarity }: Pack): number => price ?? packPrices[rarity];
 
-/** The tutorial has the first pack on sale, whichever the player picks. */
+/** The first pack is on sale, whichever the player picks: in the tutorial, or later for a mini-pack. */
 export const packPrice = (pack: Pack, game: Game): number =>
-  game.tutorial && !newestPack(game) ? tutorialPrice : fullPackPrice(pack);
+  (game.tutorial && !newestPack(game)) || miniPackIds.includes(pack.id) ? tutorialPrice : fullPackPrice(pack);
+
+/** The mini-pack this player chose. */
+export const chosenMiniPack = (game: Game) => miniPackIds.find((id) => game.ownedPacks.includes(id));
+
+/**
+ * What the shop has for this player, in order. Once they have a mini-pack, the others are gone and
+ * the pack they merged into is there. It follows from `ownedPacks`, so nothing else is saved.
+ */
+export function packsInShop(game: Game): string[] {
+  const chosen = chosenMiniPack(game);
+  if (!chosen || !shopPackIds.includes(chosen)) return [...shopPackIds];
+  const kept = shopPackIds.filter((id) => id === chosen || !miniPackIds.includes(id));
+  return [...kept, rejectedPackId(chosen)];
+}
 
 /** Puts an item on, in place of whatever is in its slot, or takes it off. */
 export function toggled(look: Look, { id, slot }: Item): Look {
@@ -66,9 +83,10 @@ export const totalPrice = (basket: readonly Item[]) =>
   basket.reduce((total, { price }) => total + price, 0);
 
 /** Nothing is for sale in the intro, then only the tutorial's buys until they are made. */
-export const isItemLocked = (game: Game, item: Item) => isIntro(game) || (isShopLocked(game) && item !== gCap);
+export const isItemLocked = (game: Game, item: Item) => 
+  isIntro(game) || (isShopLocked(game) && (item !== gCap || needsFirstPack(game)));
 export const isPackLocked = (game: Game) =>
-  isIntro(game) || (isShopLocked(game) && newestPack(game) !== undefined);
+  isIntro(game) || (isShopLocked(game) && !needsFirstPack(game));
 
 type Purchase = Pick<CoinEntry, "reason" | "key"> & { price: number };
 
@@ -105,6 +123,7 @@ export function wearLook(game: Game, look: Look, at: number): Game {
 /** Buys a pack and starts on it. In the tutorial the player stays on the pack they have until they switch. */
 export function buyPack(game: Game, pack: Pack, at: number): Game {
   if (game.ownedPacks.includes(pack.id) || isPackLocked(game)) return game;
+  if (!packsInShop(game).includes(pack.id)) return game;
   const coins = pay(
     game,
     [{ price: packPrice(pack, game), reason: "pack", key: `buy.pack.${pack.id}` }],

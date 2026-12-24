@@ -39,7 +39,7 @@ test("a save from before Oli keeps everything, and skips the tutorial", () => {
     game: {
       ...game,
       packId: "starter",
-      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax"],
+      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax", "colors_2"],
       tutorial: null,
     },
   });
@@ -53,7 +53,7 @@ test("a save from before the shop keeps both creatures, with their starter packs
       ...game,
       resting: { octopus: { name: "Oli", pronouns: "they", look: {}, satiation: 60 } },
       packId: "starter",
-      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax", "sampler_octopus"],
+      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax", "sampler_octopus", "colors_2"],
       tutorial: null,
     },
   });
@@ -73,7 +73,7 @@ test("the five world packs become Basics, with their words' progress and the sho
     game: {
       ...game,
       progress,
-      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax"],
+      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax", "colors_2"],
       packId: "basics",
       tutorial: null,
     },
@@ -86,6 +86,29 @@ test("a save from before the colours had their own pack gets it, and keeps their
   expect(readSave({ app: "glossolalia", version: 8, game: old })).toEqual({
     ok: true,
     game: { ...old, ownedPacks: ["basics", "colors", "animals_1"] },
+  });
+});
+
+test("grey and yellow stay with players who had them", () => {
+  const upgrade = (changes: object) => {
+    const result = readSave({ app: "glossolalia", version: 10, game: { ...game, ...changes } });
+    return result.ok ? result.game : null;
+  };
+  const words = { es: { gray: state({ level: 3 }), zombie: state() } };
+  const won = [{ amount: 5, reason: "expedition", date: noon }];
+  const all = ["basics", "colors", "colors_2"];
+  expect(upgrade({ tutorial: null, packId: "colors" })).toMatchObject({ ownedPacks: all, packId: "colors", coins: game.coins });
+  expect(upgrade({ progress: words, coins: won })).toMatchObject({ ownedPacks: all, progress: words });
+  // Someone still in the tutorial who hasn't met them gets to choose a mini-pack.
+  expect(upgrade({ coins: won })).toMatchObject({ ownedPacks: ["basics", "colors"] });
+});
+
+test("someone partway through the older intro starts from the first pack again, with their words", () => {
+  const progress = { es: { zombie: state(), dragon: state({ level: 1 }) } };
+  const old = { ...game, progress, packId: "colors" };
+  expect(readSave({ app: "glossolalia", version: 10, game: old })).toEqual({
+    ok: true,
+    game: { ...old, packId: "basics" },
   });
 });
 

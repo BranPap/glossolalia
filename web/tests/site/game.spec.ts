@@ -7,6 +7,7 @@ import colors from "../../content/pack_colors.json" with { type: "json" };
 import greetings from "../../content/pack_starter.json" with { type: "json" };
 import lexicon from "../../content/scene_words.es.json" with { type: "json" };
 import scenes from "../../content/sentences.es.json" with { type: "json" };
+import { introWords, miniPackIds, shopPackIds } from "../../engine/constants";
 
 const allWords: { english: string; emoji?: string; translations: { es: { word: string } } }[] = [
   ...greetings.words,
@@ -324,6 +325,21 @@ test("a save this version can't read is kept, not replaced", async ({ page }) =>
 
 const coins = (amount: number) => [{ amount, reason: "motherlode", date: noon.getTime() }];
 
+const sellsMiniPacks = miniPackIds.every((id) => shopPackIds.includes(id));
+
+/** Buys the first of the three, then watches the others merge. */
+async function chooseMiniPack(page: Page) {
+  await expect(page.getByText("choose-your-own-vocabulary game")).toBeVisible();
+  await page.getByRole("button", { name: /Colors of Creation 2/ }).click();
+  await page.getByRole("button", { name: "Buy for 5 coins" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
+  const merge = page.getByRole("dialog", { name: /isn't that just like Polyglossia!/ });
+  await merge.getByRole("button", { name: "Got it" }).click();
+  await expect(page.getByRole("button", { name: /Rejected Vocab.*10 words/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Aquatic Adventures 1/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "See the G cap" }).click();
+}
+
 test("a new player learns cognates, then colors, wins an expedition with them, then shops", async ({ page }) => {
   await openNew(page, noon);
   await page.getByRole("button", { name: "Begin" }).click();
@@ -347,7 +363,7 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await expect(page.getByText("Satiation 75%")).toBeVisible();
   const setOut = page.getByRole("button", { name: /Set out on an expedition/ });
   await expect(setOut).toBeDisabled();
-  await expect(setOut).toContainText("Opens when you know 9 words (6 so far)");
+  await expect(setOut).toContainText("Opens when you know 10 words (5 so far)");
   const shutShop = page.getByRole("button", { name: /The shop opens after your first expedition/ });
   await expect(shutShop).toBeDisabled();
   const parchment = page.getByRole("button", { name: /Parchment of Polyglossia/ });
@@ -363,7 +379,7 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await playRound(page, { creature: "Pip" });
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(page.getByText("Satiation 100%")).toBeVisible();
-  await expect(page.getByText("3/5")).toBeVisible();
+  await expect(page.getByText("5/5")).toBeVisible();
   await expect(page.getByRole("dialog", { name: "Time to set out!" })).toBeVisible();
 
   // The expedition is the only way on.
@@ -373,21 +389,21 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await expect(feed).toBeDisabled();
 
   // A lost expedition doesn't open the shop; a won one does.
-  const known = new Set([...basics.words.slice(0, 6), ...colors.words.slice(0, 3)].map(({ id }) => id));
+  const known = new Set(introWords);
   await setOut.click();
   await expect(page.getByText("a sentence in Spanish that describes it")).toBeVisible();
   await page.getByRole("button", { name: "Leave the expedition" }).click();
   await setOut.click(); // leaving doesn't count as reading it
   await page.getByRole("button", { name: "Let's go" }).click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false, known);
-  await expect(page.getByText("Learn more words, of course!")).toHaveCount(0);
+  await expect(page.getByText("back from our adventure")).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
   await expect(shutShop).toBeDisabled();
   await expect(packs).toBeDisabled();
   await expect(feed).toBeDisabled();
   await setOut.click();
   for (let stop = 0; stop < 5; stop++) await playStop(page, true, known);
-  await expect(page.getByText("We made it home safely")).toContainText("Learn more words, of course!");
+  await expect(page.getByText("We're back from our adventure!")).toContainText("unlocked by learning more words!");
   await expect(page.getByRole("heading", { name: "We made it back home!" })).toHaveClass("visually-hidden");
   await expect(page.getByRole("button", { name: "Set out again" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back to Pip" }).click();
@@ -397,6 +413,7 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await expect(packs).toBeDisabled();
   await expect(page.getByText("sale")).toHaveCount(0); // the shop announces it
   await page.getByRole("button", { name: "15 coins, shop" }).click();
+  if (sellsMiniPacks) await chooseMiniPack(page);
   await expect(page.getByText("it looks like there's a sale!")).toBeVisible();
   await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeDisabled();
   await page.getByRole("button", { name: /G cap/ }).click();
@@ -405,19 +422,22 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await expect(page.getByRole("button", { name: /G cap.*Wearing/ })).toBeVisible();
 
-  // With no other pack on sale, only the Parchment is left.
+  // With no other pack to buy, only the Parchment is left.
   await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeEnabled();
   await expect(page.getByRole("button", { name: "See the packs" })).toHaveCount(0);
   await page.getByRole("button", { name: "Back", exact: true }).click();
+  if (sellsMiniPacks) {
+    await page.getByRole("dialog", { name: "Colors of Creation 2 is yours!" }).getByRole("button").click();
+  }
   await expect(page.getByRole("dialog", { name: "The Parchment of Polyglossia" })).toBeVisible();
   await parchment.click();
-  await expect(page.getByText("9 of 27 words learned")).toBeVisible();
+  await expect(page.getByText(`10 of ${sellsMiniPacks ? 32 : 27} words learned`)).toBeVisible();
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(parchment).toBeEnabled();
   await expect(packs).toBeEnabled();
   await expect(feed).toBeEnabled();
-  await expect(page.getByRole("button", { name: "10 coins, shop" })).toBeVisible();
+  await expect(page.getByRole("button", { name: `${sellsMiniPacks ? 5 : 10} coins, shop` })).toBeVisible();
 });
 
 test("a change is kept when the page reloads straight after it", async ({ page }) => {
@@ -626,7 +646,7 @@ test("three strikes end the expedition without coins", async ({ page }) => {
 test("words turned off in the Parchment stay out of the game until they're on again", async ({ page }) => {
   await openAt(page, noon, { progress: metWords });
   await page.getByRole("button", { name: "Parchment of Polyglossia" }).click();
-  await expect(page.getByText("27 of 45 words learned, 0 mastered")).toBeVisible();
+  await expect(page.getByText("27 of 49 words learned, 0 mastered")).toBeVisible();
   const count = async () => Number(await page.locator(".sentence-count").innerText());
   const everything = await count();
 
@@ -648,6 +668,7 @@ test("words turned off in the Parchment stay out of the game until they're on ag
   // The locked button leads back here, and turning them on opens everything again.
   await page.getByRole("button", { name: "Turn Cognates of Creation on" }).click();
   await page.getByRole("button", { name: "Turn Colors of Creation on" }).click();
+  await page.getByRole("button", { name: "Turn Colors of Creation 2 on" }).click();
   await expect(cat).toBeChecked();
   expect(await count()).toBe(everything);
   await page.getByRole("button", { name: "Back", exact: true }).click();

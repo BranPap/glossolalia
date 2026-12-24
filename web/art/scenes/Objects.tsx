@@ -23,7 +23,23 @@ function Car({ coat }: { coat: Coat }) {
   );
 }
 
+/** An orange, big enough to be seen from across the street. */
+function Orange({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <circle cy="-27" r="27" fill={coat.base} />
+      <path d="M-18-38Q-12-48 0-49" fill="none" stroke={coat.lighter} strokeWidth="5" strokeLinecap="round" />
+      {[[8, -14], [-8, -10], [16, -26], [-2, -24]].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="1.6" fill={coat.dark} />
+      ))}
+      <path d="M0-52Q-1-60 3-65" fill="none" stroke="var(--wood-dark)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M2-58Q14-72 28-62Q16-52 2-58Z" fill="var(--emerald-dark)" />
+    </>
+  );
+}
+
 /** Things a character can only look at or adore, by their word. */
 export const objects: Record<string, Thing> = {
+  "la naranja": { Art: Orange, natural: "var(--amber-bright)" },
   carro: { Art: Car, natural: "var(--amber-mid)" },
 };

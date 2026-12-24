@@ -1,3 +1,4 @@
+import { miniPackIds, rejectedPackId, rejectedPackPrice } from "../engine/constants";
 import type { Lexicon, SceneSentence } from "../engine/expedition";
 import type { Species } from "../engine/mood";
 import type { Pronouns } from "../engine/pronouns";
@@ -6,8 +7,11 @@ import borrowedWords from "./borrowed_words.json";
 import creatures from "./creatures.json";
 import facts from "./facts.json";
 import animals1 from "./pack_animals_1.json";
+import aquatic1 from "./pack_aquatic_1.json";
 import basics from "./pack_basics.json";
 import colors from "./pack_colors.json";
+import colors2 from "./pack_colors_2.json";
+import daily1 from "./pack_daily_1.json";
 import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
 import octopusStarter from "./pack_sampler_octopus.json";
@@ -39,8 +43,11 @@ const packFiles: PackFile[] = [
   greetings,
   oz,
   animals1,
+  colors2,
+  aquatic1,
+  daily1,
 ];
-/** Each word has one home: a pack here, or the list of words from packs the web app doesn't have. */
+/** Each word has one home: a pack here, or the list of words that packs only borrow. */
 const allEntries = [...packFiles.flatMap(({ words }) => words), ...borrowedWords] as PackEntry[];
 
 function withBorrowedWords({ borrows = [], ...pack }: PackFile): Pack {
@@ -48,11 +55,27 @@ function withBorrowedWords({ borrows = [], ...pack }: PackFile): Pack {
   return { ...pack, words: [...pack.words, ...borrowed] } as Pack;
 }
 
+const filePacks = packFiles.map(withBorrowedWords);
+
+/** Rejected Vocab, for whoever chose this mini-pack: every word of the ones they didn't. */
+const rejectedPacks = miniPackIds.map((chosen): Pack => {
+  const others = filePacks.filter(({ id }) => miniPackIds.includes(id) && id !== chosen);
+  const { title, emoji, summary } = ui.placeholder.rejectedPack;
+  return {
+    id: rejectedPackId(chosen),
+    title,
+    emoji,
+    summary,
+    rarity: "common",
+    price: rejectedPackPrice,
+    words: others.flatMap(({ words }) => words),
+  };
+});
+
 /** Every pack a player can own. Older saves have some that the shop doesn't sell. */
 export const packs: Record<string, Pack> = Object.fromEntries(
-  packFiles.map((pack) => [pack.id, withBorrowedWords(pack)]),
+  [...filePacks, ...rejectedPacks].map((pack) => [pack.id, pack]),
 );
-
 
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 
