@@ -50,7 +50,7 @@ function Story({ creature, onFeed }: { creature: Adopted; onFeed: () => void }) 
 
 function Hello({ onBegin }: { onBegin: () => void }) {
   const text = ui.welcome;
-  const { title, tagline } = ui.app;
+  const { title, tagline, branding } = ui.app;
   return (
     <main className="page message hello">
       <div className="hello-creatures">
@@ -79,6 +79,11 @@ function Hello({ onBegin }: { onBegin: () => void }) {
       <button className="gold-button begin" onClick={onBegin}>
         {text.begin}
       </button>
+      <ul className="branding detail">
+        {branding.map((phrase) => (
+          <li key={phrase}>{phrase}</li>
+        ))}
+      </ul>
     </main>
   );
 }

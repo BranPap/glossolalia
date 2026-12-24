@@ -43,6 +43,20 @@
   margin-top: 1.5rem;
 }
 
+.branding {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branding li + li::before {
+  content: "·" / "";
+  margin: 0 0.5em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Each letter flashes white, then cools to gold. */
   .spell i {
