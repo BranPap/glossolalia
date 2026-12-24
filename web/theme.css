@@ -25,26 +25,27 @@
     format("woff2");
 }
 
-/* What each color from gems.css does in the interface. */
+/* What each color does in the interface. Scenes and creatures use the gems at full strength;
+   the interface shades them down, so it stays in the background. */
 :root {
-  --night: var(--amethyst-deep);
+  --night: color-mix(in srgb, var(--amethyst-deep) 75%, var(--ink-black));
   --night-deep: var(--ink-black);
   --ink: var(--amethyst-pale);
-  --ink-soft: color-mix(in srgb, var(--ink) 80%, transparent);
-  --gold: var(--citrine-pale);
+  --ink-soft: color-mix(in srgb, var(--ink) 70%, transparent);
+  --gold: color-mix(in srgb, var(--citrine-mid) 85%, var(--amethyst-pale));
   --ember: var(--amethyst-bright);
-  --card: var(--amethyst-dark);
-  --card-border: var(--amethyst-mid);
-  --button: var(--amethyst-mid);
+  --card: color-mix(in srgb, var(--amethyst-dark) 22%, var(--amethyst-deep));
+  --card-border: color-mix(in srgb, var(--amethyst-mid) 40%, transparent);
+  --button: color-mix(in srgb, var(--amethyst-dark) 62%, var(--amethyst-deep));
   --track: var(--ink-black);
-  --spell: var(--citrine-bright);
-  --spell-edge: var(--citrine-deep);
+  --spell: color-mix(in srgb, var(--citrine-mid) 84%, var(--amethyst-deep));
+  --spell-edge: color-mix(in srgb, var(--citrine-deep) 72%, var(--amethyst-deep));
   --on-spell: var(--ink-black);
-  --right: var(--emerald-bright);
-  --wrong: var(--ruby-bright);
-  --hyrax: var(--fur);
-  --octopus: var(--amethyst-bright);
-  --kangaroo: var(--amber-mid);
+  --right: color-mix(in srgb, var(--emerald-bright) 80%, var(--amethyst-deep));
+  --wrong: color-mix(in srgb, var(--ruby-bright) 92%, var(--amethyst-pale));
+  --hyrax: color-mix(in srgb, var(--fur) 85%, var(--amethyst-deep));
+  --octopus: color-mix(in srgb, var(--amethyst-bright) 75%, var(--amethyst-deep));
+  --kangaroo: color-mix(in srgb, var(--amber-mid) 75%, var(--amethyst-deep));
 
   --font-body: "Rounded M+", ui-rounded, system-ui, sans-serif;
   --font-storybook: "Alegreya", ui-serif, Georgia, serif;
@@ -156,7 +157,7 @@ input:focus-visible {
   background: var(--spell);
   box-shadow:
     0 4px var(--spell-edge),
-    0 4px 14px color-mix(in srgb, var(--spell) 35%, transparent);
+    0 4px 14px color-mix(in srgb, var(--spell) 15%, transparent);
   color: var(--on-spell);
   font-weight: 800;
 }

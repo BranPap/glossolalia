@@ -1,5 +1,5 @@
 .parchment {
-  --paper: var(--amber-pale);
+  --paper: color-mix(in srgb, var(--amber-pale) 82%, var(--citrine-deep));
   --paper-edge: var(--citrine-deep);
   --paper-ink: var(--amethyst-deep);
   --paper-ink-soft: var(--amethyst-dark);
