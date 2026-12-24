@@ -148,10 +148,10 @@ test("a round feeds Hop, and progress is still there after closing the page", as
 
 test("the welcome page and link previews carry the branding line", async ({ page, request }) => {
   await openNew(page, noon);
-  await expect(page.locator(".branding li")).toHaveText(["Science-backed", "Ad-free", "Open-source"]);
+  await expect(page.locator(".branding li")).toHaveText(["Science-backed", "Ad-free", "Open-source", "Human-translated"]);
   for (const path of ["/", "/play/"]) {
     const html = await (await request.get(path)).text();
-    expect(html).toContain('name="description" content="Science-backed, ad-free, open-source."');
+    expect(html).toContain('name="description" content="Science-backed, ad-free, open-source, human-translated."');
   }
 });
 

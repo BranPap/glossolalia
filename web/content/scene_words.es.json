@@ -52,7 +52,7 @@
   "amarillo": { "kind": "colour", "english": "yellow", "wordId": "yellow" },
   "rosa": { "kind": "colour", "english": "pink" },
   "naranja": { "kind": "colour", "english": "orange" },
-  "gris": { "kind": "colour", "english": "gray", "wordId": "gray" },
+  "gris": { "kind": "colour", "english": "grey", "wordId": "gray" },
   "unicornio": { "kind": "character", "english": "unicorn", "wordId": "unicorn" },
   "robot": { "kind": "character", "english": "robot", "wordId": "robot" },
   "guitarra": { "kind": "thing", "english": "guitar", "wordId": "guitar" },
