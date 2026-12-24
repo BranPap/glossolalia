@@ -29,7 +29,7 @@ test("a save with both creatures loads back exactly", () => {
 });
 
 /** The parts that every version of a save has had. */
-const { resting: _, ownedPacks: _p, ownedItems: _i, tutorial: _t, wordsOff: _w, sawExpeditionGuide: _g, ...kept } = game;
+const { resting: _, ownedPacks: _p, ownedItems: _i, tutorial: _t, wordsOff: _w, sawExpeditionGuide: _g, sawScryWarning: _s, ...kept } = game;
 const { look: _l, pronouns: _n, ...hop } = game.creature;
 
 test("a save from before Oli keeps everything, and skips the tutorial", () => {
@@ -101,6 +101,13 @@ test("the expedition guide is shown once, also to players with an older save", (
   expect(readSaveText(JSON.stringify(toSave(read)))).toEqual({ ok: true, game: read, history: noHistory });
   const { sawExpeditionGuide: _, ...old } = game;
   expect(readSave({ app: "glossolalia", version: 7, game: old })).toEqual({ ok: true, game });
+});
+
+test("the spoiler warning is remembered, and still to come for players with an older save", () => {
+  const warned = { ...game, sawScryWarning: true };
+  expect(readSaveText(JSON.stringify(toSave(warned)))).toEqual({ ok: true, game: warned, history: noHistory });
+  const { sawScryWarning: _, ...old } = game;
+  expect(readSave({ app: "glossolalia", version: 9, game: old })).toEqual({ ok: true, game });
 });
 
 test("a save from before pronouns calls everyone they", () => {

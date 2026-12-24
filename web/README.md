@@ -42,6 +42,9 @@ The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the play
 off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are
 in `engine/parchment.ts` and `screens/vocabulary.ts`. Anything new that shows words should check `isOn`.
 
+From the Parchment, players can scry the sentences (`screens/Scry.tsx`): a list of every sentence in the
+game, whatever words they have, with a spoiler warning the first time. Its search, in `engine/scry.ts`, finds a word in any form.
+
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
 

@@ -1,0 +1,37 @@
+/* The page and its paper are styled in Parchment.css. */
+
+/* Stays in view, so the search can be changed from anywhere in the list. */
+.scry-search {
+  position: sticky;
+  z-index: 1;
+  top: 0.5rem;
+  display: grid;
+  gap: 0.4rem;
+  box-shadow: 0 6px 18px rgb(31 7 57 / 0.55);
+}
+
+.scry-search input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--night-deep);
+  color: var(--ink);
+  font: inherit;
+}
+
+.scry-search [role="status"] {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.scry-list {
+  margin: 0;
+  list-style: none;
+}
+
+.scry-list li {
+  padding: 0.6rem 0;
+}

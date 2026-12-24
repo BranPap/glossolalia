@@ -286,6 +286,18 @@
       "setOutLocked": "Too few words are on. Tap to turn more on",
       "feedLocked": "Too few words are on"
     },
+    "scry": {
+      "open": "Scry the sentences of Polyglossia",
+      "warningTitle": "Spoiler warning",
+      "warning": "You may get spoilers about the world if you peek into the scrying, but you can see what sentences there are.",
+      "warningGo": "Scry",
+      "warningCancel": "Not now",
+      "title": "Sentences of Polyglossia",
+      "back": "Back to the Parchment",
+      "search": "Search by any form of a word, in {language} or English",
+      "count": "{found} of {total} sentences",
+      "none": "No sentences found"
+    },
     "expeditionGuide": {
       "title": "The peculiar sights of Polyglossia",
       "intro": "We're about to set off on an expedition to see the peculiar sights of Polyglossia. At each stop, you'll see a scene and a sentence in {language} that describes it.",
