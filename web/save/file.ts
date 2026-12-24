@@ -11,7 +11,7 @@ import { tutorialSteps } from "../engine/tutorial";
 import { type HistoryFile, readHistory } from "./history";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
-export const saveVersion = 9;
+export const saveVersion = 10;
 
 export interface SaveFile {
   app: "glossolalia";
@@ -50,6 +50,8 @@ function upgrade(game: unknown, version: number): unknown {
   // Before version 8, nothing explained expeditions, so everyone gets the guide once.
   if (version < 8) upgraded = { ...upgraded, sawExpeditionGuide: false };
   if (version < 9) upgraded = addColours(upgraded);
+  // Before version 10, the sentences couldn't be scried.
+  if (version < 10) upgraded = { ...upgraded, sawScryWarning: false };
   return upgraded;
 }
 
@@ -228,6 +230,7 @@ function isGame(value: unknown): value is Game {
     isCount(value.roundsPlayed) &&
     isTime(value.startedAt) &&
     typeof value.sawExpeditionGuide === "boolean" &&
+    typeof value.sawScryWarning === "boolean" &&
     typeof value.sounds === "boolean"
   );
 }

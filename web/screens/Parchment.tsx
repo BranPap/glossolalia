@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { BackIcon } from "../art/icons";
 import { fill, languages, ui } from "../content";
 import { masteredLevel, maxLevel, optionCount, stopsPerExpedition } from "../engine/constants";
@@ -7,7 +8,8 @@ import { summarize } from "../engine/repetition";
 import type { Word } from "../engine/words";
 import { sentenceCount } from "./expeditions";
 import "./Parchment.css";
-import { Picture } from "./parts";
+import { Confirm, Picture } from "./parts";
+import { Scry } from "./Scry";
 import { canFeed, ownedSections } from "./vocabulary";
 
 const text = ui.placeholder.parchment;
@@ -20,6 +22,9 @@ interface ParchmentProps {
 
 /** Every word the player has, how well they know it, and whether it's in the game. */
 export function Parchment({ game, onChange, onDone }: ParchmentProps) {
+  const [view, setView] = useState<"words" | "warning" | "scry">("words");
+  if (view === "scry") return <Scry language={game.language} onDone={() => setView("words")} />;
+
   const sections = ownedSections(game);
   const all = sections.flatMap(({ words }) => words);
   const canTurn = canTurnWords(game);
@@ -57,6 +62,13 @@ export function Parchment({ game, onChange, onDone }: ParchmentProps) {
         </div>
       )}
 
+      <button
+        className="quiet-button"
+        onClick={() => setView(game.sawScryWarning ? "scry" : "warning")}
+      >
+        {ui.placeholder.scry.open}
+      </button>
+
       <div className="scroll">
         {/* When there are more languages, this heading becomes the place to switch. */}
         <h2 className="scroll-language">{languages[game.language].name}</h2>
@@ -92,6 +104,20 @@ export function Parchment({ game, onChange, onDone }: ParchmentProps) {
           );
         })}
       </div>
+
+      {view === "warning" && (
+        <Confirm
+          title={ui.placeholder.scry.warningTitle}
+          details={ui.placeholder.scry.warning}
+          confirm={ui.placeholder.scry.warningGo}
+          cancel={ui.placeholder.scry.warningCancel}
+          onConfirm={() => {
+            onChange({ ...game, sawScryWarning: true });
+            setView("scry");
+          }}
+          onClose={() => setView("words")}
+        />
+      )}
     </main>
   );
 }

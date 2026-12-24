@@ -627,3 +627,34 @@ test("words turned off in the Parchment stay out of the game until they're on ag
   await page.getByRole("button", { name: "Let's go" }).click();
   await expect(page.getByRole("img", { name: "Stop 1 of 5" })).toBeVisible();
 });
+
+test("the sentences can be scried from the Parchment, with a spoiler warning the first time", async ({ page }) => {
+  await openAt(page, noon);
+  await page.getByRole("button", { name: "Parchment of Polyglossia" }).click();
+  const scry = page.getByRole("button", { name: "Scry the sentences of Polyglossia" });
+  const title = page.getByRole("heading", { name: "Sentences of Polyglossia" });
+
+  // Saying no leaves the warning for next time.
+  await scry.click();
+  await page.getByRole("button", { name: "Not now" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await scry.click();
+  await page.getByRole("button", { name: "Scry", exact: true }).click();
+  await expect(title).toBeVisible();
+
+  // Every sentence is there, though this player knows no words.
+  const listed = page.locator(".scry-list li");
+  await expect(listed).toHaveCount(scenes.length);
+  await page.getByRole("searchbox").fill("observar");
+  const wanted = scenes.filter(({ words }) => Object.values(words).includes("observar"));
+  await expect(listed).toHaveCount(wanted.length);
+  await expect(listed.first()).toContainText("observa");
+  await page.getByRole("searchbox").fill("xyz");
+  await expect(page.getByText("No sentences found")).toBeVisible();
+
+  await page.getByRole("button", { name: "Back to the Parchment" }).click();
+  await page.reload();
+  await page.getByRole("button", { name: "Parchment of Polyglossia" }).click();
+  await scry.click();
+  await expect(title).toBeVisible();
+});

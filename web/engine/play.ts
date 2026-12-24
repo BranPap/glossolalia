@@ -52,6 +52,8 @@ export interface Game {
   tutorial: { seen: readonly TutorialStep[] } | null;
   /** Whether the page that explains expeditions has been read. */
   sawExpeditionGuide: boolean;
+  /** Whether the player has scried the sentences, past the warning about spoilers. */
+  sawScryWarning: boolean;
   /** Word progress by language, then by word id. */
   progress: Readonly<Record<string, Progress>>;
   /** The ids of words turned off in the Parchment, by language; see parchment.ts. */
@@ -81,6 +83,7 @@ export function newGame(
     ownedItems: [],
     tutorial: { seen: [] },
     sawExpeditionGuide: false,
+    sawScryWarning: false,
     progress: {},
     wordsOff: {},
     coins: [],
