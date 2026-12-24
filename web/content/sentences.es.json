@@ -898,5 +898,29 @@
         "colour": "verde"
       }
     }
+  },
+  {
+    "id": "es-440",
+    "frame": "place",
+    "sentence": "El dragón azul visita el teatro",
+    "english": "The blue dragon visits the theatre",
+    "words": {
+      "dragón": "dragón",
+      "azul": "azul",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
   }
 ]
