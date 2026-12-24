@@ -115,24 +115,6 @@
       }
     },
     {
-      "id": "lion",
-      "english": "lion",
-      "emoji": "🦁",
-      "category": "animals",
-      "tags": [
-        "animal",
-        "mammal",
-        "predator",
-        "savanna",
-        "oz"
-      ],
-      "translations": {
-        "es": {
-          "word": "el león"
-        }
-      }
-    },
-    {
       "id": "snake",
       "english": "snake",
       "emoji": "🐍",
@@ -186,5 +168,8 @@
         }
       }
     }
+  ],
+  "borrows": [
+    "lion"
   ]
 }

@@ -92,6 +92,6 @@ const isSentence = (value: unknown): value is SentenceRecord =>
   isText(value.id) &&
   isText(value.sentence) &&
   isText(value.english) &&
-  isTextList(value.wrongEnglish) &&
+  (value.wrongEnglish === undefined || isTextList(value.wrongEnglish)) &&
   isRecord(value.words) &&
   Object.values(value.words).every(isText);

@@ -194,5 +194,167 @@
         "word": "el pescado"
       }
     }
+  },
+  {
+    "id": "dog",
+    "english": "dog",
+    "emoji": "🐶",
+    "category": "pets",
+    "tags": [
+      "animal",
+      "mammal",
+      "pet",
+      "carnivore",
+      "oz"
+    ],
+    "translations": {
+      "es": {
+        "word": "el perro"
+      }
+    }
+  },
+  {
+    "id": "farm",
+    "english": "farm",
+    "emoji": "🚜",
+    "category": "Oz",
+    "tags": [
+      "place",
+      "countryside",
+      "food",
+      "outdoors",
+      "oz"
+    ],
+    "translations": {
+      "es": {
+        "word": "la granja"
+      }
+    }
+  },
+  {
+    "id": "otter",
+    "english": "otter",
+    "emoji": "🦦",
+    "category": "wild",
+    "tags": [
+      "animal",
+      "mammal",
+      "fresh-water",
+      "carnivore",
+      "wild"
+    ],
+    "translations": {
+      "es": {
+        "word": "la nutria"
+      }
+    }
+  },
+  {
+    "id": "forest",
+    "english": "forest",
+    "emoji": "🌲",
+    "category": "nature",
+    "tags": [
+      "nature",
+      "landscape",
+      "forest",
+      "plant",
+      "outdoors"
+    ],
+    "translations": {
+      "es": {
+        "word": "el bosque"
+      }
+    }
+  },
+  {
+    "id": "mermaid",
+    "english": "mermaid",
+    "emoji": "🧜‍♀️",
+    "category": "mythical",
+    "tags": [
+      "mythical",
+      "magic",
+      "character",
+      "ocean",
+      "story"
+    ],
+    "translations": {
+      "es": {
+        "word": "la sirena"
+      }
+    }
+  },
+  {
+    "id": "river",
+    "english": "river",
+    "emoji": "🏞️",
+    "category": "places",
+    "tags": [
+      "place",
+      "nature",
+      "landscape",
+      "fresh-water",
+      "outdoors"
+    ],
+    "translations": {
+      "es": {
+        "word": "el río"
+      }
+    }
+  },
+  {
+    "id": "sheep",
+    "english": "sheep",
+    "emoji": "🐑",
+    "category": "pets",
+    "tags": [
+      "animal",
+      "mammal",
+      "herbivore",
+      "countryside",
+      "outdoors"
+    ],
+    "translations": {
+      "es": {
+        "word": "la oveja"
+      }
+    }
+  },
+  {
+    "id": "beach",
+    "english": "beach",
+    "emoji": "🏖️",
+    "category": "places",
+    "tags": [
+      "place",
+      "nature",
+      "landscape",
+      "ocean",
+      "outdoors"
+    ],
+    "translations": {
+      "es": {
+        "word": "la playa"
+      }
+    }
+  },
+  {
+    "id": "frog",
+    "english": "frog",
+    "emoji": "🐸",
+    "category": "wild",
+    "tags": [
+      "animal",
+      "amphibian",
+      "fresh-water",
+      "carnivore",
+      "wild"
+    ],
+    "translations": {
+      "es": {
+        "word": "la rana"
+      }
+    }
   }
 ]

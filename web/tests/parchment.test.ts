@@ -1,13 +1,13 @@
 import { expect, test } from "vitest";
 import { lexicon, packs, sentences } from "../content";
 import { optionCount } from "../engine/constants";
-import { mentions, payForExpedition, type Stop } from "../engine/expedition";
+import { payForExpedition, type Stop } from "../engine/expedition";
 import { isOn, turnWords } from "../engine/parchment";
 import { beginRound, type Game, newGame } from "../engine/play";
 import { seededRandom } from "../engine/random";
 import { canSetOut, isHeldBack, sentenceCount, setOut } from "../screens/expeditions";
 import { canFeed, ownedSections, roundWords } from "../screens/vocabulary";
-import { basics, noon, seeds, state } from "./support";
+import { basics, mentions, noon, seeds, state } from "./support";
 
 const allIds = ["basics", "animals_1"].flatMap((id) => packs[id]!.words.map((word) => word.id));
 /** Past the tutorial, with Basics and Terran Creatures 1 all learned. */
@@ -23,8 +23,8 @@ const only = (...ids: string[]) => turnWords(turnWords(game, allIds, false), ids
 const shown = ({ scene, options }: Stop) => [scene.english, ...options];
 
 test("a word that's off is in no sentence and no answer, and keeps its level", () => {
-  // The spider, and one of each other kind of word.
-  for (const id of ["spider", "to_play", "river", "blue", "rhythm"]) {
+  // One of each kind of word.
+  for (const id of ["zombie", "to_observe", "museum", "blue", "music"]) {
     const without = turnWords(game, [id], false);
     const { english } = Object.values(lexicon).find(({ wordId }) => wordId === id)!;
     expect(without.progress).toEqual(game.progress);
@@ -57,7 +57,7 @@ test("the English of every word is found in the sentences that use it", () => {
 });
 
 test("the count is of sentences made only from words that are on", () => {
-  const ids = ["dog", "cat", "to_listen", "music", "river"];
+  const ids = ["cat", "zombie", "to_adore", "piano", "museum"];
   const wanted = sentences.filter(({ words }) =>
     Object.values(words).every((word) => ids.includes(lexicon[word]!.wordId ?? "")),
   );
@@ -67,34 +67,34 @@ test("the count is of sentences made only from words that are on", () => {
 });
 
 test("few words still make questions with four options", () => {
-  // Only the farm is on, so there aren't enough other places to ask about it.
-  const farm = turnWords(game, ["river", "forest", "moon", "beach"], false);
+  // Only the moon is on, so there aren't enough other places to ask about it.
+  const moon = turnWords(game, ["museum", "theater", "zoo"], false);
   for (let run = 0; run < 40; run++) {
-    for (const { options } of setOut(farm).stops) expect(new Set(options).size).toBe(4);
+    for (const { options } of setOut(moon).stops) expect(new Set(options).size).toBe(4);
   }
 });
 
 test("too few words hold an expedition back until they're on again", () => {
-  expect(isHeldBack(only("dog"))).toBe(true);
+  expect(isHeldBack(only("cat"))).toBe(true);
   expect(canSetOut(game)).toBe(true);
   // Someone who hasn't learned enough yet isn't held back by the Parchment.
   expect(isHeldBack({ ...game, progress: {} })).toBe(false);
 });
 
 test("a round borrows from other packs when too few of its own words are on", () => {
-  const few = { ...only("dog", "spider", "rabbit", "whale"), packId: "basics" };
-  expect(roundWords(few).map(({ id }) => id)).toEqual(["dog", "spider", "rabbit", "whale"]);
+  const few = { ...only("cat", "spider", "rabbit", "whale"), packId: "basics" };
+  expect(roundWords(few).map(({ id }) => id)).toEqual(["cat", "spider", "rabbit", "whale"]);
   expect(canFeed(few)).toBe(true);
   for (const { options } of beginRound(few, roundWords(few), noon, seededRandom(1)).questions) {
     expect(options).toHaveLength(optionCount);
   }
-  expect(canFeed(only("dog", "spider", "rabbit"))).toBe(false);
+  expect(canFeed(only("cat", "spider", "rabbit"))).toBe(false);
 });
 
 test("words can't be turned off before the first expedition is won", () => {
   const fresh = newGame("hyrax", "Hop", noon);
-  expect(turnWords(fresh, ["dog"], false)).toBe(fresh);
-  expect(isOn(turnWords(payForExpedition(fresh, noon), ["dog"], false), "dog")).toBe(false);
+  expect(turnWords(fresh, ["cat"], false)).toBe(fresh);
+  expect(isOn(turnWords(payForExpedition(fresh, noon), ["cat"], false), "cat")).toBe(false);
 });
 
 test("a word that two packs share is listed once", () => {

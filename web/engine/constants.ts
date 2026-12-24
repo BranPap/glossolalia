@@ -46,10 +46,11 @@ export const strikesAllowed = 3;
 export const freePacks: readonly string[] = ["basics"];
 /**
  * The packs in the shop, in order. For the alpha, The Wizard of Oz, Greetings and the creatures'
- * starter packs are left out; players who already have them keep them. The tutorial ends with
- * buying a first pack, once there's one here that isn't free.
+ * starter packs are left out, and so is Terran Creatures 1 (animals_1) until it has sentences;
+ * players who already have them keep them. The tutorial ends with buying a first pack, once
+ * there's one here that isn't free.
  */
-export const shopPackIds: readonly string[] = ["basics", "animals_1"];
+export const shopPackIds: readonly string[] = ["basics"];
 
 // Shop prices, in coins
 export const gCapId = "hat.gcap";

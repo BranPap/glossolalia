@@ -13,15 +13,15 @@ import octopusStarter from "./pack_sampler_octopus.json";
 import greetings from "./pack_starter.json";
 import pronouns from "./pronouns.json";
 import sceneWords from "./scene_words.es.json";
-import approvedSentences from "./sentences.es.json";
+import writtenSentences from "./sentences.es.json";
 import snacks from "./snacks.json";
 import ui from "./ui.en.json";
 
 export { ui };
 
 export const lexicon: Lexicon = sceneWords;
-/** Every sentence a speaker has approved. Expeditions never use any other. */
-export const sentences: readonly SceneSentence[] = approvedSentences as unknown as SceneSentence[];
+/** Every sentence a speaker has written. Expeditions never use any other. */
+export const sentences: readonly SceneSentence[] = writtenSentences as unknown as SceneSentence[];
 
 type PackFile = Omit<Pack, "rarity" | "sampler"> & {
   rarity: string;

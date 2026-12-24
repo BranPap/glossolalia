@@ -2,7 +2,7 @@
   "id": "basics",
   "title": "Cognates of Creation",
   "emoji": "🌱",
-  "summary": "The first 25 cognates you need to start building the world of Polyglossia.",
+  "summary": "The first 26 cognates you need to start building the world of Polyglossia.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -131,26 +131,25 @@
       }
     },
     {
-      "id": "music",
-      "english": "music",
-      "emoji": "🎵",
-      "category": "music",
+      "id": "to_observe",
+      "english": "to observe",
+      "category": "actions",
       "tags": [
-        "music",
-        "art",
-        "fun",
-        "celebration",
+        "verb",
+        "action",
+        "sight",
+        "science",
         "everyday"
       ],
       "translations": {
         "es": {
-          "word": "la música"
+          "word": "observar"
         }
       }
     },
     {
       "id": "theater",
-      "english": "theater",
+      "english": "theatre",
       "emoji": "🎭",
       "category": "places",
       "tags": [
@@ -181,6 +180,24 @@
       "translations": {
         "es": {
           "word": "azul"
+        }
+      }
+    },
+    {
+      "id": "music",
+      "english": "music",
+      "emoji": "🎵",
+      "category": "music",
+      "tags": [
+        "music",
+        "art",
+        "fun",
+        "celebration",
+        "everyday"
+      ],
+      "translations": {
+        "es": {
+          "word": "la música"
         }
       }
     },

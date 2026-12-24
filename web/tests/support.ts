@@ -20,3 +20,9 @@ export function state(fields: Partial<WordState> = {}): WordState {
 }
 
 export const seeds = (count: number) => Array.from({ length: count }, (_, i) => i + 1);
+
+/** Whether an English sentence has this word in it: "the dogs listen" has "dog" and "to listen to". */
+export function mentions(text: string, english: string): boolean {
+  const stem = english.replace(/^to /, "").split(" ")[0]!;
+  return new RegExp(`\\b${stem}(s|es)?\\b`, "i").test(text);
+}

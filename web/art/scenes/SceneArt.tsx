@@ -5,26 +5,31 @@ import { paint } from "./paint";
 import "./SceneArt.css";
 import { fitsTemplate, templates } from "./templates";
 
-/** Whether every part of a picture has a drawing. */
+/** Where a picture is set: the place it names, which can be what the verb acts on. */
+const settingOf = ({ what, where }: ScenePicture) => (what.id in backdrops ? what : where);
+
+/** Whether every part of a picture has a drawing. There's room for one place. */
 export const canDraw = (picture: ScenePicture) =>
-  fitsTemplate(picture) && (!picture.where || picture.where.id in backdrops);
+  fitsTemplate(picture) &&
+  (!picture.where || (picture.where.id in backdrops && settingOf(picture) === picture.where));
 
 /**
- * A scene put together from its sentence's parts: the place is the backdrop, and the verb's
+ * A scene put together from its sentence's parts: the place it's set in is the backdrop, and the verb's
  * template puts the characters and the thing in front of it. The bottom left is left free
  * for the creature that watches.
  */
 export function SceneArt({ picture, children }: { picture: ScenePicture; children?: ReactNode }) {
-  const { who, verb, what, where } = picture;
-  const place = where ? backdrops[where.id]! : stage;
+  const { who, verb, what } = picture;
+  const setting = settingOf(picture);
+  const place = setting ? backdrops[setting.id]! : stage;
   const { Staging } = templates[verb]!;
   return (
     <svg className="scene-art" viewBox="0 0 360 240" aria-hidden="true">
-      <place.Art coat={paint(where?.colour, place.natural)} />
+      <place.Art coat={paint(setting?.colour, place.natural)} />
       <g transform="translate(0 205)">
         <Staging who={who} what={what} />
       </g>
-      {place.Front && <place.Front coat={paint(where?.colour, place.natural)} />}
+      {place.Front && <place.Front coat={paint(setting?.colour, place.natural)} />}
       {children}
     </svg>
   );

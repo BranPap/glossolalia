@@ -34,8 +34,8 @@ packs the web app doesn't have are in `content/borrowed_words.json`. Settings ha
 everyone: MOTHERLODE adds 500 coins.
 
 The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
-Oz, Greetings and the creatures' starter packs are left out of the alpha: add their ids there to sell
-them again. With no pack to sell, the tutorial ends at the G cap.
+Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 is
+until it has sentences: add their ids there to sell them again. With no pack to sell, the tutorial ends at the G cap.
 
 The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the player has. A word turned
 off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are
@@ -68,32 +68,33 @@ kept with the history. So sentences can be rewritten or removed without spoiling
 ## Expedition sentences
 
 The game never makes up a sentence. Every one it can use is in `content/sentences.es.json`, and a
-speaker approved each of them first. `engine/expedition.ts` picks five the player is ready for: at most
+speaker wrote each of them. `engine/expedition.ts` picks five the player is ready for: at most
 one word is new, and it's from a pack they own. Until there are five, they can't set out.
 
-New players start with Cognates of Creation, the 25 words of `content/pack_basics.json` (Basics in the code). The intro teaches the first ten, and
-the first expedition uses only those, so keep enough sentences made from them when changing the order.
-A test checks this. `pack_starter.json` is Greetings; its id is still `starter` because progress and
-the iOS app use it.
+New players start with Cognates of Creation, the 26 words of `content/pack_basics.json` (Basics in the
+code). The intro teaches the first ten, and the first expedition uses only those, so keep enough
+sentences made from them when changing the order. A test checks this. `pack_starter.json` is Greetings;
+its id is still `starter` because progress and the iOS app use it.
 
-To add more, from this folder:
+Wrong translations aren't written: they're the translations of other sentences in the same frame that
+the player could meet, and one or two share the subject. So a frame needs at least four sentences, and
+until it has them its sentences only ask about a word.
 
-1. `node scripts/scenes/make-batch.mjs 4 100 301 "Terran Creatures 1" > batch-4.csv` drafts 100 sentences from
-   es-301 on, about that pack's creatures (or everyone's, if you leave the pack out), with wrong answers and pictures. It saves them in `scripts/scenes/batches/` and
-   prints a sheet to check. The frame is agent (colour) + verb + object (colour) + place, and the
-   words and grammar are in `scripts/scenes/grammar.mjs`.
-2. A speaker marks each row Approve, Fix or Reject. Correct the Fix rows in the batch file.
-3. `node scripts/scenes/approve.mjs scripts/scenes/batches/batch-4.json verdicts.json` adds the approved
-   rows to the game. `verdicts.json` lists them by id: `{ "es-301": "Approve" }`.
+Bran writes the sentences in a sheet with one tab per frame. To add them, from this folder:
 
-A new word needs a pack that teaches it, a place in `world` in `scripts/scenes/wrong-answers.mjs`, a line in `content/scene_words.es.json` with that word's
-`wordId`, its grammar, and a drawing. The tests say what's missing. `make-sentences.mjs` drafted
-the first batch, es-001 to es-042.
+1. Copy the rows into a file by frame, as `scripts/scenes/add-sentences.mjs` shows.
+2. `node scripts/scenes/add-sentences.mjs sentences.json` adds them word for word. It works out each
+   one's dictionary words and picture, and stops at any it can't read. A sentence that's already in the
+   game keeps its id and takes the new translation.
+3. `npm test` says if a translation leaves a word out or something has no drawing.
+
+A new word needs a pack that teaches it, a line in `content/scene_words.es.json` with that word's
+`wordId`, and a drawing. A new verb or frame also needs a line in the script.
 
 Scenes are templates, not single drawings. Each verb has one in `art/scenes/templates.tsx`, which
 places any character from `Cast.tsx`, any thing the verb can act on from `Sound.tsx` and any backdrop from
 `Backdrops.tsx`, each painted with the sentence's colour words from `paint.ts`. So a new drawing
-works in every sentence with that word, and a new verb needs one template.
+works in every sentence with that word, and a new verb needs one template, or a mark in `Marks.tsx`.
 
 Players meet the creatures as Tutor Daemons, "Daemon" for short; the code calls them creatures. They speak
 the welcome page and the `tutorial` and `shopGuide` lines themselves, so those say "I".

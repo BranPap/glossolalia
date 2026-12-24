@@ -53,7 +53,7 @@ export const loadStored = (): Promise<unknown> => run("readonly", (store) => sto
 /** Saves the game and, if this change was an answer, adds it to the history. */
 export const store = (save: SaveFile, entry?: HistoryEntry): Promise<unknown> =>
   run("readwrite", (objects) => {
-    if (entry) addTo(objects, [entry.answer], entry.sentence ? [entry.sentence] : []);
+    if (entry) addTo(objects, [entry.answer], entry.sentences);
     return objects.put(save, key);
   });
 

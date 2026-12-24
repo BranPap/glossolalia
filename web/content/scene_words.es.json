@@ -57,8 +57,9 @@
   "robot": { "kind": "character", "english": "robot", "wordId": "robot" },
   "guitarra": { "kind": "thing", "english": "guitar", "wordId": "guitar" },
   "museo": { "kind": "place", "english": "museum", "wordId": "museum" },
-  "teatro": { "kind": "place", "english": "theater", "wordId": "theater" },
+  "teatro": { "kind": "place", "english": "theatre", "wordId": "theater" },
   "zoológico": { "kind": "place", "english": "zoo", "wordId": "zoo" },
   "adorar": { "kind": "action", "english": "to adore", "wordId": "to_adore" },
-  "visitar": { "kind": "action", "english": "to visit", "wordId": "to_visit" }
+  "visitar": { "kind": "action", "english": "to visit", "wordId": "to_visit" },
+  "observar": { "kind": "action", "english": "to observe", "wordId": "to_observe" }
 }

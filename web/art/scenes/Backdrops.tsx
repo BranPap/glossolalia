@@ -184,6 +184,101 @@ function Beach({ coat }: { coat: Coat }) {
   );
 }
 
+/** A gallery: framed pictures, a vase on a plinth and a rope. The walls take the colour. */
+function Museum({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill={coat.light} />
+      <path d="M0 0H360V14H0Z" fill={coat.dark} />
+      <path d="M0 150H360V176H0Z" fill={coat.soft} />
+      <path d="M0 174H360V240H0Z" fill="#8C6A55" />
+      <path d="M0 176H360M0 198H360M0 222H360" stroke="#74533F" strokeWidth="2" />
+      {[[34, 40, 66, 52], [140, 30, 84, 66], [264, 40, 60, 52]].map(([x, y, width, height], i) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <rect width={width} height={height} fill="#E3B04B" stroke="#A8762A" strokeWidth="2" />
+          <rect x="6" y="6" width={width! - 12} height={height! - 12} fill={["#BFE0E6", "#F6D9B8", "#D9CDEB"][i]} />
+          <path
+            d={`M6 ${height! - 6}L${width! * 0.38} ${height! * 0.42}L${width! * 0.6} ${height! * 0.7}L${width! * 0.76} ${height! * 0.52}L${width! - 6} ${height! - 6}Z`}
+            fill={["#5E8C6A", "#B4644A", "#6A5A94"][i]}
+          />
+          <circle cx={width! * 0.74} cy={height! * 0.32} r="5" fill="#FFF6E6" />
+        </g>
+      ))}
+      <path d="M314 178H350V126H314Z" fill="#F1E9DD" stroke="#CDBFAE" strokeWidth="2" />
+      <path d="M322 126Q312 108 326 98V90H338V98Q352 108 342 126Z" fill="#4C8C93" />
+      <path d="M320 110H344" stroke="#FFF6E6" strokeWidth="3" />
+      <path d="M20 160Q60 182 100 160Q140 182 180 160" fill="none" stroke="#B83A4B" strokeWidth="5" />
+      {[20, 100, 180].map((x) => (
+        <path key={x} d={`M${x} 156V190M${x - 7} 191H${x + 7}`} stroke="#D9A441" strokeWidth="5" strokeLinecap="round" />
+      ))}
+    </>
+  );
+}
+
+/** A theatre seen from the stage: rows of seats and balconies, which take the colour. */
+function Theatre({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="#3A2148" />
+      {[34, 82].map((y) => (
+        <g key={y}>
+          <path d={`M0 ${y}Q180 ${y + 26} 360 ${y}V${y + 24}Q180 ${y + 50} 0 ${y + 24}Z`} fill="#E3B04B" />
+          <path d={`M0 ${y + 5}Q180 ${y + 31} 360 ${y + 5}V${y + 19}Q180 ${y + 45} 0 ${y + 19}Z`} fill={coat.dark} />
+        </g>
+      ))}
+      {[128, 144, 160].map((y, row) => (
+        <g key={y}>
+          {Array.from({ length: 13 }, (_, i) => (
+            <path
+              key={i}
+              d={`M${i * 30 - 14 + (row % 2) * 15} ${y + 26}v-18q0-9 12-9t12 9v18Z`}
+              fill={row % 2 ? coat.soft : coat.base}
+              stroke={coat.darker}
+              strokeWidth="1.5"
+            />
+          ))}
+        </g>
+      ))}
+      <path d="M0 180H360V240H0Z" fill="#A66E4A" />
+      <path d="M0 180H360M0 200H360M0 222H360" stroke="#8A5738" strokeWidth="2" />
+      {[70, 130, 190, 250, 310].map((x) => (
+        <path key={x} d={`M${x - 9} 184a9 9 0 0 1 18 0Z`} fill="#FFE9B8" />
+      ))}
+      <path d="M130 0H230L330 240H60Z" fill="#FFE9B8" opacity="0.12" />
+    </>
+  );
+}
+
+/** A zoo: a gate with a paw print and fenced trees. The grass takes the colour. */
+function Zoo({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <Canvas fill="#BFE3EE" />
+      {[[20, 104], [86, 118], [330, 100], [276, 116]].map(([x, y]) => (
+        <g key={x}>
+          <path d={`M${x} 172V${y}`} stroke="#7A5539" strokeWidth="8" />
+          <circle cx={x} cy={y! - 8} r="27" fill={coat.dark} />
+          <circle cx={x! - 9} cy={y! - 15} r="14" fill={coat.soft} />
+        </g>
+      ))}
+      <path d="M0 166Q180 154 360 166V240H0Z" fill={coat.base} />
+      <path d="M130 240Q160 190 166 168H206Q216 190 250 240Z" fill="#E7CFA0" />
+      {Array.from({ length: 25 }, (_, i) => i * 15).filter((x) => x < 136 || x > 232).map((x) => (
+        <path key={x} d={`M${x} 176V132`} stroke="#5B4A66" strokeWidth="4" strokeLinecap="round" />
+      ))}
+      <path d="M0 142H138M0 168H138M232 142H360M232 168H360" stroke="#5B4A66" strokeWidth="4" />
+      <path d="M138 176V72M232 176V72" stroke="#8A5738" strokeWidth="13" strokeLinecap="round" />
+      <path d="M126 78Q185 30 244 78V56Q185 6 126 56Z" fill="#E3A24B" stroke="#8A5738" strokeWidth="3" />
+      <g fill="#5B3A24">
+        <ellipse cx="185" cy="43" rx="8" ry="6.5" />
+        {[[173, 35], [181, 28], [190, 28], [197, 35]].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="3.4" />
+        ))}
+      </g>
+    </>
+  );
+}
+
 export const stage: Backdrop = { Art: Stage, natural: "#B83A4B" };
 
 /** Every place that has a drawing, by its word. */
@@ -194,4 +289,7 @@ export const backdrops: Record<string, Backdrop> = {
   río: { Art: River, Front: RiverFront, natural: "#58B4CC" },
   playa: { Art: Beach, natural: "#EFD9A3" },
   cueva: { Art: Cave, natural: "#84718F" },
+  museo: { Art: Museum, natural: "#C9A9A0" },
+  teatro: { Art: Theatre, natural: "#A83A55" },
+  zoológico: { Art: Zoo, natural: "#86B86A" },
 };
