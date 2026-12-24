@@ -9,12 +9,12 @@ import { canSetOut, isHeldBack, sentenceCount, setOut } from "../screens/expedit
 import { canFeed, ownedSections, roundWords } from "../screens/vocabulary";
 import { basics, mentions, noon, seeds, state } from "./support";
 
-const allIds = ["basics", "animals_1"].flatMap((id) => packs[id]!.words.map((word) => word.id));
-/** Past the tutorial, with Basics and Terran Creatures 1 all learned. */
+const allIds = ["basics", "colors", "animals_1"].flatMap((id) => packs[id]!.words.map((word) => word.id));
+/** Past the tutorial, with the starting packs and Terran Creatures 1 all learned. */
 const game: Game = {
   ...newGame("hyrax", "Hop", noon),
   tutorial: null,
-  ownedPacks: ["basics", "animals_1"],
+  ownedPacks: ["basics", "colors", "animals_1"],
   progress: { es: Object.fromEntries(allIds.map((id) => [id, state({ level: 2 })])) },
 };
 const only = (...ids: string[]) => turnWords(turnWords(game, allIds, false), ids, true);
@@ -98,7 +98,7 @@ test("words can't be turned off before the first expedition is won", () => {
 });
 
 test("a word that two packs share is listed once", () => {
-  const both = { ...game, ownedPacks: ["basics", "oz", "animals_1"] };
+  const both = { ...game, ownedPacks: ["basics", "colors", "oz", "animals_1"] };
   const ids = ownedSections(both).flatMap(({ words }) => words.map(({ id }) => id));
   expect(new Set(ids).size).toBe(ids.length);
   expect(ids).toEqual(expect.arrayContaining(basics.map(({ id }) => id)));

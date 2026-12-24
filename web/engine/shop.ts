@@ -10,7 +10,7 @@ import {
   tutorialPrice,
 } from "./constants";
 import type { Species } from "./mood";
-import { type Game, hasAdopted, isIntro, type Look } from "./play";
+import { type Game, hasAdopted, isFirstLesson, isIntro, type Look } from "./play";
 import type { Pronouns } from "./pronouns";
 import { endIfNoPacks, isShopLocked, newestPack } from "./tutorial";
 import type { Pack, Rarity } from "./words";
@@ -102,7 +102,7 @@ export function wearLook(game: Game, look: Look, at: number): Game {
   });
 }
 
-/** Buys a pack and starts on it. In the tutorial the player stays on Basics until they switch. */
+/** Buys a pack and starts on it. In the tutorial the player stays on the pack they have until they switch. */
 export function buyPack(game: Game, pack: Pack, at: number): Game {
   if (game.ownedPacks.includes(pack.id) || isPackLocked(game)) return game;
   const coins = pay(
@@ -115,9 +115,9 @@ export function buyPack(game: Game, pack: Pack, at: number): Game {
   return game.tutorial ? bought : switchPack(bought, pack.id);
 }
 
-/** Starts on another owned pack. */
+/** Starts on another owned pack, once the first lesson is over. */
 export const switchPack = (game: Game, packId: string): Game =>
-  game.ownedPacks.includes(packId) ? { ...game, packId } : game;
+  game.ownedPacks.includes(packId) && !isFirstLesson(game) ? { ...game, packId } : game;
 
 /** A new friend waits at home, well fed. */
 export function adoptFriend(

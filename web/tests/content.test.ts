@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { creatures, facts, lexicon, packs, pictureFor, ui } from "../content";
 import { shopPackIds } from "../engine/constants";
 import { items } from "../engine/shop";
-import { basics, greetings } from "./support";
+import { basics, colours, greetings } from "./support";
 
 test("Greetings is the iOS app's twelve greetings and courtesies", () => {
   expect(greetings.map(({ id }) => id)).toEqual([
@@ -21,10 +21,12 @@ test("Greetings is the iOS app's twelve greetings and courtesies", () => {
   ]);
 });
 
-test("Cognates of Creation is 26 words, all of them drawn in expeditions", () => {
-  expect(basics).toHaveLength(26);
+test("the starting packs are 21 cognates and five colours, all of them drawn in expeditions", () => {
+  expect(basics).toHaveLength(21);
+  expect(packs.basics!.summary).toContain("first 21 cognates");
+  expect(colours).toHaveLength(5);
   const drawn = new Set(Object.values(lexicon).map(({ wordId }) => wordId));
-  for (const { id } of basics) expect(drawn).toContain(id);
+  for (const { id } of [...basics, ...colours]) expect(drawn).toContain(id);
 });
 
 test("every pack is complete", () => {

@@ -1,8 +1,9 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { freePacks } from "../engine/constants";
+import { freePacks, introCognates } from "../engine/constants";
 import { packs } from "../content";
 import { payForExpedition } from "../engine/expedition";
-import { coinCount, type Game, newGame, switchCreature } from "../engine/play";
+import { beginRound, coinCount, type Game, newGame, progressOf, switchCreature } from "../engine/play";
+import { seededRandom } from "../engine/random";
 import {
   addMotherlode,
   adoptFriend,
@@ -16,7 +17,9 @@ import {
   wearLook,
 } from "../engine/shop";
 import { markSeen, tutorialStep } from "../engine/tutorial";
-import { basics, noon, state } from "./support";
+import { canSetOut } from "../screens/expeditions";
+import { roundWords } from "../screens/vocabulary";
+import { introWordIds, noon, state } from "./support";
 
 /** What the shop sells, so these tests don't change with the alpha's packs. */
 const onSale = vi.hoisted(() => ({ ids: [] as string[] }));
@@ -27,7 +30,7 @@ vi.mock("../engine/constants", async (original) => ({
   },
 }));
 beforeEach(() => {
-  onSale.ids = ["basics", "oz", "starter"];
+  onSale.ids = ["basics", "colors", "oz", "starter"];
 });
 
 const greetings = packs.starter!;
@@ -39,19 +42,18 @@ const withCoins = (game: Game, amount: number): Game => ({
   coins: [...game.coins, { amount, reason: "fill-up", date: noon }],
 });
 const met = (count: number) => ({
-  es: Object.fromEntries(basics.slice(0, count).map(({ id }) => [id, state()])),
+  es: Object.fromEntries(introWordIds.slice(0, count).map((id) => [id, state()])),
 });
-/** Knows ten words and has won the first expedition, but earned nothing else. */
-const home = payForExpedition({ ...fresh, progress: met(10) }, noon);
+/** Knows nine words and has won the first expedition, but earned nothing else. */
+const home = payForExpedition({ ...fresh, progress: met(9) }, noon);
 const capOn = toggled({}, gCap);
 const adoptOli = (game: Game) => adoptFriend(game, "octopus", "Oli", "she", noon);
 /** Past the tutorial, with 500 coins. */
 const rich = addMotherlode({ ...fresh, tutorial: null }, noon);
 
-test("ten words open the first expedition, and winning it opens the shop", () => {
+test("nine words open the first expedition, and winning it opens the shop", () => {
   expect(tutorialStep(fresh)).toBe("feed");
-  expect(tutorialStep({ ...fresh, roundsPlayed: 2, progress: met(9) })).toBe("feedMore");
-  const ready = { ...withCoins(fresh, 10), progress: met(10) };
+  const ready = { ...withCoins(fresh, 10), progress: met(9) };
   expect(tutorialStep(ready)).toBe("expedition");
   expect(wearLook(ready, capOn, noon)).toBe(ready);
   expect(buyPack(ready, oz, noon)).toBe(ready);
@@ -69,6 +71,20 @@ test("ten words open the first expedition, and winning it opens the shop", () =>
   expect(tutorialStep(done)).toBe("switchPack");
   expect(switchPack(done, "oz").packId).toBe("oz");
   expect(markSeen(done, "switchPack").tutorial).toBeNull();
+});
+
+test("the second lesson waits until the player switches to the colours", () => {
+  // The first lesson comes first, even if it's left early.
+  const early = { ...fresh, progress: met(introCognates - 1) };
+  expect(tutorialStep(early)).toBe("feed");
+  expect(switchPack(early, "colors")).toBe(early);
+
+  const taught = { ...fresh, progress: met(introCognates) };
+  expect(tutorialStep(taught)).toBe("swapPacks");
+  const switched = switchPack(taught, "colors");
+  expect(tutorialStep(switched)).toBe("feedMore");
+  expect(tutorialStep({ ...switched, progress: met(8) })).toBe("feedMore");
+  expect(tutorialStep(switchPack(switched, "basics"))).toBe("swapPacks");
 });
 
 test("a player who never filled Hop up can afford the cap, then feeds for the pack", () => {
@@ -90,7 +106,7 @@ test("nothing else is for sale until both tutorial buys are made", () => {
 });
 
 test("with no pack to sell, the tutorial ends with the cap and the shop opens", () => {
-  onSale.ids = ["basics"];
+  onSale.ids = ["basics", "colors"];
   expect(tutorialStep(home)).toBe("cap");
   expect(adoptOli(addMotherlode(home, noon)).resting.octopus).toBeUndefined();
   const capped = wearLook(addMotherlode(home, noon), capOn, noon);
@@ -101,7 +117,7 @@ test("with no pack to sell, the tutorial ends with the cap and the shop opens", 
 test("a player who had the cap before the packs went isn't stuck", () => {
   const capped = wearLook(home, capOn, noon);
   expect(tutorialStep(capped)).toBe("coins");
-  onSale.ids = ["basics"];
+  onSale.ids = ["basics", "colors"];
   expect(tutorialStep(capped)).toBeNull();
 });
 
@@ -161,4 +177,21 @@ test("each tutorial step is pointed out once", () => {
   const seen = markSeen(fresh, "feed");
   expect(seen.tutorial).toEqual({ seen: ["feed"] });
   expect(markSeen(seen, "feed")).toBe(seen);
+});
+
+test("someone who was partway through the ten-word intro can still set out", () => {
+  const oldOrder = ["zombie", "to_adore", "piano", "museum", "dragon", "mummy", "to_visit", "to_observe", "theater", "blue"];
+  for (let count = 0; count <= oldOrder.length; count++) {
+    const progress = { es: Object.fromEntries(oldOrder.slice(0, count).map((id) => [id, state()])) };
+    let game: Game = { ...fresh, progress };
+    for (let lesson = 0; tutorialStep(game) !== "expedition"; lesson++) {
+      expect(lesson, `${count} words met`).toBeLessThan(3);
+      if (tutorialStep(game) === "swapPacks") game = switchPack(game, "colors");
+      const met = progressOf(game);
+      const round = beginRound(game, roundWords(game), noon, seededRandom(1));
+      const taught = round.questions.map(({ word }) => [word.id, met[word.id] ?? state()] as const);
+      game = { ...game, progress: { es: { ...met, ...Object.fromEntries(taught) } } };
+    }
+    expect(canSetOut(game), `${count} words met`).toBe(true);
+  }
 });

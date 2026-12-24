@@ -21,7 +21,7 @@ test("a save with both creatures loads back exactly", () => {
     ...game,
     resting: { octopus: { name: "Oli", pronouns: "it" as const, look: { hat: "hat.gcap" }, satiation: 60 } },
     ownedItems: ["hat.gcap"],
-    ownedPacks: ["basics", "sampler_octopus"],
+    ownedPacks: ["basics", "colors", "sampler_octopus"],
     packId: "sampler_octopus",
     tutorial: null,
   };
@@ -39,7 +39,7 @@ test("a save from before Oli keeps everything, and skips the tutorial", () => {
     game: {
       ...game,
       packId: "starter",
-      ownedPacks: ["basics", "starter", "sampler_hyrax"],
+      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax"],
       tutorial: null,
     },
   });
@@ -53,7 +53,7 @@ test("a save from before the shop keeps both creatures, with their starter packs
       ...game,
       resting: { octopus: { name: "Oli", pronouns: "they", look: {}, satiation: 60 } },
       packId: "starter",
-      ownedPacks: ["basics", "starter", "sampler_hyrax", "sampler_octopus"],
+      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax", "sampler_octopus"],
       tutorial: null,
     },
   });
@@ -73,10 +73,19 @@ test("the five world packs become Basics, with their words' progress and the sho
     game: {
       ...game,
       progress,
-      ownedPacks: ["basics", "starter", "sampler_hyrax"],
+      ownedPacks: ["basics", "colors", "starter", "sampler_hyrax"],
       packId: "basics",
       tutorial: null,
     },
+  });
+});
+
+test("a save from before the colours had their own pack gets it, and keeps their progress", () => {
+  const progress = { es: { blue: state({ level: 3 }), zombie: state() } };
+  const old = { ...game, progress, wordsOff: { es: ["red"] }, ownedPacks: ["basics", "animals_1"] };
+  expect(readSave({ app: "glossolalia", version: 8, game: old })).toEqual({
+    ok: true,
+    game: { ...old, ownedPacks: ["basics", "colors", "animals_1"] },
   });
 });
 

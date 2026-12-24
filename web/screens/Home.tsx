@@ -14,7 +14,7 @@ import { hoursAndMinutes } from "../engine/duration";
 import { exclaim, greetingId } from "../engine/greeting";
 import { captionAt, moodAt, sleepWindows } from "../engine/mood";
 import { isOn } from "../engine/parchment";
-import { coinCount, type Game, isIntro, progressOf } from "../engine/play";
+import { coinCount, type Game, isFirstLesson, isIntro, progressOf } from "../engine/play";
 import { type PackProgress, summarize } from "../engine/repetition";
 import { isTooFull, satiationAt, timeUntilHungry } from "../engine/satiation";
 import { displayedStreak } from "../engine/streak";
@@ -46,6 +46,7 @@ interface HomeProps {
 
 const tutorialTargets: Record<TutorialStep, SpotlightTarget> = {
   feed: "feed",
+  swapPacks: "packs",
   feedMore: "feed",
   expedition: "expedition",
   coins: "feed",
@@ -174,6 +175,7 @@ export function Home({
             <button
               className={`gold-button feed-button ${pulse("feed")}`}
               data-spotlight="feed"
+              disabled={step === "swapPacks"}
               onClick={canPlay ? use("feed", onFeed) : onParchment}
             >
               {isTooFull(satiation) ? text.practise : fillFor(game.creature, text.feed)}
@@ -203,6 +205,7 @@ export function Home({
       <button
         className={`card pack ${pulse("packs")}`}
         data-spotlight="packs"
+        disabled={isFirstLesson(game)}
         onClick={use("packs", () => setShowsPacks(true))}
       >
         <Picture emoji={pack.emoji} />
@@ -223,7 +226,7 @@ export function Home({
         <span className="count">
           <b>{progress.mastered}</b> {text.mastered}
         </span>
-        <ForwardIcon />
+        {!isFirstLesson(game) && <ForwardIcon />}
       </button>
 
       <button className="card open-parchment" onClick={onParchment}>

@@ -71,8 +71,9 @@ The game never makes up a sentence. Every one it can use is in `content/sentence
 speaker wrote each of them. `engine/expedition.ts` picks five the player is ready for: at most
 one word is new, and it's from a pack they own. Until there are five, they can't set out.
 
-New players start with Cognates of Creation, the 26 words of `content/pack_basics.json` (Basics in the
-code). The intro teaches the first ten, and the first expedition uses only those, so keep enough
+New players start with two packs: Cognates of Creation, the 21 words of `content/pack_basics.json` (Basics
+in the code), and Colors of Creation, the five of `content/pack_colors.json`. The intro teaches the first
+six cognates and the first three colors, and the first expedition uses only those, so keep enough
 sentences made from them when changing the order. A test checks this. `pack_starter.json` is Greetings;
 its id is still `starter` because progress and the iOS app use it.
 

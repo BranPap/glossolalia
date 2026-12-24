@@ -1,0 +1,100 @@
+{
+  "id": "colors",
+  "title": "Colors of Creation",
+  "emoji": "🌈",
+  "summary": "Five colors to paint the world of Polyglossia.",
+  "rarity": "common",
+  "level": "Gentle",
+  "words": [
+    {
+      "id": "blue",
+      "english": "blue",
+      "emoji": "🟦",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "sky"
+      ],
+      "translations": {
+        "es": {
+          "word": "azul"
+        }
+      }
+    },
+    {
+      "id": "red",
+      "english": "red",
+      "emoji": "🟥",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "warm-colour"
+      ],
+      "translations": {
+        "es": {
+          "word": "rojo"
+        }
+      }
+    },
+    {
+      "id": "green",
+      "english": "green",
+      "emoji": "🟩",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "nature"
+      ],
+      "translations": {
+        "es": {
+          "word": "verde"
+        }
+      }
+    },
+    {
+      "id": "gray",
+      "english": "grey",
+      "emoji": "🩶",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "metal",
+        "weather"
+      ],
+      "translations": {
+        "es": {
+          "word": "gris"
+        }
+      }
+    },
+    {
+      "id": "yellow",
+      "english": "yellow",
+      "emoji": "🟨",
+      "category": "colours",
+      "tags": [
+        "colour",
+        "adjective",
+        "describing",
+        "rainbow",
+        "warm-colour"
+      ],
+      "translations": {
+        "es": {
+          "word": "amarillo"
+        }
+      }
+    }
+  ]
+}
