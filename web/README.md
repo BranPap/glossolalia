@@ -44,6 +44,27 @@ in `engine/parchment.ts` and `screens/vocabulary.ts`. Anything new that shows wo
 Word, pack and creature ids match the iOS app, because progress is stored under them. If the
 shape of a save changes, raise `saveVersion` in `save/file.ts` and upgrade older saves there.
 
+## Learning history
+
+Every answer in a feeding round or an expedition is kept for good, for showing players how they've
+done over the years and for analysis. It stays in the player's browser and goes in the copies they
+save; nothing is sent anywhere. `engine/history.ts` lists what's recorded. A new kind of exercise
+should pass an entry to `onChange` with each answer, as `RoundScreen.tsx` does.
+
+In a copy, `history.answers` is a table with one list per column. `history.words` and
+`history.sentences` say what the ids in it mean. In R, with the `jsonlite` package:
+
+```r
+history <- jsonlite::fromJSON("glossolalia-2027-02-01.json")$history
+answers <- history$answers
+answers$time <- as.POSIXct(answers$time / 1000)
+answers <- as.data.frame(answers[c("time", "exercise", "word", "level", "correct", "ms")])
+aggregate(correct ~ word, answers, mean) # the share of right answers for each word
+```
+
+A sentence id has a mark after it (`es-002.1x9f3k`) that changes with the sentence's text, and the text is
+kept with the history. So sentences can be rewritten or removed without spoiling older answers.
+
 ## Expedition sentences
 
 The game never makes up a sentence. Every one it can use is in `content/sentences.es.json`, and a
@@ -57,7 +78,7 @@ the iOS app use it.
 
 To add more, from this folder:
 
-1. `node scripts/scenes/make-batch.mjs 4 100 301 "Animals 1" > batch-4.csv` drafts 100 sentences from
+1. `node scripts/scenes/make-batch.mjs 4 100 301 "Terran Creatures 1" > batch-4.csv` drafts 100 sentences from
    es-301 on, about that pack's creatures (or everyone's, if you leave the pack out), with wrong answers and pictures. It saves them in `scripts/scenes/batches/` and
    prints a sheet to check. The frame is agent (colour) + verb + object (colour) + place, and the
    words and grammar are in `scripts/scenes/grammar.mjs`.
@@ -76,6 +97,10 @@ works in every sentence with that word, and a new verb needs one template.
 
 Players meet the creatures as Tutor Daemons, "Daemon" for short; the code calls them creatures. They speak
 the welcome page and the `tutorial` and `shopGuide` lines themselves, so those say "I".
+
+For now every creature eats ambrosia. Each one's own food is still in `content/snacks.json` and drawn in
+`art/Snack.tsx`: to bring them back, change `snack` in `content/creatures.json` to `moonleaf`, `starPearl` or
+`bismuthBark`. Text that names the food uses `{food}`, so it follows along. The browser tests name ambrosia.
 
 Players pick each creature's pronouns, so text about a creature goes through `fillFor` in
 `content/index.ts`. Write it as for "they", with both verb forms where they differ:

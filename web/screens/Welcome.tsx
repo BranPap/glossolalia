@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Creature } from "../art/Creature";
-import { creatures, fill, fillFor, speciesIds, ui } from "../content";
+import { creatures, fill, fillFor, speciesIds, snackOf, ui } from "../content";
 import { friendPrice, nameMaxLength } from "../engine/constants";
 import { sleepWindows, type Species } from "../engine/mood";
 import type { Pronouns } from "../engine/pronouns";
@@ -50,7 +50,7 @@ function Story({ creature, onFeed }: { creature: Adopted; onFeed: () => void }) 
 
 function Hello({ onBegin }: { onBegin: () => void }) {
   const text = ui.welcome;
-  const { title, tagline } = ui.app;
+  const { title, tagline, branding } = ui.app;
   return (
     <main className="page message hello">
       <div className="hello-creatures">
@@ -79,6 +79,11 @@ function Hello({ onBegin }: { onBegin: () => void }) {
       <button className="gold-button begin" onClick={onBegin}>
         {text.begin}
       </button>
+      <ul className="branding detail">
+        {branding.map((phrase) => (
+          <li key={phrase}>{phrase}</li>
+        ))}
+      </ul>
     </main>
   );
 }
@@ -91,7 +96,8 @@ function Adoption({ onAdopt }: { onAdopt: OnAdopt }) {
   // Portraits always show the creatures' homes at midday.
   const [noon] = useState(() => new Date().setHours(12, 0, 0, 0));
 
-  const { defaultName, displayName, blurb, habitat, snack } = creatures[species];
+  const { defaultName, displayName, blurb, habitat } = creatures[species];
+  const { food } = snackOf(species);
   const name = typed.trim() || defaultName;
   return (
     <main className="page adoption">
@@ -124,10 +130,10 @@ function Adoption({ onAdopt }: { onAdopt: OnAdopt }) {
         </fieldset>
 
         <div className="creature-facts">
-          <p>{blurb}</p>
+          <p>{fill(blurb, { food })}</p>
           <ul>
             <li>{habitat}</li>
-            <li>{fill(text.eats, { snacks: snack.many })}</li>
+            <li>{fill(text.eats, { food })}</li>
             <li>{sleepSummary(species)}</li>
           </ul>
         </div>

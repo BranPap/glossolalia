@@ -68,6 +68,29 @@ async function putSave(page: Page, save: object) {
   );
 }
 
+interface StoredAnswer {
+  time: number;
+  exercise: string;
+  word: string | null;
+  sentence: string | null;
+  correct: boolean;
+  ms: number;
+}
+
+/** The learning history in the browser's storage, oldest answer first. */
+const storedAnswers = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<StoredAnswer[]>((resolve) => {
+        const request = indexedDB.open("glossolalia");
+        request.onsuccess = () => {
+          const saves = request.result.transaction("saves").objectStore("saves");
+          const answers = saves.getAll(IDBKeyRange.bound(["answer"], ["answer", []]));
+          answers.onsuccess = () => resolve(answers.result);
+        };
+      }),
+  );
+
 /** What the right option says, worked out from the question on screen. */
 async function rightAnswer(page: Page): Promise<string> {
   const prompt = page.locator(".prompt");
@@ -111,7 +134,7 @@ test("a round feeds Hop, and progress is still there after closing the page", as
   await expect(page.getByText("Hop is getting peckish")).toBeVisible();
 
   await playRound(page);
-  await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hop ate 6 bites of ambrosia!" })).toBeVisible();
   await expect(page.getByText("6 of 6 right")).toBeVisible();
   await page.getByRole("button", { name: "Back to Hop" }).click();
 
@@ -121,6 +144,15 @@ test("a round feeds Hop, and progress is still there after closing the page", as
   await expect(page.getByRole("button", { name: "10 coins, shop" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Day streak: 1" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Practise" })).toBeVisible();
+});
+
+test("the welcome page and link previews carry the branding line", async ({ page, request }) => {
+  await openNew(page, noon);
+  await expect(page.locator(".branding li")).toHaveText(["Science-backed", "Ad-free", "Open-source"]);
+  for (const path of ["/", "/play/"]) {
+    const html = await (await request.get(path)).text();
+    expect(html).toContain('name="description" content="Science-backed, ad-free, open-source."');
+  }
 });
 
 test("a missed word comes back for a second try", async ({ page }) => {
@@ -168,6 +200,10 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
   const download = await downloading;
   expect(download.suggestedFilename()).toBe("glossolalia-2026-11-15.json");
   const copy = await readFile(await download.path());
+  const { answers } = JSON.parse(copy.toString()).history;
+  expect(answers.word).toHaveLength(6);
+  expect(answers.correct).toEqual(Array(6).fill(true));
+  expect(new Set(answers.run).size).toBe(1);
 
   await page.getByRole("button", { name: "Reset everything…" }).click();
   await page.getByRole("button", { name: "Delete everything" }).click();
@@ -190,6 +226,16 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
   await page.getByRole("button", { name: "Load it" }).click();
   await page.getByRole("button", { name: "Done" }).click();
   await expect(page.getByText("4/12 words met")).toBeVisible();
+  expect((await storedAnswers(page)).map(({ time }) => time)).toEqual(answers.time);
+
+  // The same copy again, after more answers: it's still the same game, so they're kept.
+  await playRound(page);
+  await page.getByRole("button", { name: "Back to Hop" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await load("copy.json", copy);
+  await page.getByRole("button", { name: "Load it" }).click();
+  await expect(page.getByText("Loaded. Welcome back!")).toBeVisible();
+  expect(await storedAnswers(page)).toHaveLength(12);
 });
 
 test("a second tab keeps up with the first", async ({ page, context }) => {
@@ -211,7 +257,7 @@ test("the game still plays when the browser blocks saving", async ({ page }) => 
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByRole("button", { name: "Adopt Hop" }).click();
   await playRound(page);
-  await expect(page.getByRole("heading", { name: "Hop ate 6 moonleaves!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hop ate 6 bites of ambrosia!" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await expect(page.getByText("This browser isn't letting Glossolalia save.")).toBeVisible();
 });
@@ -227,7 +273,7 @@ test("Oli has their own satiation, snack and sleep, and Hop waits at home", asyn
   await page.clock.fastForward("06:00:00");
   await expect(page.getByText("Satiation 50%")).toBeVisible();
   await playRound(page, { creature: "Oli" });
-  await expect(page.getByRole("heading", { name: "Oli ate 6 star pearls!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Oli ate 6 bites of ambrosia!" })).toBeVisible();
   await page.getByRole("button", { name: "Back to Oli" }).click();
 
   await page.reload();
@@ -280,7 +326,7 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await openNew(page, noon);
   await page.getByRole("button", { name: "Begin" }).click();
   await page.getByText("Octopus Daemon", { exact: true }).click();
-  await expect(page.getByText("Eats star pearls")).toBeVisible();
+  await expect(page.getByText("Eats ambrosia")).toBeVisible();
   await page.getByText("Kangaroo Daemon", { exact: true }).click();
   await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
   await page.getByText("Hyrax Daemon", { exact: true }).click();
@@ -346,9 +392,9 @@ test("a new player learns ten words, wins an expedition with them, then shops", 
   await expect(page.getByText("The whole shop is open now.")).toBeVisible();
   await page.getByRole("button", { name: "Back to Pip" }).click();
 
-  await expect(page.getByRole("dialog", { name: "Animals 1 is yours!" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Terran Creatures 1 is yours!" })).toBeVisible();
   await page.getByRole("button", { name: /Cognates of Creation.*words met/ }).click();
-  await page.getByRole("button", { name: /Animals 1/ }).click();
+  await page.getByRole("button", { name: /Terran Creatures 1/ }).click();
   await expect(page.getByText("0/10")).toBeVisible();
   await page.reload();
   await expect(page.getByText("0/10")).toBeVisible();
@@ -388,7 +434,7 @@ test("MOTHERLODE pays for Oli", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Oli" })).toBeVisible();
   await page.clock.fastForward("06:00:00");
   await playRound(page, { creature: "Oli" });
-  await expect(page.getByRole("heading", { name: "Oli ate 6 star pearls!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Oli ate 6 bites of ambrosia!" })).toBeVisible();
 });
 
 test("pronouns can be changed in settings, for each creature", async ({ page }) => {
@@ -492,6 +538,14 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "5 coins, shop" })).toBeVisible();
+
+  const answers = await storedAnswers(page);
+  expect(answers.map(({ correct }) => correct)).toEqual([true, false, true, false, true]);
+  for (const { exercise, word, sentence, ms } of answers) {
+    expect(exercise).toBe(word ? "sceneWord" : "sceneSentence");
+    expect(sentence).toMatch(/^es-\d+\./);
+    expect(ms).toBeLessThan(60_000);
+  }
 });
 
 test("three strikes end the expedition without coins", async ({ page }) => {

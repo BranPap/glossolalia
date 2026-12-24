@@ -18,7 +18,7 @@ type Screen =
   | { name: "shop"; tab: ShopTab };
 
 export function App() {
-  const { loaded, change, startOver } = useGame();
+  const { loaded, change, loadCopy, startOver } = useGame();
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const goHome = () => setScreen({ name: "home" });
 
@@ -58,6 +58,7 @@ export function App() {
             onExpedition={() => setScreen({ name: "expedition" })}
             onParchment={() => setScreen({ name: "parchment" })}
             onShop={(tab) => setScreen({ name: "shop", tab })}
+            onLoadCopy={(copy, history) => loadCopy(copy, history, game)}
             onStartOver={startOver}
           />
         );

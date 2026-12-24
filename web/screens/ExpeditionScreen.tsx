@@ -3,7 +3,7 @@ import { Creature, CreatureBack } from "../art/Creature";
 import { CloseIcon, CoinIcon, MarkIcon, StrikeIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { SceneArt } from "../art/scenes/SceneArt";
-import { fill, fillFor, languages, ui } from "../content";
+import { fill, fillFor, languages, lexicon, ui } from "../content";
 import { coinsPerExpedition, stopsPerExpedition, strikesAllowed } from "../engine/constants";
 import {
   answerStop,
@@ -12,15 +12,17 @@ import {
   payForExpedition,
   type Stop,
 } from "../engine/expedition";
+import { type HistoryEntry, recordStop } from "../engine/history";
 import { expeditionsWon, type Game } from "../engine/play";
 import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
 import { setOut } from "./expeditions";
+import { useStopwatch } from "./hooks";
 import "./RoundScreen.css";
 
 interface ExpeditionScreenProps {
   game: Game;
-  onChange: (game: Game) => void;
+  onChange: (game: Game, entry?: HistoryEntry) => void;
   onDone: () => void;
 }
 
@@ -80,6 +82,7 @@ function Guide({
 
 function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const [expedition, setExpedition] = useState(() => setOut(game));
+  const [startedAt, setStartedAt] = useState(Date.now);
   /** What the player chose here. The expedition itself has already moved past the stop. */
   const [choice, setChoice] = useState<string | null>(null);
   const watcher = useRef<SVGGElement>(null);
@@ -90,6 +93,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const stopIndex = choice === null ? expedition.index : expedition.index - 1;
   const stop = expedition.stops[stopIndex];
   const isRight = choice === stop?.answer;
+  const timeTaken = useStopwatch(`${startedAt} ${stopIndex}`);
 
   function choose(option: string) {
     if (choice !== null || !stop) return;
@@ -98,8 +102,13 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     const hasWon = outcomeOf(next) === "won";
     setExpedition(next);
     setChoice(option);
+    const at = Date.now();
+    const timing = { run: startedAt, at, ms: timeTaken() };
     // Paid with the winning answer, because a web page can vanish before the last screen.
-    if (hasWon) onChange(payForExpedition(game, Date.now()));
+    onChange(
+      hasWon ? payForExpedition(game, at) : game,
+      recordStop(game, stop, option, lexicon, timing),
+    );
     if (game.sounds) {
       playChime(wasRight ? "right" : "miss");
       if (hasWon) playChime("sparkle", 0.25);
@@ -137,7 +146,10 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
       <Ending
         game={game}
         expedition={expedition}
-        onAgain={() => setExpedition(setOut(game))}
+        onAgain={() => {
+          setExpedition(setOut(game));
+          setStartedAt(Date.now());
+        }}
         onDone={onDone}
       />
     );

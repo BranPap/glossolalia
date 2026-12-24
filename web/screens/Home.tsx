@@ -7,6 +7,7 @@ import {
   fillFor,
   languages,
   packs,
+  snackOf,
   ui,
 } from "../content";
 import { hoursAndMinutes } from "../engine/duration";
@@ -26,7 +27,7 @@ import { useNow, useSize } from "./hooks";
 import { Packs } from "./Packs";
 import { Picture, SatiationBar } from "./parts";
 import { Scene } from "./Scene";
-import { Settings } from "./Settings";
+import { Settings, type SettingsProps } from "./Settings";
 import type { ShopTab } from "./Shop";
 import { Spotlight, type SpotlightTarget } from "./Spotlight";
 import { canFeed, packWordsOn, roundWords } from "./vocabulary";
@@ -39,6 +40,7 @@ interface HomeProps {
   onExpedition: () => void;
   onParchment: () => void;
   onShop: (tab: ShopTab) => void;
+  onLoadCopy: SettingsProps["onLoadCopy"];
   onStartOver: () => void;
 }
 
@@ -60,6 +62,7 @@ export function Home({
   onExpedition,
   onParchment,
   onShop,
+  onLoadCopy,
   onStartOver,
 }: HomeProps) {
   const text = ui.home;
@@ -250,6 +253,7 @@ export function Home({
         <Settings
           game={game}
           onChange={onChange}
+          onLoadCopy={onLoadCopy}
           onStartOver={onStartOver}
           onClose={() => setShowsSettings(false)}
         />
@@ -274,18 +278,19 @@ export function Home({
 function captionText(game: Game, satiation: number, now: number): string {
   const { species } = game.creature;
   const creature = creatures[species];
+  const { food, withArticle: snackWithArticle } = snackOf(species);
   const caption = captionAt(satiation, sleepWindows[species], now, {
     awake: creature.awakeCaptions.length,
     asleep: creature.asleepCaptions.length,
   });
   switch (caption.kind) {
     case "awake":
-      return fillFor(game.creature, creature.awakeCaptions[caption.index]!);
+      return fillFor(game.creature, creature.awakeCaptions[caption.index]!, { food });
     case "asleep":
-      return fillFor(game.creature, creature.asleepCaptions[caption.index]!);
+      return fillFor(game.creature, creature.asleepCaptions[caption.index]!, { food });
     default:
       return fillFor(game.creature, ui.moods[caption.kind], {
-        snackWithArticle: creature.snack.withArticle,
+        snackWithArticle,
       });
   }
 }

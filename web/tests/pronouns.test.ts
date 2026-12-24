@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { creatures, fill, fillFor, ui } from "../content";
+import { creatures, fill, fillFor, snackOf, speciesIds, ui } from "../content";
 import { type Pronouns, pronounSets } from "../engine/pronouns";
 
 const line = "{They} {is|are} in {their} den by {themself}. {They} {wakes|wake}, so feed {them}: it's {theirs}.";
@@ -13,11 +13,14 @@ test.each<[Pronouns, string]>([
   expect(fillFor({ name: "Hop", pronouns }, line)).toBe(expected);
 });
 
-test("captions have nothing left to fill in", () => {
-  for (const { awakeCaptions, asleepCaptions } of Object.values(creatures)) {
+test("captions and blurbs have nothing left to fill in", () => {
+  for (const species of speciesIds) {
+    const { blurb, awakeCaptions, asleepCaptions } = creatures[species];
+    const { food } = snackOf(species);
+    expect(fill(blurb, { food })).not.toMatch(/[{}]/);
     for (const pronouns of pronounSets) {
       for (const caption of [...awakeCaptions, ...asleepCaptions]) {
-        expect(fillFor({ name: "Hop", pronouns }, caption)).not.toMatch(/[{}]/);
+        expect(fillFor({ name: "Hop", pronouns }, caption, { food })).not.toMatch(/[{}]/);
       }
     }
   }

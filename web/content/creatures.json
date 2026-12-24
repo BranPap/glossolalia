@@ -2,19 +2,19 @@
   "hyrax": {
     "displayName": "Hyrax Daemon",
     "defaultName": "Hop",
-    "blurb": "Sunbathes on enchanted rocks and nibbles moonleaves.",
+    "blurb": "Sunbathes on enchanted rocks and nibbles {food}.",
     "habitat": "A sparkling kopje",
     "sleepNote": "awake by day",
-    "snack": { "one": "moonleaf", "withArticle": "a moonleaf", "many": "moonleaves" },
+    "snack": "ambrosia",
     "awakeCaptions": [
       "Lounging on a sparkling kopje",
       "Sunbathing on a warm rock",
       "Keeping watch from the top of the kopje",
-      "Munching a moonleaf on the kopje"
+      "Munching {food} on the kopje"
     ],
     "asleepCaptions": [
       "Snoozing in a crack in the rocks",
-      "Dreaming of moonleaves",
+      "Dreaming of {food}",
       "Curled up asleep on the kopje",
       "Dozing in a warm, furry heap"
     ]
@@ -22,10 +22,10 @@
   "octopus": {
     "displayName": "Octopus Daemon",
     "defaultName": "Oli",
-    "blurb": "Eight clever arms, three hearts, a taste for star pearls.",
+    "blurb": "Eight clever arms, three hearts, a taste for {food}.",
     "habitat": "A glowing tide pool",
     "sleepNote": "hunts by moonlight, naps at midday",
-    "snack": { "one": "star pearl", "withArticle": "a star pearl", "many": "star pearls" },
+    "snack": "ambrosia",
     "awakeCaptions": [
       "Bobbing in a glowing tide pool",
       "Changing colours just for fun",
@@ -34,7 +34,7 @@
     ],
     "asleepCaptions": [
       "Napping in a cosy crevice",
-      "Dreaming of star pearls",
+      "Dreaming of {food}",
       "Snoozing, all eight arms curled up tight",
       "Dozing with one eye half open"
     ]
@@ -42,14 +42,10 @@
   "kangaroo": {
     "displayName": "Kangaroo Daemon",
     "defaultName": "Kix",
-    "blurb": "Climbs enchanted trees and nibbles the bismuth off the bark.",
+    "blurb": "Climbs enchanted trees and nibbles {food}.",
     "habitat": "A misty bismuth forest",
     "sleepNote": "up late, sleeps in",
-    "snack": {
-      "one": "piece of bismuth bark",
-      "withArticle": "a piece of bismuth bark",
-      "many": "pieces of bismuth bark"
-    },
+    "snack": "ambrosia",
     "awakeCaptions": [
       "Listening to the mist drip off the leaves",
       "Climbing down a tree backwards",
@@ -58,7 +54,7 @@
     ],
     "asleepCaptions": [
       "Dozing on a mossy branch",
-      "Dreaming of bismuth bark",
+      "Dreaming of {food}",
       "Snoozing high up in the mist",
       "Curled up with {their} tail tucked in"
     ]

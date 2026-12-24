@@ -2,8 +2,9 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
-import { creatures, facts, fill, fillFor, languages, snackCount, ui } from "../content";
+import { facts, fill, fillFor, languages, snackCount, snackOf, ui } from "../content";
 import { autoAdvanceDelay, eatingDuration, snackFlightDuration } from "../engine/constants";
+import { type HistoryEntry, recordFeeding } from "../engine/history";
 import { moodAt, sleepWindows } from "../engine/mood";
 import {
   type AnswerResult,
@@ -16,7 +17,7 @@ import { currentQuestion, nextQuestion, type Question } from "../engine/round";
 import { satiationAt } from "../engine/satiation";
 import type { Word } from "../engine/words";
 import { playChime } from "../sound/chimes";
-import { useMediaQuery, useNow } from "./hooks";
+import { useMediaQuery, useNow, useStopwatch } from "./hooks";
 import { Picture, SatiationBar } from "./parts";
 import "./RoundScreen.css";
 import { Scene } from "./Scene";
@@ -26,7 +27,7 @@ import { roundWords } from "./vocabulary";
 
 interface RoundScreenProps {
   game: Game;
-  onChange: (game: Game) => void;
+  onChange: (game: Game, entry?: HistoryEntry) => void;
   onDone: () => void;
 }
 
@@ -42,6 +43,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const words = roundWords(game);
 
   const [round, setRound] = useState(() => beginRound(game, words, Date.now(), Math.random));
+  const [startedAt] = useState(Date.now);
   const [introSeen, setIntroSeen] = useState(false);
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [totals, setTotals] = useState({ snacks: 0, coins: 0, mastered: 0 });
@@ -52,14 +54,16 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
 
   const question = currentQuestion(round);
   const showsIntro = question?.kind === "newWord" && !introSeen;
+  const timeTaken = useStopwatch(`${round.index} ${showsIntro}`);
   const { name, species, look } = game.creature;
-  const creature = creatures[species];
 
   function choose(choice: Word, button: HTMLElement) {
-    if (answered) return;
-    const played = playAnswer(game, round, choice, words, Date.now(), Math.random);
+    if (answered || !question) return;
+    const at = Date.now();
+    const played = playAnswer(game, round, choice, words, at, Math.random);
     const { result } = played;
-    onChange(played.game);
+    const timing = { run: startedAt, at, ms: timeTaken() };
+    onChange(played.game, recordFeeding(game, round, question, choice, timing));
     setRound(played.round);
     setAnswered({ choice, result });
     const coins = result.fillCoins + result.masteryCoins;
@@ -147,7 +151,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const satiation = satiationAt(game.creature, at);
   const mood = moodAt(satiation, sleepWindows[species], at);
   const face: Face = isEating ? "eating" : mood;
-  const snacks = snackCount(creature, totals.snacks);
+  const snacks = snackCount(species, totals.snacks);
 
   return (
     <main className={`page round ${isWide ? "round-wide" : ""}`}>
@@ -356,7 +360,7 @@ function Feedback({
     message = fill(text.miss, { answer: optionText(question.word, question) });
   } else if (result.ate) {
     message = fillFor(game.creature, text.ate, {
-      snackWithArticle: creatures[species].snack.withArticle,
+      snackWithArticle: snackOf(species).withArticle,
     });
   } else {
     message = result.snack > 0 ? fillFor(game.creature, text.tooFull) : text.practiceRight;

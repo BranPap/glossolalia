@@ -1,6 +1,6 @@
 import { Creature } from "../art/Creature";
 import { CoinIcon } from "../art/icons";
-import { creatures, fill, fillFor, snackCount, ui } from "../content";
+import { fill, fillFor, snackCount, ui } from "../content";
 import { coinsPerMastery } from "../engine/constants";
 import { hoursAndMinutes } from "../engine/duration";
 import { moodAt, sleepWindows } from "../engine/mood";
@@ -31,7 +31,7 @@ export function Summary({ game, round, totals, fact, onDone }: SummaryProps) {
   else if (totals.snacks === 0) title = fillFor(game.creature, text.noSnack);
   else {
     title = fillFor(game.creature, text.ate, {
-      snacks: snackCount(creatures[species], totals.snacks),
+      snacks: snackCount(species, totals.snacks),
     });
   }
 
