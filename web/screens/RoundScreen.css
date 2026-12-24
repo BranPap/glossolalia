@@ -146,7 +146,7 @@
   place-items: center;
   width: 1.7rem;
   height: 1.7rem;
-  border: 1.5px solid rgb(255 241 226 / 0.35);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent);
   border-radius: 7px;
   color: var(--ink-soft);
   font-family: inherit;

@@ -1,8 +1,8 @@
 import type { Coat } from "./colour";
 
-const cream = "#F5DFA8";
-const creamShade = "#E5C78C";
-const claw = "#4A2F35";
+const cream = "var(--amber-pale)";
+const creamShade = "var(--citrine-pale)";
+const claw = "var(--ruby-deep)";
 const sides = [-1, 1];
 
 /** Kix, a tree kangaroo: small round ears, a creamy face and belly, and a long ringed tail. */
@@ -42,13 +42,13 @@ export function KangarooBody({ coat }: { coat: Coat }) {
       {sides.map((side) => (
         <g key={side}>
           <ellipse cx={100 + side * 25} cy="50" rx="9.5" ry="10" fill={coat.dark} />
-          <ellipse cx={100 + side * 25} cy="51" rx="5.5" ry="6" fill="#F2C9A8" />
+          <ellipse cx={100 + side * 25} cy="51" rx="5.5" ry="6" fill="var(--pink)" />
         </g>
       ))}
       <ellipse cx="100" cy="75" rx="31" ry="27" fill={coat.soft} />
       <ellipse cx="88" cy="62" rx="8" ry="3.6" fill={coat.lighter} opacity="0.55" />
       <ellipse cx="100" cy="85" rx="21" ry="16" fill={cream} />
-      <ellipse cx="100" cy="83" rx="5" ry="3.6" fill="#9C5A5C" />
+      <ellipse cx="100" cy="83" rx="5" ry="3.6" fill="var(--ruby-deep)" />
       <ellipse cx="98.5" cy="81.9" rx="1.6" ry="0.9" fill="white" opacity="0.45" />
     </>
   );

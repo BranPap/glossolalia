@@ -39,9 +39,9 @@ interface Drawing {
 // Creatures are drawn on the iOS app's 200 × 172 canvas, with their feet at
 // y = 160; see CreatureBodies and FaceLayer there. Every tone comes from one
 // colour, so a new coat needs only a new base.
-const hyraxCoat = coatFrom("#CE8A6F");
-const octopusCoat = coatFrom("#C37DCD");
-const kangarooCoat = coatFrom("#C45A3C");
+const hyraxCoat = coatFrom("var(--fur)");
+const octopusCoat = coatFrom("var(--amethyst-bright)");
+const kangarooCoat = coatFrom("var(--amber-dark)");
 const drawings: Record<Species, Drawing> = {
   hyrax: {
     Body: HyraxBody,
@@ -193,7 +193,7 @@ function Expression({ face, drawing }: { face: Face; drawing: Drawing }) {
     <>
       {blushes &&
         drawing.blushes.map(([x, y]) => (
-          <ellipse key={x} cx={x} cy={y} rx="8" ry="4.6" fill="#F28F8F" opacity="0.55" />
+          <ellipse key={x} cx={x} cy={y} rx="8" ry="4.6" fill="var(--blush)" opacity="0.55" />
         ))}
       {drawing.eyes.map(([x, y]) => (
         <Eye key={x} x={x} y={y} face={face} lid={drawing.lid} />
@@ -264,20 +264,20 @@ function Mouth({ face, hasIncisors }: { face: Face; hasIncisors: boolean }) {
     case "happy":
       return (
         <>
-          <path d="M-9-3Q0 10 9-3Z" fill="#6B2F27" />
+          <path d="M-9-3Q0 10 9-3Z" fill="var(--ruby-deep)" />
           {hasIncisors ? (
             <path d="M-3.3-2.8h3v4h-3ZM.3-2.8h3v4h-3Z" fill="white" />
           ) : (
-            <ellipse cy="2.2" rx="4" ry="1.8" fill="#E8848A" />
+            <ellipse cy="2.2" rx="4" ry="1.8" fill="var(--ruby-bright)" />
           )}
         </>
       );
     case "hungry":
-      return <ellipse cy="1" rx="4" ry="5" fill="#5A2430" />;
+      return <ellipse cy="1" rx="4" ry="5" fill="var(--ruby-deep)" />;
     case "starving":
       return <Line d="M-7 3q7-6.5 14 0" width={2.6} />;
     case "eating":
-      return <ellipse className="creature-chomp" rx="7" ry="5.5" fill="#5A2430" />;
+      return <ellipse className="creature-chomp" rx="7" ry="5.5" fill="var(--ruby-deep)" />;
   }
 }
 

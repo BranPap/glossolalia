@@ -17,7 +17,7 @@ export function Hat({ id, top: [x, y], width, fromBehind = false }: HatProps) {
   return id === "hat.gcap" ? <GCap x={x} y={y} w={width} fromBehind={fromBehind} /> : null;
 }
 
-/** From GCapArt in HatArt.swift: a plum cap with a gold G, its bill toward the viewer. */
+/** From GCapArt in HatArt.swift: a purple cap with a gold G, its bill toward the viewer. */
 function GCap({ x, y, w, fromBehind }: { x: number; y: number; w: number; fromBehind: boolean }) {
   // Drawn around the middle of the brim, where the crown meets the head.
   const rx = w * 0.36;
@@ -40,27 +40,27 @@ function GCap({ x, y, w, fromBehind }: { x: number; y: number; w: number; fromBe
   return (
     <g transform={`translate(${x} ${y + w * 0.1})`} strokeLinecap="round" strokeLinejoin="round">
       <g transform="rotate(-4)">
-        <path d={`M${-rx} 0A${rx} ${ry} 0 0 1 ${rx} 0Z`} fill="#5B2A8C" />
+        <path d={`M${-rx} 0A${rx} ${ry} 0 0 1 ${rx} 0Z`} fill="var(--amethyst-mid)" />
         <path
           d={`M${sideTop}A${rx} ${ry} 0 0 1 ${rx} 0Q${rx * 0.62} ${-ry * 0.45} ${sideTop}Z`}
-          fill="#46206E"
+          fill="var(--amethyst-dark)"
         />
         <path
           d={seam(-1) + seam(1)}
           fill="none"
-          stroke="#2A1245"
+          stroke="var(--ink-black)"
           strokeOpacity="0.45"
           strokeWidth={w * 0.012}
         />
-        <ellipse cy={-ry - w * 0.005} rx={w * 0.035} ry={w * 0.025} fill="#3E1B62" />
+        <ellipse cy={-ry - w * 0.005} rx={w * 0.035} ry={w * 0.025} fill="var(--amethyst-dark)" />
       </g>
       {fromBehind ? (
         <path
           transform="rotate(-4)"
           d={`M${-rx * 0.36} 0A${rx * 0.36} ${ry * 0.42} 0 0 1 ${rx * 0.36} 0`}
-          fill="#2A1245"
+          fill="var(--ink-black)"
           fillOpacity="0.6"
-          stroke="#3E1B62"
+          stroke="var(--amethyst-dark)"
           strokeWidth={w * 0.03}
         />
       ) : (
@@ -69,12 +69,12 @@ function GCap({ x, y, w, fromBehind }: { x: number; y: number; w: number; fromBe
             transform={letter}
             d={`M${onArc(35)}A${r} ${r} 0 1 1 ${onArc(330)}M${r * 0.05} ${r * 0.05}H${r * 0.98}V${r * 0.62}`}
             fill="none"
-            stroke="#F7C76E"
+            stroke="var(--citrine-mid)"
             strokeWidth={w * 0.034}
           />
           <g transform="rotate(-4)">
-            <path transform={`translate(0 ${billY})`} d={crescent(w * 0.12, w * 0.035)} fill="#2A1245" />
-            <path d={crescent(w * 0.09, w * 0.02)} fill="#3E1B62" />
+            <path transform={`translate(0 ${billY})`} d={crescent(w * 0.12, w * 0.035)} fill="var(--ink-black)" />
+            <path d={crescent(w * 0.09, w * 0.02)} fill="var(--amethyst-dark)" />
             <path
               d={`M${rx * 0.96} ${w * 0.026}A${rx * 1.02} ${w * 0.07} 0 0 1 ${-rx * 0.96} ${w * 0.026}`}
               fill="none"

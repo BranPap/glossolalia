@@ -16,7 +16,7 @@ const stars = [
   { x: 72, y: 72, size: 6, opacity: 0.4 },
 ];
 
-/** Plum night, a warm glow near the top and a scatter of gold sparkles. */
+/** Amethyst night, a brighter glow near the top and a scatter of gold sparkles. */
 export function NightSky() {
   return (
     <div className="night-sky" aria-hidden="true">

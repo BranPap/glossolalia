@@ -12,7 +12,7 @@ export function HyraxBody({ coat }: { coat: Coat }) {
       {[67, 133].map((x) => (
         <g key={x}>
           <circle cx={x} cy="53" r="9.5" fill={coat.dark} />
-          <circle cx={x} cy="54" r="4.6" fill="#E8A3A0" />
+          <circle cx={x} cy="54" r="4.6" fill="var(--pink)" />
         </g>
       ))}
       <ellipse cx="100" cy="81" rx="46" ry="39" fill={coat.soft} />

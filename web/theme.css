@@ -1,3 +1,5 @@
+@import "./gems.css";
+
 /* Fonts are bundled so the game looks the same on every device. These files cover
    Spanish and Finnish; Greek needs the -greek- files from the same packages. */
 @font-face {
@@ -23,25 +25,26 @@
     format("woff2");
 }
 
-/* The "Moonlit menagerie" palette, from the iOS app's Theme.swift. */
+/* What each color from gems.css does in the interface. */
 :root {
-  --night: #2d0a51;
-  --night-deep: #1f0739;
-  --ink: #fff1e2;
-  --ink-soft: rgb(255 241 226 / 0.68);
-  --gold: #f7c76e;
-  --ember: #bc764a;
-  --card: #3e1a66;
-  --card-border: rgb(247 199 110 / 0.22);
-  --track: #5a3389;
-  --spell: #f6b85c;
-  --spell-edge: #b8742f;
-  --on-spell: #2d0a51;
-  --right: #8fd9a0;
-  --wrong: #ff9283;
-  --hyrax: #ce8a6f;
-  --octopus: #c37dcd;
-  --kangaroo: #d9704f;
+  --night: var(--amethyst-deep);
+  --night-deep: var(--ink-black);
+  --ink: var(--amethyst-pale);
+  --ink-soft: color-mix(in srgb, var(--ink) 80%, transparent);
+  --gold: var(--citrine-pale);
+  --ember: var(--amethyst-bright);
+  --card: var(--amethyst-dark);
+  --card-border: var(--amethyst-mid);
+  --button: var(--amethyst-mid);
+  --track: var(--ink-black);
+  --spell: var(--citrine-bright);
+  --spell-edge: var(--citrine-deep);
+  --on-spell: var(--ink-black);
+  --right: var(--emerald-bright);
+  --wrong: var(--ruby-bright);
+  --hyrax: var(--fur);
+  --octopus: var(--amethyst-bright);
+  --kangaroo: var(--amber-mid);
 
   --font-body: "Rounded M+", ui-rounded, system-ui, sans-serif;
   --font-storybook: "Alegreya", ui-serif, Georgia, serif;
@@ -153,7 +156,7 @@ input:focus-visible {
   background: var(--spell);
   box-shadow:
     0 4px var(--spell-edge),
-    0 4px 14px rgb(246 184 92 / 0.35);
+    0 4px 14px color-mix(in srgb, var(--spell) 35%, transparent);
   color: var(--on-spell);
   font-weight: 800;
 }
@@ -173,7 +176,7 @@ input:focus-visible {
   padding: 0.4rem 1rem;
   border: 1px solid var(--card-border);
   border-radius: 14px;
-  background: var(--track);
+  background: var(--button);
   font-weight: 800;
 }
 
@@ -186,7 +189,7 @@ input:focus-visible {
   height: 2.75rem;
   border: 1px solid var(--card-border);
   border-radius: 50%;
-  background: var(--track);
+  background: var(--button);
 }
 
 /* A panel over the page */
@@ -201,7 +204,7 @@ input:focus-visible {
 }
 
 .sheet::backdrop {
-  background: rgb(31 7 57 / 0.75);
+  background: color-mix(in srgb, var(--ink-black) 75%, transparent);
 }
 
 .sheet header {
@@ -222,6 +225,11 @@ input:focus-visible {
 
 .danger {
   color: var(--wrong);
+}
+
+/* The usual purple is too close to the red to read. */
+.quiet-button.danger {
+  background: var(--night-deep);
 }
 
 .tag {
@@ -306,7 +314,7 @@ input:focus-visible {
 @keyframes pulse {
   to {
     border-color: var(--gold);
-    outline: 3px solid rgb(247 199 110 / 0.7);
+    outline: 3px solid color-mix(in srgb, var(--citrine-mid) 70%, transparent);
     outline-offset: 2px;
   }
 }

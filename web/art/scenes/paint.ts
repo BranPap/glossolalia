@@ -2,15 +2,15 @@ import { type Coat, coatFrom } from "../colour";
 
 /** What each colour word looks like, so the picture always matches the sentence. */
 export const paints: Record<string, string> = {
-  rojo: "#D9534A",
-  azul: "#4F86E0",
-  verde: "#5FA85A",
-  negro: "#40384C",
-  blanco: "#F4EFE6",
-  amarillo: "#F0C245",
-  rosa: "#EE93B5",
-  naranja: "#EE8B3C",
-  gris: "#9A97A3",
+  rojo: "var(--ruby-dark)",
+  azul: "var(--sapphire-bright)",
+  verde: "var(--emerald-mid)",
+  negro: "var(--slate-dark)",
+  blanco: "var(--chalk)",
+  amarillo: "var(--citrine-bright)",
+  rosa: "var(--pink)",
+  naranja: "var(--amber-mid)",
+  gris: "var(--slate-mid)",
 };
 
 /** The colour the sentence names, or the drawing's own. */

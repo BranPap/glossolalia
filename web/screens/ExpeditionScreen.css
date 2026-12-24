@@ -26,14 +26,14 @@
   justify-content: space-between;
   margin: 0;
   padding: 0;
-  background: linear-gradient(var(--track), var(--track)) center / 100% 4px no-repeat;
+  background: linear-gradient(var(--button), var(--button)) center / 100% 4px no-repeat;
   list-style: none;
 }
 
 .trail li {
   width: 0.9rem;
   height: 0.9rem;
-  border: 3px solid var(--track);
+  border: 3px solid var(--button);
   border-radius: 50%;
   background: var(--night);
 }

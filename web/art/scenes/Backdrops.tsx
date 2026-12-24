@@ -17,11 +17,11 @@ const Canvas = ({ fill }: { fill: string }) => <rect width="360" height="240" fi
 function Stage({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#4A2A5E" />
-      <path d="M150 0H290L345 240H95Z" fill="#FFE9B8" opacity="0.13" />
-      <path d="M0 172H360V240H0Z" fill="#A66E4A" />
-      <path d="M0 172H360M0 192H360M0 216H360" stroke="#8A5738" strokeWidth="2" />
-      <ellipse cx="225" cy="207" rx="125" ry="20" fill="#FFE9B8" opacity="0.28" />
+      <Canvas fill="var(--amethyst-deep)" />
+      <path d="M150 0H290L345 240H95Z" fill="var(--citrine-pale)" opacity="0.13" />
+      <path d="M0 172H360V240H0Z" fill="var(--wood)" />
+      <path d="M0 172H360M0 192H360M0 216H360" stroke="var(--wood-dark)" strokeWidth="2" />
+      <ellipse cx="225" cy="207" rx="125" ry="20" fill="var(--citrine-pale)" opacity="0.28" />
       {[0, 1].map((side) => (
         <g key={side} transform={side ? "translate(360) scale(-1 1)" : undefined}>
           <path d="M0 0H62Q58 110 30 190H0Z" fill={coat.base} />
@@ -36,18 +36,18 @@ function Stage({ coat }: { coat: Coat }) {
 function Farm({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#8CC5E3" />
-      <circle cx="318" cy="38" r="20" fill="#FFE08A" />
+      <Canvas fill="var(--sapphire-bright)" />
+      <circle cx="318" cy="38" r="20" fill="var(--citrine-pale)" />
       <path d="M20 44q10-14 24-4q16-10 22 6q12 2 8 10H18q-10-6 2-12Z" fill="white" opacity="0.85" />
       <path d="M0 150Q80 100 180 138T360 118V240H0Z" fill={coat.light} />
       <g transform="translate(76 144)">
-        <path d="M-34 0V-42L0-68L34-42V0Z" fill="#C9483F" />
-        <path d="M-40-38L0-70L40-38" fill="none" stroke="#7A2B2B" strokeWidth="7" strokeLinejoin="round" />
-        <path d="M-14 0V-28H14V0ZM-14-28L14 0M14-28L-14 0" fill="#A3352F" stroke="#F6E3D2" strokeWidth="2.6" />
-        <circle cy="-46" r="6" fill="#F6E3D2" />
+        <path d="M-34 0V-42L0-68L34-42V0Z" fill="var(--ruby-mid)" />
+        <path d="M-40-38L0-70L40-38" fill="none" stroke="var(--ruby-deep)" strokeWidth="7" strokeLinejoin="round" />
+        <path d="M-14 0V-28H14V0ZM-14-28L14 0M14-28L-14 0" fill="var(--ruby-mid)" stroke="var(--amber-pale)" strokeWidth="2.6" />
+        <circle cy="-46" r="6" fill="var(--amber-pale)" />
       </g>
       <path d="M0 176Q120 146 360 168V240H0Z" fill={coat.base} />
-      <g stroke="#F6E3D2" strokeWidth="5" strokeLinecap="round">
+      <g stroke="var(--amber-pale)" strokeWidth="5" strokeLinecap="round">
         <path d="M120 152H356M120 164H356" />
         {[130, 170, 210, 250, 290, 330].map((x) => (
           <path key={x} d={`M${x} 142V174`} />
@@ -63,17 +63,17 @@ function Farm({ coat }: { coat: Coat }) {
 function Moon({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#1B1238" />
+      <Canvas fill="var(--amethyst-deep)" />
       {[[30, 30, 3], [92, 60, 2], [128, 22, 2.6], [186, 14, 2], [210, 46, 2.4], [345, 70, 2.6], [58, 92, 2]].map(
         ([x, y, size]) => (
           <g key={x} transform={`translate(${x} ${y}) scale(${size})`}>
-            <Sparkle fill="#FFE9B8" />
+            <Sparkle fill="var(--citrine-pale)" />
           </g>
         ),
       )}
       <g transform="translate(66 42)">
-        <circle r="24" fill="#4F9BD9" />
-        <path d="M-18-14Q-4-24 4-14Q0-4-10-2Q-14 6-20 2ZM4 4Q16-4 21 4Q16 18 6 18Q0 10 4 4Z" fill="#7CC07A" />
+        <circle r="24" fill="var(--sapphire-mid)" />
+        <path d="M-18-14Q-4-24 4-14Q0-4-10-2Q-14 6-20 2ZM4 4Q16-4 21 4Q16 18 6 18Q0 10 4 4Z" fill="var(--emerald-mid)" />
       </g>
       <path d="M0 126Q180 70 360 116V240H0Z" fill={coat.base} />
       {[[150, 122, 15], [330, 142, 17], [214, 226, 24], [120, 178, 13], [340, 216, 16]].map(([x, y, r]) => (
@@ -122,7 +122,7 @@ function Cave({ coat }: { coat: Coat }) {
       <path d="M0 0H360V26L342 66L326 28L300 54L284 24L262 40L246 18L190 24L172 50L152 22L128 78L104 26L84 46L66 24L40 92L18 40L0 70Z" fill={coat.darker} />
       <path d="M0 186Q180 164 360 188V240H0Z" fill={coat.soft} />
       <path d="M322 196L334 142L350 196ZM344 200L356 164L366 200Z" fill={coat.dark} />
-      {[[148, 178, "#8FE3DA"], [312, 190, "#F2A7D0"]].map(([x, y, crystal]) => (
+      {[[148, 178, "var(--emerald-bright)"], [312, 190, "var(--amethyst-bright)"]].map(([x, y, crystal]) => (
         <path
           key={x}
           className="scene-glow"
@@ -137,18 +137,18 @@ function Cave({ coat }: { coat: Coat }) {
 function River({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#BFE3EC" />
-      <path d="M-10 118L52 44L104 104L160 34L232 112L296 58L370 120V240H-10Z" fill="#93A9C4" />
+      <Canvas fill="var(--sapphire-bright)" />
+      <path d="M-10 118L52 44L104 104L160 34L232 112L296 58L370 120V240H-10Z" fill="var(--sapphire-mid)" />
       <path d="M38 61L52 44L67 61L58 58L51 65ZM141 58L160 34L181 57L170 55L160 65L150 55Z" fill="white" opacity="0.85" />
-      <path d="M0 112Q90 88 190 108T360 98V240H0Z" fill="#7DB45A" />
+      <path d="M0 112Q90 88 190 108T360 98V240H0Z" fill="var(--emerald-dark)" />
       {[[24, 122], [128, 116], [338, 114]].map(([x, y]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
-          <rect x="-3" y="-12" width="6" height="14" fill="#7A5638" />
-          <circle cy="-22" r="14" fill="#5E9A4C" />
+          <rect x="-3" y="-12" width="6" height="14" fill="var(--wood-dark)" />
+          <circle cy="-22" r="14" fill="var(--emerald-dark)" />
         </g>
       ))}
       <path d="M0 146Q100 128 200 142T360 134V240H0Z" fill={coat.base} />
-      <path d="M0 146Q100 128 200 142T360 134V142Q280 150 200 150T0 155Z" fill="#E9D8A6" />
+      <path d="M0 146Q100 128 200 142T360 134V142Q280 150 200 150T0 155Z" fill="var(--amber-pale)" />
       <path d="M110 166h34M170 176h48M282 164h36M316 184h30" stroke={coat.lighter} strokeWidth="3" strokeLinecap="round" opacity="0.8" />
     </>
   );
@@ -167,19 +167,19 @@ function RiverFront({ coat }: { coat: Coat }) {
 function Beach({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#A9DDF0" />
-      <circle cx="122" cy="34" r="17" fill="#FFE08A" />
-      <path d="M0 104H360V170H0Z" fill="#3E9DC0" />
-      <path d="M150 116h30M220 126h40M306 114h26M110 134h26" stroke="#BFE9F2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M0 160Q60 146 130 158T260 154T360 150V240H0Z" fill="#E6F6F6" />
+      <Canvas fill="var(--sapphire-bright)" />
+      <circle cx="122" cy="34" r="17" fill="var(--citrine-pale)" />
+      <path d="M0 104H360V170H0Z" fill="var(--sapphire-mid)" />
+      <path d="M150 116h30M220 126h40M306 114h26M110 134h26" stroke="var(--sapphire-pale)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M0 160Q60 146 130 158T260 154T360 150V240H0Z" fill="var(--sapphire-pale)" />
       <path d="M0 167Q60 153 130 165T260 161T360 157V240H0Z" fill={coat.base} />
-      <path d="M18 172Q30 120 22 84" stroke="#9A6B43" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M22 84Q-6 66-20 92Q2 82 22 84Q46 58 70 84Q44 78 22 84Q18 52 44 44Q34 62 22 84Q8 56-14 56Q8 66 22 84Z" fill="#5E9A4C" />
-      <circle cx="26" cy="90" r="5" fill="#7A5638" />
+      <path d="M18 172Q30 120 22 84" stroke="var(--wood)" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d="M22 84Q-6 66-20 92Q2 82 22 84Q46 58 70 84Q44 78 22 84Q18 52 44 44Q34 62 22 84Q8 56-14 56Q8 66 22 84Z" fill="var(--emerald-dark)" />
+      <circle cx="26" cy="90" r="5" fill="var(--wood-dark)" />
       <g transform="translate(344 216)">
-        <path d="M0-11l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#E8705A" />
+        <path d="M0-11l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="var(--ruby-bright)" />
       </g>
-      <path d="M142 228q8-10 16 0ZM232 224q7-9 14 0Z" fill="#FFF6E6" stroke={coat.dark} strokeWidth="1.5" />
+      <path d="M142 228q8-10 16 0ZM232 224q7-9 14 0Z" fill="var(--amber-pale)" stroke={coat.dark} strokeWidth="1.5" />
     </>
   );
 }
@@ -191,25 +191,25 @@ function Museum({ coat }: { coat: Coat }) {
       <Canvas fill={coat.light} />
       <path d="M0 0H360V14H0Z" fill={coat.dark} />
       <path d="M0 150H360V176H0Z" fill={coat.soft} />
-      <path d="M0 174H360V240H0Z" fill="#8C6A55" />
-      <path d="M0 176H360M0 198H360M0 222H360" stroke="#74533F" strokeWidth="2" />
+      <path d="M0 174H360V240H0Z" fill="var(--wood)" />
+      <path d="M0 176H360M0 198H360M0 222H360" stroke="var(--wood-dark)" strokeWidth="2" />
       {[[34, 40, 66, 52], [140, 30, 84, 66], [264, 40, 60, 52]].map(([x, y, width, height], i) => (
         <g key={x} transform={`translate(${x} ${y})`}>
-          <rect width={width} height={height} fill="#E3B04B" stroke="#A8762A" strokeWidth="2" />
-          <rect x="6" y="6" width={width! - 12} height={height! - 12} fill={["#BFE0E6", "#F6D9B8", "#D9CDEB"][i]} />
+          <rect width={width} height={height} fill="var(--citrine-mid)" stroke="var(--citrine-deep)" strokeWidth="2" />
+          <rect x="6" y="6" width={width! - 12} height={height! - 12} fill={["var(--sapphire-pale)", "var(--amber-pale)", "var(--amethyst-pale)"][i]} />
           <path
             d={`M6 ${height! - 6}L${width! * 0.38} ${height! * 0.42}L${width! * 0.6} ${height! * 0.7}L${width! * 0.76} ${height! * 0.52}L${width! - 6} ${height! - 6}Z`}
-            fill={["#5E8C6A", "#B4644A", "#6A5A94"][i]}
+            fill={["var(--emerald-mid)", "var(--amber-dark)", "var(--amethyst-dark)"][i]}
           />
-          <circle cx={width! * 0.74} cy={height! * 0.32} r="5" fill="#FFF6E6" />
+          <circle cx={width! * 0.74} cy={height! * 0.32} r="5" fill="var(--amber-pale)" />
         </g>
       ))}
-      <path d="M314 178H350V126H314Z" fill="#F1E9DD" stroke="#CDBFAE" strokeWidth="2" />
-      <path d="M322 126Q312 108 326 98V90H338V98Q352 108 342 126Z" fill="#4C8C93" />
-      <path d="M320 110H344" stroke="#FFF6E6" strokeWidth="3" />
-      <path d="M20 160Q60 182 100 160Q140 182 180 160" fill="none" stroke="#B83A4B" strokeWidth="5" />
+      <path d="M314 178H350V126H314Z" fill="var(--amethyst-pale)" stroke="var(--slate-bright)" strokeWidth="2" />
+      <path d="M322 126Q312 108 326 98V90H338V98Q352 108 342 126Z" fill="var(--sapphire-mid)" />
+      <path d="M320 110H344" stroke="var(--amber-pale)" strokeWidth="3" />
+      <path d="M20 160Q60 182 100 160Q140 182 180 160" fill="none" stroke="var(--ruby-deep)" strokeWidth="5" />
       {[20, 100, 180].map((x) => (
-        <path key={x} d={`M${x} 156V190M${x - 7} 191H${x + 7}`} stroke="#D9A441" strokeWidth="5" strokeLinecap="round" />
+        <path key={x} d={`M${x} 156V190M${x - 7} 191H${x + 7}`} stroke="var(--citrine-deep)" strokeWidth="5" strokeLinecap="round" />
       ))}
     </>
   );
@@ -219,10 +219,10 @@ function Museum({ coat }: { coat: Coat }) {
 function Theatre({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#3A2148" />
+      <Canvas fill="var(--amethyst-deep)" />
       {[34, 82].map((y) => (
         <g key={y}>
-          <path d={`M0 ${y}Q180 ${y + 26} 360 ${y}V${y + 24}Q180 ${y + 50} 0 ${y + 24}Z`} fill="#E3B04B" />
+          <path d={`M0 ${y}Q180 ${y + 26} 360 ${y}V${y + 24}Q180 ${y + 50} 0 ${y + 24}Z`} fill="var(--citrine-mid)" />
           <path d={`M0 ${y + 5}Q180 ${y + 31} 360 ${y + 5}V${y + 19}Q180 ${y + 45} 0 ${y + 19}Z`} fill={coat.dark} />
         </g>
       ))}
@@ -239,12 +239,12 @@ function Theatre({ coat }: { coat: Coat }) {
           ))}
         </g>
       ))}
-      <path d="M0 180H360V240H0Z" fill="#A66E4A" />
-      <path d="M0 180H360M0 200H360M0 222H360" stroke="#8A5738" strokeWidth="2" />
+      <path d="M0 180H360V240H0Z" fill="var(--wood)" />
+      <path d="M0 180H360M0 200H360M0 222H360" stroke="var(--wood-dark)" strokeWidth="2" />
       {[70, 130, 190, 250, 310].map((x) => (
-        <path key={x} d={`M${x - 9} 184a9 9 0 0 1 18 0Z`} fill="#FFE9B8" />
+        <path key={x} d={`M${x - 9} 184a9 9 0 0 1 18 0Z`} fill="var(--citrine-pale)" />
       ))}
-      <path d="M130 0H230L330 240H60Z" fill="#FFE9B8" opacity="0.12" />
+      <path d="M130 0H230L330 240H60Z" fill="var(--citrine-pale)" opacity="0.12" />
     </>
   );
 }
@@ -253,23 +253,23 @@ function Theatre({ coat }: { coat: Coat }) {
 function Zoo({ coat }: { coat: Coat }) {
   return (
     <>
-      <Canvas fill="#BFE3EE" />
+      <Canvas fill="var(--sapphire-bright)" />
       {[[20, 104], [86, 118], [330, 100], [276, 116]].map(([x, y]) => (
         <g key={x}>
-          <path d={`M${x} 172V${y}`} stroke="#7A5539" strokeWidth="8" />
+          <path d={`M${x} 172V${y}`} stroke="var(--wood-dark)" strokeWidth="8" />
           <circle cx={x} cy={y! - 8} r="27" fill={coat.dark} />
           <circle cx={x! - 9} cy={y! - 15} r="14" fill={coat.soft} />
         </g>
       ))}
       <path d="M0 166Q180 154 360 166V240H0Z" fill={coat.base} />
-      <path d="M130 240Q160 190 166 168H206Q216 190 250 240Z" fill="#E7CFA0" />
+      <path d="M130 240Q160 190 166 168H206Q216 190 250 240Z" fill="var(--amber-pale)" />
       {Array.from({ length: 25 }, (_, i) => i * 15).filter((x) => x < 136 || x > 232).map((x) => (
-        <path key={x} d={`M${x} 176V132`} stroke="#5B4A66" strokeWidth="4" strokeLinecap="round" />
+        <path key={x} d={`M${x} 176V132`} stroke="var(--slate-dark)" strokeWidth="4" strokeLinecap="round" />
       ))}
-      <path d="M0 142H138M0 168H138M232 142H360M232 168H360" stroke="#5B4A66" strokeWidth="4" />
-      <path d="M138 176V72M232 176V72" stroke="#8A5738" strokeWidth="13" strokeLinecap="round" />
-      <path d="M126 78Q185 30 244 78V56Q185 6 126 56Z" fill="#E3A24B" stroke="#8A5738" strokeWidth="3" />
-      <g fill="#5B3A24">
+      <path d="M0 142H138M0 168H138M232 142H360M232 168H360" stroke="var(--slate-dark)" strokeWidth="4" />
+      <path d="M138 176V72M232 176V72" stroke="var(--wood-dark)" strokeWidth="13" strokeLinecap="round" />
+      <path d="M126 78Q185 30 244 78V56Q185 6 126 56Z" fill="var(--citrine-mid)" stroke="var(--wood-dark)" strokeWidth="3" />
+      <g fill="var(--amber-deep)">
         <ellipse cx="185" cy="43" rx="8" ry="6.5" />
         {[[173, 35], [181, 28], [190, 28], [197, 35]].map(([x, y]) => (
           <circle key={x} cx={x} cy={y} r="3.4" />
@@ -279,17 +279,17 @@ function Zoo({ coat }: { coat: Coat }) {
   );
 }
 
-export const stage: Backdrop = { Art: Stage, natural: "#B83A4B" };
+export const stage: Backdrop = { Art: Stage, natural: "var(--amethyst-mid)" };
 
 /** Every place that has a drawing, by its word. */
 export const backdrops: Record<string, Backdrop> = {
-  granja: { Art: Farm, natural: "#7DB45A" },
-  luna: { Art: Moon, natural: "#B9B4C4" },
-  bosque: { Art: Forest, natural: "#4E8F5B" },
-  río: { Art: River, Front: RiverFront, natural: "#58B4CC" },
-  playa: { Art: Beach, natural: "#EFD9A3" },
-  cueva: { Art: Cave, natural: "#84718F" },
-  museo: { Art: Museum, natural: "#C9A9A0" },
-  teatro: { Art: Theatre, natural: "#A83A55" },
-  zoológico: { Art: Zoo, natural: "#86B86A" },
+  granja: { Art: Farm, natural: "var(--emerald-dark)" },
+  luna: { Art: Moon, natural: "var(--slate-bright)" },
+  bosque: { Art: Forest, natural: "var(--emerald-dark)" },
+  río: { Art: River, Front: RiverFront, natural: "var(--sapphire-mid)" },
+  playa: { Art: Beach, natural: "var(--amber-pale)" },
+  cueva: { Art: Cave, natural: "var(--sapphire-dark)" },
+  museo: { Art: Museum, natural: "var(--amethyst-mid)" },
+  teatro: { Art: Theatre, natural: "var(--amethyst-mid)" },
+  zoológico: { Art: Zoo, natural: "var(--emerald-mid)" },
 };

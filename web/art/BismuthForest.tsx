@@ -1,11 +1,11 @@
 import type { GroundProps } from "./Habitat";
 
-const rainbow = ["#C9A0F2", "#5FD3D8", "#F2C45A", "#F28FC8", "#8EE0A0", "#7FA8F2"];
+const rainbow = ["var(--amethyst-bright)", "var(--sapphire-bright)", "var(--citrine-mid)", "var(--ruby-bright)", "var(--emerald-bright)", "var(--sapphire-mid)"];
 
 /** Stair-stepped squares in bismuth's rainbow, 2 × 2 around 0, 0. `first` picks the outer colour. */
 export function BismuthCrystal({
   first,
-  tone = (hex) => hex,
+  tone = (colour) => colour,
 }: {
   first: number;
   tone?: GroundProps["tone"];
@@ -18,7 +18,7 @@ export function BismuthCrystal({
       width={r * 2}
       height={r * 2}
       fill={tone(rainbow[(first + i) % rainbow.length]!)}
-      stroke={tone("#7A6A86")}
+      stroke={tone("var(--amethyst-deep)")}
       strokeWidth="0.06"
     />
   ));
@@ -63,45 +63,45 @@ const treeFerns = [
 
 /** Kix's home: a cloud forest with bismuth growing on the bark. */
 export function BismuthForest({ time, tone }: GroundProps) {
-  const mist = time === "night" ? "#B8B0E0" : "white";
+  const mist = time === "night" ? "var(--amethyst-pale)" : "white";
   return (
     <>
-      <path d={ridge(118, 12)} fill={tone("#8FAEA6")} />
+      <path d={ridge(118, 12)} fill={tone("var(--emerald-mid)")} />
       <ellipse cx="180" cy="134" rx="230" ry="9" fill={mist} opacity="0.3" />
-      <path d={ridge(152, 10)} fill={tone("#5E8676")} />
+      <path d={ridge(152, 10)} fill={tone("var(--emerald-dark)")} />
       <ellipse cx="180" cy="168" rx="230" ry="9" fill={mist} opacity="0.25" />
 
       {treeFerns.map(({ x, height }) => (
         <g key={x} fill="none" strokeLinecap="round">
-          <path d={`M${x} 198V${198 - height}`} stroke={tone("#5A4636")} strokeWidth="5" />
+          <path d={`M${x} 198V${198 - height}`} stroke={tone("var(--amber-deep)")} strokeWidth="5" />
           <path
             d={[-26, -17, 17, 26]
               .map((dx) => `M${x} ${198 - height}q${dx / 2} ${-14 + Math.abs(dx) / 5} ${dx} ${Math.abs(dx) / 4}`)
               .join("")}
-            stroke={tone("#4F7A3E")}
+            stroke={tone("var(--emerald-dark)")}
             strokeWidth="4"
           />
         </g>
       ))}
 
-      <path d="M0 194Q90 186 180 192T360 192V900H0Z" fill={tone("#5E7A44")} />
-      <path d="M0 212Q180 204 360 212V900H0Z" fill={tone("#536E3C")} />
+      <path d="M0 194Q90 186 180 192T360 192V900H0Z" fill={tone("var(--emerald-mid)")} />
+      <path d="M0 212Q180 204 360 212V900H0Z" fill={tone("var(--emerald-dark)")} />
 
-      <path d="M4 204Q16 190 18 -10H58Q54 190 68 204Z" fill={tone("#6A5444")} />
-      <path d="M4 204Q16 190 18 -10H27Q24 190 18 204Z" fill={tone("#54402F")} />
-      <path d="M302 204Q316 190 312 -10H346Q350 190 362 204Z" fill={tone("#6A5444")} />
-      <path d="M302 204Q316 190 312 -10H320Q326 190 316 204Z" fill={tone("#54402F")} />
+      <path d="M4 204Q16 190 18 -10H58Q54 190 68 204Z" fill={tone("var(--wood-dark)")} />
+      <path d="M4 204Q16 190 18 -10H27Q24 190 18 204Z" fill={tone("var(--amber-deep)")} />
+      <path d="M302 204Q316 190 312 -10H346Q350 190 362 204Z" fill={tone("var(--wood-dark)")} />
+      <path d="M302 204Q316 190 312 -10H320Q326 190 316 204Z" fill={tone("var(--amber-deep)")} />
       <g fill="none" strokeLinecap="round">
-        <path d="M40 54Q180 16 330 48" stroke={tone("#6A5444")} strokeWidth="9" />
-        <path d="M54 54Q180 20 316 49" stroke={tone("#54402F")} strokeWidth="3" />
+        <path d="M40 54Q180 16 330 48" stroke={tone("var(--wood-dark)")} strokeWidth="9" />
+        <path d="M54 54Q180 20 316 49" stroke={tone("var(--amber-deep)")} strokeWidth="3" />
         <path
           d="M76 50v18M98 44v12M136 38v20M168 36v13M208 36v17M256 39v12M288 45v20"
-          stroke={tone("#A9C08A")}
+          stroke={tone("var(--emerald-bright)")}
           strokeWidth="1.4"
         />
       </g>
       {moss.map(([x, y, r]) => (
-        <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.5} fill={tone("#7BA858")} />
+        <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.5} fill={tone("var(--emerald-mid)")} />
       ))}
 
       {clusters.map(([x, y, size], i) => (
