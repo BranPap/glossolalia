@@ -1,4 +1,12 @@
-import { type RefObject, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 /** The current time, refreshed twice a minute and whenever the page comes back into view. */
 export function useNow(): number {
@@ -15,6 +23,16 @@ export function useNow(): number {
     };
   }, []);
   return now;
+}
+
+/** Tells how many milliseconds it has been since `step` last changed. */
+export function useStopwatch(step: string): () => number {
+  const start = useRef(0);
+  useLayoutEffect(() => {
+    // Unlike the time of day, this never jumps when the device corrects its clock.
+    start.current = performance.now();
+  }, [step]);
+  return useCallback(() => performance.now() - start.current, []);
 }
 
 export interface Size {

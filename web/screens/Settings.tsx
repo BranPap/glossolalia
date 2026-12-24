@@ -1,6 +1,7 @@
 import { type ChangeEvent, useRef, useState } from "react";
 import { fill, fillFor, speciesIds, ui } from "../content";
 import { motherlodeCoins } from "../engine/constants";
+import type { History } from "../engine/history";
 import { coinCount, type Game, progressOf, setPronouns } from "../engine/play";
 import { addMotherlode } from "../engine/shop";
 import { downloadSave } from "../save/download";
@@ -12,14 +13,15 @@ import "./Settings.css";
 
 const donateUrl = "https://ko-fi.com/drbran";
 
-interface SettingsProps {
+export interface SettingsProps {
   game: Game;
   onChange: (game: Game) => void;
+  onLoadCopy: (copy: Game, history: History) => void;
   onStartOver: () => void;
   onClose: () => void;
 }
 
-export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps) {
+export function Settings({ game, onChange, onLoadCopy, onStartOver, onClose }: SettingsProps) {
   const text = ui.settings;
   return (
     <Sheet title={text.title} onClose={onClose}>
@@ -41,7 +43,7 @@ export function Settings({ game, onChange, onStartOver, onClose }: SettingsProps
           </section>
 
           <PronounSettings game={game} onChange={onChange} />
-          <SavedProgress game={game} onChange={onChange} />
+          <SavedProgress game={game} onLoadCopy={onLoadCopy} />
           <AboutSection />
           <Support />
           <StartOver onStartOver={onStartOver} />
@@ -81,11 +83,11 @@ function PronounSettings({ game, onChange }: Pick<SettingsProps, "game" | "onCha
 }
 
 type Loading =
-  | { step: "confirm"; game: Game }
+  | { step: "confirm"; game: Game; history: History }
   | { step: "loaded" }
   | { step: "failed"; reason: "damaged" | "newer" };
 
-function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChange">) {
+function SavedProgress({ game, onLoadCopy }: Pick<SettingsProps, "game" | "onLoadCopy">) {
   const text = ui.placeholder;
   const picker = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<Loading | null>(null);
@@ -97,7 +99,7 @@ function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChang
     target.value = ""; // so that picking the same file again still counts as a change
     setLoading(
       result.ok
-        ? { step: "confirm", game: result.game }
+        ? { step: "confirm", game: result.game, history: result.history }
         : { step: "failed", reason: result.reason },
     );
   }
@@ -142,7 +144,7 @@ function SavedProgress({ game, onChange }: Pick<SettingsProps, "game" | "onChang
             <button
               className="gold-button"
               onClick={() => {
-                onChange(loading.game);
+                onLoadCopy(loading.game, loading.history);
                 setLoading({ step: "loaded" });
               }}
             >

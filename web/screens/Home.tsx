@@ -26,7 +26,7 @@ import { useNow, useSize } from "./hooks";
 import { Packs } from "./Packs";
 import { Picture, SatiationBar } from "./parts";
 import { Scene } from "./Scene";
-import { Settings } from "./Settings";
+import { Settings, type SettingsProps } from "./Settings";
 import type { ShopTab } from "./Shop";
 import { Spotlight, type SpotlightTarget } from "./Spotlight";
 import { canFeed, packWordsOn, roundWords } from "./vocabulary";
@@ -39,6 +39,7 @@ interface HomeProps {
   onExpedition: () => void;
   onParchment: () => void;
   onShop: (tab: ShopTab) => void;
+  onLoadCopy: SettingsProps["onLoadCopy"];
   onStartOver: () => void;
 }
 
@@ -60,6 +61,7 @@ export function Home({
   onExpedition,
   onParchment,
   onShop,
+  onLoadCopy,
   onStartOver,
 }: HomeProps) {
   const text = ui.home;
@@ -250,6 +252,7 @@ export function Home({
         <Settings
           game={game}
           onChange={onChange}
+          onLoadCopy={onLoadCopy}
           onStartOver={onStartOver}
           onClose={() => setShowsSettings(false)}
         />

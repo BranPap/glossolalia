@@ -68,6 +68,29 @@ async function putSave(page: Page, save: object) {
   );
 }
 
+interface StoredAnswer {
+  time: number;
+  exercise: string;
+  word: string | null;
+  sentence: string | null;
+  correct: boolean;
+  ms: number;
+}
+
+/** The learning history in the browser's storage, oldest answer first. */
+const storedAnswers = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<StoredAnswer[]>((resolve) => {
+        const request = indexedDB.open("glossolalia");
+        request.onsuccess = () => {
+          const saves = request.result.transaction("saves").objectStore("saves");
+          const answers = saves.getAll(IDBKeyRange.bound(["answer"], ["answer", []]));
+          answers.onsuccess = () => resolve(answers.result);
+        };
+      }),
+  );
+
 /** What the right option says, worked out from the question on screen. */
 async function rightAnswer(page: Page): Promise<string> {
   const prompt = page.locator(".prompt");
@@ -168,6 +191,10 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
   const download = await downloading;
   expect(download.suggestedFilename()).toBe("glossolalia-2026-11-15.json");
   const copy = await readFile(await download.path());
+  const { answers } = JSON.parse(copy.toString()).history;
+  expect(answers.word).toHaveLength(6);
+  expect(answers.correct).toEqual(Array(6).fill(true));
+  expect(new Set(answers.run).size).toBe(1);
 
   await page.getByRole("button", { name: "Reset everything…" }).click();
   await page.getByRole("button", { name: "Delete everything" }).click();
@@ -190,6 +217,16 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
   await page.getByRole("button", { name: "Load it" }).click();
   await page.getByRole("button", { name: "Done" }).click();
   await expect(page.getByText("4/12 words met")).toBeVisible();
+  expect((await storedAnswers(page)).map(({ time }) => time)).toEqual(answers.time);
+
+  // The same copy again, after more answers: it's still the same game, so they're kept.
+  await playRound(page);
+  await page.getByRole("button", { name: "Back to Hop" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await load("copy.json", copy);
+  await page.getByRole("button", { name: "Load it" }).click();
+  await expect(page.getByText("Loaded. Welcome back!")).toBeVisible();
+  expect(await storedAnswers(page)).toHaveLength(12);
 });
 
 test("a second tab keeps up with the first", async ({ page, context }) => {
@@ -492,6 +529,14 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "5 coins, shop" })).toBeVisible();
+
+  const answers = await storedAnswers(page);
+  expect(answers.map(({ correct }) => correct)).toEqual([true, false, true, false, true]);
+  for (const { exercise, word, sentence, ms } of answers) {
+    expect(exercise).toBe(word ? "sceneWord" : "sceneSentence");
+    expect(sentence).toMatch(/^es-\d+\./);
+    expect(ms).toBeLessThan(60_000);
+  }
 });
 
 test("three strikes end the expedition without coins", async ({ page }) => {

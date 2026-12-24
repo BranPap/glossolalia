@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { History, HistoryEntry } from "../engine/history";
 import type { Game } from "../engine/play";
 import { readSave, toSave } from "./file";
-import { clearStored, loadStored, store } from "./storage";
+import { clearStored, loadStored, store, storeCopy } from "./storage";
 
 export type Loaded =
   | { status: "loading" }
@@ -16,13 +17,14 @@ export function useGame() {
   const [loaded, setLoaded] = useState<Loaded>({ status: "loading" });
   const channel = useRef<BroadcastChannel | null>(null);
 
-  const change = useCallback((game: Game) => {
+  /** Shows a game while `stored` saves it. */
+  const show = useCallback((game: Game, stored: Promise<unknown>) => {
     setLoaded((previous) => ({
       status: "ready",
       game,
       isSaving: previous.status !== "ready" || previous.isSaving,
     }));
-    store(toSave(game)).then(
+    stored.then(
       () => {
         channel.current?.postMessage(toSave(game));
         setLoaded((now) => (now.status === "ready" ? { ...now, isSaving: true } : now));
@@ -30,6 +32,22 @@ export function useGame() {
       () => setLoaded((now) => (now.status === "ready" ? { ...now, isSaving: false } : now)),
     );
   }, []);
+
+  /** `entry` is what to add to the learning history when the change is an answer. */
+  const change = useCallback(
+    (game: Game, entry?: HistoryEntry) => show(game, store(toSave(game), entry)),
+    [show],
+  );
+
+  /**
+   * Replaces the game with a copy. If it's a copy of this same game, both histories are kept:
+   * answers given since the copy was made, or on another device, still happened.
+   */
+  const loadCopy = useCallback(
+    (copy: Game, history: History, current: Game) =>
+      show(copy, storeCopy(toSave(copy), history, copy.startedAt === current.startedAt)),
+    [show],
+  );
 
   /** Deletes the game, which leads back to the welcome screen. */
   const startOver = useCallback(() => {
@@ -69,7 +87,7 @@ export function useGame() {
       isCurrent = false;
       channel.current?.close();
     };
-  }, [change]);
+  }, []);
 
-  return { loaded, change, startOver };
+  return { loaded, change, loadCopy, startOver };
 }

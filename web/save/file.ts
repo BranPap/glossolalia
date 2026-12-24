@@ -1,12 +1,14 @@
 import { packs } from "../content";
 import type { CoinEntry } from "../engine/coins";
 import { freePacks, maxLevel, maxSatiation } from "../engine/constants";
+import type { History } from "../engine/history";
 import { type Species, sleepWindows } from "../engine/mood";
 import type { Game, Look, Resting } from "../engine/play";
 import { type Pronouns, pronounSets } from "../engine/pronouns";
 import type { WordState } from "../engine/repetition";
 import { items, type Slot, slots } from "../engine/shop";
 import { tutorialSteps } from "../engine/tutorial";
+import { type HistoryFile, readHistory } from "./history";
 
 /** Raise this when the shape of `Game` changes, and upgrade older saves in `readSave`. */
 export const saveVersion = 8;
@@ -15,6 +17,8 @@ export interface SaveFile {
   app: "glossolalia";
   version: number;
   game: Game;
+  /** Only in copies made since the game started keeping one. In the browser it's stored apart. */
+  history?: HistoryFile;
 }
 
 export type ReadResult =
@@ -101,9 +105,19 @@ function addPronouns(game: Fields): Fields {
   };
 }
 
-export function readSaveText(text: string): ReadResult {
+export type ReadCopyResult =
+  | { ok: true; game: Game; history: History }
+  | Extract<ReadResult, { ok: false }>;
+
+/** Reads a copy the player saved, with its learning history if it has one. */
+export function readSaveText(text: string): ReadCopyResult {
   try {
-    return readSave(JSON.parse(text));
+    const value = JSON.parse(text);
+    const save = readSave(value);
+    if (!save.ok) return save;
+    const history =
+      value.history === undefined ? { answers: [], sentences: [] } : readHistory(value.history);
+    return history ? { ...save, history } : { ok: false, reason: "damaged" };
   } catch {
     return { ok: false, reason: "damaged" };
   }
