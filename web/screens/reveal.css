@@ -1,0 +1,36 @@
+.options {
+  position: relative;
+}
+
+/* Out of the way at the top while it fades, so it never makes the page longer. */
+.option.gone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+/* These slide over the ones that are fading. */
+.option.right,
+.option.wrong {
+  position: relative;
+  z-index: 1;
+}
+
+.feedback {
+  scroll-margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .feedback [role="status"] > *,
+  .feedback .gold-button {
+    animation: message-arrive 0.25s 0.15s ease-out backwards;
+  }
+}
+
+@keyframes message-arrive {
+  from {
+    opacity: 0;
+  }
+}

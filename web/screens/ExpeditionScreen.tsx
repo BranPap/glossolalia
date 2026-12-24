@@ -18,6 +18,7 @@ import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
 import { setOut } from "./expeditions";
 import { useStopwatch } from "./hooks";
+import { type Mark, markOptions, useReveal } from "./reveal";
 import "./RoundScreen.css";
 
 interface ExpeditionScreenProps {
@@ -94,12 +95,14 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const stop = expedition.stops[stopIndex];
   const isRight = choice === stop?.answer;
   const timeTaken = useStopwatch(`${startedAt} ${stopIndex}`);
+  const reveal = useReveal(choice !== null);
 
   function choose(option: string) {
     if (choice !== null || !stop) return;
     const next = answerStop(expedition, option);
     const wasRight = option === stop.answer;
     const hasWon = outcomeOf(next) === "won";
+    reveal.remember();
     setExpedition(next);
     setChoice(option);
     const at = Date.now();
@@ -198,20 +201,19 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
             {stop.asked ? <AskWord word={stop.asked.id} language={language} /> : text.askSentence}
           </p>
         </section>
-        <div className="options">
-          {stop.options.map((option, i) => (
+        <div className="options" ref={reveal.options}>
+          {markOptions(stop.options, stop.answer, choice).map(({ option, number, mark }) => (
             <Option
               key={option}
               option={option}
-              number={i + 1}
-              answer={stop.answer}
-              choice={choice}
+              number={number}
+              mark={mark}
               isSentence={!stop.asked}
               onChoose={choose}
             />
           ))}
         </div>
-        <div className="feedback">
+        <div className="feedback" ref={reveal.feedback}>
           <div role="status">
             {choice !== null && (
               <>
@@ -223,7 +225,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
             )}
           </div>
           {choice !== null && (
-            <button className="gold-button" autoFocus onClick={goOn}>
+            <button className="gold-button" ref={focusOnArrival} onClick={goOn}>
               {outcome ? text.finish : text.onward}
             </button>
           )}
@@ -272,29 +274,25 @@ function Strikes({ used }: { used: number }) {
 interface OptionProps {
   option: string;
   number: number;
-  answer: string;
-  choice: string | null;
+  mark: Mark;
   isSentence: boolean;
   onChoose: (option: string) => void;
 }
 
-function Option({ option, number, answer, choice, isSentence, onChoose }: OptionProps) {
-  const isAnswer = option === answer;
-  const mark =
-    choice === null ? "" : isAnswer ? "right" : option === choice ? "wrong" : "dimmed";
+function Option({ option, number, mark, isSentence, onChoose }: OptionProps) {
   return (
     <button
       className={`option ${isSentence ? "option-sentence" : ""} ${mark}`}
-      aria-disabled={choice !== null}
+      aria-disabled={mark !== ""}
       onClick={() => onChoose(option)}
     >
       <kbd aria-hidden="true">{number}</kbd>
       <span>{option}</span>
       {(mark === "right" || mark === "wrong") && (
         <>
-          <MarkIcon correct={isAnswer} />
+          <MarkIcon correct={mark === "right"} />
           <span className="visually-hidden">
-            {isAnswer ? ui.round.correct : ui.round.yourAnswer}
+            {mark === "right" ? ui.round.correct : ui.round.yourAnswer}
           </span>
         </>
       )}
