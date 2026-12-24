@@ -1,8 +1,10 @@
 import type { ComponentType, ReactNode } from "react";
 import type { ScenePart, ScenePicture } from "../../engine/expedition";
-import { backdrops } from "./Backdrops";
+import type { Coat } from "../colour";
+import { backdrops, FullMoon } from "./Backdrops";
 import { cast } from "./Cast";
-import { Footprints, Magnifier, RisingHearts } from "./Marks";
+import { Footprints, Magnifier, RaisedMagnifier, RisingHearts } from "./Marks";
+import { objects } from "./Objects";
 import { paint } from "./paint";
 import { instruments, RisingNotes, sounds } from "./Sound";
 
@@ -13,6 +15,8 @@ interface Template {
   /** What the verb can act on: the words that have a drawing for it. A place is the backdrop. */
   things: Record<string, unknown>;
   maxCharacters: number;
+  /** Set for verbs that see from afar: they happen in the street unless the sentence names a place. */
+  isFromAfar?: boolean;
   /** Draws everything but the backdrop. The ground is at y = 0, and x runs from 0 to 360. */
   Staging: (props: { who: readonly ScenePart[]; what: ScenePart }) => ReactNode;
 }
@@ -98,11 +102,40 @@ const near = (Mark: ComponentType): Template["Staging"] =>
             <sound.Art coat={paint(what.colour, sound.natural)} />
           </g>
         )}
+        {objects[what.id] && <Standing part={what} x={294} />}
         {instruments[what.id] && <Instrument part={what} x={304} isSilent />}
         {cast[what.id] && <Actor part={what} x={292} isListening={false} />}
       </>
     );
   };
+
+/** A little nearer than the characters, so what belongs on the road is by it. */
+function Standing({ part, x }: { part: ScenePart; x: number }) {
+  const { Art, natural } = objects[part.id]!;
+  return (
+    <g transform={`translate(${x} 16)`}>
+      <Shadow width={58} />
+      <Art coat={paint(part.colour, natural)} />
+    </g>
+  );
+}
+
+const ObserveNearby = near(Magnifier);
+const ObserveAbove = near(RaisedMagnifier);
+
+/** What's in the sky is up there. Everything else is on the ground. */
+function Observe({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
+  const inTheSky = sky[what.id];
+  if (!inTheSky) return <ObserveNearby who={who} what={what} />;
+  return (
+    <>
+      <g transform="translate(290 -158)">
+        <inTheSky.Art coat={paint(what.colour, inTheSky.natural)} />
+      </g>
+      <ObserveAbove who={who} what={what} />
+    </>
+  );
+}
 
 function Instrument({ part, x, isSilent, children }: { part: ScenePart; x: number; isSilent?: boolean; children?: ReactNode }) {
   const { Art, natural } = instruments[part.id]!;
@@ -120,14 +153,20 @@ function Instrument({ part, x, isSilent, children }: { part: ScenePart; x: numbe
   );
 }
 
-const anything = { ...sounds, ...instruments, ...cast, ...backdrops };
+/** Places that can be seen from the ground. */
+export const sky: Record<string, { Art: ComponentType<{ coat: Coat }>; natural: string }> = {
+  luna: { Art: FullMoon, natural: backdrops.luna!.natural },
+};
+
+const anything = { ...sounds, ...instruments, ...objects, ...cast, ...backdrops };
 
 /** Every verb that has a template. */
 export const templates: Record<string, Template> = {
   escuchar: { things: { ...sounds, ...instruments, ...cast }, maxCharacters: 2, Staging: Listen },
   tocar: { things: instruments, maxCharacters: 1, Staging: Play },
   adorar: { things: anything, maxCharacters: 2, Staging: near(RisingHearts) },
-  observar: { things: anything, maxCharacters: 2, Staging: near(Magnifier) },
+  observar: { things: anything, maxCharacters: 2, isFromAfar: true, Staging: Observe },
+  ver: { things: anything, maxCharacters: 2, isFromAfar: true, Staging: Observe },
   visitar: { things: { ...cast, ...backdrops }, maxCharacters: 2, Staging: near(Footprints) },
 };
 

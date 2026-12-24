@@ -214,7 +214,7 @@ test("a saved copy brings progress back after starting over", async ({ page }) =
   await page.getByRole("button", { name: "Feed Hop" }).click();
   await page.getByRole("button", { name: "Close" }).click();
   await page.getByRole("button", { name: "Got it" }).click();
-  await expect(page.getByText("0/21 words met")).toBeVisible();
+  await expect(page.getByText("0/22 words met")).toBeVisible();
 
   await page.getByRole("button", { name: "Settings" }).click();
   const load = (name: string, buffer: Buffer) =>
@@ -411,7 +411,7 @@ test("a new player learns cognates, then colors, wins an expedition with them, t
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "The Parchment of Polyglossia" })).toBeVisible();
   await parchment.click();
-  await expect(page.getByText("9 of 26 words learned")).toBeVisible();
+  await expect(page.getByText("9 of 27 words learned")).toBeVisible();
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(parchment).toBeEnabled();
@@ -519,7 +519,7 @@ test("too few coins says how many more", async ({ page }) => {
 
 test("an older save trades its world packs for Basics", async ({ page }) => {
   await openAt(page, noon, { packId: "world_animals", ownedPacks: ["starter", "world_animals"] });
-  await expect(page.getByText("0/21")).toBeVisible();
+  await expect(page.getByText("0/22")).toBeVisible();
   await expect(page.getByRole("button", { name: /Set out on an expedition/ })).toBeDisabled();
   await page.getByRole("button", { name: /Cognates of Creation.*words met/ }).click();
   await expect(page.getByRole("button", { name: /Greetings.*0 of 12 met/ })).toBeVisible();
@@ -626,7 +626,7 @@ test("three strikes end the expedition without coins", async ({ page }) => {
 test("words turned off in the Parchment stay out of the game until they're on again", async ({ page }) => {
   await openAt(page, noon, { progress: metWords });
   await page.getByRole("button", { name: "Parchment of Polyglossia" }).click();
-  await expect(page.getByText("26 of 44 words learned, 0 mastered")).toBeVisible();
+  await expect(page.getByText("27 of 45 words learned, 0 mastered")).toBeVisible();
   const count = async () => Number(await page.locator(".sentence-count").innerText());
   const everything = await count();
 

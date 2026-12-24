@@ -55,6 +55,7 @@
   "gris": { "kind": "colour", "english": "grey", "wordId": "gray" },
   "unicornio": { "kind": "character", "english": "unicorn", "wordId": "unicorn" },
   "robot": { "kind": "character", "english": "robot", "wordId": "robot" },
+  "carro": { "kind": "thing", "english": "car", "wordId": "car" },
   "guitarra": { "kind": "thing", "english": "guitar", "wordId": "guitar" },
   "museo": { "kind": "place", "english": "museum", "wordId": "museum" },
   "teatro": { "kind": "place", "english": "theatre", "wordId": "theater" },

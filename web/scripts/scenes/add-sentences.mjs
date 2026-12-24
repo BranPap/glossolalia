@@ -19,6 +19,8 @@ const frames = {
   place: ['place'],
 }
 const kinds = { who: 'character', someone: 'character', thing: 'thing', place: 'place', in: 'place' }
+/** Places that can also be a thing to look at: "observa la luna". */
+const placesAsThings = ['luna']
 /** Verbs as they appear in a sentence. Add a line for each new verb. */
 const verbForms = {
   adora: 'adorar',
@@ -46,7 +48,8 @@ function parse(sentence, frame) {
     if (role === 'in') take('en')
     if (role === 'someone' && take('al', 'a') === 'a') take('la')
     else if (role !== 'someone') take('el', 'la')
-    if (lexicon[forms[0]]?.kind !== kinds[role]) fail(`a ${kinds[role]}`)
+    const isThing = role === 'thing' && placesAsThings.includes(forms[0])
+    if (!isThing && lexicon[forms[0]]?.kind !== kinds[role]) fail(`a ${kinds[role]}`)
     const id = add(forms[0])
     const colour = colourForms[forms[0]] ?? forms[0]
     return lexicon[colour]?.kind === 'colour' ? { id, colour: add(colour) } : { id }

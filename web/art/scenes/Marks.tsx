@@ -32,6 +32,13 @@ export function Magnifier() {
   );
 }
 
+/** The same, held up toward the sky. */
+export const RaisedMagnifier = () => (
+  <g transform="translate(2 -38)">
+    <Magnifier />
+  </g>
+);
+
 /** The steps that brought a visitor here from the left. */
 export function Footprints() {
   return [-46, -62, -78, -94].map((x, i) => (

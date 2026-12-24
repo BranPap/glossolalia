@@ -2,7 +2,7 @@
   "id": "basics",
   "title": "Cognates of Creation",
   "emoji": "🌱",
-  "summary": "The first 21 cognates you need to start building the world of Polyglossia.",
+  "summary": "The first 22 cognates you need to start building the world of Polyglossia.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -78,20 +78,19 @@
       }
     },
     {
-      "id": "theater",
-      "english": "theatre",
-      "emoji": "🎭",
-      "category": "places",
+      "id": "to_observe",
+      "english": "to observe",
+      "category": "actions",
       "tags": [
-        "place",
-        "building",
-        "city",
-        "art",
-        "fun"
+        "verb",
+        "action",
+        "sight",
+        "science",
+        "everyday"
       ],
       "translations": {
         "es": {
-          "word": "el teatro"
+          "word": "observar"
         }
       }
     },
@@ -167,19 +166,38 @@
       }
     },
     {
-      "id": "to_observe",
-      "english": "to observe",
-      "category": "actions",
+      "id": "theater",
+      "english": "theatre",
+      "emoji": "🎭",
+      "category": "places",
       "tags": [
-        "verb",
-        "action",
-        "sight",
-        "science",
+        "place",
+        "building",
+        "city",
+        "art",
+        "fun"
+      ],
+      "translations": {
+        "es": {
+          "word": "el teatro"
+        }
+      }
+    },
+    {
+      "id": "car",
+      "english": "car",
+      "emoji": "🚗",
+      "category": "travel",
+      "tags": [
+        "vehicle",
+        "travel",
+        "city",
+        "street",
         "everyday"
       ],
       "translations": {
         "es": {
-          "word": "observar"
+          "word": "el carro"
         }
       }
     },
