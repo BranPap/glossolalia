@@ -179,7 +179,7 @@ test("choosing a mini-pack merges the others into Rejected Vocab, for 10 coins o
     expect(buyPack(capped, rejected, noon)).toBe(capped); // 5 coins short
     const all = buyPack(withCoins(capped, 5), rejected, noon);
     expect(coinCount(all)).toBe(0);
-    expect(ownedSections(all).flatMap(({ words }) => words)).toHaveLength(27 + 15);
+    expect(ownedSections(all).flatMap(({ words }) => words)).toHaveLength(25 + 15);
     expect(readSave(toSave(all))).toEqual({ ok: true, game: all });
   }
 });

@@ -35,8 +35,8 @@ mini-packs', are in `content/borrowed_words.json`. Settings has dev tools for
 everyone: MOTHERLODE adds 500 coins.
 
 The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
-Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 is
-until it has sentences: add their ids there to sell them again.
+Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 and
+Music (`content/pack_music_1.json`) are until they have sentences: add their ids there to sell them again.
 
 Everyone's first purchase is one of three mini-packs (`miniPackIds`). The two they don't choose merge
 into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. A test says if a
@@ -79,7 +79,7 @@ The game never makes up a sentence. Every one it can use is in `content/sentence
 speaker wrote each of them. `engine/expedition.ts` picks five the player is ready for: at most
 one word is new, and it's from a pack they own. Until there are five, they can't set out.
 
-New players start with two packs: Cognates of Creation, the 22 words of `content/pack_basics.json` (Basics
+New players start with two packs: Cognates of Creation, the 20 words of `content/pack_basics.json` (Basics
 in the code), and Colors of Creation, the five of `content/pack_colors.json`. The intro teaches the first
 five cognates and the five colors, and the first expedition uses only those, so keep enough
 sentences made from them when changing the words. A test checks this. `pack_starter.json` is Greetings;
