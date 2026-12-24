@@ -112,6 +112,12 @@ Emoji are shown as bundled [Noto Emoji](https://github.com/googlefonts/noto-emoj
 they look the same everywhere. A word with a new emoji needs its SVG in `content/emoji/`, named by
 its code point.
 
+## Password screen
+
+While the game is being built, the site asks for a password each time it's opened or reloaded. It isn't
+security: the password is in `screens/PasswordGate.tsx` for anyone to read. That file says how to
+remove the screen.
+
 ## Publishing
 
 Merging to `main` publishes the site through `.github/workflows/site.yml`. Every tracked
