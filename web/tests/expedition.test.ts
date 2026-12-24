@@ -167,7 +167,7 @@ test("answers never name a creature from a pack the player doesn't own", () => {
   expect(offered({ ...game, ownedPacks: ["basics", "animals_1"] })).toContain("spider");
 });
 
-test("someone who learned tocar and escuchar in Cognates keeps them, and isn't sent to their sentences without the music pack", () => {
+test("someone who learned tocar and escuchar in Cognates keeps them, and isn't sent to their sentences without the pack they moved to", () => {
   const moved = ["to_play", "to_listen"];
   expect([...idsIn("basics", "colors")]).not.toEqual(expect.arrayContaining(moved));
   const met = [...idsIn("basics", "colors"), ...moved];

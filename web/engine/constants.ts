@@ -54,7 +54,7 @@ export const miniPackIds: readonly string[] = ["colors_2", "aquatic_1", "daily_1
 export const rejectedPackId = (chosen: string) => `rejected_${chosen}`;
 /**
  * The packs in the shop, in order. For the alpha, The Wizard of Oz, Greetings and the creatures'
- * starter packs are left out, and so are Terran Creatures 1 (animals_1) and Music (music_1) until
+ * starter packs are left out, and so are Terran Creatures 1 (animals_1) and Instruments of Chaos 1 (instruments_1) until
  * they have sentences; players who already have them keep them. The mini-packs are sold all together or not at all.
  * The tutorial has the player buy a first pack, if there's one here that isn't free.
  */

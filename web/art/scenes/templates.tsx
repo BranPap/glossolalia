@@ -69,6 +69,21 @@ function ListenToInstrument({ who, what }: { who: readonly ScenePart[]; what: Sc
 
 function Play({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
   const player = who[0]!;
+  const song = sounds[what.id];
+  // A song has no keys to press: it's in the air, and the notes rise from whoever plays it.
+  if (song) {
+    return (
+      <>
+        <Actor part={player} x={214} isListening={false} />
+        <g transform="translate(300 -70)">
+          <RisingNotes />
+        </g>
+        <g transform="translate(236 -148)">
+          <song.Art coat={paint(what.colour, song.natural)} />
+        </g>
+      </>
+    );
+  }
   return (
     <>
       <Actor part={player} x={190} isListening={false} />
@@ -174,7 +189,7 @@ const anything = { ...sounds, ...instruments, ...objects, ...cast, ...sky, ...ba
 /** Every verb that has a template. */
 export const templates: Record<string, Template> = {
   escuchar: { things: { ...sounds, ...instruments, ...cast }, maxCharacters: 2, Staging: Listen },
-  tocar: { things: instruments, maxCharacters: 1, Staging: Play },
+  tocar: { things: { ...instruments, canción: sounds.canción }, maxCharacters: 1, Staging: Play },
   adorar: { things: anything, maxCharacters: 2, Staging: near(RisingHearts) },
   observar: { things: anything, maxCharacters: 2, isFromAfar: true, Staging: Observe },
   ver: { things: anything, maxCharacters: 2, isFromAfar: true, Staging: Observe },

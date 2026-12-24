@@ -32,7 +32,7 @@ const verbForms = {
   ve: 'ver',
   visita: 'visitar',
 }
-const colourForms = { roja: 'rojo', amarilla: 'amarillo', negra: 'negro', blanca: 'blanco' }
+const colourForms = { roja: 'rojo', amarilla: 'amarillo', negra: 'negro', blanca: 'blanco', morada: 'morado' }
 
 function parse(sentence, frame) {
   const forms = sentence.toLowerCase().match(/\p{L}+/gu)

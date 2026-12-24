@@ -36,7 +36,7 @@ everyone: MOTHERLODE adds 500 coins.
 
 The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
 Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 and
-Music (`content/pack_music_1.json`) are until they have sentences: add their ids there to sell them again.
+Instruments of Chaos 1 are until they have sentences: add their ids there to sell them again.
 
 Everyone's first purchase is one of three mini-packs (`miniPackIds`). The two they don't choose merge
 into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. A test says if a
