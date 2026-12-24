@@ -19,6 +19,7 @@ import type { Word } from "../engine/words";
 import { playChime } from "../sound/chimes";
 import { useMediaQuery, useNow, useStopwatch } from "./hooks";
 import { Picture, SatiationBar } from "./parts";
+import { type Mark, markOptions, useReveal } from "./reveal";
 import "./RoundScreen.css";
 import { Scene } from "./Scene";
 import { type Flight, SnackFlight } from "./SnackFlight";
@@ -55,6 +56,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const question = currentQuestion(round);
   const showsIntro = question?.kind === "newWord" && !introSeen;
   const timeTaken = useStopwatch(`${round.index} ${showsIntro}`);
+  const reveal = useReveal(answered !== null);
   const { name, species, look } = game.creature;
 
   function choose(choice: Word, button: HTMLElement) {
@@ -64,6 +66,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
     const { result } = played;
     const timing = { run: startedAt, at, ms: timeTaken() };
     onChange(played.game, recordFeeding(game, round, question, choice, timing));
+    reveal.remember();
     setRound(played.round);
     setAnswered({ choice, result });
     const coins = result.fillCoins + result.masteryCoins;
@@ -212,25 +215,30 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
         ) : (
           <>
             <Prompt question={question} language={languages[game.language].tag} />
-            <div className="options">
-              {question.options.map((option, i) => (
+            <div className="options" ref={reveal.options}>
+              {markOptions(
+                question.options,
+                question.word,
+                answered?.choice ?? null,
+                (a, b) => a.id === b.id,
+              ).map(({ option, number, mark }) => (
                 <Option
                   key={option.id}
                   option={option}
-                  number={i + 1}
+                  number={number}
+                  mark={mark}
                   question={question}
                   language={languages[game.language].tag}
-                  answered={answered}
                   onChoose={choose}
                 />
               ))}
             </div>
-            <div className="feedback">
+            <div className="feedback" ref={reveal.feedback}>
               <div role="status">
                 {answered && <Feedback game={game} question={question} result={answered.result} />}
               </div>
               {answered && !answered.result.correct && (
-                <button className="gold-button" autoFocus onClick={next}>
+                <button className="gold-button" ref={focusOnArrival} onClick={next}>
                   {text.next}
                 </button>
               )}
@@ -246,8 +254,8 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
 
 const optionId = (option: Word) => `option-${option.id}`;
 
-/** Focuses a heading when it appears, so a screen reader reads each new step. */
-const focusOnArrival = (heading: HTMLElement | null) => heading?.focus({ preventScroll: true });
+/** Focuses something when it appears, so a screen reader reads each new step. */
+const focusOnArrival = (element: HTMLElement | null) => element?.focus({ preventScroll: true });
 
 function Intro({
   word,
@@ -306,20 +314,17 @@ interface OptionProps {
   number: number;
   question: Question;
   language: string;
-  answered: Answered | null;
+  mark: Mark;
   onChoose: (option: Word, button: HTMLElement) => void;
 }
 
-function Option({ option, number, question, language, answered, onChoose }: OptionProps) {
-  const isAnswer = option.id === question.word.id;
-  const isChosen = option.id === answered?.choice.id;
-  const mark = !answered ? "" : isAnswer ? "right" : isChosen ? "wrong" : "dimmed";
+function Option({ option, number, question, language, mark, onChoose }: OptionProps) {
   const isEnglish = question.direction === "meaningFirst";
   return (
     <button
       id={optionId(option)}
       className={`option ${mark}`}
-      aria-disabled={answered !== null}
+      aria-disabled={mark !== ""}
       onClick={(event) => onChoose(option, event.currentTarget)}
     >
       <kbd aria-hidden="true">{number}</kbd>
@@ -327,9 +332,9 @@ function Option({ option, number, question, language, answered, onChoose }: Opti
       <span lang={isEnglish ? undefined : language}>{optionText(option, question)}</span>
       {(mark === "right" || mark === "wrong") && (
         <>
-          <MarkIcon correct={isAnswer} />
+          <MarkIcon correct={mark === "right"} />
           <span className="visually-hidden">
-            {isAnswer ? ui.round.correct : ui.round.yourAnswer}
+            {mark === "right" ? ui.round.correct : ui.round.yourAnswer}
           </span>
         </>
       )}

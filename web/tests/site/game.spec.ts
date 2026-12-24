@@ -499,6 +499,12 @@ const metWords = {
 
 /** Answers the stop on screen, right or wrong, and goes on. Checks that only `known` words appear. */
 async function playStop(page: Page, isRight: boolean, known?: Set<string>) {
+  await answerStop(page, isRight, known);
+  await page.getByRole("button", { name: /^(Onward|Finish)$/ }).click();
+}
+
+/** Answers the stop on screen, and returns the right answer, the one chosen and the scene. */
+async function answerStop(page: Page, isRight: boolean, known?: Set<string>) {
   const sentence = await page.locator(".scene-sentence").innerText();
   const scene = scenes.find((candidate) => candidate.sentence === sentence)!;
   if (known) {
@@ -514,7 +520,37 @@ async function playStop(page: Page, isRight: boolean, known?: Set<string>) {
   expect(right).toBeGreaterThanOrEqual(0);
   await page.locator(".option").nth(isRight ? right : (right + 1) % 4).click();
   await expect(page.getByRole("status")).toContainText(isRight ? "Right!" : "Strike!");
-  await page.getByRole("button", { name: /^(Onward|Finish)$/ }).click();
+  return { answer, chosen: labels[isRight ? right : (right + 1) % 4]!, scene, asksWord: !!asked[0] };
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`answers come into view by themselves on a phone, with motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    // What Safari's toolbars leave of an iPhone's screen.
+    await page.setViewportSize({ width: 402, height: 687 });
+    await openAt(page, noon, { progress: metWords });
+    await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+    await page.getByRole("button", { name: "Let's go" }).click();
+    for (const isRight of [true, false, true, false, true]) {
+      const { answer, chosen, scene, asksWord } = await answerStop(page, isRight);
+      // The right answer comes first, then the player's own if it was wrong. The rest are gone.
+      const options = page.locator(".options").getByRole("button");
+      await expect(options).toHaveCount(isRight ? 1 : 2);
+      await expect(options.first()).toContainText(answer);
+      await expect(options.first()).toContainText("Correct");
+      if (!isRight) {
+        await expect(options.last()).toContainText(chosen);
+        await expect(options.last()).toContainText("Your answer");
+      }
+      if (asksWord) await expect(page.getByRole("status")).toContainText(scene.english);
+      const onward = page.getByRole("button", { name: /^(Onward|Finish)$/ });
+      await expect(onward).toBeFocused();
+      await expect(onward).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole("status")).toBeInViewport({ ratio: 1 });
+      await expect(options.first()).toBeInViewport({ ratio: 1 });
+      await onward.click();
+    }
+  });
 }
 
 test("five stops with fewer than three strikes win 5 coins", async ({ page }) => {
