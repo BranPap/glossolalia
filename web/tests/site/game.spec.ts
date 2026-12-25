@@ -110,13 +110,25 @@ async function rightAnswer(page: Page): Promise<string> {
   return shown.includes("What does this mean?") ? entry.english : entry.translations.es.word;
 }
 
-/** Plays to the summary, missing the first question if asked to. */
+/** Plays to the summary, missing the first question if asked to. Gives the number of Linguist's Tips on the way. */
 async function playRound(page: Page, { missFirst = false, creature = "Hop" } = {}) {
   await page.getByRole("button", { name: /^(Feed|Practise)/ }).click();
   let shouldMiss = missFirst;
+  let tips = 0;
+  const tip = page.getByRole("dialog", { name: "Linguist's Tip" });
   while (!(await page.getByRole("button", { name: `Back to ${creature}` }).isVisible())) {
     const gotIt = page.getByRole("button", { name: "Got it" });
-    if (await gotIt.isVisible()) await gotIt.click();
+    if (await gotIt.isVisible()) {
+      const isLuna = await page.getByRole("heading", { name: "la luna" }).isVisible();
+      await gotIt.click();
+      await expect(tip).toHaveCount(isLuna ? 1 : 0);
+      if (isLuna) {
+        tips++;
+        await expect(tip.locator("em")).toHaveText(["Luna", "moon", "lunar"]);
+        await tip.getByRole("button", { name: "Got it" }).click();
+        await expect(page.getByText("What does this mean?")).toBeVisible();
+      }
+    }
     const answer = await rightAnswer(page);
     const labels = await page.locator(".option > span:not(.visually-hidden)").allInnerTexts();
     const right = labels.indexOf(answer);
@@ -129,6 +141,7 @@ async function playRound(page: Page, { missFirst = false, creature = "Hop" } = {
     }
     shouldMiss = false;
   }
+  return tips;
 }
 
 test("a round feeds Hop, and progress is still there after closing the page", async ({ page }) => {
@@ -177,6 +190,29 @@ test("Hop gets hungry while away, sleeps at night, and wakes up hungry", async (
   await page.clock.fastForward("04:00:00");
   await expect(page.getByText("Hop's stomach started rumbling and they woke up!")).toBeVisible();
   await expect(page.getByRole("button", { name: /Feed Hop/ })).toBeVisible();
+});
+
+test("Escape closes a Linguist's Tip and not the round, and the tip waits until luna is answered", async ({ page }) => {
+  const learned = { level: 1, due: noon.getTime(), rightCount: 1, wrongCount: 0, lastSeen: noon.getTime() };
+  const progress = { es: Object.fromEntries(basics.words.slice(0, 4).map(({ id }) => [id, learned])) };
+  await openAt(page, noon, { progress, packId: "basics", ownedPacks: ["starter"] });
+  const tip = page.getByRole("dialog", { name: "Linguist's Tip" });
+  for (const _ of ["first visit", "closed before answering"]) {
+    await page.getByRole("button", { name: /Feed Hop/ }).click();
+    while (!(await page.getByRole("heading", { name: "la luna" }).isVisible())) {
+      const gotIt = page.getByRole("button", { name: "Got it" });
+      if (await gotIt.isVisible()) await gotIt.click();
+      const answer = await rightAnswer(page);
+      await page.locator(".option", { hasText: answer }).first().click();
+      await page.clock.runFor(1200);
+    }
+    await page.getByRole("button", { name: "Got it" }).press("Enter");
+    await expect(tip).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tip).toHaveCount(0);
+    await expect(page.getByText("What does this mean?")).toBeVisible();
+    await page.getByRole("button", { name: "Close" }).click();
+  }
 });
 
 test("the keyboard plays a round", async ({ page, isMobile }) => {
@@ -329,7 +365,14 @@ const miniPackTitles = ["Colors of Creation 2", "Aquatic Adventures 1", "Daily D
 
 /** Buys one of the three, and watches the others merge. */
 async function chooseMiniPack(page: Page, title: string) {
-  await expect(page.getByText("choose-your-own-vocabulary game")).toBeVisible();
+  const sale = page.getByRole("dialog", { name: "On sale" });
+  await expect(sale).toContainText("it looks like there's a sale!");
+  await sale.getByRole("button", { name: "See the packs" }).click();
+  const choice = page.getByRole("dialog", { name: "Choose a pack" });
+  await expect(choice).toContainText("choose-your-own-vocabulary game");
+  await expect(page.getByRole("button", { name: /50% sale!.*was 10/ })).toHaveCount(3);
+  await expect(page.getByRole("button", { name: "Dress-up" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Friends" })).toBeDisabled();
   await page.getByRole("button", { name: new RegExp(`${title}.*5 words`) }).click();
   await page.getByRole("button", { name: "Buy for 5 coins" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
@@ -345,7 +388,9 @@ for (const title of miniPackTitles) {
     await openNew(page, noon);
     await page.getByRole("button", { name: "Begin" }).click();
     await page.getByText("Octopus Daemon", { exact: true }).click();
-    await expect(page.getByText("Eats ambrosia")).toBeVisible();
+    await expect(page.getByText("With a taste for ambrosia and adventure")).toBeVisible();
+    await expect(page.getByText("Eight clever arms, three hearts.")).toBeVisible();
+    await expect(page.getByText(/ambrosia/)).toHaveCount(1); // not again for each Daemon
     await page.getByText("Kangaroo Daemon", { exact: true }).click();
     await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
     await page.getByText("Hyrax Daemon", { exact: true }).click();
@@ -357,7 +402,7 @@ for (const title of miniPackTitles) {
     // The welcome leads straight to the first feeding.
     await expect(page.getByRole("heading", { name: "Welcome to Polyglossia!" })).toBeVisible();
     await expect(page.getByText("I'm Pip, your Tutor Daemon.")).toBeVisible();
-    await playRound(page, { creature: "Pip" });
+    expect(await playRound(page, { creature: "Pip" })).toBe(1);
     await page.getByRole("button", { name: "Back to Pip" }).click();
     const swap = page.getByRole("dialog", { name: "Time to swap packs" });
     await expect(swap).toBeVisible();
@@ -420,25 +465,33 @@ for (const title of miniPackTitles) {
       await page.reload();
       await page.getByRole("dialog", { name: "You have coins left" }).getByRole("button").click();
       await page.getByRole("button", { name: "10 coins, shop" }).click();
-      await page.getByRole("button", { name: "Packs" }).click();
     } else {
       await merge.getByRole("button", { name: "Got it" }).click();
+      await expect(page.getByRole("button", { name: /Rejected Vocab.*10 words.*after the tutorial/ })).toBeVisible();
+      for (const other of miniPackTitles) {
+        await expect(page.getByRole("button", { name: new RegExp(`${other}.*5 words`) })).toHaveCount(other === title ? 1 : 0);
+      }
+      // The only way on is the tab with the hat.
+      const next = page.getByRole("dialog", { name: "One more on sale" });
+      await expect(next).toBeVisible();
+      await expect(next.getByRole("button")).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(next).toBeVisible();
+      await expect(page.getByRole("button", { name: "Friends" })).toBeDisabled();
+      await page.getByRole("button", { name: "Dress-up" }).click();
     }
-    await expect(page.getByRole("button", { name: /Rejected Vocab.*10 words.*after the tutorial/ })).toBeVisible();
-    for (const other of miniPackTitles) {
-      await expect(page.getByRole("button", { name: new RegExp(`${other}.*5 words`) })).toHaveCount(other === title ? 1 : 0);
-    }
-    await page.getByRole("button", { name: "See the G cap" }).click();
-    await expect(page.getByText("it looks like there's a sale!")).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "The G cap" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Packs" })).toBeDisabled();
     await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeDisabled();
     await page.getByRole("button", { name: /G cap/ }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByText("Trying on: G cap")).toBeVisible();
     await page.getByRole("button", { name: "Buy for 5 coins" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
     await expect(page.getByRole("button", { name: /G cap.*Wearing/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Packs" })).toBeEnabled();
 
     await expect(page.getByRole("button", { name: /Gold sparkles/ })).toBeEnabled();
-    await expect(page.getByRole("button", { name: "See the packs" })).toHaveCount(0);
     await page.getByRole("button", { name: "Back", exact: true }).click();
     await page.getByRole("dialog", { name: `${title} is yours!` }).getByRole("button").click();
     await expect(page.getByRole("dialog", { name: "The Parchment of Polyglossia" })).toBeVisible();
@@ -463,6 +516,56 @@ for (const title of miniPackTitles) {
     await expect(page.getByRole("button", { name: /Rejected Vocab.*Learning now/ })).toBeVisible();
   });
 }
+
+test("closing the page during the tutorial's shopping comes back to the same step", async ({ page }) => {
+  await openNew(page, noon);
+  const learned = { level: 1, due: noon.getTime(), rightCount: 1, wrongCount: 0, lastSeen: noon.getTime() };
+  const save = savedAt(noon, {
+    creature: { species: "hyrax", name: "Hop", pronouns: "they", look: {}, satiation: 100, fedAt: noon.getTime() },
+    packId: "colors",
+    ownedPacks: ["basics", "colors"],
+    tutorial: { seen: [] },
+    progress: { es: Object.fromEntries(introWords.map((id) => [id, learned])) },
+    coins: [{ amount: 15, reason: "expedition", date: noon.getTime() }],
+    wordsOff: {},
+    sawExpeditionGuide: true,
+    sawScryWarning: false,
+  });
+  await putSave(page, { ...save, version: 11 });
+  const tip = (name: string) => page.getByRole("dialog", { name });
+  const comeBack = async (shop: string) => {
+    await page.reload();
+    await page.getByRole("button", { name: shop }).click();
+  };
+
+  await comeBack("15 coins, shop");
+  await expect(tip("On sale")).toBeVisible();
+  await comeBack("15 coins, shop");
+  await tip("On sale").getByRole("button").click();
+  await expect(tip("Choose a pack")).toBeVisible();
+  await comeBack("15 coins, shop");
+  await page.getByRole("button", { name: "Packs", exact: true }).click(); // the tab works as well as the tip's button
+  // On a small phone the words scroll, from the top, and the button stays in view.
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(tip("Choose a pack").getByRole("heading")).toBeInViewport({ ratio: 1 });
+  await expect(tip("Choose a pack").getByRole("button", { name: "Got it" })).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize(size);
+  await tip("Choose a pack").getByRole("button", { name: "Got it" }).click();
+  await expect(page.getByText("choose-your-own-vocabulary game")).toBeVisible();
+  await page.getByRole("button", { name: /Daily Dictionary 1.*5 words/ }).click();
+  await page.getByRole("button", { name: "Buy for 5 coins" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Got it" }).click();
+  await expect(tip("One more on sale")).toBeVisible();
+
+  // With the pack bought, the shop opens at the hat.
+  await comeBack("10 coins, shop");
+  await tip("The G cap").getByRole("button", { name: "Got it" }).click();
+  await page.getByRole("button", { name: /G cap/ }).click();
+  await comeBack("10 coins, shop");
+  await expect(tip("The G cap")).toBeVisible();
+});
 
 test("a change is kept when the page reloads straight after it", async ({ page }) => {
   await openAt(page, noon);

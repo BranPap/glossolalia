@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { creatures, facts, lexicon, packs, pictureFor, sentences, ui } from "../content";
+import { creatures, facts, lexicon, packs, pictureFor, sentences, tips, ui } from "../content";
 import { introCognates, introColours, introWords, miniPackIds, shopPackIds, stopsPerExpedition } from "../engine/constants";
 import { sentencesWithinReach } from "../engine/expedition";
 import { items } from "../engine/shop";
@@ -64,6 +64,14 @@ test("the mini-packs are sold together, and only once an expedition can use each
     const used = reach.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
     expect(reach.filter(({ words }) => Object.values(words).some((word) => idsOf(id).includes(lexicon[word]!.wordId!))).length).toBeGreaterThanOrEqual(stopsPerExpedition);
     for (const word of idsOf(id)) expect(used, `${id} needs a sentence with ${word}`).toContain(word);
+  }
+});
+
+test("every Linguist's Tip is about a word in a pack, with its italics closed", () => {
+  const ids = new Set(Object.values(packs).flatMap(({ words }) => words.map(({ id }) => id)));
+  for (const [id, tip] of Object.entries(tips)) {
+    expect(ids).toContain(id);
+    expect(tip.split("*").length % 2, id).toBe(1);
   }
 });
 

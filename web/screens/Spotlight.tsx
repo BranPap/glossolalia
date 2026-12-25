@@ -3,7 +3,8 @@ import { ui } from "../content";
 import "./Spotlight.css";
 
 /** Elements a spotlight can point at carry this name in `data-spotlight`. */
-export type SpotlightTarget = "feed" | "expedition" | "shop" | "packs" | "parchment";
+export type SpotlightTarget = "feed" | "expedition" | "shop" | "packs" | "parchment" | ShopTarget;
+export type ShopTarget = "packsTab" | "miniPacks" | "dressUpTab" | "gCap";
 
 interface SpotlightProps {
   target: SpotlightTarget;
@@ -11,7 +12,12 @@ interface SpotlightProps {
   /** Who is talking: the Tutor Daemon that is out. */
   speaker: ReactNode;
   children: ReactNode;
-  onGotIt: () => void;
+  /** Left out when the only way on is to use what's lit up. */
+  onGotIt?: () => void;
+  /** The button's label, if it isn't "Got it". */
+  action?: string;
+  /** More than a line or two, so the card is wider. */
+  isLong?: boolean;
 }
 
 const margin = 8;
@@ -21,7 +27,7 @@ const gap = 14;
  * Dims the page except for one thing, with a card beside it. The thing itself
  * can still be used; the rest of the page can't be clicked.
  */
-export function Spotlight({ target, title, speaker, children, onGotIt }: SpotlightProps) {
+export function Spotlight({ target, title, speaker, children, onGotIt, action, isLong }: SpotlightProps) {
   const [hole, setHole] = useState<DOMRect | null>(null);
   const card = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -78,7 +84,7 @@ export function Spotlight({ target, title, speaker, children, onGotIt }: Spotlig
       />
       <div
         ref={card}
-        className="card spotlight-card"
+        className={`card spotlight-card ${isLong ? "is-long" : ""}`}
         role="dialog"
         aria-labelledby={titleId}
         aria-describedby={bodyId}
@@ -87,10 +93,10 @@ export function Spotlight({ target, title, speaker, children, onGotIt }: Spotlig
           // Centred on the hole, as far as the edges of the page allow.
           left: `clamp(1rem, ${hole.x + hole.width / 2}px - var(--width) / 2, ${width}px - 1rem - var(--width))`,
           ...(goesBelow
-            ? { top: hole.bottom + gap }
-            : { bottom: height - hole.top + gap }),
+            ? { top: hole.bottom + gap, maxHeight: height - hole.bottom - 2 * gap }
+            : { bottom: height - hole.top + gap, maxHeight: hole.top - 2 * gap }),
         }}
-        onKeyDown={(event) => event.key === "Escape" && onGotIt()}
+        onKeyDown={(event) => event.key === "Escape" && onGotIt?.()}
       >
         <div className="spoken">
           {speaker}
@@ -99,9 +105,11 @@ export function Spotlight({ target, title, speaker, children, onGotIt }: Spotlig
             <p id={bodyId}>{children}</p>
           </div>
         </div>
-        <button className="gold-button" onClick={onGotIt}>
-          {ui.placeholder.tutorial.gotIt}
-        </button>
+        {onGotIt && (
+          <button className="gold-button" onClick={onGotIt}>
+            {action ?? ui.placeholder.tutorial.gotIt}
+          </button>
+        )}
       </div>
     </>
   );

@@ -8,7 +8,6 @@
     "welcomeTo": "Welcome to",
     "begin": "Begin",
     "choose": "Choose your Tutor Daemon",
-    "eats": "Eats {food}",
     "sleeps": "Sleeps {hours} · {note}",
     "commit": "Choose with your heart: {name} will be your only guide to Polyglossia until you save {coins} coins to adopt a friend in the shop.",
     "nameLabel": "Name your {creature}",
@@ -51,6 +50,7 @@
     "pictureFirst": "What's this?",
     "picture": "Picture: {emoji}",
     "newWord": "New word",
+    "tipTitle": "Linguist's Tip",
     "gotIt": "Got it",
     "secondTry": "Second try",
     "next": "Next",
@@ -210,10 +210,23 @@
     },
     "shopGuide": {
       "feed": "Fill me up to earn more coins. The shop will be waiting.",
-      "cap": "Oh wow, it looks like there's a sale! Tap the G cap to try it on.",
-      "capLink": "See the G cap",
-      "starterPack": "Glossolalia is a choose-your-own-vocabulary game, so if you want to start experimenting with a more vibrant world, go for the colors; if you want to explore a new theme, go for Aquatic Adventures; if you want your “first 100 words” kind of vibe, go for Daily Dictionary 1.",
-      "starterPackLink": "See the packs",
+      "sale": {
+        "title": "On sale",
+        "body": "Oh wow, it looks like there's a sale!"
+      },
+      "seePacks": "See the packs",
+      "miniPacks": {
+        "title": "Choose a pack",
+        "body": "Glossolalia is a choose-your-own-vocabulary game, so if you want to start experimenting with a more vibrant world, go for the colors; if you want to explore a new theme, go for Aquatic Adventures; if you want your “first 100 words” kind of vibe, go for Daily Dictionary 1."
+      },
+      "dressUp": {
+        "title": "One more on sale",
+        "body": "Tap Dress-up to see it."
+      },
+      "cap": {
+        "title": "The G cap",
+        "body": "Tap the G cap to try it on."
+      },
       "done": "The whole shop is open now."
     },
     "expedition": {
@@ -242,7 +255,7 @@
     "packsSoon": "You have every pack there is. New ones are on their way!",
     "packWaits": "It will be with your packs, ready whenever you want to switch.",
     "morePacks": "More packs in the shop",
-    "learnSpanish": "In the world of Polyglossia, a magical guide in the form of a pet greets every newcomer. Yours will teach you Spanish.",
+    "daemonIntro": "Welcome to Polyglossia! Each wanderer who comes to our land must be accompanied by a Tutor Daemon at all times to ensure safe and linguistically-informed passage. With a taste for ambrosia and adventure, your Daemon will be your companion and charge during your time in Polyglossia.",
     "pronouns": "Pronouns",
     "pronounsOf": "{name}'s pronouns",
     "devTools": "Dev tools",

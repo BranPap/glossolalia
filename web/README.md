@@ -120,6 +120,9 @@ Players pick each creature's pronouns, so text about a creature goes through `fi
 `content/index.ts`. Write it as for "they", with both verb forms where they differ:
 `{They} {is|are} asleep, with {their} tail tucked in.` The words are in `content/pronouns.json`.
 
+A word in `content/tips.en.json` has a Linguist's Tip, which pops up when the player first meets it.
+`*Asterisks*` make words italic.
+
 Emoji are shown as bundled [Noto Emoji](https://github.com/googlefonts/noto-emoji) pictures, so
 they look the same everywhere. A word with a new emoji needs its SVG in `content/emoji/`, named by
 its code point.
