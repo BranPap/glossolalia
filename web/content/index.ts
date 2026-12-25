@@ -12,6 +12,7 @@ import basics from "./pack_basics.json";
 import colors from "./pack_colors.json";
 import colors2 from "./pack_colors_2.json";
 import daily1 from "./pack_daily_1.json";
+import instruments1 from "./pack_instruments_1.json";
 import oz from "./pack_oz.json";
 import hyraxStarter from "./pack_sampler_hyrax.json";
 import octopusStarter from "./pack_sampler_octopus.json";
@@ -43,6 +44,7 @@ const packFiles: PackFile[] = [
   greetings,
   oz,
   animals1,
+  instruments1,
   colors2,
   aquatic1,
   daily1,

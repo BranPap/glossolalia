@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Coat } from "../colour";
+import { chaosInstruments } from "./Instruments";
 
 export interface Thing {
   Art: ComponentType<{ coat: Coat }>;
@@ -86,6 +87,28 @@ function Music({ coat }: { coat: Coat }) {
   );
 }
 
+/** One song: a sheet of its music with notes coming off it, around 0, 0. */
+function Song({ coat }: { coat: Coat }) {
+  return (
+    <>
+      <g transform="rotate(-6)">
+        <path d="M-34-32H24L36-20V32H-34Z" fill="var(--amber-pale)" stroke={coat.dark} strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M24-32V-20H36Z" fill={coat.lighter} stroke={coat.dark} strokeWidth="2" strokeLinejoin="round" />
+        <path d="M-26-16H18M-26-10H26M-26-4H26M-26 8H26M-26 14H26M-26 20H26" stroke={coat.light} strokeWidth="1.4" />
+      </g>
+      <g style={{ color: coat.base, fill: coat.base }}>
+        {[[-16, -10, false], [10, -14, true], [-6, 12, true], [18, 10, false], [-54, -8, true], [56, -16, false]].map(([x, y, isPair], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <g className="scene-bob" style={{ animationDelay: `${-0.25 * i}s` }}>
+              <Note isPair={isPair as boolean} />
+            </g>
+          </g>
+        ))}
+      </g>
+    </>
+  );
+}
+
 const beats = [16, 34, 22, 46, 28, 46, 22, 34, 16];
 
 /** A rhythm: bars that jump to a beat, around 0, 0. */
@@ -139,6 +162,7 @@ function Guitar({ coat }: { coat: Coat }) {
 /** Things a character can listen to, by their word. */
 export const sounds: Record<string, Thing> = {
   música: { Art: Music, natural: "var(--amethyst-dark)" },
+  canción: { Art: Song, natural: "var(--amethyst-dark)" },
   ritmo: { Art: Rhythm, natural: "var(--citrine-mid)" },
 };
 
@@ -146,4 +170,5 @@ export const sounds: Record<string, Thing> = {
 export const instruments: Record<string, Thing> = {
   piano: { Art: Piano, natural: "var(--wood-dark)" },
   guitarra: { Art: Guitar, natural: "var(--wood)" },
+  ...chaosInstruments,
 };

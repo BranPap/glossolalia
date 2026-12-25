@@ -75,6 +75,7 @@ function Smile({ x = 0, y, w = 5 }: { x?: number; y: number; w?: number }) {
 const womanSkin = "var(--skin-mid)";
 const manSkin = "var(--skin-light)";
 const mermaidSkin = "var(--skin-dark)";
+const singerSkin = "var(--skin-dark)";
 
 function Woman({ coat, isListening }: CharacterProps) {
   return (
@@ -661,6 +662,53 @@ function Robot({ coat, isListening }: CharacterProps) {
   );
 }
 
+function Singer({ coat, isListening }: CharacterProps) {
+  return (
+    <>
+      <path d="M-9-34V-6M9-34V-6" stroke="var(--ink-black)" strokeWidth="13" strokeLinecap="round" />
+      <path d="M-17-1h13M4-1h13" stroke={coat.darker} strokeWidth="7" strokeLinecap="round" />
+      <path d="M-20-61Q0-70 20-61L24-22Q0-15-24-22Z" fill={coat.base} />
+      <path d="M-12-54l2.5 5 5 1-4 4 1 5-4.5-3-4.5 3 1-5-4-4 5-1Z" fill={coat.lighter} />
+      <path d="M-24-88Q-26-113 0-113T24-88L20-66H-20Z" fill="var(--amber-deep)" />
+      <circle cy="-87" r="20" fill={singerSkin} />
+      <path d="M-20-88Q-18-108 4-106T20-88Q8-90 0-99Q-8-90-20-88Z" fill="var(--amber-deep)" />
+      <Face y={-87} gap={8} isListening={isListening} />
+      <ellipse cy="-75" rx="4" ry="4.6" fill={ink} />
+      <path d="M18-54Q34-46 20-62" fill="none" stroke={coat.soft} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M21-60L12-70" stroke="var(--slate-dark)" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="10" cy="-72" r="5.5" fill="var(--slate-mid)" />
+      <circle cx="20" cy="-60" r="4.5" fill={singerSkin} />
+    </>
+  );
+}
+
+const bandmates = [
+  { x: -27, y: -10, skin: womanSkin, hair: "var(--ink-black)" },
+  { x: 27, y: -10, skin: manSkin, hair: "var(--wood-dark)" },
+  { x: 0, y: 0, skin: mermaidSkin, hair: "var(--amber-deep)" },
+];
+
+/** Three people who dress alike, with a drum in front so they're a band and not a crowd. */
+function Band({ coat, isListening }: CharacterProps) {
+  return (
+    <>
+      {bandmates.map(({ x, y, skin, hair }) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(0.82)`}>
+          <path d="M-8-30V-4M8-30V-4" stroke="var(--slate-dark)" strokeWidth="12" strokeLinecap="round" />
+          <path d="M-20-60Q0-70 20-60L21-24Q0-18-21-24Z" fill={coat.base} stroke={coat.dark} strokeWidth="1.5" />
+          <circle cy="-86" r="20" fill={skin} />
+          <path d="M-21-86Q-22-109 0-109T21-86Q12-98 0-98T-21-86Z" fill={hair} />
+          <Face y={-86} gap={8} isListening={isListening} />
+          <Smile y={-76} />
+        </g>
+      ))}
+      <path d="M-20-34V-6Q0 4 20-6V-34Z" fill={coat.lighter} stroke={coat.darker} strokeWidth="2" />
+      <path d="M-20-30L-7-3L6-30L20-6" fill="none" stroke={coat.darker} strokeWidth="1.8" />
+      <ellipse cy="-34" rx="20" ry="6" fill="var(--amber-pale)" stroke={coat.darker} strokeWidth="2" />
+    </>
+  );
+}
+
 /** Everyone who has a drawing, by their word. */
 export const cast: Record<string, Character> = {
   mujer: { Body: Woman, natural: "var(--amethyst-mid)", hands: womanSkin },
@@ -688,4 +736,6 @@ export const cast: Record<string, Character> = {
   hormiga: { Body: Ant, natural: "var(--wood-dark)" },
   unicornio: { Body: Unicorn, natural: "var(--amethyst-pale)" },
   robot: { Body: Robot, natural: "var(--slate-bright)" },
+  cantante: { Body: Singer, natural: "var(--amethyst-mid)", hands: singerSkin },
+  banda: { Body: Band, natural: "var(--amethyst-mid)", hands: manSkin },
 };

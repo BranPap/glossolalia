@@ -21,8 +21,8 @@ import {
 import { type Game, coinCount, newGame } from "../engine/play";
 import { seededRandom } from "../engine/random";
 import { readSave, toSave } from "../save/file";
-import { lexiconFor } from "../screens/expeditions";
-import { introWordIds, noon, seeds } from "./support";
+import { lexiconFor, setOut } from "../screens/expeditions";
+import { introWordIds, noon, seeds, state } from "./support";
 
 const fiveStops = sentences.slice(0, 5);
 const start = (seed: number) => startExpedition(fiveStops, sentences, lexicon, seededRandom(seed));
@@ -165,6 +165,20 @@ test("answers never name a creature from a pack the player doesn't own", () => {
   expect(offered(game)).not.toContain("spider");
   expect(offered(game)).toContain("cat");
   expect(offered({ ...game, ownedPacks: ["basics", "animals_1"] })).toContain("spider");
+});
+
+test("someone who learned tocar and escuchar in Cognates keeps them, and isn't sent to their sentences without the pack they moved to", () => {
+  const moved = ["to_play", "to_listen"];
+  expect([...idsIn("basics", "colors")]).not.toEqual(expect.arrayContaining(moved));
+  const met = [...idsIn("basics", "colors"), ...moved];
+  const progress = { es: Object.fromEntries(met.map((id) => [id, state({ level: 3 })])) };
+  const game: Game = { ...newGame("hyrax", "Hop", noon), tutorial: null, progress };
+  expect(readSave(toSave(game))).toEqual({ ok: true, game });
+  for (const _ of seeds(20)) {
+    const stops = setOut(game).stops;
+    expect(stops).toHaveLength(5);
+    for (const { scene } of stops) for (const id of moved) expect(wordIdsOf(scene)).not.toContain(id);
+  }
 });
 
 test("a stop asks for one word or the whole sentence, with four different options", () => {
