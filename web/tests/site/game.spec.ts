@@ -554,6 +554,7 @@ test("closing the page during the tutorial's shopping comes back to the same ste
   await tip("Choose a pack").getByRole("button", { name: "Got it" }).click();
   await expect(page.getByText("choose-your-own-vocabulary game")).toBeVisible();
   await page.getByRole("button", { name: /Daily Dictionary 1.*5 words/ }).click();
+  await expect(page.getByText(/^\d+ new sentences? to encounter$/)).toBeVisible();
   await page.getByRole("button", { name: "Buy for 5 coins" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Buy for 5 coins" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Got it" }).click();

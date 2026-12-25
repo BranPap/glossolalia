@@ -27,6 +27,7 @@ import { arePacksLocked, isShopLocked, type TutorialStep, tutorialStep } from ".
 import type { Pronouns } from "../engine/pronouns";
 import { type Pack, type Rarity, wordsIn } from "../engine/words";
 import { playChime } from "../sound/chimes";
+import { newSentenceCount } from "./expeditions";
 import { PackMerge } from "./PackMerge";
 import { PackWords } from "./Packs";
 import { CoinBadge, Confirm, Picture, PronounPicker } from "./parts";
@@ -406,6 +407,7 @@ function PackShelf({ game, onChange, onBuy, onLook, onChoose }: PackShelfProps) 
           <>
             <h2>{pack.title}</h2>
             <p>{pack.summary}</p>
+            {!game.ownedPacks.includes(id) && <NewSentences count={newSentenceCount(game, id)} />}
             <button className="link" onClick={() => setReading(pack)}>
               {fill(text.seeWords, { count: wordsIn(pack, game.language).length })}
             </button>
@@ -445,6 +447,12 @@ function PackShelf({ game, onChange, onBuy, onLook, onChoose }: PackShelfProps) 
       )}
     </>
   );
+}
+
+/** How many more sentences a pack makes possible, before it's bought. */
+function NewSentences({ count }: { count: number }) {
+  const { oneNewSentence, newSentences } = ui.placeholder;
+  return <p className="new-sentences">{fill(count === 1 ? oneNewSentence : newSentences, { count })}</p>;
 }
 
 function Friends({ game, onChange, onBuy }: SectionProps) {

@@ -173,6 +173,10 @@
   font-size: 1.1rem;
 }
 
+.new-sentences {
+  font-weight: 800;
+}
+
 .link {
   min-height: 2.5rem;
   padding: 0;

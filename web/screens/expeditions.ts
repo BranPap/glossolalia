@@ -32,6 +32,18 @@ export const sentenceCount = (game: Game): number =>
   sentencesWithinReach(sentences, lexicon, vocabularyOf(game)).length;
 
 /**
+ * The sentences a pack would add: every word is on, and at least one comes only from this pack.
+ * It doesn't matter which words the player has met, so the count is for once they've learned them.
+ */
+export function newSentenceCount(game: Game, packId: string): number {
+  const possible = (ownedPacks: readonly string[]) => {
+    const words = wordsOn({ ...game, ownedPacks });
+    return sentencesWithinReach(sentences, lexicon, { met: words, owned: words }).length;
+  };
+  return possible([...game.ownedPacks, packId]) - possible(game.ownedPacks);
+}
+
+/**
  * The words that can be offered as answers. Words that are off stay out, and so do creatures
  * from packs the player skipped.
  */
