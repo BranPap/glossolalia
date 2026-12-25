@@ -121,6 +121,10 @@
   font-size: 1.9rem;
 }
 
+.adoption header p {
+  margin-top: 0.4rem;
+}
+
 .adoption form {
   display: grid;
   gap: 1rem;

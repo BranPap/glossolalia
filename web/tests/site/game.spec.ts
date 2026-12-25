@@ -352,7 +352,9 @@ for (const title of miniPackTitles) {
     await openNew(page, noon);
     await page.getByRole("button", { name: "Begin" }).click();
     await page.getByText("Octopus Daemon", { exact: true }).click();
-    await expect(page.getByText("Eats ambrosia")).toBeVisible();
+    await expect(page.getByText("With a taste for ambrosia and adventure")).toBeVisible();
+    await expect(page.getByText("Eight clever arms, three hearts.")).toBeVisible();
+    await expect(page.getByText(/ambrosia/)).toHaveCount(1); // not again for each Daemon
     await page.getByText("Kangaroo Daemon", { exact: true }).click();
     await expect(page.getByRole("button", { name: "Adopt Kix" })).toBeVisible();
     await page.getByText("Hyrax Daemon", { exact: true }).click();

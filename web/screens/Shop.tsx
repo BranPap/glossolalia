@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Creature } from "../art/Creature";
 import { BackIcon, CoinIcon } from "../art/icons";
-import { creatures, fill, fillFor, packs, speciesIds, snackOf, ui } from "../content";
+import { creatures, fill, fillFor, packs, speciesIds, ui } from "../content";
 import { friendPrice, gCapId, miniPackIds } from "../engine/constants";
 import type { Species } from "../engine/mood";
 import { coinCount, type Game, hasAdopted, switchCreature } from "../engine/play";
@@ -520,7 +520,7 @@ function Friends({ game, onChange, onBuy }: SectionProps) {
         details={(species) => (
           <>
             <h2>{say(species, text.theCreature)}</h2>
-            <p>{fill(creatures[species].blurb, { food: snackOf(species).food })}</p>
+            <p>{creatures[species].blurb}</p>
             <p className="detail">{sleepSummary(species)}</p>
             {action(species)}
           </>

@@ -2,7 +2,7 @@
   "hyrax": {
     "displayName": "Hyrax Daemon",
     "defaultName": "Hop",
-    "blurb": "Sunbathes on enchanted rocks and nibbles {food}.",
+    "blurb": "Sunbathes on enchanted rocks.",
     "habitat": "A sparkling kopje",
     "sleepNote": "awake by day",
     "snack": "ambrosia",
@@ -22,7 +22,7 @@
   "octopus": {
     "displayName": "Octopus Daemon",
     "defaultName": "Oli",
-    "blurb": "Eight clever arms, three hearts, a taste for {food}.",
+    "blurb": "Eight clever arms, three hearts.",
     "habitat": "A glowing tide pool",
     "sleepNote": "hunts by moonlight, naps at midday",
     "snack": "ambrosia",
@@ -42,7 +42,7 @@
   "kangaroo": {
     "displayName": "Kangaroo Daemon",
     "defaultName": "Kix",
-    "blurb": "Climbs enchanted trees and nibbles {food}.",
+    "blurb": "Climbs enchanted trees.",
     "habitat": "A misty bismuth forest",
     "sleepNote": "up late, sleeps in",
     "snack": "ambrosia",
