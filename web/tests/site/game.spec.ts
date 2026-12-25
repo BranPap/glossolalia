@@ -110,13 +110,25 @@ async function rightAnswer(page: Page): Promise<string> {
   return shown.includes("What does this mean?") ? entry.english : entry.translations.es.word;
 }
 
-/** Plays to the summary, missing the first question if asked to. */
+/** Plays to the summary, missing the first question if asked to. Gives the number of Linguist's Tips on the way. */
 async function playRound(page: Page, { missFirst = false, creature = "Hop" } = {}) {
   await page.getByRole("button", { name: /^(Feed|Practise)/ }).click();
   let shouldMiss = missFirst;
+  let tips = 0;
+  const tip = page.getByRole("dialog", { name: "Linguist's Tip" });
   while (!(await page.getByRole("button", { name: `Back to ${creature}` }).isVisible())) {
     const gotIt = page.getByRole("button", { name: "Got it" });
-    if (await gotIt.isVisible()) await gotIt.click();
+    if (await gotIt.isVisible()) {
+      const isLuna = await page.getByRole("heading", { name: "la luna" }).isVisible();
+      await gotIt.click();
+      await expect(tip).toHaveCount(isLuna ? 1 : 0);
+      if (isLuna) {
+        tips++;
+        await expect(tip.locator("em")).toHaveText(["Luna", "moon", "lunar"]);
+        await tip.getByRole("button", { name: "Got it" }).click();
+        await expect(page.getByText("What does this mean?")).toBeVisible();
+      }
+    }
     const answer = await rightAnswer(page);
     const labels = await page.locator(".option > span:not(.visually-hidden)").allInnerTexts();
     const right = labels.indexOf(answer);
@@ -129,6 +141,7 @@ async function playRound(page: Page, { missFirst = false, creature = "Hop" } = {
     }
     shouldMiss = false;
   }
+  return tips;
 }
 
 test("a round feeds Hop, and progress is still there after closing the page", async ({ page }) => {
@@ -177,6 +190,29 @@ test("Hop gets hungry while away, sleeps at night, and wakes up hungry", async (
   await page.clock.fastForward("04:00:00");
   await expect(page.getByText("Hop's stomach started rumbling and they woke up!")).toBeVisible();
   await expect(page.getByRole("button", { name: /Feed Hop/ })).toBeVisible();
+});
+
+test("Escape closes a Linguist's Tip and not the round, and the tip waits until luna is answered", async ({ page }) => {
+  const learned = { level: 1, due: noon.getTime(), rightCount: 1, wrongCount: 0, lastSeen: noon.getTime() };
+  const progress = { es: Object.fromEntries(basics.words.slice(0, 4).map(({ id }) => [id, learned])) };
+  await openAt(page, noon, { progress, packId: "basics", ownedPacks: ["starter"] });
+  const tip = page.getByRole("dialog", { name: "Linguist's Tip" });
+  for (const _ of ["first visit", "closed before answering"]) {
+    await page.getByRole("button", { name: /Feed Hop/ }).click();
+    while (!(await page.getByRole("heading", { name: "la luna" }).isVisible())) {
+      const gotIt = page.getByRole("button", { name: "Got it" });
+      if (await gotIt.isVisible()) await gotIt.click();
+      const answer = await rightAnswer(page);
+      await page.locator(".option", { hasText: answer }).first().click();
+      await page.clock.runFor(1200);
+    }
+    await page.getByRole("button", { name: "Got it" }).press("Enter");
+    await expect(tip).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tip).toHaveCount(0);
+    await expect(page.getByText("What does this mean?")).toBeVisible();
+    await page.getByRole("button", { name: "Close" }).click();
+  }
 });
 
 test("the keyboard plays a round", async ({ page, isMobile }) => {
@@ -366,7 +402,7 @@ for (const title of miniPackTitles) {
     // The welcome leads straight to the first feeding.
     await expect(page.getByRole("heading", { name: "Welcome to Polyglossia!" })).toBeVisible();
     await expect(page.getByText("I'm Pip, your Tutor Daemon.")).toBeVisible();
-    await playRound(page, { creature: "Pip" });
+    expect(await playRound(page, { creature: "Pip" })).toBe(1);
     await page.getByRole("button", { name: "Back to Pip" }).click();
     const swap = page.getByRole("dialog", { name: "Time to swap packs" });
     await expect(swap).toBeVisible();

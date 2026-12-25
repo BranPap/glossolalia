@@ -21,6 +21,7 @@ import pronouns from "./pronouns.json";
 import sceneWords from "./scene_words.es.json";
 import writtenSentences from "./sentences.es.json";
 import snacks from "./snacks.json";
+import linguistsTips from "./tips.en.json";
 import ui from "./ui.en.json";
 
 export { ui };
@@ -78,6 +79,9 @@ const rejectedPacks = miniPackIds.map((chosen): Pack => {
 export const packs: Record<string, Pack> = Object.fromEntries(
   [...filePacks, ...rejectedPacks].map((pack) => [pack.id, pack]),
 );
+
+/** Linguist's Tips, by the id of the word they're about. */
+export const tips: Readonly<Record<string, string>> = linguistsTips;
 
 export const languages = { es: { name: "Spanish", tag: "es-MX" } } as const;
 

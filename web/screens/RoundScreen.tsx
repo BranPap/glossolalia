@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Creature, type Face } from "../art/Creature";
 import { CloseIcon, MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
-import { facts, fill, fillFor, languages, snackCount, snackOf, ui } from "../content";
+import { facts, fill, fillFor, languages, snackCount, snackOf, tips, ui } from "../content";
 import { autoAdvanceDelay, eatingDuration, snackFlightDuration } from "../engine/constants";
 import { type HistoryEntry, recordFeeding } from "../engine/history";
 import { moodAt, sleepWindows } from "../engine/mood";
@@ -17,6 +17,7 @@ import { currentQuestion, nextQuestion, type Question } from "../engine/round";
 import { satiationAt } from "../engine/satiation";
 import type { Word } from "../engine/words";
 import { playChime } from "../sound/chimes";
+import { LinguistsTip } from "./LinguistsTip";
 import { useMediaQuery, useNow, useStopwatch } from "./hooks";
 import { Picture, SatiationBar } from "./parts";
 import { type Mark, markOptions, useReveal } from "./reveal";
@@ -46,6 +47,8 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const [round, setRound] = useState(() => beginRound(game, words, Date.now(), Math.random));
   const [startedAt] = useState(Date.now);
   const [introSeen, setIntroSeen] = useState(false);
+  /** The tip opens over the new word's card, and closing it leads to the question. */
+  const [showsTip, setShowsTip] = useState(false);
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [totals, setTotals] = useState({ snacks: 0, coins: 0, mastered: 0 });
   const [flight, setFlight] = useState<Flight | null>(null);
@@ -58,6 +61,11 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   const timeTaken = useStopwatch(`${round.index} ${showsIntro}`);
   const reveal = useReveal(answered !== null);
   const { name, species, look } = game.creature;
+
+  function leaveIntro() {
+    if (question && question.word.id in tips) setShowsTip(true);
+    else setIntroSeen(true);
+  }
 
   function choose(choice: Word, button: HTMLElement) {
     if (answered || !question) return;
@@ -119,13 +127,13 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
   }, [totals.snacks]);
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !question) return;
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !question || showsTip) return;
     if (event.key === "Escape") return onDone();
     if (event.key === "Enter" && (showsIntro || answered)) {
       // Leave the close button working; anywhere else, Enter moves things along.
       if (event.target instanceof Element && event.target.closest(".round-button")) return;
       event.preventDefault();
-      if (showsIntro) setIntroSeen(true);
+      if (showsIntro) leaveIntro();
       else next();
     } else if (!showsIntro && !answered) {
       const option = question.options[Number(event.key) - 1];
@@ -210,7 +218,7 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
           <Intro
             word={question.word}
             language={languages[game.language].tag}
-            onGotIt={() => setIntroSeen(true)}
+            onGotIt={leaveIntro}
           />
         ) : (
           <>
@@ -247,6 +255,15 @@ export function RoundScreen({ game, onChange, onDone }: RoundScreenProps) {
         )}
       </div>
 
+      {showsTip && (
+        <LinguistsTip
+          wordId={question.word.id}
+          onClose={() => {
+            setShowsTip(false);
+            setIntroSeen(true);
+          }}
+        />
+      )}
       {flight && <SnackFlight species={species} {...flight} onLanded={() => setFlight(null)} />}
     </main>
   );
