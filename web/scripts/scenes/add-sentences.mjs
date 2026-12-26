@@ -10,14 +10,19 @@ const content = `${import.meta.dirname}/../../content`
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const lexicon = read(`${content}/scene_words.es.json`)
 
-/** Each frame's parts after the verb. "someone" follows "a": "al zombi", "a la momia". */
+/**
+ * Each frame's parts after the verb. "someone" follows "a": "al zombi", "a la momia". The frames
+ * in `startsWithPlace` have a place before all that: "En la playa, el zombi…".
+ */
 const frames = {
   thing: ['thing'],
   'thing-place': ['thing', 'in'],
   someone: ['someone'],
   'someone-place': ['someone', 'in'],
   place: ['place'],
+  'place-thing': ['thing'],
 }
+const startsWithPlace = ['place-thing']
 const kinds = { who: 'character', someone: 'character', thing: 'thing', place: 'place', in: 'place' }
 /** Places that can also be a thing to look at: "observa la luna". */
 const placesAsThings = ['casa', 'luna', 'mar', 'playa', 'sol']
@@ -60,10 +65,11 @@ function parse(sentence, frame) {
     return lexicon[colour]?.kind === 'colour' ? { id, colour: add(colour) } : { id }
   }
 
+  const first = startsWithPlace.includes(frame) ? noun('in') : undefined
   const who = [noun('who')]
   if (!verbForms[forms[0]]) fail('a verb')
   const verb = add(verbForms[forms[0]])
-  const [what, where] = frames[frame].map(noun)
+  const [what, where = first] = frames[frame].map(noun)
   if (forms.length) fail('the end')
   return { words, picture: { who, verb, what, ...(where && { where }) } }
 }

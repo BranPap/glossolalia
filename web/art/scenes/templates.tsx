@@ -17,6 +17,8 @@ interface Template {
   maxCharacters: number;
   /** Set for verbs that see from afar: they happen in the street unless the sentence names a place. */
   isFromAfar?: boolean;
+  /** Set for verbs that take someone to a place. For the rest, what's in the sky stays up there. */
+  goesThere?: boolean;
   /** Draws everything but the backdrop. The ground is at y = 0, and x runs from 0 to 360. */
   Staging: (props: { who: readonly ScenePart[]; what: ScenePart }) => ReactNode;
 }
@@ -112,8 +114,6 @@ const near = (Mark: ComponentType): Template["Staging"] =>
             </g>
           </g>
         ))}
-        {/* A place in the sky, such as the moon, is the setting here. Observe has it in the sky. */}
-        {!(what.id in backdrops) && <InTheSky part={what} />}
         {sound && (
           <g transform="translate(284 -120) scale(0.6)">
             <sound.Art coat={paint(what.colour, sound.natural)} />
@@ -137,29 +137,23 @@ function Standing({ part, x }: { part: ScenePart; x: number }) {
   );
 }
 
-function InTheSky({ part }: { part: ScenePart }) {
-  const place = sky[part.id];
+/** Something up in the sky, such as the moon. `SceneArt` draws it behind the characters. */
+export function InTheSky({ part }: { part: ScenePart }) {
+  const { Art, natural } = sky[part.id]!;
   return (
-    place && (
-      <g transform="translate(290 -158)">
-        <place.Art coat={paint(part.colour, place.natural)} />
-      </g>
-    )
+    <g transform="translate(290 47)">
+      <Art coat={paint(part.colour, natural)} />
+    </g>
   );
 }
 
 const ObserveNearby = near(Magnifier);
 const ObserveAbove = near(RaisedMagnifier);
 
-/** What's in the sky is up there. Everything else is on the ground. */
+/** The magnifier is held up to what's in the sky. */
 function Observe({ who, what }: { who: readonly ScenePart[]; what: ScenePart }) {
-  if (!(what.id in sky)) return <ObserveNearby who={who} what={what} />;
-  return (
-    <>
-      {what.id in backdrops && <InTheSky part={what} />}
-      <ObserveAbove who={who} what={what} />
-    </>
-  );
+  const Staging = what.id in sky ? ObserveAbove : ObserveNearby;
+  return <Staging who={who} what={what} />;
 }
 
 function Instrument({ part, x, isSilent, children }: { part: ScenePart; x: number; isSilent?: boolean; children?: ReactNode }) {
@@ -193,8 +187,12 @@ export const templates: Record<string, Template> = {
   adorar: { things: anything, maxCharacters: 2, Staging: near(RisingHearts) },
   observar: { things: anything, maxCharacters: 2, isFromAfar: true, Staging: Observe },
   ver: { things: anything, maxCharacters: 2, isFromAfar: true, Staging: Observe },
-  visitar: { things: { ...cast, ...backdrops }, maxCharacters: 2, Staging: near(Footprints) },
+  visitar: { things: { ...cast, ...backdrops }, maxCharacters: 2, goesThere: true, Staging: near(Footprints) },
 };
+
+/** Whether what the verb acts on is up in the sky, rather than where the scene is set. */
+export const isOverhead = ({ verb, what }: ScenePicture) =>
+  what.id in sky && !templates[verb]?.goesThere;
 
 /** Whether the verb's template has room and drawings for these characters and this thing. */
 export function fitsTemplate({ who, verb, what }: ScenePicture): boolean {

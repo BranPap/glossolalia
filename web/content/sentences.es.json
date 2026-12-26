@@ -3038,5 +3038,1045 @@
         "colour": "negro"
       }
     }
+  },
+  {
+    "id": "es-531",
+    "frame": "place-thing",
+    "sentence": "En la playa, el zombi observa la luna",
+    "english": "On the beach, the zombie observes the moon",
+    "words": {
+      "playa": "playa",
+      "zombi": "zombi",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-532",
+    "frame": "place-thing",
+    "sentence": "En la playa, el dragón observa la luna",
+    "english": "On the beach, the dragon observes the moon",
+    "words": {
+      "playa": "playa",
+      "dragón": "dragón",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-533",
+    "frame": "place-thing",
+    "sentence": "En la playa, la sirena observa la luna",
+    "english": "On the beach, the mermaid observes the moon",
+    "words": {
+      "playa": "playa",
+      "sirena": "sirena",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-534",
+    "frame": "place-thing",
+    "sentence": "En la playa, la momia observa la luna",
+    "english": "On the beach, the mummy observes the moon",
+    "words": {
+      "playa": "playa",
+      "momia": "momia",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-535",
+    "frame": "place-thing",
+    "sentence": "En el teatro, el zombi observa el piano",
+    "english": "In the theatre, the zombie observes the piano",
+    "words": {
+      "teatro": "teatro",
+      "zombi": "zombi",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-536",
+    "frame": "place-thing",
+    "sentence": "En el teatro, el zombi escucha el piano",
+    "english": "In the theatre, the zombie listens to the piano",
+    "words": {
+      "teatro": "teatro",
+      "zombi": "zombi",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-537",
+    "frame": "place-thing",
+    "sentence": "En el teatro, el dragón observa el piano",
+    "english": "In the theatre, the dragon observes the piano",
+    "words": {
+      "teatro": "teatro",
+      "dragón": "dragón",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-538",
+    "frame": "place-thing",
+    "sentence": "En el teatro, el dragón escucha el piano",
+    "english": "In the theatre, the dragon listens to the piano",
+    "words": {
+      "teatro": "teatro",
+      "dragón": "dragón",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-539",
+    "frame": "place-thing",
+    "sentence": "En el teatro, la momia observa el piano",
+    "english": "In the theatre, the mummy observes the piano",
+    "words": {
+      "teatro": "teatro",
+      "momia": "momia",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-540",
+    "frame": "place-thing",
+    "sentence": "En el teatro, la momia escucha el piano",
+    "english": "In the theatre, the mummy listens to the piano",
+    "words": {
+      "teatro": "teatro",
+      "momia": "momia",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-541",
+    "frame": "place-thing",
+    "sentence": "En el museo, el zombi observa el piano",
+    "english": "In the museum, the zombie observes the piano",
+    "words": {
+      "museo": "museo",
+      "zombi": "zombi",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-542",
+    "frame": "place-thing",
+    "sentence": "En el museo, el zombi escucha el piano",
+    "english": "In the museum, the zombie listens to the piano",
+    "words": {
+      "museo": "museo",
+      "zombi": "zombi",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-543",
+    "frame": "place-thing",
+    "sentence": "En el museo, el dragón observa el piano",
+    "english": "In the museum, the dragon observes the piano",
+    "words": {
+      "museo": "museo",
+      "dragón": "dragón",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-544",
+    "frame": "place-thing",
+    "sentence": "En el museo, el dragón escucha el piano",
+    "english": "In the museum, the dragon listens to the piano",
+    "words": {
+      "museo": "museo",
+      "dragón": "dragón",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "dragón"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-545",
+    "frame": "place-thing",
+    "sentence": "En el museo, la momia observa el piano",
+    "english": "In the museum, the mummy observes the piano",
+    "words": {
+      "museo": "museo",
+      "momia": "momia",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-546",
+    "frame": "place-thing",
+    "sentence": "En el museo, la momia escucha el piano",
+    "english": "In the museum, the mummy listens to the piano",
+    "words": {
+      "museo": "museo",
+      "momia": "momia",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-547",
+    "frame": "thing",
+    "sentence": "La ballena rosa observa el sol",
+    "english": "The pink whale observes the sun",
+    "words": {
+      "ballena": "ballena",
+      "rosa": "rosa",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-548",
+    "frame": "thing",
+    "sentence": "La ballena verde observa el sol",
+    "english": "The green whale observes the sun",
+    "words": {
+      "ballena": "ballena",
+      "verde": "verde",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "verde"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-549",
+    "frame": "thing",
+    "sentence": "La ballena blanca observa el sol",
+    "english": "The white whale observes the sun",
+    "words": {
+      "ballena": "ballena",
+      "blanca": "blanco",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "blanco"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-550",
+    "frame": "thing",
+    "sentence": "La ballena rosa observa la luna",
+    "english": "The pink whale observes the moon",
+    "words": {
+      "ballena": "ballena",
+      "rosa": "rosa",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-551",
+    "frame": "thing",
+    "sentence": "La ballena verde observa la luna",
+    "english": "The green whale observes the moon",
+    "words": {
+      "ballena": "ballena",
+      "verde": "verde",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "verde"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-552",
+    "frame": "thing",
+    "sentence": "La ballena blanca observa la luna",
+    "english": "The white whale observes the moon",
+    "words": {
+      "ballena": "ballena",
+      "blanca": "blanco",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "blanco"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-553",
+    "frame": "thing",
+    "sentence": "El gato verde observa el sol",
+    "english": "The green cat observes the sun",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-554",
+    "frame": "thing",
+    "sentence": "El gato rosa observa el sol",
+    "english": "The pink cat observes the sun",
+    "words": {
+      "gato": "gato",
+      "rosa": "rosa",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-555",
+    "frame": "thing",
+    "sentence": "El gato azul observa el sol",
+    "english": "The blue cat observes the sun",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-556",
+    "frame": "thing",
+    "sentence": "El gato verde observa la luna",
+    "english": "The green cat observes the moon",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-557",
+    "frame": "thing",
+    "sentence": "El gato rosa observa la luna",
+    "english": "The pink cat observes the moon",
+    "words": {
+      "gato": "gato",
+      "rosa": "rosa",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-558",
+    "frame": "thing",
+    "sentence": "El gato azul observa la luna",
+    "english": "The blue cat observes the moon",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-559",
+    "frame": "thing",
+    "sentence": "El gato verde adora el sol",
+    "english": "The green cat adores the sun",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "adora": "adorar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-560",
+    "frame": "thing",
+    "sentence": "El gato rosa adora el sol",
+    "english": "The pink cat adores the sun",
+    "words": {
+      "gato": "gato",
+      "rosa": "rosa",
+      "adora": "adorar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-561",
+    "frame": "thing",
+    "sentence": "El gato azul adora el sol",
+    "english": "The blue cat adores the sun",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "adora": "adorar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-562",
+    "frame": "thing",
+    "sentence": "El gato verde adora la luna",
+    "english": "The green cat adores the moon",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "adora": "adorar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-563",
+    "frame": "thing",
+    "sentence": "El gato rosa adora la luna",
+    "english": "The pink cat adores the moon",
+    "words": {
+      "gato": "gato",
+      "rosa": "rosa",
+      "adora": "adorar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-564",
+    "frame": "thing",
+    "sentence": "El gato azul adora la luna",
+    "english": "The blue cat adores the moon",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "adora": "adorar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-565",
+    "frame": "thing",
+    "sentence": "El fénix azul adora el sol",
+    "english": "The blue phoenix adores the sun",
+    "words": {
+      "fénix": "fénix",
+      "azul": "azul",
+      "adora": "adorar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-566",
+    "frame": "thing",
+    "sentence": "El fénix azul adora la luna",
+    "english": "The blue phoenix adores the moon",
+    "words": {
+      "fénix": "fénix",
+      "azul": "azul",
+      "adora": "adorar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-567",
+    "frame": "thing",
+    "sentence": "El fénix rosa adora el sol",
+    "english": "The pink phoenix adores the sun",
+    "words": {
+      "fénix": "fénix",
+      "rosa": "rosa",
+      "adora": "adorar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-568",
+    "frame": "thing",
+    "sentence": "El fénix rosa adora la luna",
+    "english": "The pink phoenix adores the moon",
+    "words": {
+      "fénix": "fénix",
+      "rosa": "rosa",
+      "adora": "adorar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-569",
+    "frame": "thing",
+    "sentence": "El fénix azul escucha el piano",
+    "english": "The blue phoenix listens to the piano",
+    "words": {
+      "fénix": "fénix",
+      "azul": "azul",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "azul"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-570",
+    "frame": "thing",
+    "sentence": "El fénix rosa escucha el piano",
+    "english": "The pink phoenix listens to the piano",
+    "words": {
+      "fénix": "fénix",
+      "rosa": "rosa",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-571",
+    "frame": "thing",
+    "sentence": "El fénix verde escucha el piano",
+    "english": "The green phoenix listens to the piano",
+    "words": {
+      "fénix": "fénix",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-572",
+    "frame": "thing",
+    "sentence": "El fénix negro escucha el piano",
+    "english": "The black phoenix listens to the piano",
+    "words": {
+      "fénix": "fénix",
+      "negro": "negro",
+      "escucha": "escuchar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "negro"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "piano"
+      }
+    }
   }
 ]
