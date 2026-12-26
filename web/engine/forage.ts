@@ -2,11 +2,11 @@ import { forageCost } from "./constants";
 import { bagOf, type Expedition, type Lexicon, outcomeOf, regionsDone, type ScenePart } from "./expedition";
 import { type Random, randomBelow, shuffled } from "./random";
 
-// At the end of a region, a player with a strike can forage once. They read a prompt and press
-// the thing it describes. The right one wins a strike back. Some coins fall out of the bag
-// whether they're right or not.
+// At the end of a region, a player with a strike can forage once. Ambrosia grows on bushes,
+// disguised as other things. A statue takes some of the coins in the bag for a clue to which one it
+// is. Finding it wins a strike back, and picking something else wins nothing.
 
-/** One thing in one colour. Like the scenes' sentences, a speaker checks each of them. */
+/** A clue: one thing in one colour. Like the scenes' sentences, a speaker checks each of them. */
 export interface ForagePrompt {
   id: string;
   sentence: string;
@@ -18,7 +18,7 @@ export interface ForagePrompt {
 
 export interface Foraging {
   prompt: ForagePrompt;
-  /** What's there to press: the thing in the prompt, and one or two others. */
+  /** What's on the bush: the ambrosia, disguised as the thing in the prompt, and one or two real things. */
   options: readonly ForagePrompt[];
 }
 
@@ -65,18 +65,23 @@ export const hasForaged = (expedition: Expedition) => expedition.foragedAfter ==
 export const canForage = (expedition: Expedition) =>
   outcomeOf(expedition) === "regionEnd" && expedition.strikes > 0 && !hasForaged(expedition) && bagOf(expedition) > 0;
 
-/** The fewest and the most coins that can fall out of the bag. */
+/** The fewest and the most coins that the statue can take. */
 export function forageRange(bag: number): { min: number; max: number } {
   const min = Math.max(1, Math.round(bag * forageCost.min));
   return { min, max: Math.max(min, Math.round(bag * forageCost.max)) };
 }
 
-export function forage(expedition: Expedition, isRight: boolean, random: Random): Expedition {
+/** Buys the clue. That's this region's foraging used up, whatever the player picks. */
+export function payStatue(expedition: Expedition, random: Random): Expedition {
   const { min, max } = forageRange(bagOf(expedition));
   return {
     ...expedition,
-    strikes: expedition.strikes - (isRight ? 1 : 0),
-    dropped: expedition.dropped + min + randomBelow(max - min + 1, random),
+    spent: expedition.spent + min + randomBelow(max - min + 1, random),
     foragedAfter: regionsDone(expedition),
   };
 }
+
+export const eatAmbrosia = (expedition: Expedition): Expedition => ({
+  ...expedition,
+  strikes: expedition.strikes - 1,
+});

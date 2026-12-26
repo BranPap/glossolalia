@@ -816,8 +816,15 @@ test("foraging wins a strike back for some coins, once per region", async ({ pag
   await playStop(page, false);
   for (let stop = 0; stop < 6; stop++) await playStop(page, true);
   const button = page.getByRole("button", { name: /^Forage/ });
-  await expect(button).toContainText("Coins that will fall out: 1 to 2");
+  await expect(button).toContainText("for 1 to 2 of your coins");
   await button.click();
+
+  // Turning the statue down costs nothing.
+  await page.getByRole("button", { name: "Back to camp" }).click();
+  await button.click();
+  await expect(page.getByRole("img", { name: "Coins in the bag: 5" })).toBeVisible();
+  await page.getByRole("button", { name: "Pay the statue" }).click();
+  await expect(page.getByRole("img", { name: /Coins in the bag: [34]$/ })).toBeVisible();
 
   const sentence = (await page.locator(".scene-sentence").innerText()).replace(/^\S+ /, "");
   const { english } = forage.prompts.find(({ phrase }) => phrase === sentence)!;
@@ -825,7 +832,6 @@ test("foraging wins a strike back for some coins, once per region", async ({ pag
   await page.getByRole("button", { name: english, exact: true }).click();
   await expect(page.getByRole("status")).toContainText("You won back a strike.");
   await expect(page.getByRole("img", { name: "Strikes: 0 of 3" })).toBeVisible();
-  await expect(page.getByRole("img", { name: /Coins in the bag: [34]$/ })).toBeVisible();
   await page.getByRole("button", { name: "Back to camp" }).click();
   await expect(button).toBeDisabled();
   await expect(button).toContainText("Only once per region");

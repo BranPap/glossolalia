@@ -22,13 +22,13 @@ import {
   regionsDone,
   type Stop,
 } from "../engine/expedition";
-import { canForage, forage, forageRange, type Foraging, type ForagePrompt, hasForaged } from "../engine/forage";
+import { canForage, eatAmbrosia, type Foraging, type ForagePrompt, hasForaged, payStatue } from "../engine/forage";
 import { type HistoryEntry, recordForaging, recordStop } from "../engine/history";
 import { coinCount, expeditionsWon, type Game } from "../engine/play";
 import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
 import { goOnward, hasRegions, setOut, startForaging } from "./expeditions";
-import { Forage } from "./Forage";
+import { ForageBush, forageCostText, StatueDeal } from "./Forage";
 import { useNow, useStopwatch } from "./hooks";
 import { Confirm } from "./parts";
 import { type Mark, markOptions, useReveal } from "./reveal";
@@ -106,8 +106,13 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   /** The coins this expedition paid, which the day's limit can make fewer than the bag held. */
   const [paid, setPaid] = useState(0);
   const [asksToLeave, setAsksToLeave] = useState(false);
-  /** The foraging question on screen. Its answer has already changed the expedition. */
-  const [foraging, setForaging] = useState<(Foraging & { choice: ForagePrompt | null; dropped: number }) | null>(null);
+  /**
+   * The foraging on screen. `paid` is null until the statue is paid. By the time it and `choice` are
+   * set, the expedition has changed to match.
+   */
+  const [foraging, setForaging] = useState<
+    (Foraging & { paid: number | null; choice: ForagePrompt | null }) | null
+  >(null);
   const watcher = useRef<SVGGElement>(null);
 
   const { species, look } = game.creature;
@@ -116,7 +121,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const stopIndex = choice === null ? expedition.index : expedition.index - 1;
   const stop = expedition.stops[stopIndex];
   const isRight = choice === stop?.answer;
-  const timeTaken = useStopwatch(`${startedAt} ${stopIndex} ${expedition.stops.length} ${foraging !== null}`);
+  const timeTaken = useStopwatch(`${startedAt} ${stopIndex} ${expedition.stops.length} ${foraging?.paid}`);
   const reveal = useReveal(choice !== null);
   const bag = bagOf(expedition);
   const hasBagToLose = expedition.hasRegions && bag > 0 && outcome !== "lost" && outcome !== "won";
@@ -162,12 +167,18 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     }
   }
 
+  function payForClue() {
+    if (!foraging || foraging.paid !== null) return;
+    const next = payStatue(expedition, Math.random);
+    setExpedition(next);
+    setForaging({ ...foraging, paid: next.spent - expedition.spent });
+  }
+
   function chooseForaged(option: ForagePrompt) {
     if (!foraging || foraging.choice) return;
     const wasRight = option === foraging.prompt;
-    const next = forage(expedition, wasRight, Math.random);
-    setExpedition(next);
-    setForaging({ ...foraging, choice: option, dropped: next.dropped - expedition.dropped });
+    if (wasRight) setExpedition(eatAmbrosia(expedition));
+    setForaging({ ...foraging, choice: option });
     const timing = { run: startedAt, at: Date.now(), ms: timeTaken() };
     onChange(game, recordForaging(game, foraging, option, lexicon, timing));
     if (game.sounds) playChime(wasRight ? "right" : "miss");
@@ -206,25 +217,32 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   );
 
   if (foraging) {
+    const { paid, choice } = foraging;
+    const topBar = (
+      <div className="top-bar forage-bar">
+        <button className="round-button" aria-label={text.leave} onClick={leave}>
+          <CloseIcon />
+        </button>
+        <Bag coins={bag} />
+        <Strikes used={expedition.strikes} />
+      </div>
+    );
+    const goBack = () => setForaging(null);
     return (
       <>
-        <Forage
-          game={game}
-          foraging={foraging}
-          choice={foraging.choice}
-          dropped={foraging.dropped}
-          topBar={
-            <div className="top-bar forage-bar">
-              <button className="round-button" aria-label={text.leave} onClick={leave}>
-                <CloseIcon />
-              </button>
-              <Bag coins={bag} />
-              <Strikes used={expedition.strikes} />
-            </div>
-          }
-          onChoose={chooseForaged}
-          onDone={() => setForaging(null)}
-        />
+        {paid === null ? (
+          <StatueDeal game={game} bag={bag} topBar={topBar} onPay={payForClue} onBack={goBack} />
+        ) : (
+          <ForageBush
+            game={game}
+            foraging={foraging}
+            choice={choice}
+            paid={paid}
+            topBar={topBar}
+            onChoose={chooseForaged}
+            onDone={goBack}
+          />
+        )}
         {leaveQuestion}
       </>
     );
@@ -243,7 +261,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
           }}
           onForage={() => {
             const found = startForaging(game);
-            if (found) setForaging({ ...found, choice: null, dropped: 0 });
+            if (found) setForaging({ ...found, paid: null, choice: null });
           }}
           onKeepGoing={() => {
             setExpedition(goOnward(game, expedition));
@@ -408,7 +426,7 @@ interface RegionEndProps {
   onKeepGoing: () => void;
 }
 
-/** Go home with the bag, risk it in another region, or first give up some of it for a strike. */
+/** Go home with the bag, risk it in another region, or first pay some of it to win back a strike. */
 function RegionEnd({ game, expedition, onHome, onForage, onKeepGoing }: RegionEndProps) {
   const { species, look } = game.creature;
   const region = regionsDone(expedition);
@@ -417,12 +435,11 @@ function RegionEnd({ game, expedition, onHome, onForage, onKeepGoing }: RegionEn
   const left = expeditionCoinsLeft(game.coins, useNow());
   const next = { region: region + 1, coins: Math.min(coinsForRegion(region + 1), left - bag) };
   const [knowsEnough] = useState(() => startForaging(game) !== null);
-  const { min, max } = forageRange(bag);
   const forageNote = hasForaged(expedition)
     ? text.foragedAlready
     : expedition.strikes === 0
       ? text.forageUnneeded
-      : fill(text.forageFor, { coins: min === max ? min : fill(text.forageRange, { min, max }) });
+      : fill(text.forageFor, { coins: forageCostText(bag) });
   return (
     <main className="page summary">
       <div className="summary-creature">

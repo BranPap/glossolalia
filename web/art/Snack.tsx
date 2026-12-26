@@ -34,7 +34,7 @@ export function Snack({ species, size }: { species: Species; size: number }) {
 }
 
 /** A golden morsel, with honey running over the top. */
-function AmbrosiaShape() {
+export function AmbrosiaShape() {
   const shine = useId();
   return (
     <>

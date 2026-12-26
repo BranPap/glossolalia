@@ -3,7 +3,7 @@ import { canForageFor } from "../art/scenes/ForageArt";
 import { paints } from "../art/scenes/paint";
 import { foragePrompts, lexicon } from "../content";
 import { bagOf, type Expedition } from "../engine/expedition";
-import { canForage, forage, forageRange, pickForaging } from "../engine/forage";
+import { canForage, eatAmbrosia, forageRange, payStatue, pickForaging } from "../engine/forage";
 import { recordForaging } from "../engine/history";
 import { newGame } from "../engine/play";
 import { seededRandom } from "../engine/random";
@@ -19,7 +19,7 @@ const camp = (regions: number, strikes: number): Expedition => ({
   isHome: false,
   index: regions * 7,
   strikes,
-  dropped: 0,
+  spent: 0,
   foragedAfter: 0,
 });
 
@@ -62,7 +62,7 @@ test("red is never told from green by color alone, and too few words give nothin
   expect(pick(...introWordIds)).toBeNull();
 });
 
-test("10 to 40% of the bag can fall out, and at least one coin", () => {
+test("the statue takes 10 to 40% of the bag, and at least one coin", () => {
   expect([1, 5, 15, 30, 50].map(forageRange)).toEqual([
     { min: 1, max: 1 },
     { min: 1, max: 2 },
@@ -70,24 +70,19 @@ test("10 to 40% of the bag can fall out, and at least one coin", () => {
     { min: 3, max: 12 },
     { min: 5, max: 20 },
   ]);
-});
-
-test("foraging costs coins either way, and only a right answer wins a strike back", () => {
-  const drops = new Set<number>();
+  const prices = new Set<number>();
   for (const seed of seeds(80)) {
-    for (const isRight of [true, false]) {
-      const after = forage(camp(2, 2), isRight, seededRandom(seed));
-      expect(after.strikes).toBe(isRight ? 1 : 2);
-      drops.add(15 - bagOf(after));
-      expect(canForage(after)).toBe(false);
-    }
+    const after = payStatue(camp(2, 2), seededRandom(seed));
+    expect(after.strikes).toBe(2); // the clue alone wins nothing back
+    prices.add(15 - bagOf(after));
   }
-  expect([...drops].sort()).toEqual([2, 3, 4, 5, 6]);
+  expect([...prices].sort()).toEqual([2, 3, 4, 5, 6]);
+  expect(eatAmbrosia(camp(2, 2)).strikes).toBe(1);
 });
 
 test("a player can forage once per region, and only with a strike", () => {
   expect(canForage(camp(1, 0))).toBe(false);
-  const after = forage(camp(1, 2), true, seededRandom(1));
+  const after = payStatue(camp(1, 2), seededRandom(1));
   expect(canForage(after)).toBe(false);
   const next = { ...after, stops: Array(14).fill({}), index: 14 };
   expect(canForage(next)).toBe(true);

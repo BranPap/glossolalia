@@ -82,8 +82,8 @@ one word is new, and it's from a pack they own. Until there are five, they can't
 Once a player has met every word of 50 sentences, expeditions have regions of seven stops. After each
 region they choose to take the bag of coins home or go on; the third strike of the whole expedition
 loses the bag. Region 1 puts in 5 coins, region 2 adds 10, region 3 adds 15, and so on, and expeditions
-pay at most 50 a day. Between regions they can forage once: press the thing a prompt describes to win back a
-strike, while 10 to 40% of the bag falls out either way (`engine/forage.ts`). Every prompt is in
+pay at most 50 a day. Between regions they can forage once: a statue takes 10 to 40% of the bag for a clue to which thing on a bush
+is ambrosia in disguise, and finding it wins back a strike (`engine/forage.ts`). Every prompt is in
 `content/forage.es.json`, with the verb they all open with in one place at the top. Those numbers are under "Expeditions" in `engine/constants.ts`. The run itself isn't
 saved, so closing the page loses the bag too.
 

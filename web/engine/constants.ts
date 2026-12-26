@@ -48,7 +48,7 @@ export const sentencesForRegions = 50;
 /** What the first region puts in the bag. The second adds twice this, the third three times. */
 export const coinsPerRegion = 5;
 export const dailyExpeditionCoins = 50;
-/** The share of the bag that falls out while foraging: anything from `min` to `max`, and at least a coin. */
+/** The share of the bag that the statue takes for a clue: anything from `min` to `max`, and at least a coin. */
 export const forageCost = { min: 0.1, max: 0.4 };
 /** For the whole expedition: only foraging brings one back. */
 export const strikesAllowed = 3;
