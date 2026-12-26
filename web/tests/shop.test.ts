@@ -184,6 +184,20 @@ test("choosing a mini-pack merges the others into Rejected Vocab, for 10 coins o
   }
 });
 
+test("the tutorial sells only the mini-packs, and other packs after one is chosen", () => {
+  onSale.ids = ["basics", "colors", ...miniPackIds, "animals_1"];
+  const won = addMotherlode(home, noon);
+  expect(packsInShop(won)).toEqual(["basics", "colors", ...miniPackIds]);
+  expect(buyPack(won, packs.animals_1!, noon)).toBe(won);
+  const chosen = buyPack(won, packs.daily_1!, noon);
+  expect(packsInShop(chosen)).toContain("animals_1");
+  expect(buyPack(chosen, packs.animals_1!, noon)).toBe(chosen); // the cap comes first
+  const capped = wearLook(chosen, capOn, noon);
+  expect(packPrice(packs.animals_1!, capped)).toBe(50);
+  expect(buyPack(capped, packs.animals_1!, noon).ownedPacks).toContain("animals_1");
+  expect(packsInShop(rich)).toEqual(onSale.ids);
+});
+
 test("a mini-pack is 5 coins after the tutorial too, and none is for sale before all are", () => {
   onSale.ids = ["basics", "colors", ...miniPackIds];
   expect(packPrice(packs.daily_1!, rich)).toBe(5);

@@ -35,12 +35,12 @@ mini-packs', are in `content/borrowed_words.json`. Settings has dev tools for
 everyone: MOTHERLODE adds 500 coins.
 
 The shop sells the packs listed in `shopPackIds` in `engine/constants.ts`. The Wizard of
-Oz, Greetings and the creatures' starter packs are left out of the alpha, and Terran Creatures 1 and
-Instruments of Chaos 1 are until they have sentences: add their ids there to sell them again.
+Oz, Greetings and the creatures' starter packs are left out of the alpha, and Instruments of Chaos 1 is
+until it has sentences: add its id there to sell it again.
 
 Everyone's first purchase is one of three mini-packs (`miniPackIds`). The two they don't choose merge
-into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. A test says if a
-mini-pack's word has no sentence it can come up in. After the pack comes the G cap, then the Parchment.
+into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. Other packs, such as
+Terran Creatures 1, are in the shop once that choice is made. A test says if a sold pack's word has no sentence it can come up in. After the pack comes the G cap, then the Parchment.
 
 Before it's bought, a pack in the shop says how many new sentences it adds to the ones the player's packs
 can already make. `newSentenceCount` in `screens/expeditions.ts` counts them from `sentences.es.json`.

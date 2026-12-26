@@ -464,5 +464,41 @@
         "word": "ver"
       }
     }
+  },
+  {
+    "id": "rabbit",
+    "english": "rabbit",
+    "emoji": "🐰",
+    "category": "animals",
+    "tags": [
+      "animal",
+      "mammal",
+      "pet",
+      "herbivore",
+      "underground"
+    ],
+    "translations": {
+      "es": {
+        "word": "el conejo"
+      }
+    }
+  },
+  {
+    "id": "crab",
+    "english": "crab",
+    "emoji": "🦀",
+    "category": "animals",
+    "tags": [
+      "animal",
+      "sea-life",
+      "ocean",
+      "omnivore",
+      "menagerie"
+    ],
+    "translations": {
+      "es": {
+        "word": "el cangrejo"
+      }
+    }
   }
 ]

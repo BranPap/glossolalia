@@ -8263,5 +8263,27 @@
         "id": "zoológico"
       }
     }
+  },
+  {
+    "id": "es-743",
+    "frame": "place",
+    "sentence": "El murciélago visita el zoológico",
+    "english": "The bat visits the zoo",
+    "words": {
+      "murciélago": "murciélago",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
   }
 ]

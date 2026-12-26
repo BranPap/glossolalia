@@ -43,7 +43,7 @@ test("a word that's off is never asked or offered while feeding", () => {
   for (const seed of seeds(30)) {
     const { questions } = beginRound(playing, roundWords(playing), noon, seededRandom(seed));
     const ids = questions.flatMap(({ word, options }) => [word, ...options]).map(({ id }) => id);
-    expect(ids).toContain("rabbit");
+    expect(ids).toContain("snake");
     expect(ids).not.toContain("spider");
   }
 });
@@ -105,13 +105,13 @@ test("too few words hold an expedition back until they're on again", () => {
 });
 
 test("a round borrows from other packs when too few of its own words are on", () => {
-  const few = { ...only("cat", "spider", "rabbit", "whale"), packId: "basics" };
-  expect(roundWords(few).map(({ id }) => id)).toEqual(["cat", "spider", "rabbit", "whale"]);
+  const few = { ...only("cat", "spider", "whale", "snake"), packId: "basics" };
+  expect(roundWords(few).map(({ id }) => id)).toEqual(["cat", "spider", "whale", "snake"]);
   expect(canFeed(few)).toBe(true);
   for (const { options } of beginRound(few, roundWords(few), noon, seededRandom(1)).questions) {
     expect(options).toHaveLength(optionCount);
   }
-  expect(canFeed(only("cat", "spider", "rabbit"))).toBe(false);
+  expect(canFeed(only("cat", "spider", "snake"))).toBe(false);
 });
 
 test("words can't be turned off before the first expedition is won", () => {

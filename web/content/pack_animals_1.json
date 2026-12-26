@@ -2,7 +2,7 @@
   "id": "animals_1",
   "title": "Terran Creatures 1",
   "emoji": "🐾",
-  "summary": "Twelve new animals to run into on your expeditions.",
+  "summary": "Ten new animals to run into on your expeditions.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -39,42 +39,6 @@
       "translations": {
         "es": {
           "word": "el canguro"
-        }
-      }
-    },
-    {
-      "id": "rabbit",
-      "english": "rabbit",
-      "emoji": "🐰",
-      "category": "animals",
-      "tags": [
-        "animal",
-        "mammal",
-        "pet",
-        "herbivore",
-        "underground"
-      ],
-      "translations": {
-        "es": {
-          "word": "el conejo"
-        }
-      }
-    },
-    {
-      "id": "crab",
-      "english": "crab",
-      "emoji": "🦀",
-      "category": "animals",
-      "tags": [
-        "animal",
-        "sea-life",
-        "ocean",
-        "omnivore",
-        "menagerie"
-      ],
-      "translations": {
-        "es": {
-          "word": "el cangrejo"
         }
       }
     },
