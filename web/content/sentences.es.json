@@ -5773,5 +5773,465 @@
         "colour": "verde"
       }
     }
+  },
+  {
+    "id": "es-643",
+    "frame": "place",
+    "sentence": "La persona visita el museo",
+    "english": "The person visits the museum",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-644",
+    "frame": "place",
+    "sentence": "La persona visita el teatro",
+    "english": "The person visits the theatre",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-645",
+    "frame": "place",
+    "sentence": "La persona visita la playa",
+    "english": "The person visits the beach",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-646",
+    "frame": "place",
+    "sentence": "La persona visita la luna",
+    "english": "The person visits the moon",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-647",
+    "frame": "place",
+    "sentence": "La persona visita la luna rosa",
+    "english": "The person visits the pink moon",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "luna": "luna",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-648",
+    "frame": "place",
+    "sentence": "La persona visita la luna verde",
+    "english": "The person visits the green moon",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-649",
+    "frame": "place",
+    "sentence": "La persona visita la luna azul",
+    "english": "The person visits the blue moon",
+    "words": {
+      "persona": "persona",
+      "visita": "visitar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-650",
+    "frame": "thing",
+    "sentence": "La persona observa el piano",
+    "english": "The person observes the piano",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-651",
+    "frame": "thing",
+    "sentence": "La persona observa la luna",
+    "english": "The person observes the moon",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-652",
+    "frame": "thing",
+    "sentence": "La persona observa el sol",
+    "english": "The person observes the sun",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "sol": "sol"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol"
+      }
+    }
+  },
+  {
+    "id": "es-653",
+    "frame": "thing",
+    "sentence": "La persona observa la guitarra",
+    "english": "The person observes the guitar",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-654",
+    "frame": "thing",
+    "sentence": "La persona observa el piano azul",
+    "english": "The person observes the blue piano",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-655",
+    "frame": "thing",
+    "sentence": "La persona observa la luna azul",
+    "english": "The person observes the blue moon",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-656",
+    "frame": "thing",
+    "sentence": "La persona observa el sol azul",
+    "english": "The person observes the blue sun",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "sol": "sol",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "sol",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-657",
+    "frame": "thing",
+    "sentence": "La persona observa la guitarra azul",
+    "english": "The person observes the blue guitar",
+    "words": {
+      "persona": "persona",
+      "observa": "observar",
+      "guitarra": "guitarra",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-658",
+    "frame": "thing",
+    "sentence": "La persona adora la guitarra",
+    "english": "The person adores the guitar",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-659",
+    "frame": "thing",
+    "sentence": "La persona adora la guitarra verde",
+    "english": "The person adores the green guitar",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "guitarra": "guitarra",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "guitarra",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-660",
+    "frame": "thing",
+    "sentence": "La persona adora la guitarra azul",
+    "english": "The person adores the blue guitar",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "guitarra": "guitarra",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "guitarra",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-661",
+    "frame": "thing",
+    "sentence": "La persona adora la luna",
+    "english": "The person adores the moon",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-662",
+    "frame": "thing",
+    "sentence": "La persona adora la luna azul",
+    "english": "The person adores the blue moon",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
   }
 ]
