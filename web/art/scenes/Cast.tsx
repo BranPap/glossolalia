@@ -76,6 +76,7 @@ const womanSkin = "var(--skin-mid)";
 const manSkin = "var(--skin-light)";
 const mermaidSkin = "var(--skin-dark)";
 const singerSkin = "var(--skin-dark)";
+const personSkin = "var(--skin-mid)";
 
 function Woman({ coat, isListening }: CharacterProps) {
   return (
@@ -107,6 +108,24 @@ function Man({ coat, isListening }: CharacterProps) {
       <path d="M-22-88Q-24-112 0-112T22-88Q18-100 0-101T-22-88Z" fill="var(--amber-deep)" />
       <Face y={-89} gap={8} isListening={isListening} />
       <path d="M-5-75q5 5 10 0Z" fill="var(--amber-pale)" />
+    </>
+  );
+}
+
+/** Someone with no sign of being a man or a woman, for "la persona". */
+function Person({ coat, isListening }: CharacterProps) {
+  return (
+    <>
+      <path d="M-9-34V-6M9-34V-6" stroke="var(--sapphire-dark)" strokeWidth="13" strokeLinecap="round" />
+      <path d="M-17-1h13M4-1h13" stroke="var(--amber-pale)" strokeWidth="7" strokeLinecap="round" />
+      <path d="M-21-60Q0-72 21-60L22-25Q0-19-22-25Z" fill={coat.base} />
+      <path d="M-12-31h24l-3-12h-18Z" fill={coat.dark} />
+      <path d="M-15-62Q0-46 15-62Q0-74-15-62Z" fill={coat.lighter} />
+      <path d="M-23-88Q-25-112 0-112T23-88Q24-76 19-70H-19Q-24-76-23-88Z" fill="var(--ink-black)" />
+      <circle cy="-86" r="20" fill={personSkin} />
+      <path d="M-21-86Q-20-108 2-107T21-86Q17-95 9-98Q-6-90-21-86Z" fill="var(--ink-black)" />
+      <Face y={-85} gap={8} isListening={isListening} />
+      <Smile y={-75} />
     </>
   );
 }
@@ -713,6 +732,7 @@ function Band({ coat, isListening }: CharacterProps) {
 export const cast: Record<string, Character> = {
   mujer: { Body: Woman, natural: "var(--amethyst-mid)", hands: womanSkin },
   hombre: { Body: Man, natural: "var(--citrine-deep)", hands: manSkin },
+  persona: { Body: Person, natural: "var(--slate-bright)", hands: personSkin },
   oveja: { Body: Sheep, natural: "var(--amethyst-pale)" },
   sirena: { Body: Mermaid, natural: "var(--amethyst-bright)", hands: mermaidSkin },
   perro: { Body: Dog, natural: "var(--wood)" },

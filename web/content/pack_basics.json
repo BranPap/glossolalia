@@ -292,20 +292,20 @@
       }
     },
     {
-      "id": "rhythm",
-      "english": "rhythm",
-      "emoji": "🥁",
-      "category": "music",
+      "id": "person",
+      "english": "person",
+      "emoji": "🧑",
+      "category": "people & things",
       "tags": [
-        "music",
-        "art",
-        "fun",
-        "counting",
-        "action"
+        "person",
+        "character",
+        "people",
+        "social",
+        "everyday"
       ],
       "translations": {
         "es": {
-          "word": "el ritmo"
+          "word": "la persona"
         }
       }
     },
