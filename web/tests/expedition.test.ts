@@ -55,7 +55,9 @@ test("every sentence is complete and can be drawn", () => {
     // The picture shows what the sentence says, colours included.
     const parts = [...picture.who, picture.what, ...(picture.where ? [picture.where] : [])];
     const drawn = [picture.verb, ...parts.flatMap(({ id, colour }) => (colour ? [id, colour] : [id]))];
-    expect(drawn.sort(), id).toEqual(Object.values(words).sort());
+    // A word can come twice: "el fénix rosa observa la luna rosa".
+    const said = forms.flatMap((form) => words[form] ?? []);
+    expect(drawn.sort(), id).toEqual(said.sort());
     for (const { colour } of parts) if (colour) expect(paints).toHaveProperty(colour);
   }
 });
