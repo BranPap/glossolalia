@@ -6927,5 +6927,113 @@
         "id": "zoológico"
       }
     }
+  },
+  {
+    "id": "es-689",
+    "frame": "thing-place",
+    "sentence": "La rana adora la música en el zoológico",
+    "english": "The frog adores the music at the zoo",
+    "words": {
+      "rana": "rana",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-690",
+    "frame": "thing-place",
+    "sentence": "La rana negra adora la música en el zoológico",
+    "english": "The black frog adores the music at the zoo",
+    "words": {
+      "rana": "rana",
+      "negra": "negro",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "rana",
+          "colour": "negro"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-691",
+    "frame": "thing-place",
+    "sentence": "La oveja adora la música en el zoológico",
+    "english": "The sheep adores the music at the zoo",
+    "words": {
+      "oveja": "oveja",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-692",
+    "frame": "thing-place",
+    "sentence": "La oveja negra adora la música en el zoológico",
+    "english": "The black sheep adores the music at the zoo",
+    "words": {
+      "oveja": "oveja",
+      "negra": "negro",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "oveja",
+          "colour": "negro"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
   }
 ]

@@ -2,7 +2,7 @@
   "id": "animals_1",
   "title": "Terran Creatures 1",
   "emoji": "🐾",
-  "summary": "Ten new animals to run into on your expeditions.",
+  "summary": "Twelve new animals to run into on your expeditions.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -170,6 +170,8 @@
     }
   ],
   "borrows": [
-    "lion"
+    "lion",
+    "frog",
+    "sheep"
   ]
 }
