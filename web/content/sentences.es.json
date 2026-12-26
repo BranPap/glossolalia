@@ -6765,5 +6765,167 @@
         "id": "museo"
       }
     }
+  },
+  {
+    "id": "es-683",
+    "frame": "thing-place",
+    "sentence": "El gato adora la música en el zoológico",
+    "english": "The cat adores the music at the zoo",
+    "words": {
+      "gato": "gato",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-684",
+    "frame": "thing-place",
+    "sentence": "El gato verde adora la música en el zoológico",
+    "english": "The green cat adores the music at the zoo",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-685",
+    "frame": "thing-place",
+    "sentence": "El perro adora la música en el zoológico",
+    "english": "The dog adores the music at the zoo",
+    "words": {
+      "perro": "perro",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-686",
+    "frame": "thing-place",
+    "sentence": "El perro azul adora la música en el zoológico",
+    "english": "The blue dog adores the music at the zoo",
+    "words": {
+      "perro": "perro",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "perro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-687",
+    "frame": "thing-place",
+    "sentence": "La ballena adora la música en el zoológico",
+    "english": "The whale adores the music at the zoo",
+    "words": {
+      "ballena": "ballena",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-688",
+    "frame": "thing-place",
+    "sentence": "La ballena blanca adora la música en el zoológico",
+    "english": "The white whale adores the music at the zoo",
+    "words": {
+      "ballena": "ballena",
+      "blanca": "blanco",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "blanco"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
   }
 ]
