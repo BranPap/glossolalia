@@ -204,7 +204,7 @@ export function Home({
       >
         <span>
           <b>{ui.placeholder.expedition.setOut}</b>
-          <small>{expeditionTheme(game)}</small>
+          <small>{expeditionTheme(game, now)}</small>
         </span>
         {canSetOut(game) ? <ForwardIcon /> : <Picture emoji="🔒" />}
       </button>

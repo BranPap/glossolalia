@@ -39,9 +39,16 @@ export const levelIntervals = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 21 * DAY] as 
 
 export const coinsPerFill = 10;
 export const coinsPerMastery = 5;
-export const coinsPerExpedition = 5;
 
+// Expeditions
 export const stopsPerExpedition = 5;
+export const stopsPerRegion = 7;
+/** How many sentences a player must have learned every word of before expeditions have regions. */
+export const sentencesForRegions = 50;
+/** What the first region puts in the bag. The second adds twice this, the third three times. */
+export const coinsPerRegion = 5;
+export const dailyExpeditionCoins = 50;
+/** For the whole expedition: regions don't bring strikes back. */
 export const strikesAllowed = 3;
 
 /** The packs everyone has from the start. */

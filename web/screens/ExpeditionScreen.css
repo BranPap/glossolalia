@@ -86,6 +86,34 @@
   gap: 0.25rem;
 }
 
+.region-badges {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.region-choice {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.region-choice .gold-button {
+  padding-block: 0.8rem;
+}
+
+.region-choice small {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.region-choice .keep-going {
+  background: var(--button);
+  box-shadow: 0 4px var(--card-border);
+  color: var(--ink);
+}
+
 @media (min-width: 700px) and (orientation: landscape) {
   .expedition {
     max-width: 75rem;

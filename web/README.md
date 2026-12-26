@@ -79,6 +79,12 @@ The game never makes up a sentence. Every one it can use is in `content/sentence
 speaker wrote each of them. `engine/expedition.ts` picks five the player is ready for: at most
 one word is new, and it's from a pack they own. Until there are five, they can't set out.
 
+Once a player has met every word of 50 sentences, expeditions have regions of seven stops. After each
+region they choose to take the bag of coins home or go on; the third strike of the whole expedition
+loses the bag. Region 1 puts in 5 coins, region 2 adds 10, region 3 adds 15, and so on, and expeditions
+pay at most 50 a day. Those numbers are under "Expeditions" in `engine/constants.ts`. The run itself isn't
+saved, so closing the page loses the bag too.
+
 New players start with two packs: Cognates of Creation, the 20 words of `content/pack_basics.json` (Basics
 in the code), and Colors of Creation, the five of `content/pack_colors.json`. The intro teaches the first
 five cognates and the five colors, and the first expedition uses only those, so keep enough
