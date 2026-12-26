@@ -6233,5 +6233,537 @@
         "colour": "azul"
       }
     }
+  },
+  {
+    "id": "es-663",
+    "frame": "thing-place",
+    "sentence": "La persona adora la música en el teatro",
+    "english": "The person adores the music in the theatre",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-664",
+    "frame": "thing-place",
+    "sentence": "La persona adora la música en el museo",
+    "english": "The person adores the music in the museum",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-665",
+    "frame": "thing-place",
+    "sentence": "La persona adora la música en la playa",
+    "english": "The person adores the music at the beach",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-666",
+    "frame": "thing-place",
+    "sentence": "La persona adora la música en la luna",
+    "english": "The person adores the music on the moon",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-667",
+    "frame": "thing-place",
+    "sentence": "La persona adora la música en la luna verde",
+    "english": "The person adores the music on the green moon",
+    "words": {
+      "persona": "persona",
+      "adora": "adorar",
+      "música": "música",
+      "luna": "luna",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "persona"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-668",
+    "frame": "thing-place",
+    "sentence": "La momia adora la música en el teatro",
+    "english": "The mummy adores the music in the theatre",
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-669",
+    "frame": "thing-place",
+    "sentence": "La momia adora la música en el museo",
+    "english": "The mummy adores the music in the museum",
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-670",
+    "frame": "thing-place",
+    "sentence": "La momia adora la música en la playa",
+    "english": "The mummy adores the music at the beach",
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-671",
+    "frame": "thing-place",
+    "sentence": "La momia adora la música en la luna",
+    "english": "The mummy adores the music on the moon",
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-672",
+    "frame": "thing-place",
+    "sentence": "La momia adora la música en la luna azul",
+    "english": "The mummy adores the music on the blue moon",
+    "words": {
+      "momia": "momia",
+      "adora": "adorar",
+      "música": "música",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-673",
+    "frame": "thing-place",
+    "sentence": "El zombi adora la música en el teatro",
+    "english": "The zombie adores the music in the theatre",
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-674",
+    "frame": "thing-place",
+    "sentence": "El zombi adora la música en el museo",
+    "english": "The zombie adores the music in the museum",
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-675",
+    "frame": "thing-place",
+    "sentence": "El zombi adora la música en la playa",
+    "english": "The zombie adores the music at the beach",
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-676",
+    "frame": "thing-place",
+    "sentence": "El zombi adora la música en la luna",
+    "english": "The zombie adores the music on the moon",
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-677",
+    "frame": "thing-place",
+    "sentence": "El zombi adora la música en la luna negra",
+    "english": "The zombie adores the music on the black moon",
+    "words": {
+      "zombi": "zombi",
+      "adora": "adorar",
+      "música": "música",
+      "luna": "luna",
+      "negra": "negro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "zombi"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "luna",
+        "colour": "negro"
+      }
+    }
+  },
+  {
+    "id": "es-678",
+    "frame": "thing-place",
+    "sentence": "El fénix adora la música en el museo",
+    "english": "The phoenix adores the music in the museum",
+    "words": {
+      "fénix": "fénix",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-679",
+    "frame": "thing-place",
+    "sentence": "El fénix gris adora la música en el museo",
+    "english": "The grey phoenix adores the music in the museum",
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-680",
+    "frame": "thing-place",
+    "sentence": "La ballena blanca adora la música en el museo",
+    "english": "The white whale adores the music in the museum",
+    "words": {
+      "ballena": "ballena",
+      "blanca": "blanco",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "ballena",
+          "colour": "blanco"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-681",
+    "frame": "thing-place",
+    "sentence": "El gato adora la música en el museo",
+    "english": "The cat adores the music in the museum",
+    "words": {
+      "gato": "gato",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-682",
+    "frame": "thing-place",
+    "sentence": "El gato azul adora la música en el museo",
+    "english": "The blue cat adores the music in the museum",
+    "words": {
+      "gato": "gato",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
   }
 ]
