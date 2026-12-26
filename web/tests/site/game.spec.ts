@@ -644,10 +644,11 @@ test("settings link to Ko-fi and Bran's website without loading anything from th
 });
 
 test("settings open the page on strange sentences, and closing it goes back", async ({ page }) => {
+  const title = "Why is the Mummy Playing the Piano? The Science of Glossolalia";
   await openAt(page, noon);
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("button", { name: "Why is the Mummy Playing the Piano?" }).click();
-  const about = page.getByRole("dialog", { name: "Why is the Mummy Playing the Piano?" });
+  await page.getByRole("button", { name: title }).click();
+  const about = page.getByRole("dialog", { name: title });
   await expect(about.getByRole("heading", { name: "About the Developer" })).toBeVisible();
   await expect(about.getByRole("emphasis")).toHaveText("feel");
   await about.getByRole("button", { name: "Done" }).click();
