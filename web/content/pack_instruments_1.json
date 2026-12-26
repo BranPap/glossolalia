@@ -2,7 +2,7 @@
   "id": "instruments_1",
   "title": "Instruments of Chaos 1",
   "emoji": "🎵",
-  "summary": "Eleven words about music.",
+  "summary": "Twelve words about music.",
   "rarity": "common",
   "level": "Gentle",
   "words": [
@@ -197,6 +197,24 @@
       "translations": {
         "es": {
           "word": "la flauta"
+        }
+      }
+    },
+    {
+      "id": "rhythm",
+      "english": "rhythm",
+      "emoji": "🥁",
+      "category": "music",
+      "tags": [
+        "music",
+        "art",
+        "fun",
+        "counting",
+        "action"
+      ],
+      "translations": {
+        "es": {
+          "word": "el ritmo"
         }
       }
     }

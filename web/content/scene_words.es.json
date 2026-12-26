@@ -1,7 +1,7 @@
 {
   "hombre": { "kind": "character", "english": "man" },
   "mujer": { "kind": "character", "english": "woman" },
-  "persona": { "kind": "character", "english": "person" },
+  "persona": { "kind": "character", "english": "person", "wordId": "person" },
   "sirena": { "kind": "character", "english": "mermaid", "wordId": "mermaid" },
   "perro": { "kind": "character", "english": "dog", "wordId": "dog" },
   "gato": { "kind": "character", "english": "cat", "wordId": "cat" },
