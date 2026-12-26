@@ -39,9 +39,18 @@ export const levelIntervals = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 21 * DAY] as 
 
 export const coinsPerFill = 10;
 export const coinsPerMastery = 5;
-export const coinsPerExpedition = 5;
 
+// Expeditions
 export const stopsPerExpedition = 5;
+export const stopsPerRegion = 7;
+/** How many sentences a player must have learned every word of before expeditions have regions. */
+export const sentencesForRegions = 50;
+/** What the first region puts in the bag. The second adds twice this, the third three times. */
+export const coinsPerRegion = 5;
+export const dailyExpeditionCoins = 50;
+/** The share of the bag that the statue takes for a clue: anything from `min` to `max`, and at least a coin. */
+export const forageCost = { min: 0.1, max: 0.4 };
+/** For the whole expedition: only foraging brings one back. */
 export const strikesAllowed = 3;
 
 /** The packs everyone has from the start. */
@@ -81,3 +90,7 @@ export const captionInterval = 20 * MINUTE;
 export const eatingDuration = 1000;
 export const autoAdvanceDelay = 1100;
 export const snackFlightDuration = 650;
+/** To the bush and back with whatever was picked. */
+export const pluckDuration = 1400;
+/** Once it's back, a moment before the player finds out what it is. */
+export const pluckSuspense = 300;

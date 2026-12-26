@@ -1,10 +1,21 @@
-import { coinsPerExpedition, optionCount, stopsPerExpedition, strikesAllowed } from "./constants";
+import { expeditionCoinsLeft } from "./coins";
+import {
+  coinsPerRegion,
+  optionCount,
+  stopsPerExpedition,
+  stopsPerRegion,
+  strikesAllowed,
+} from "./constants";
 import type { Game } from "./play";
 import { type Random, randomBelow, shuffled } from "./random";
 
 // An expedition is a run of stops. Each stop is a scene described by a sentence that a
 // speaker has written, with one exercise about it. A miss is a strike and the
 // expedition moves on; the last strike ends it.
+//
+// A short expedition is won at its last stop. One with regions goes on for as long as the player
+// dares: each finished region puts more coins in the bag than the one before, and then they choose
+// to go home with the bag or go on. The last strike loses the bag.
 
 /** Something in a scene, by its dictionary word, painted if the sentence gives it a colour. */
 export interface ScenePart {
@@ -49,10 +60,18 @@ export interface Stop {
 }
 
 export interface Expedition {
+  /** Every stop so far. With regions, going on adds another region's. */
   stops: readonly Stop[];
+  hasRegions: boolean;
+  /** Whether the player chose to take the bag home. */
+  isHome: boolean;
   /** Where the player is, or how many stops there are once they've passed the last. */
   index: number;
   strikes: number;
+  /** Coins paid for clues while foraging; see forage.ts. */
+  spent: number;
+  /** How many regions were done when the player last foraged. */
+  foragedAfter: number;
 }
 
 /** What an expedition is built from: the ids of words the player has met, and of all they own. */
@@ -81,25 +100,34 @@ export function sentencesWithinReach(
 }
 
 /**
- * Picks an expedition's stops from the sentences within reach, or null if there are too few.
+ * Picks `count` stops from the sentences within reach, or null if there are too few.
  * Each pick shares as little as it can with the ones before, and the stops get harder: a new
- * word, then more words, come later.
+ * word, then more words, come later. Sentences this expedition has `used` come back only once the
+ * rest run out, and never straight after the region they were in.
  */
 export function pickStops(
   sentences: readonly SceneSentence[],
   lexicon: Lexicon,
   vocabulary: Vocabulary,
   random: Random,
+  count = stopsPerExpedition,
+  used: readonly SceneSentence[] = [],
 ): SceneSentence[] | null {
-  const pool = shuffled(sentencesWithinReach(sentences, lexicon, vocabulary), random);
-  if (pool.length < stopsPerExpedition) return null;
+  const reach = shuffled(sentencesWithinReach(sentences, lexicon, vocabulary), random);
+  const except = (left: readonly SceneSentence[]) => {
+    const ids = new Set(left.map(({ id }) => id));
+    return reach.filter(({ id }) => !ids.has(id));
+  };
+  let pool = except(used);
+  if (pool.length < count) pool = except(used.slice(-count));
+  if (pool.length < count) return null;
 
   const picked: SceneSentence[] = [];
   const seen = new Map<string, number>();
   const repeats = ({ words }: SceneSentence) =>
     Object.values(words).reduce((sum, word) => sum + (seen.get(word) ?? 0), 0) /
     Object.keys(words).length;
-  while (picked.length < stopsPerExpedition) {
+  while (picked.length < count) {
     const next = pool.reduce((best, each) => (repeats(each) < repeats(best) ? each : best));
     pool.splice(pool.indexOf(next), 1);
     picked.push(next);
@@ -120,13 +148,35 @@ export function startExpedition(
   sentences: readonly SceneSentence[],
   lexicon: Lexicon,
   random: Random,
+  hasRegions = false,
 ): Expedition {
+  const stops = makeStops(scenes, sentences, lexicon, random);
+  return { stops, hasRegions, isHome: false, index: 0, strikes: 0, spent: 0, foragedAfter: 0 };
+}
+
+/** Goes on into a region made of these scenes. */
+export function enterRegion(
+  expedition: Expedition,
+  scenes: readonly SceneSentence[],
+  sentences: readonly SceneSentence[],
+  lexicon: Lexicon,
+  random: Random,
+): Expedition {
+  const stops = makeStops(scenes, sentences, lexicon, random);
+  return { ...expedition, stops: [...expedition.stops, ...stops] };
+}
+
+function makeStops(
+  scenes: readonly SceneSentence[],
+  sentences: readonly SceneSentence[],
+  lexicon: Lexicon,
+  random: Random,
+): Stop[] {
   const known = sentences.filter(({ words }) => Object.values(words).every((id) => id in lexicon));
-  const stops = scenes.map((scene) => {
+  return scenes.map((scene) => {
     const others = random() < 0.5 ? pickOthers(scene, known, random) : null;
     return others ? askSentence(scene, others, random) : askWord(scene, lexicon, random);
   });
-  return { stops, index: 0, strikes: 0 };
 }
 
 const subjectOf = ({ picture }: SceneSentence) => picture.who.map(({ id }) => id).join(" ");
@@ -194,12 +244,37 @@ export function answerStop(expedition: Expedition, choice: string): Expedition {
   };
 }
 
-export function outcomeOf({ stops, index, strikes }: Expedition): "won" | "lost" | null {
+/** "regionEnd" is when the player chooses to go on or go home. Losing comes first, even there. */
+export function outcomeOf(expedition: Expedition): "won" | "lost" | "regionEnd" | null {
+  const { stops, hasRegions, isHome, index, strikes } = expedition;
   if (strikes >= strikesAllowed) return "lost";
-  return index >= stops.length ? "won" : null;
+  if (isHome) return "won";
+  if (index < stops.length) return null;
+  return hasRegions ? "regionEnd" : "won";
 }
 
-export const payForExpedition = (game: Game, at: number): Game => ({
-  ...game,
-  coins: [...game.coins, { amount: coinsPerExpedition, reason: "expedition", date: at }],
-});
+export const goHome = (expedition: Expedition): Expedition => ({ ...expedition, isHome: true });
+
+/** The finished regions. A short expedition counts as one. */
+export function regionsDone({ hasRegions, index, strikes }: Expedition): number {
+  // The strike that ends an expedition doesn't finish a region, even at its last stop.
+  const passed = strikes >= strikesAllowed ? index - 1 : index;
+  return Math.floor(passed / (hasRegions ? stopsPerRegion : stopsPerExpedition));
+}
+
+/** What finishing a region puts in the bag, counting regions from 1. */
+export const coinsForRegion = (region: number) => coinsPerRegion * region;
+
+/** The coins that would come home now, or that a lost expedition left behind. */
+export function bagOf(expedition: Expedition): number {
+  let bag = 0;
+  for (let region = 1; region <= regionsDone(expedition); region++) bag += coinsForRegion(region);
+  return bag - expedition.spent;
+}
+
+/** Pays what the bag holds, up to what expeditions can still pay today. */
+export function payForExpedition(game: Game, at: number, bag = coinsForRegion(1)): Game {
+  const amount = Math.min(bag, expeditionCoinsLeft(game.coins, at));
+  if (amount === 0) return game;
+  return { ...game, coins: [...game.coins, { amount, reason: "expedition", date: at }] };
+}

@@ -10,10 +10,13 @@ import { templates } from "../art/scenes/templates";
 import { lexicon, packs, sentences } from "../content";
 import {
   answerStop,
+  bagOf,
   type Expedition,
+  goHome,
   outcomeOf,
   payForExpedition,
   pickStops,
+  regionsDone,
   type SceneSentence,
   sentencesWithinReach,
   startExpedition,
@@ -21,7 +24,7 @@ import {
 import { type Game, coinCount, newGame } from "../engine/play";
 import { seededRandom } from "../engine/random";
 import { readSave, toSave } from "../save/file";
-import { lexiconFor, setOut } from "../screens/expeditions";
+import { goOnward, hasRegions, learnedSentenceCount, lexiconFor, setOut } from "../screens/expeditions";
 import { introWordIds, noon, seeds, state } from "./support";
 
 const fiveStops = sentences.slice(0, 5);
@@ -183,7 +186,7 @@ test("someone who learned tocar and escuchar in Cognates keeps them, and isn't s
   expect(readSave(toSave(game))).toEqual({ ok: true, game });
   for (const _ of seeds(20)) {
     const stops = setOut(game).stops;
-    expect(stops).toHaveLength(5);
+    expect(stops).toHaveLength(7);
     for (const { scene } of stops) for (const id of moved) expect(wordIdsOf(scene)).not.toContain(id);
   }
 });
@@ -260,4 +263,70 @@ test("winning pays 5 coins every time, and the save still loads", () => {
   const game = payForExpedition(payForExpedition(newGame("hyrax", "Hop", noon), noon), noon);
   expect(coinCount(game)).toBe(10);
   expect(readSave(JSON.parse(JSON.stringify(toSave(game))))).toEqual({ ok: true, game });
+});
+
+/** Past the tutorial, with this many words of the two free packs met, the intro's first. */
+function knowing(count: number): Game {
+  const ids = [...new Set([...introWordIds, ...idsIn("basics", "colors")])].slice(0, count);
+  return {
+    ...newGame("hyrax", "Hop", noon),
+    tutorial: null,
+    progress: { es: Object.fromEntries(ids.map((id) => [id, state({ level: 1 })])) },
+  };
+}
+const right = (count: number) => Array<boolean>(count).fill(true);
+const long = knowing(25);
+
+test("regions open once every word of 50 sentences is learned, and never in the intro", () => {
+  // Right after the first expedition, more than 50 are in reach but few are fully learned.
+  expect(learnedSentenceCount(knowing(10))).toBeLessThan(50);
+  expect(hasRegions(knowing(10))).toBe(false);
+  expect(setOut(knowing(10))).toMatchObject({ hasRegions: false, stops: { length: 5 } });
+  expect(learnedSentenceCount(long)).toBeGreaterThanOrEqual(50);
+  expect(setOut(long)).toMatchObject({ hasRegions: true, stops: { length: 7 } });
+  expect(hasRegions({ ...long, tutorial: { seen: [] } })).toBe(false);
+});
+
+test("each region adds more to the bag, and strikes carry over", () => {
+  let run = play(setOut(long), [false, ...right(5)]);
+  expect([outcomeOf(run), bagOf(run)]).toEqual([null, 0]);
+  for (const bag of [5, 15, 30, 50]) {
+    run = play(run, right(run.stops.length - run.index));
+    expect([outcomeOf(run), bagOf(run), run.strikes]).toEqual(["regionEnd", bag, 1]);
+    run = goOnward(long, run);
+    expect([outcomeOf(run), bagOf(run)]).toEqual([null, bag]);
+  }
+  expect(outcomeOf(play(run, [false, false]))).toBe("lost");
+});
+
+test("the player can go home at the end of a region, but not on the third strike", () => {
+  const end = play(setOut(long), right(7));
+  expect(outcomeOf(goHome(end))).toBe("won");
+  const second = play(goOnward(long, end), [...right(4), false, false, false]);
+  expect(outcomeOf(second)).toBe("lost");
+  // Only the first region's coins were in the bag to lose.
+  expect([regionsDone(second), bagOf(second)]).toEqual([1, 5]);
+});
+
+test("sentences don't repeat until they run out, and then not in the next region", () => {
+  let run = setOut(long);
+  const idsOf = (from: number, to?: number) => run.stops.slice(from, to).map(({ scene }) => scene.id);
+  for (let region = 2; region <= 30; region++) {
+    run = goOnward(long, run);
+    if (region <= 7) expect(new Set(idsOf(0)).size).toBe(region * 7);
+    expect(new Set(idsOf(-14)).size).toBe(14);
+  }
+});
+
+test("expeditions pay at most 50 coins a day, short ones included", () => {
+  const day = 24 * 60 * 60 * 1000;
+  let game = payForExpedition(payForExpedition(long, noon), noon, 30);
+  expect(coinCount(game)).toBe(35);
+  game = payForExpedition(game, noon, 30);
+  expect(coinCount(game)).toBe(50);
+  expect(payForExpedition(game, noon)).toBe(game);
+  expect(coinCount(payForExpedition(game, noon + day, 80))).toBe(100);
+  // Other coins don't count toward it.
+  const fed: Game = { ...long, coins: [{ amount: 500, reason: "motherlode", date: noon }] };
+  expect(coinCount(payForExpedition(fed, noon, 50))).toBe(550);
 });

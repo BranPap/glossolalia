@@ -1,6 +1,14 @@
-import { fill, lexicon, packs, sentences, ui } from "../content";
-import { introWords, stopsPerExpedition } from "../engine/constants";
+import { fill, foragePrompts, lexicon, packs, sentences, ui } from "../content";
+import { expeditionCoinsLeft } from "../engine/coins";
 import {
+  dailyExpeditionCoins,
+  introWords,
+  sentencesForRegions,
+  stopsPerExpedition,
+  stopsPerRegion,
+} from "../engine/constants";
+import {
+  enterRegion,
   type Expedition,
   type Lexicon,
   pickStops,
@@ -8,6 +16,7 @@ import {
   startExpedition,
   type Vocabulary,
 } from "../engine/expedition";
+import { type Foraging, pickForaging } from "../engine/forage";
 import { isOn } from "../engine/parchment";
 import { type Game, introWordsLeft, isIntro, progressOf } from "../engine/play";
 
@@ -31,6 +40,14 @@ function vocabularyOf(game: Game): Vocabulary {
 export const sentenceCount = (game: Game): number =>
   sentencesWithinReach(sentences, lexicon, vocabularyOf(game)).length;
 
+/** The sentences whose every word the player has met. A new word in reach doesn't count here. */
+export const learnedSentenceCount = (game: Game): number =>
+  sentencesWithinReach(sentences, lexicon, { ...vocabularyOf(game), owned: new Set() }).length;
+
+/** Whether expeditions go on from region to region. The first one is always short. */
+export const hasRegions = (game: Game) =>
+  !isIntro(game) && learnedSentenceCount(game) >= sentencesForRegions;
+
 /**
  * The words that can be offered as answers. Words that are off stay out, and so do creatures
  * from packs the player skipped.
@@ -52,9 +69,18 @@ export const isHeldBack = (game: Game) =>
   !canSetOut(game) && canSetOut({ ...game, wordsOff: {} });
 
 /** The line under the "set out" button: what the stops are made from, or what opens it. */
-export function expeditionTheme(game: Game): string {
-  const { theme, firstTheme, locked, lockedIntro } = ui.placeholder.expedition;
-  if (canSetOut(game)) return fill(isIntro(game) ? firstTheme : theme, { stops: stopsPerExpedition });
+export function expeditionTheme(game: Game, now: number): string {
+  const { theme, firstTheme, regionsTheme, noCoinsLeft, locked, lockedIntro } = ui.placeholder.expedition;
+  if (canSetOut(game)) {
+    if (isIntro(game)) return fill(firstTheme, { stops: stopsPerExpedition });
+    if (expeditionCoinsLeft(game.coins, now) === 0) return fill(noCoinsLeft, { limit: dailyExpeditionCoins });
+    if (hasRegions(game)) return fill(regionsTheme, { stops: stopsPerRegion });
+    return fill(theme, {
+      stops: stopsPerExpedition,
+      needed: sentencesForRegions,
+      count: learnedSentenceCount(game),
+    });
+  }
   if (isHeldBack(game)) return ui.placeholder.parchment.setOutLocked;
   if (!isIntro(game)) return locked;
   return fill(lockedIntro, { total: introWords.length, met: introWords.length - introWordsLeft(game) });
@@ -62,6 +88,19 @@ export function expeditionTheme(game: Game): string {
 
 /** An expedition from the words the player knows. Only for a player who can set out. */
 export function setOut(game: Game): Expedition {
-  const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random)!;
-  return startExpedition(stops, sentences, lexiconFor(game), Math.random);
+  const isLong = hasRegions(game);
+  const count = isLong ? stopsPerRegion : stopsPerExpedition;
+  const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random, count)!;
+  return startExpedition(stops, sentences, lexiconFor(game), Math.random, isLong);
 }
+
+/** The same expedition with another region ahead. */
+export function goOnward(game: Game, expedition: Expedition): Expedition {
+  const used = expedition.stops.map(({ scene }) => scene);
+  const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random, stopsPerRegion, used)!;
+  return enterRegion(expedition, stops, sentences, lexiconFor(game), Math.random);
+}
+
+/** Something to forage for, or null if the player knows too few words for it. */
+export const startForaging = (game: Game): Foraging | null =>
+  pickForaging(foragePrompts, lexicon, vocabularyOf(game).met, Math.random);

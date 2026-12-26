@@ -1,4 +1,5 @@
 import type { Lexicon, SceneSentence, Stop } from "./expedition";
+import type { Foraging, ForagePrompt } from "./forage";
 import type { Game } from "./play";
 import { progressOf } from "./play";
 import type { Direction, Question, QuestionKind, Round } from "./round";
@@ -16,12 +17,12 @@ export interface AnswerRecord {
   /** When this round or expedition began. The same for all of its answers. */
   run: number;
   language: string;
-  exercise: Direction | "sceneWord" | "sceneSentence";
-  /** Why it was asked; see `QuestionKind`. "stop" is a stop on an expedition. */
-  kind: QuestionKind | "stop";
+  exercise: Direction | "sceneWord" | "sceneSentence" | "forage";
+  /** Why it was asked; see `QuestionKind`. "stop" is a stop on an expedition, and "forage" is between regions. */
+  kind: QuestionKind | "stop" | "forage";
   /** The creature was too full to eat, so it was a practice round. */
   practice: boolean;
-  /** The word asked about, or null when the question was the whole sentence. */
+  /** The word asked about, or null when the question was a whole sentence. */
   word: string | null;
   /** The word's level before this answer, or null if the player hadn't met it. */
   level: number | null;
@@ -29,7 +30,7 @@ export interface AnswerRecord {
   sentence: string | null;
   /**
    * What was offered, in the order shown: word ids, or for a whole sentence, the `id`s of the
-   * `SentenceRecord`s whose translations they were. Older answers have numbers
+   * `SentenceRecord`s whose translations, or pictures when foraging, they were. Older answers have numbers
    * instead: 0 for the right translation and 1 to 3 for the wrong ones, as in `wrongEnglish`.
    */
   options: readonly string[] | readonly number[];
@@ -145,7 +146,33 @@ export function recordStop(
   };
 }
 
-function sentenceRecord(scene: SceneSentence, lexicon: Lexicon): SentenceRecord {
+export function recordForaging(
+  game: Game,
+  { prompt, options }: Foraging,
+  choice: ForagePrompt,
+  lexicon: Lexicon,
+  timing: Timing,
+): HistoryEntry {
+  const sentences = options.map((each) => sentenceRecord(each, lexicon));
+  return {
+    answer: {
+      ...timed(timing),
+      language: game.language,
+      exercise: "forage",
+      kind: "forage",
+      practice: false,
+      word: null,
+      level: null,
+      sentence: sentences[options.indexOf(prompt)]!.id,
+      options: sentences.map(({ id }) => id),
+      choice: options.indexOf(choice),
+      correct: choice === prompt,
+    },
+    sentences,
+  };
+}
+
+function sentenceRecord(scene: Pick<SceneSentence, "id" | "sentence" | "english" | "words">, lexicon: Lexicon): SentenceRecord {
   const { id, sentence, english } = scene;
   const words = Object.fromEntries(
     Object.entries(scene.words).map(([form, word]) => [form, historyId(lexicon, word)]),

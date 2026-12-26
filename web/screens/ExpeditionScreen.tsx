@@ -4,20 +4,33 @@ import { CloseIcon, CoinIcon, MarkIcon, StrikeIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { SceneArt } from "../art/scenes/SceneArt";
 import { fill, fillFor, languages, lexicon, ui } from "../content";
-import { coinsPerExpedition, stopsPerExpedition, strikesAllowed } from "../engine/constants";
+import { expeditionCoinsLeft } from "../engine/coins";
+import {
+  dailyExpeditionCoins,
+  stopsPerExpedition,
+  stopsPerRegion,
+  strikesAllowed,
+} from "../engine/constants";
 import {
   answerStop,
+  bagOf,
+  coinsForRegion,
   type Expedition,
+  goHome,
   outcomeOf,
   payForExpedition,
+  regionsDone,
   type Stop,
 } from "../engine/expedition";
-import { type HistoryEntry, recordStop } from "../engine/history";
-import { expeditionsWon, type Game } from "../engine/play";
+import { canForage, eatAmbrosia, type Foraging, type ForagePrompt, hasForaged, payStatue } from "../engine/forage";
+import { type HistoryEntry, recordForaging, recordStop } from "../engine/history";
+import { coinCount, expeditionsWon, type Game } from "../engine/play";
 import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
-import { setOut } from "./expeditions";
-import { useStopwatch } from "./hooks";
+import { goOnward, hasRegions, setOut, startForaging } from "./expeditions";
+import { ForageBush, forageCostText, StatueDeal } from "./Forage";
+import { useNow, useStopwatch } from "./hooks";
+import { Confirm } from "./parts";
 import { type Mark, markOptions, useReveal } from "./reveal";
 import "./RoundScreen.css";
 
@@ -72,7 +85,11 @@ function Guide({
       <h1>{guide.title}</h1>
       <p>{fill(guide.intro, { language: languages[game.language].name })}</p>
       <p>{guide.task}</p>
-      <p>{fill(guide.rules, { stops: stopsPerExpedition, strikes: strikesAllowed })}</p>
+      <p>
+        {hasRegions(game)
+          ? fill(guide.regionRules, { stops: stopsPerRegion, strikes: strikesAllowed })
+          : fill(guide.rules, { stops: stopsPerExpedition, strikes: strikesAllowed })}
+      </p>
       {/* On small screens this is below the text, which should be seen first. */}
       <button className="gold-button" ref={focusOnArrival} onClick={onGo}>
         {guide.go}
@@ -86,6 +103,16 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const [startedAt, setStartedAt] = useState(Date.now);
   /** What the player chose here. The expedition itself has already moved past the stop. */
   const [choice, setChoice] = useState<string | null>(null);
+  /** The coins this expedition paid, which the day's limit can make fewer than the bag held. */
+  const [paid, setPaid] = useState(0);
+  const [asksToLeave, setAsksToLeave] = useState(false);
+  /**
+   * The foraging on screen. `paid` is null until the statue is paid. A right `choice` only takes
+   * the strike away once it's revealed.
+   */
+  const [foraging, setForaging] = useState<
+    (Foraging & { paid: number | null; choice: ForagePrompt | null; isRevealed: boolean }) | null
+  >(null);
   const watcher = useRef<SVGGElement>(null);
 
   const { species, look } = game.creature;
@@ -94,8 +121,22 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const stopIndex = choice === null ? expedition.index : expedition.index - 1;
   const stop = expedition.stops[stopIndex];
   const isRight = choice === stop?.answer;
-  const timeTaken = useStopwatch(`${startedAt} ${stopIndex}`);
+  const timeTaken = useStopwatch(`${startedAt} ${stopIndex} ${expedition.stops.length} ${foraging?.paid}`);
   const reveal = useReveal(choice !== null);
+  const bag = bagOf(expedition);
+  const hasBagToLose = expedition.hasRegions && bag > 0 && outcome !== "lost" && outcome !== "won";
+
+  /** The game after the bag is paid out. */
+  function bringHome(at: number, bag: number): Game {
+    const after = payForExpedition(game, at, bag);
+    setPaid(coinCount(after) - coinCount(game));
+    return after;
+  }
+
+  function leave() {
+    if (hasBagToLose) setAsksToLeave(true);
+    else onDone();
+  }
 
   function choose(option: string) {
     if (choice !== null || !stop) return;
@@ -109,7 +150,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     const timing = { run: startedAt, at, ms: timeTaken() };
     // Paid with the winning answer, because a web page can vanish before the last screen.
     onChange(
-      hasWon ? payForExpedition(game, at) : game,
+      hasWon ? bringHome(at, bagOf(next)) : game,
       recordStop(game, stop, option, lexicon, timing),
     );
     if (game.sounds) {
@@ -126,15 +167,41 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     }
   }
 
+  function payForClue() {
+    if (!foraging || foraging.paid !== null) return;
+    const next = payStatue(expedition, Math.random);
+    setExpedition(next);
+    setForaging({ ...foraging, paid: next.spent - expedition.spent });
+  }
+
+  function chooseForaged(option: ForagePrompt) {
+    if (!foraging || foraging.choice) return;
+    setForaging({ ...foraging, choice: option });
+    const timing = { run: startedAt, at: Date.now(), ms: timeTaken() };
+    onChange(game, recordForaging(game, foraging, option, lexicon, timing));
+  }
+
+  /** The strike and the sound wait for this, so they don't give the answer away. */
+  function revealForaged() {
+    if (!foraging || foraging.isRevealed) return;
+    const wasRight = foraging.choice === foraging.prompt;
+    if (wasRight) setExpedition(eatAmbrosia(expedition));
+    setForaging({ ...foraging, isRevealed: true });
+    if (game.sounds) playChime(wasRight ? "right" : "miss");
+  }
+
   function goOn() {
     setChoice(null);
     window.scrollTo(0, 0); // small screens scroll down to reach the button
   }
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === "Escape") return onDone();
-    if (choice === null && !outcome) {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || asksToLeave) return;
+    if (event.key === "Escape") {
+      event.preventDefault(); // or the same press closes the question it opens
+      return leave();
+    }
+    if (choice === null && !outcome && !foraging) {
       const option = stop?.options[Number(event.key) - 1];
       if (option) choose(option);
     }
@@ -144,12 +211,84 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const leaveQuestion = asksToLeave && (
+    <Confirm
+      title={text.leaveTitle}
+      details={fill(text.leaveDetails, { coins: bag })}
+      confirm={text.leaveConfirm}
+      cancel={text.leaveCancel}
+      onConfirm={onDone}
+      onClose={() => setAsksToLeave(false)}
+    />
+  );
+
+  if (foraging) {
+    const { paid, choice, isRevealed } = foraging;
+    const topBar = (
+      <div className="top-bar forage-bar">
+        <button className="round-button" aria-label={text.leave} onClick={leave}>
+          <CloseIcon />
+        </button>
+        <Bag coins={bag} />
+        <Strikes used={expedition.strikes} />
+      </div>
+    );
+    const goBack = () => setForaging(null);
+    return (
+      <>
+        {paid === null ? (
+          <StatueDeal game={game} bag={bag} topBar={topBar} onPay={payForClue} onBack={goBack} />
+        ) : (
+          <ForageBush
+            game={game}
+            foraging={foraging}
+            choice={choice}
+            isRevealed={isRevealed}
+            paid={paid}
+            topBar={topBar}
+            onChoose={chooseForaged}
+            onReveal={revealForaged}
+            onDone={goBack}
+          />
+        )}
+        {leaveQuestion}
+      </>
+    );
+  }
+
+  if (outcome === "regionEnd" && choice === null) {
+    return (
+      <>
+        <RegionEnd
+          game={game}
+          expedition={expedition}
+          onHome={() => {
+            onChange(bringHome(Date.now(), bag));
+            setExpedition(goHome(expedition));
+            if (game.sounds) playChime("sparkle");
+          }}
+          onForage={() => {
+            const found = startForaging(game);
+            if (found) setForaging({ ...found, paid: null, choice: null, isRevealed: false });
+          }}
+          onKeepGoing={() => {
+            setExpedition(goOnward(game, expedition));
+            window.scrollTo(0, 0);
+          }}
+        />
+        {leaveQuestion}
+      </>
+    );
+  }
+
   if (!stop || (outcome && choice === null)) {
     return (
       <Ending
         game={game}
         expedition={expedition}
+        paid={paid}
         onAgain={() => {
+          setPaid(0);
           setExpedition(setOut(game));
           setStartedAt(Date.now());
         }}
@@ -158,22 +297,27 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     );
   }
 
-  const stops = expedition.stops.length;
+  // With regions, the trail shows only the one the player is in.
+  const stops = expedition.hasRegions ? stopsPerRegion : expedition.stops.length;
+  const region = Math.floor(stopIndex / stops);
+  const stopInRegion = stopIndex - region * stops;
+  const trail = expedition.stops.slice(region * stops, (region + 1) * stops);
   return (
     <main className="page expedition">
       <div className="top-bar">
-        <button className="round-button" aria-label={text.leave} onClick={onDone}>
+        <button className="round-button" aria-label={text.leave} onClick={leave}>
           <CloseIcon />
         </button>
         <ol
           className="trail"
           role="img"
-          aria-label={fill(text.stop, { stop: stopIndex + 1, stops })}
+          aria-label={fill(text.stop, { stop: stopInRegion + 1, stops })}
         >
-          {expedition.stops.map(({ scene }, i) => (
-            <li key={scene.id} className={i < stopIndex ? "passed" : i === stopIndex ? "here" : ""} />
+          {trail.map(({ scene }, i) => (
+            <li key={scene.id} className={i < stopInRegion ? "passed" : i === stopInRegion ? "here" : ""} />
           ))}
         </ol>
+        {expedition.hasRegions && <Bag coins={bag} />}
         <Strikes used={expedition.strikes} />
       </div>
 
@@ -194,6 +338,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
 
       <div className="stop-question" key={stopIndex}>
         <section className="card prompt" ref={focusOnArrival} tabIndex={-1}>
+          {expedition.hasRegions && <p className="tag">{fill(text.region, { region: region + 1 })}</p>}
           <h1 className="scene-sentence" lang={language}>
             <Sentence stop={stop} />
           </h1>
@@ -231,6 +376,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
           )}
         </div>
       </div>
+      {leaveQuestion}
     </main>
   );
 }
@@ -271,6 +417,77 @@ function Strikes({ used }: { used: number }) {
   );
 }
 
+function Bag({ coins }: { coins: number }) {
+  return (
+    <span className="badge" role="img" aria-label={fill(text.bag, { coins })}>
+      <CoinIcon />
+      {coins}
+    </span>
+  );
+}
+
+interface RegionEndProps {
+  game: Game;
+  expedition: Expedition;
+  onHome: () => void;
+  onForage: () => void;
+  onKeepGoing: () => void;
+}
+
+/** Go home with the bag, risk it in another region, or first pay some of it to win back a strike. */
+function RegionEnd({ game, expedition, onHome, onForage, onKeepGoing }: RegionEndProps) {
+  const { species, look } = game.creature;
+  const region = regionsDone(expedition);
+  const bag = bagOf(expedition);
+  const limit = dailyExpeditionCoins;
+  const left = expeditionCoinsLeft(game.coins, useNow());
+  const next = { region: region + 1, coins: Math.min(coinsForRegion(region + 1), left - bag) };
+  const [knowsEnough] = useState(() => startForaging(game) !== null);
+  const forageNote = hasForaged(expedition)
+    ? text.foragedAlready
+    : expedition.strikes === 0
+      ? text.forageUnneeded
+      : fill(text.forageFor, { coins: forageCostText(bag) });
+  return (
+    <main className="page summary">
+      <div className="summary-creature">
+        <Creature species={species} face="happy" look={look} halo />
+      </div>
+      {/* Focused instead of a button, so pressing Enter twice at the last stop can't choose. */}
+      <h1 ref={focusOnArrival} tabIndex={-1}>
+        {fill(text.regionDone, { region })}
+      </h1>
+      <div className="region-badges">
+        <Bag coins={bag} />
+        <Strikes used={expedition.strikes} />
+      </div>
+      <p className="score">
+        {fill(text.regionStrikes, { strikes: expedition.strikes, limit: strikesAllowed })}
+      </p>
+      <div className="region-choice">
+        <button className="gold-button" onClick={onHome}>
+          {text.headHome}
+          <small>
+            {left === 0
+              ? fill(text.headHomeWithout, { limit })
+              : fill(bag > left ? text.headHomeCapped : text.headHomeWith, { coins: Math.min(bag, left), bag, limit })}
+          </small>
+        </button>
+        {knowsEnough && (
+          <button className="gold-button keep-going" disabled={!canForage(expedition)} onClick={onForage}>
+            {text.forage}
+            <small>{forageNote}</small>
+          </button>
+        )}
+        <button className="gold-button keep-going" onClick={onKeepGoing}>
+          {text.keepGoing}
+          <small>{next.coins > 0 ? fill(text.keepGoingFor, next) : text.keepGoingPractice}</small>
+        </button>
+      </div>
+    </main>
+  );
+}
+
 interface OptionProps {
   option: string;
   number: number;
@@ -303,21 +520,27 @@ function Option({ option, number, mark, isSentence, onChoose }: OptionProps) {
 interface EndingProps {
   game: Game;
   expedition: Expedition;
+  paid: number;
   onAgain: () => void;
   onDone: () => void;
 }
 
-function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
+function Ending({ game, expedition, paid, onAgain, onDone }: EndingProps) {
   const { species, look } = game.creature;
   const hasWon = outcomeOf(expedition) === "won";
   // The win is already paid for here, so the first one counts as 1.
   const isTutorialWin = hasWon && game.tutorial !== null && expeditionsWon(game) === 1;
+  const bag = bagOf(expedition);
   const values = {
+    regions: regionsDone(expedition),
     stop: expedition.index,
     stops: expedition.stops.length,
     strikes: expedition.strikes,
     limit: strikesAllowed,
   };
+  const [wonText, lostText] = expedition.hasRegions
+    ? [text.regionsWon, text.regionsLost]
+    : [text.won, text.lost];
   return (
     <main className="page summary">
       <div className="summary-creature">
@@ -327,16 +550,16 @@ function Ending({ game, expedition, onAgain, onDone }: EndingProps) {
       <h1 className={isTutorialWin ? "visually-hidden" : ""}>
         {fillFor(game.creature, hasWon ? text.wonTitle : text.lostTitle, values)}
       </h1>
-      <p className="score">{fillFor(game.creature, hasWon ? text.won : text.lost, values)}</p>
-      {hasWon && (
-        <span
-          className="badge"
-          role="img"
-          aria-label={fill(ui.summary.coins, { coins: coinsPerExpedition })}
-        >
-          <CoinIcon />+{coinsPerExpedition}
+      <p className="score">{fillFor(game.creature, hasWon ? wonText : lostText, values)}</p>
+      {hasWon && paid > 0 && (
+        <span className="badge" role="img" aria-label={fill(ui.summary.coins, { coins: paid })}>
+          <CoinIcon />+{paid}
         </span>
       )}
+      {hasWon && paid < bag && (
+        <p className="detail">{fill(text.overLimit, { bag, limit: dailyExpeditionCoins })}</p>
+      )}
+      {!hasWon && bag > 0 && <p className="detail">{fill(text.bagLost, { coins: bag })}</p>}
       {isTutorialWin && <p className="card">{ui.summary.firstExpedition}</p>}
       <button className="gold-button" autoFocus onClick={onDone}>
         {fillFor(game.creature, ui.summary.back)}

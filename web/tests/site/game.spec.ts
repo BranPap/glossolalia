@@ -4,6 +4,7 @@ import borrowed from "../../content/borrowed_words.json" with { type: "json" };
 import oz from "../../content/pack_oz.json" with { type: "json" };
 import basics from "../../content/pack_basics.json" with { type: "json" };
 import colors from "../../content/pack_colors.json" with { type: "json" };
+import forage from "../../content/forage.es.json" with { type: "json" };
 import greetings from "../../content/pack_starter.json" with { type: "json" };
 import lexicon from "../../content/scene_words.es.json" with { type: "json" };
 import scenes from "../../content/sentences.es.json" with { type: "json" };
@@ -684,11 +685,17 @@ const metWords = {
 /** Answers the stop on screen, right or wrong, and goes on. Checks that only `known` words appear. */
 async function playStop(page: Page, isRight: boolean, known?: Set<string>) {
   await answerStop(page, isRight, known);
+  // The answer slides up over the button. Nobody presses it that soon, but a test can, and the
+  // press is lost if it ends on the answer.
+  await page.locator(".options").evaluate((options) =>
+    Promise.allSettled(options.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+  );
   await page.getByRole("button", { name: /^(Onward|Finish)$/ }).click();
 }
 
 /** Answers the stop on screen, and returns the right answer, the one chosen and the scene. */
 async function answerStop(page: Page, isRight: boolean, known?: Set<string>) {
+  await expect(page.locator(".stop-scene")).toHaveCount(1);
   const sentence = await page.locator(".scene-sentence").innerText();
   const scene = scenes.find((candidate) => candidate.sentence === sentence)!;
   if (known) {
@@ -737,8 +744,11 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
+/** What the intro teaches: enough for a short expedition, and too few for regions. */
+const fewWords = { es: Object.fromEntries(Object.entries(metWords.es).filter(([id]) => introWords.includes(id))) };
+
 test("five stops with fewer than three strikes win 5 coins", async ({ page }) => {
-  await openAt(page, noon, { progress: metWords });
+  await openAt(page, noon, { progress: fewWords });
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   await page.getByRole("button", { name: "Let's go" }).click();
   for (const isRight of [true, false, true, false, true]) await playStop(page, isRight);
@@ -759,7 +769,7 @@ test("five stops with fewer than three strikes win 5 coins", async ({ page }) =>
 });
 
 test("three strikes end the expedition without coins", async ({ page }) => {
-  await openAt(page, noon, { progress: metWords });
+  await openAt(page, noon, { progress: fewWords });
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   await page.getByRole("button", { name: "Let's go" }).click();
   for (let strike = 0; strike < 3; strike++) await playStop(page, false);
@@ -767,6 +777,103 @@ test("three strikes end the expedition without coins", async ({ page }) => {
   await page.getByRole("button", { name: "Set out again" }).click();
   await expect(page.getByRole("img", { name: "Stop 1 of 5" })).toBeVisible();
   await page.getByRole("button", { name: "Leave the expedition" }).click();
+  await expect(page.getByRole("button", { name: "0 coins, shop" })).toBeVisible();
+});
+
+test("at the end of a region the player can keep going or head home with the bag", async ({ page }) => {
+  await openAt(page, noon, { progress: metWords });
+  const setOut = page.getByRole("button", { name: /Set out on an expedition/ });
+  await expect(setOut).toContainText("Regions of 7 stops");
+  await setOut.click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  await playStop(page, false);
+  for (let stop = 0; stop < 6; stop++) await playStop(page, true);
+  await expect(page.getByRole("heading", { name: "Region 1 done!" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Head home" })).toContainText("Keep 5 coins");
+  await page.getByRole("button", { name: "Keep going" }).click();
+
+  // Strikes and the bag come along, and leaving asks first.
+  await expect(page.getByRole("img", { name: "Stop 1 of 7" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Strikes: 1 of 3" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Coins in the bag: 5" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toContainText("The 5 coins in the bag will be left behind");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  for (let stop = 0; stop < 7; stop++) await playStop(page, true);
+  await page.getByRole("button", { name: "Head home" }).click();
+  await expect(page.getByRole("img", { name: "Earned 15 coins" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to Hop" }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "15 coins, shop" })).toBeVisible();
+});
+
+test("foraging wins a strike back for some coins, once per region", async ({ page }) => {
+  await openAt(page, noon, { progress: metWords });
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  await playStop(page, false);
+  for (let stop = 0; stop < 6; stop++) await playStop(page, true);
+  const button = page.getByRole("button", { name: /^Forage/ });
+  await expect(button).toContainText("for 1 to 2 of your coins");
+  await button.click();
+
+  // Turning the statue down costs nothing.
+  await page.getByRole("button", { name: "Back to camp" }).click();
+  await button.click();
+  await expect(page.getByRole("img", { name: "Coins in the bag: 5" })).toBeVisible();
+  await page.getByRole("button", { name: "Pay the statue" }).click();
+  await expect(page.getByRole("img", { name: /Coins in the bag: [34]$/ })).toBeVisible();
+
+  const sentence = (await page.locator(".scene-sentence").innerText()).replace(/^\S+ /, "");
+  const { english } = forage.prompts.find(({ phrase }) => phrase === sentence)!;
+  await expect(page.locator(".forage-item")).toHaveCount(3);
+  // Nothing gives the answer away until the creature is back with it.
+  const early = await page.getByRole("button", { name: english, exact: true }).evaluate((item) => {
+    (item as HTMLElement).click();
+    return {
+      marked: document.querySelectorAll(".found, .bitten").length,
+      status: document.querySelector("[role=status]")!.textContent,
+      strikes: document.querySelector(".strikes")!.getAttribute("aria-label"),
+    };
+  });
+  expect(early).toEqual({ marked: 0, status: expect.stringMatching(/^Coins paid to the statue: \d$/), strikes: "Strikes: 1 of 3" });
+  await expect(page.getByRole("status")).toContainText("You won back a strike.");
+  await expect(page.getByRole("img", { name: "Strikes: 0 of 3" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to camp" }).click();
+  await expect(button).toBeDisabled();
+  await expect(button).toContainText("Only once per region");
+  expect((await storedAnswers(page)).at(-1)).toMatchObject({ exercise: "forage", correct: true });
+});
+
+test("after a wrong pick, the missed ambrosia on the bush loses its disguise too", async ({ page }) => {
+  await openAt(page, noon, { progress: metWords });
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  await playStop(page, false);
+  for (let stop = 0; stop < 6; stop++) await playStop(page, true);
+  await page.getByRole("button", { name: /^Forage/ }).click();
+  await page.getByRole("button", { name: "Pay the statue" }).click();
+  const sentence = (await page.locator(".scene-sentence").innerText()).replace(/^\S+ /, "");
+  const { english } = forage.prompts.find(({ phrase }) => phrase === sentence)!;
+  await page.locator(`.forage-item:not([aria-label="${english}"])`).first().click();
+  await expect(page.getByRole("status")).toContainText("That wasn't ambrosia.");
+  await expect(page.locator(".plucked .bitten")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: english, exact: true }).locator(".found")).toHaveCount(1);
+  await expect(page.getByRole("img", { name: "Strikes: 1 of 3" })).toBeVisible();
+});
+
+test("a third strike in the second region loses the first one's coins", async ({ page }) => {
+  await openAt(page, noon, { progress: metWords });
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  for (let stop = 0; stop < 7; stop++) await playStop(page, true);
+  await page.getByRole("button", { name: "Keep going" }).click();
+  for (let strike = 0; strike < 3; strike++) await playStop(page, false);
+  await expect(page.getByText("Home empty-handed, but with lots of new knowledge!")).toBeVisible();
+  await expect(page.getByText("Coins left behind: 5")).toBeVisible();
+  await page.getByRole("button", { name: "Back to Hop" }).click();
   await expect(page.getByRole("button", { name: "0 coins, shop" })).toBeVisible();
 });
 
@@ -802,7 +909,7 @@ test("words turned off in the Parchment stay out of the game until they're on ag
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await page.getByRole("button", { name: /Set out on an expedition/ }).click();
   await page.getByRole("button", { name: "Let's go" }).click();
-  await expect(page.getByRole("img", { name: "Stop 1 of 5" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Stop 1 of 7" })).toBeVisible();
 });
 
 test("the sentences can be scried from the Parchment, with a spoiler warning the first time", async ({ page }) => {

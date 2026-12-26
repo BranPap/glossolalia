@@ -1,11 +1,13 @@
 import { miniPackIds, rejectedPackId, rejectedPackPrice } from "../engine/constants";
 import type { Lexicon, SceneSentence } from "../engine/expedition";
+import type { ForagePrompt } from "../engine/forage";
 import type { Species } from "../engine/mood";
 import type { Pronouns } from "../engine/pronouns";
 import type { Pack, PackEntry } from "../engine/words";
 import borrowedWords from "./borrowed_words.json";
 import creatures from "./creatures.json";
 import facts from "./facts.json";
+import forage from "./forage.es.json";
 import animals1 from "./pack_animals_1.json";
 import aquatic1 from "./pack_aquatic_1.json";
 import basics from "./pack_basics.json";
@@ -29,6 +31,14 @@ export { ui };
 export const lexicon: Lexicon = sceneWords;
 /** Every sentence a speaker has written. Expeditions never use any other. */
 export const sentences: readonly SceneSentence[] = writtenSentences as unknown as SceneSentence[];
+
+/** Every prompt that foraging can show. They all open the same way, so that's written once. */
+export const foragePrompts: readonly ForagePrompt[] = forage.prompts.map(({ phrase, english, words, ...prompt }) => ({
+  ...prompt,
+  words: words as unknown as Record<string, string>,
+  sentence: `${forage.opening} ${phrase}`,
+  english: `${forage.openingEnglish} ${english}`,
+}));
 
 type PackFile = Omit<Pack, "rarity" | "sampler"> & {
   rarity: string;

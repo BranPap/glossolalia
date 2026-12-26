@@ -1,4 +1,11 @@
-import { coinsPerFill, coinsPerMastery, fullFrom, masteredLevel } from "./constants";
+import {
+  coinsPerFill,
+  coinsPerMastery,
+  dailyExpeditionCoins,
+  fullFrom,
+  masteredLevel,
+} from "./constants";
+import { today } from "./streak";
 
 /**
  * Coins earned, or spent if the amount is negative. The balance is always the sum of these, as in the iOS app.
@@ -28,6 +35,14 @@ export function balance(entries: readonly CoinEntry[]): number {
 /** Paid when a snack takes the creature from below full to full. */
 export function coinsForFeeding(before: number, after: number): number {
   return before < fullFrom && after >= fullFrom ? coinsPerFill : 0;
+}
+
+/** How many more coins expeditions can pay today. The day is the player's own, as for the streak. */
+export function expeditionCoinsLeft(entries: readonly CoinEntry[], at: number): number {
+  const earned = entries
+    .filter(({ reason, date }) => reason === "expedition" && today(date) === today(at))
+    .reduce((sum, { amount }) => sum + amount, 0);
+  return Math.max(0, dailyExpeditionCoins - earned);
 }
 
 export const masteryKey = (language: string, wordId: string) => `mastery.${language}.${wordId}`;
