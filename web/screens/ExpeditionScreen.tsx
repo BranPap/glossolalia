@@ -107,11 +107,11 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const [paid, setPaid] = useState(0);
   const [asksToLeave, setAsksToLeave] = useState(false);
   /**
-   * The foraging on screen. `paid` is null until the statue is paid. By the time it and `choice` are
-   * set, the expedition has changed to match.
+   * The foraging on screen. `paid` is null until the statue is paid. A right `choice` only takes
+   * the strike away once it's revealed.
    */
   const [foraging, setForaging] = useState<
-    (Foraging & { paid: number | null; choice: ForagePrompt | null }) | null
+    (Foraging & { paid: number | null; choice: ForagePrompt | null; isRevealed: boolean }) | null
   >(null);
   const watcher = useRef<SVGGElement>(null);
 
@@ -176,11 +176,17 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
 
   function chooseForaged(option: ForagePrompt) {
     if (!foraging || foraging.choice) return;
-    const wasRight = option === foraging.prompt;
-    if (wasRight) setExpedition(eatAmbrosia(expedition));
     setForaging({ ...foraging, choice: option });
     const timing = { run: startedAt, at: Date.now(), ms: timeTaken() };
     onChange(game, recordForaging(game, foraging, option, lexicon, timing));
+  }
+
+  /** The strike and the sound wait for this, so they don't give the answer away. */
+  function revealForaged() {
+    if (!foraging || foraging.isRevealed) return;
+    const wasRight = foraging.choice === foraging.prompt;
+    if (wasRight) setExpedition(eatAmbrosia(expedition));
+    setForaging({ ...foraging, isRevealed: true });
     if (game.sounds) playChime(wasRight ? "right" : "miss");
   }
 
@@ -217,7 +223,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   );
 
   if (foraging) {
-    const { paid, choice } = foraging;
+    const { paid, choice, isRevealed } = foraging;
     const topBar = (
       <div className="top-bar forage-bar">
         <button className="round-button" aria-label={text.leave} onClick={leave}>
@@ -237,9 +243,11 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
             game={game}
             foraging={foraging}
             choice={choice}
+            isRevealed={isRevealed}
             paid={paid}
             topBar={topBar}
             onChoose={chooseForaged}
+            onReveal={revealForaged}
             onDone={goBack}
           />
         )}
@@ -261,7 +269,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
           }}
           onForage={() => {
             const found = startForaging(game);
-            if (found) setForaging({ ...found, paid: null, choice: null });
+            if (found) setForaging({ ...found, paid: null, choice: null, isRevealed: false });
           }}
           onKeepGoing={() => {
             setExpedition(goOnward(game, expedition));

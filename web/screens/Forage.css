@@ -31,17 +31,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* These wait for the creature to get there. */
   .found .forage-disguise {
-    animation: disguise-off 0.3s 0.35s ease-in backwards;
+    animation: disguise-off 0.3s ease-in;
   }
 
   .forage-bite {
-    animation: bite 0.05s 0.45s backwards;
+    animation: bite 0.05s 0.15s backwards;
   }
 
   .forage-ambrosia {
-    animation: ambrosia-out 0.45s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+    animation: ambrosia-out 0.45s 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
   }
 }
 

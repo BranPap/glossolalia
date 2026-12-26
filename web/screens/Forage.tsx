@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from "react";
+import { pluckDuration, pluckSuspense } from "../engine/constants";
 import { CreatureBack } from "../art/Creature";
 import { MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
@@ -59,10 +60,14 @@ interface BushProps {
   foraging: Foraging;
   /** What the player pressed, or null while the question is open. */
   choice: ForagePrompt | null;
+  /** Whether the player knows if they were right. Until then, nothing on the page may give it away. */
+  isRevealed: boolean;
   /** The coins the statue took. */
   paid: number;
   topBar: ReactNode;
   onChoose: (choice: ForagePrompt) => void;
+  /** Called once the creature is back with what was picked. */
+  onReveal: () => void;
   onDone: () => void;
 }
 
@@ -72,30 +77,66 @@ const places = [
   { left: 64, bottom: 41 },
   { left: 86, bottom: 15 },
 ];
+/** On the creature's head, once it's back in its spot. */
+const carried = { left: 14.5, bottom: 34 };
 
-/** Press the thing that the statue's clue describes. */
-export function ForageBush({ game, foraging, choice, paid, topBar, onChoose, onDone }: BushProps) {
+/**
+ * Press the thing that the statue's clue describes. The creature plucks it and brings it back, and
+ * only then does it turn out to be ambrosia or not.
+ */
+export function ForageBush(props: BushProps) {
+  const { game, foraging, choice, isRevealed, paid, topBar, onChoose, onReveal, onDone } = props;
   const { prompt, options } = foraging;
   const watcher = useRef<SVGGElement>(null);
 
-  function choose(option: ForagePrompt) {
-    if (choice) return;
-    onChoose(option);
+  const plucked = useRef<HTMLButtonElement>(null);
+
+  // Before the page is painted, so the thing never shows up on the creature's head too soon.
+  useLayoutEffect(() => {
+    if (!choice || prefersReducedMotion()) return;
+    const from = places[options.indexOf(choice)]!;
+    const timing = { duration: pluckDuration, easing: "ease-in-out" };
+    // The picture is 360 by 240. Reaching the thing means its middle meets the creature's head.
+    const there = `translate(${(from.left - carried.left) * 3.6}px, ${(carried.bottom - from.bottom - 12) * 2.4}px)`;
+    watcher.current?.animate(
+      [{}, { transform: there, offset: 0.4 }, { transform: there, offset: 0.55 }, {}],
+      timing,
+    );
+    const { width, height } = plucked.current!.parentElement!.getBoundingClientRect();
+    const x = ((from.left - carried.left) / 100) * width;
+    const y = ((carried.bottom - from.bottom) / 100) * height;
+    const onBush = `translateX(-50%) translate(${x}px, ${y}px)`;
+    plucked.current!.animate(
+      [{ transform: onBush }, { transform: onBush, offset: 0.55 }, { transform: "translateX(-50%)" }],
+      timing,
+    );
+  }, [choice, options]);
+
+  const reveal = useEffectEvent(() => {
+    onReveal();
     if (prefersReducedMotion()) return;
-    // A leap at what was picked, to bite it.
-    const { left, bottom } = places[options.indexOf(option)]!;
-    const there = `translate(${left * 3.6 - 62}px, ${-bottom * 2.4 + 4}px)`;
-    watcher.current?.animate([{}, { transform: there, offset: 0.4 }, { transform: there, offset: 0.6 }, {}], {
-      duration: 900,
-      easing: "ease-in-out",
-    });
-  }
+    const isRight = choice === prompt;
+    for (const element of [watcher.current, plucked.current]) {
+      const still = element === plucked.current ? "translateX(-50%) " : "";
+      element?.animate(
+        isRight
+          ? [{}, { transform: `${still}translateY(-18px)` }, {}, { transform: `${still}translateY(-8px)` }, {}]
+          : [{}, { transform: `${still}translateX(-5px)` }, { transform: `${still}translateX(5px)` }, {}],
+        { duration: isRight ? 600 : 300, easing: "ease-out" },
+      );
+    }
+  });
+  useEffect(() => {
+    if (!choice) return;
+    const timer = setTimeout(reveal, prefersReducedMotion() ? 0 : pluckDuration + pluckSuspense);
+    return () => clearTimeout(timer);
+  }, [choice]);
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (document.querySelector("dialog[open]")) return;
     const option = options[Number(event.key) - 1];
-    if (option) choose(option);
+    if (option && !choice) onChoose(option);
   });
   useEffect(() => {
     window.addEventListener("keydown", onKey);
@@ -103,12 +144,12 @@ export function ForageBush({ game, foraging, choice, paid, topBar, onChoose, onD
   }, []);
 
   const markOf = (option: ForagePrompt) => {
-    if (!choice) return "";
+    if (!isRevealed) return "";
     if (option === prompt) return "right";
     return option === choice ? "wrong" : "";
   };
   const stateOf = (option: ForagePrompt) => {
-    if (option !== choice) return null;
+    if (!isRevealed || option !== choice) return null;
     return option === prompt ? "found" : "bitten";
   };
   return (
@@ -122,15 +163,17 @@ export function ForageBush({ game, foraging, choice, paid, topBar, onChoose, onD
         </Clearing>
         {options.map((option, i) => {
           const mark = markOf(option);
+          const place = option === choice ? carried : places[i]!;
           return (
             <button
               key={option.id}
               className={`forage-item ${mark}`}
-              style={{ left: `${places[i]!.left}%`, bottom: `${places[i]!.bottom}%` }}
+              ref={option === choice ? plucked : null}
+              style={{ left: `${place.left}%`, bottom: `${place.bottom}%` }}
               // The picture in words, for anyone who can't see it. The clue is in Spanish.
               aria-label={option.english.replace(/^\S+ /, "")}
               aria-disabled={choice !== null}
-              onClick={() => choose(option)}
+              onClick={() => !choice && onChoose(option)}
             >
               <ForageItem part={option.picture} state={stateOf(option)} />
               {mark && <MarkIcon correct={mark === "right"} />}
@@ -148,7 +191,7 @@ export function ForageBush({ game, foraging, choice, paid, topBar, onChoose, onD
         </section>
         <div className="feedback">
           <div role="status">
-            {choice && (
+            {isRevealed && (
               <>
                 <p className={choice === prompt ? "message-right" : "message-wrong"}>
                   {choice === prompt ? text.forageRight : fillFor(game.creature, text.forageMiss)}
@@ -158,7 +201,7 @@ export function ForageBush({ game, foraging, choice, paid, topBar, onChoose, onD
             )}
             <p className="detail">{fill(text.foragePaid, { coins: paid })}</p>
           </div>
-          {choice && (
+          {isRevealed && (
             <button className="gold-button" ref={focusOnArrival} onClick={onDone}>
               {text.forageDone}
             </button>

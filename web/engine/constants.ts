@@ -90,3 +90,7 @@ export const captionInterval = 20 * MINUTE;
 export const eatingDuration = 1000;
 export const autoAdvanceDelay = 1100;
 export const snackFlightDuration = 650;
+/** To the bush and back with whatever was picked. */
+export const pluckDuration = 1400;
+/** Once it's back, a moment before the player finds out what it is. */
+export const pluckSuspense = 300;

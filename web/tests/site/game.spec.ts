@@ -829,7 +829,16 @@ test("foraging wins a strike back for some coins, once per region", async ({ pag
   const sentence = (await page.locator(".scene-sentence").innerText()).replace(/^\S+ /, "");
   const { english } = forage.prompts.find(({ phrase }) => phrase === sentence)!;
   await expect(page.locator(".forage-item")).toHaveCount(3);
-  await page.getByRole("button", { name: english, exact: true }).click();
+  // Nothing gives the answer away until the creature is back with it.
+  const early = await page.getByRole("button", { name: english, exact: true }).evaluate((item) => {
+    (item as HTMLElement).click();
+    return {
+      marked: document.querySelectorAll(".forage-item.right, .forage-item.wrong, .found, .bitten").length,
+      status: document.querySelector("[role=status]")!.textContent,
+      strikes: document.querySelector(".strikes")!.getAttribute("aria-label"),
+    };
+  });
+  expect(early).toEqual({ marked: 0, status: expect.stringMatching(/^Coins paid to the statue: \d$/), strikes: "Strikes: 1 of 3" });
   await expect(page.getByRole("status")).toContainText("You won back a strike.");
   await expect(page.getByRole("img", { name: "Strikes: 0 of 3" })).toBeVisible();
   await page.getByRole("button", { name: "Back to camp" }).click();
