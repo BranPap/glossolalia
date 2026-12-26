@@ -684,6 +684,11 @@ const metWords = {
 /** Answers the stop on screen, right or wrong, and goes on. Checks that only `known` words appear. */
 async function playStop(page: Page, isRight: boolean, known?: Set<string>) {
   await answerStop(page, isRight, known);
+  // The answer slides up over the button. Nobody presses it that soon, but a test can, and the
+  // press is lost if it ends on the answer.
+  await page.locator(".options").evaluate((options) =>
+    Promise.allSettled(options.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+  );
   await page.getByRole("button", { name: /^(Onward|Finish)$/ }).click();
 }
 
