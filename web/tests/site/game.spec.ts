@@ -372,6 +372,7 @@ async function chooseMiniPack(page: Page, title: string) {
   const choice = page.getByRole("dialog", { name: "Choose a pack" });
   await expect(choice).toContainText("choose-your-own-vocabulary game");
   await expect(page.getByRole("button", { name: /50% sale!.*was 10/ })).toHaveCount(3);
+  await expect(page.getByRole("button", { name: /Terran Creatures 1/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Dress-up" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Friends" })).toBeDisabled();
   await page.getByRole("button", { name: new RegExp(`${title}.*5 words`) }).click();
@@ -469,6 +470,7 @@ for (const title of miniPackTitles) {
     } else {
       await merge.getByRole("button", { name: "Got it" }).click();
       await expect(page.getByRole("button", { name: /Rejected Vocab.*10 words.*after the tutorial/ })).toBeVisible();
+      await expect(page.getByRole("button", { name: /Terran Creatures 1.*10 words.*after the tutorial/ })).toBeVisible();
       for (const other of miniPackTitles) {
         await expect(page.getByRole("button", { name: new RegExp(`${other}.*5 words`) })).toHaveCount(other === title ? 1 : 0);
       }

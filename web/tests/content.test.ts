@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { creatures, facts, lexicon, packs, pictureFor, sentences, tips, ui } from "../content";
-import { introCognates, introColours, introWords, miniPackIds, shopPackIds, stopsPerExpedition } from "../engine/constants";
+import { freePacks, introCognates, introColours, introWords, miniPackIds, shopPackIds, stopsPerExpedition } from "../engine/constants";
 import { sentencesWithinReach } from "../engine/expedition";
 import { items } from "../engine/shop";
 import { basics, colours, greetings } from "./support";
@@ -53,13 +53,14 @@ test("the orange that's a colour and the one that's a fruit are told apart", () 
   expect([lexicon.naranja!.wordId, lexicon["la naranja"]!.wordId]).toEqual(["orange", "orange_fruit"]);
 });
 
-test("the mini-packs are sold together, and only once an expedition can use each of their words", () => {
+test("the mini-packs are sold together, and each pack only once an expedition can use each of their words", () => {
   const sold = miniPackIds.filter((id) => shopPackIds.includes(id));
   expect([0, miniPackIds.length]).toContain(sold.length);
   const idsOf = (id: string) => packs[id]!.words.map((word) => word.id);
-  for (const id of sold) {
-    const met = new Set([...introWords, ...idsOf(id)]);
+  for (const id of shopPackIds.filter((id) => !freePacks.includes(id))) {
     const owned = new Set([...idsOf("basics"), ...idsOf("colors"), ...idsOf(id)]);
+    // A mini-pack is bought right after the intro. The rest can wait for more of the first words.
+    const met = sold.includes(id) ? new Set([...introWords, ...idsOf(id)]) : owned;
     const reach = sentencesWithinReach(sentences, lexicon, { met, owned });
     const used = reach.flatMap(({ words }) => Object.values(words).map((word) => lexicon[word]!.wordId));
     expect(reach.filter(({ words }) => Object.values(words).some((word) => idsOf(id).includes(lexicon[word]!.wordId!))).length).toBeGreaterThanOrEqual(stopsPerExpedition);

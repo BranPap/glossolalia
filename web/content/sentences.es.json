@@ -7035,5 +7035,1255 @@
         "id": "zoológico"
       }
     }
+  },
+  {
+    "id": "es-693",
+    "frame": "place",
+    "sentence": "La araña visita la luna",
+    "english": "The spider visits the moon",
+    "words": {
+      "araña": "araña",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-694",
+    "frame": "place",
+    "sentence": "La araña visita el teatro",
+    "english": "The spider visits the theatre",
+    "words": {
+      "araña": "araña",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-695",
+    "frame": "place",
+    "sentence": "La araña visita la playa",
+    "english": "The spider visits the beach",
+    "words": {
+      "araña": "araña",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-696",
+    "frame": "place",
+    "sentence": "La araña naranja visita la luna",
+    "english": "The orange spider visits the moon",
+    "words": {
+      "araña": "araña",
+      "naranja": "naranja",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "naranja"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-697",
+    "frame": "place",
+    "sentence": "La araña naranja visita la luna negra",
+    "english": "The orange spider visits the black moon",
+    "words": {
+      "araña": "araña",
+      "naranja": "naranja",
+      "visita": "visitar",
+      "luna": "luna",
+      "negra": "negro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "naranja"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "negro"
+      }
+    }
+  },
+  {
+    "id": "es-698",
+    "frame": "place",
+    "sentence": "La araña azul visita la luna",
+    "english": "The blue spider visits the moon",
+    "words": {
+      "araña": "araña",
+      "azul": "azul",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-699",
+    "frame": "place",
+    "sentence": "La araña azul visita la luna rosa",
+    "english": "The blue spider visits the pink moon",
+    "words": {
+      "araña": "araña",
+      "azul": "azul",
+      "visita": "visitar",
+      "luna": "luna",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-700",
+    "frame": "place",
+    "sentence": "El canguro visita la playa",
+    "english": "The kangaroo visits the beach",
+    "words": {
+      "canguro": "canguro",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-701",
+    "frame": "place",
+    "sentence": "El canguro visita la luna",
+    "english": "The kangaroo visits the moon",
+    "words": {
+      "canguro": "canguro",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-702",
+    "frame": "place",
+    "sentence": "El canguro azul visita la playa",
+    "english": "The blue kangaroo visits the beach",
+    "words": {
+      "canguro": "canguro",
+      "azul": "azul",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-703",
+    "frame": "place",
+    "sentence": "El canguro azul visita la luna",
+    "english": "The blue kangaroo visits the moon",
+    "words": {
+      "canguro": "canguro",
+      "azul": "azul",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-704",
+    "frame": "place",
+    "sentence": "La hormiga visita la luna",
+    "english": "The ant visits the moon",
+    "words": {
+      "hormiga": "hormiga",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-705",
+    "frame": "place",
+    "sentence": "La hormiga visita el teatro",
+    "english": "The ant visits the theatre",
+    "words": {
+      "hormiga": "hormiga",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-706",
+    "frame": "place",
+    "sentence": "La hormiga visita la playa",
+    "english": "The ant visits the beach",
+    "words": {
+      "hormiga": "hormiga",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-707",
+    "frame": "place",
+    "sentence": "El pulpo visita la playa",
+    "english": "The octopus visits the beach",
+    "words": {
+      "pulpo": "pulpo",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-708",
+    "frame": "place",
+    "sentence": "El pulpo rojo visita la playa",
+    "english": "The red octopus visits the beach",
+    "words": {
+      "pulpo": "pulpo",
+      "rojo": "rojo",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-709",
+    "frame": "place",
+    "sentence": "El pulpo verde visita la playa",
+    "english": "The green octopus visits the beach",
+    "words": {
+      "pulpo": "pulpo",
+      "verde": "verde",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-710",
+    "frame": "place",
+    "sentence": "El pulpo amarillo visita la playa",
+    "english": "The yellow octopus visits the beach",
+    "words": {
+      "pulpo": "pulpo",
+      "amarillo": "amarillo",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-711",
+    "frame": "place",
+    "sentence": "El pulpo rosa visita el museo",
+    "english": "The pink octopus visits the museum",
+    "words": {
+      "pulpo": "pulpo",
+      "rosa": "rosa",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-712",
+    "frame": "place",
+    "sentence": "El pulpo rosa visita el teatro",
+    "english": "The pink octopus visits the theatre",
+    "words": {
+      "pulpo": "pulpo",
+      "rosa": "rosa",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-713",
+    "frame": "place",
+    "sentence": "La serpiente visita la playa",
+    "english": "The snake visits the beach",
+    "words": {
+      "serpiente": "serpiente",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-714",
+    "frame": "place",
+    "sentence": "La serpiente amarilla visita la playa",
+    "english": "The yellow snake visits the beach",
+    "words": {
+      "serpiente": "serpiente",
+      "amarilla": "amarillo",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "amarillo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-715",
+    "frame": "place",
+    "sentence": "La serpiente visita la luna",
+    "english": "The snake visits the moon",
+    "words": {
+      "serpiente": "serpiente",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-716",
+    "frame": "place",
+    "sentence": "La serpiente roja visita la luna",
+    "english": "The red snake visits the moon",
+    "words": {
+      "serpiente": "serpiente",
+      "roja": "rojo",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-717",
+    "frame": "place",
+    "sentence": "La serpiente azul visita el museo",
+    "english": "The blue snake visits the museum",
+    "words": {
+      "serpiente": "serpiente",
+      "azul": "azul",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-718",
+    "frame": "place",
+    "sentence": "La serpiente azul visita el zoológico",
+    "english": "The blue snake visits the zoo",
+    "words": {
+      "serpiente": "serpiente",
+      "azul": "azul",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-719",
+    "frame": "thing",
+    "sentence": "La hormiga observa la luna",
+    "english": "The ant observes the moon",
+    "words": {
+      "hormiga": "hormiga",
+      "observa": "observar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-720",
+    "frame": "thing",
+    "sentence": "El pulpo observa el piano azul",
+    "english": "The octopus observes the blue piano",
+    "words": {
+      "pulpo": "pulpo",
+      "observa": "observar",
+      "piano": "piano",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-721",
+    "frame": "thing",
+    "sentence": "El pulpo observa el mar",
+    "english": "The octopus observes the sea",
+    "words": {
+      "pulpo": "pulpo",
+      "observa": "observar",
+      "mar": "mar"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "mar"
+      }
+    }
+  },
+  {
+    "id": "es-722",
+    "frame": "thing",
+    "sentence": "El pulpo observa la casa azul",
+    "english": "The octopus observes the blue house",
+    "words": {
+      "pulpo": "pulpo",
+      "observa": "observar",
+      "casa": "casa",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "casa",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-723",
+    "frame": "thing",
+    "sentence": "El pulpo observa la guitarra verde",
+    "english": "The octopus observes the green guitar",
+    "words": {
+      "pulpo": "pulpo",
+      "observa": "observar",
+      "guitarra": "guitarra",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-724",
+    "frame": "thing",
+    "sentence": "El pulpo observa la guitarra amarilla",
+    "english": "The octopus observes the yellow guitar",
+    "words": {
+      "pulpo": "pulpo",
+      "observa": "observar",
+      "guitarra": "guitarra",
+      "amarilla": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra",
+        "colour": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "es-725",
+    "frame": "thing",
+    "sentence": "El pulpo rojo observa el piano verde",
+    "english": "The red octopus observes the green piano",
+    "words": {
+      "pulpo": "pulpo",
+      "rojo": "rojo",
+      "observa": "observar",
+      "piano": "piano",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "verde"
+      }
+    }
+  },
+  {
+    "id": "es-726",
+    "frame": "thing",
+    "sentence": "El pulpo blanco observa el piano amarillo",
+    "english": "The white octopus observes the yellow piano",
+    "words": {
+      "pulpo": "pulpo",
+      "blanco": "blanco",
+      "observa": "observar",
+      "piano": "piano",
+      "amarillo": "amarillo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "pulpo",
+          "colour": "blanco"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano",
+        "colour": "amarillo"
+      }
+    }
+  },
+  {
+    "id": "es-727",
+    "frame": "thing-place",
+    "sentence": "La araña adora la música en la playa",
+    "english": "The spider adores the music at the beach",
+    "words": {
+      "araña": "araña",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-728",
+    "frame": "thing-place",
+    "sentence": "La araña azul adora la música en la playa",
+    "english": "The blue spider adores the music at the beach",
+    "words": {
+      "araña": "araña",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-729",
+    "frame": "thing-place",
+    "sentence": "La araña rosa adora la música en la playa",
+    "english": "The pink spider adores the music at the beach",
+    "words": {
+      "araña": "araña",
+      "rosa": "rosa",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-730",
+    "frame": "thing-place",
+    "sentence": "La araña adora la música en el teatro",
+    "english": "The spider adores the music in the theatre",
+    "words": {
+      "araña": "araña",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-731",
+    "frame": "thing-place",
+    "sentence": "La araña adora la música en el museo",
+    "english": "The spider adores the music in the museum",
+    "words": {
+      "araña": "araña",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "araña"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-732",
+    "frame": "thing-place",
+    "sentence": "El canguro adora la música en la playa",
+    "english": "The kangaroo adores the music at the beach",
+    "words": {
+      "canguro": "canguro",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-733",
+    "frame": "thing-place",
+    "sentence": "El canguro azul adora la música en la playa",
+    "english": "The blue kangaroo adores the music at the beach",
+    "words": {
+      "canguro": "canguro",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-734",
+    "frame": "thing-place",
+    "sentence": "El canguro verde adora la música en la playa",
+    "english": "The green kangaroo adores the music at the beach",
+    "words": {
+      "canguro": "canguro",
+      "verde": "verde",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "verde"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-735",
+    "frame": "thing-place",
+    "sentence": "El canguro adora la música en el museo",
+    "english": "The kangaroo adores the music in the museum",
+    "words": {
+      "canguro": "canguro",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-736",
+    "frame": "thing-place",
+    "sentence": "El canguro azul adora la música en el museo",
+    "english": "The blue kangaroo adores the music in the museum",
+    "words": {
+      "canguro": "canguro",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-737",
+    "frame": "thing-place",
+    "sentence": "El canguro rosa adora la música en el museo",
+    "english": "The pink kangaroo adores the music in the museum",
+    "words": {
+      "canguro": "canguro",
+      "rosa": "rosa",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "canguro",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-738",
+    "frame": "thing-place",
+    "sentence": "La hormiga adora la música en el teatro",
+    "english": "The ant adores the music at the theatre",
+    "words": {
+      "hormiga": "hormiga",
+      "adora": "adorar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-739",
+    "frame": "thing-place",
+    "sentence": "La hormiga adora la música en el museo",
+    "english": "The ant adores the music in the museum",
+    "words": {
+      "hormiga": "hormiga",
+      "adora": "adorar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-740",
+    "frame": "thing-place",
+    "sentence": "La hormiga adora la música en la playa",
+    "english": "The ant adores the music at the beach",
+    "words": {
+      "hormiga": "hormiga",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-741",
+    "frame": "thing-place",
+    "sentence": "La hormiga azul adora la música en la playa",
+    "english": "The blue ant adores the music at the beach",
+    "words": {
+      "hormiga": "hormiga",
+      "azul": "azul",
+      "adora": "adorar",
+      "música": "música",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "hormiga",
+          "colour": "azul"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-742",
+    "frame": "thing-place",
+    "sentence": "La serpiente adora la música en el zoológico",
+    "english": "The snake adores the music at the zoo",
+    "words": {
+      "serpiente": "serpiente",
+      "adora": "adorar",
+      "música": "música",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "serpiente"
+        }
+      ],
+      "verb": "adorar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-743",
+    "frame": "place",
+    "sentence": "El murciélago visita el zoológico",
+    "english": "The bat visits the zoo",
+    "words": {
+      "murciélago": "murciélago",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
   }
 ]

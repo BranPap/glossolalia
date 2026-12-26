@@ -1,6 +1,7 @@
 import { balance, type CoinEntry } from "./coins";
 import {
   capFullPrice,
+  freePacks,
   friendPrice,
   friendStartingSatiation,
   gCapId,
@@ -58,8 +59,12 @@ export const chosenMiniPack = (game: Game) => miniPackIds.find((id) => game.owne
 /**
  * What the shop has for this player, in order. Once they have a mini-pack, the others are gone and
  * the pack they merged into is there. It follows from `ownedPacks`, so nothing else is saved.
+ * While the tutorial has them choose a mini-pack, no other pack is there to buy instead.
  */
 export function packsInShop(game: Game): string[] {
+  if (needsFirstPack(game) && miniPackIds.some((id) => shopPackIds.includes(id))) {
+    return shopPackIds.filter((id) => freePacks.includes(id) || miniPackIds.includes(id));
+  }
   const chosen = chosenMiniPack(game);
   if (!chosen || !shopPackIds.includes(chosen)) return [...shopPackIds];
   const kept = shopPackIds.filter((id) => id === chosen || !miniPackIds.includes(id));

@@ -751,7 +751,7 @@ export const cast: Record<string, Character> = {
   ballena: { Body: Whale, natural: "var(--amethyst-bright)" },
   pulpo: { Body: Octopus, natural: "var(--amethyst-bright)" },
   león: { Body: Lion, natural: "var(--citrine-deep)" },
-  serpiente: { Body: Snake, natural: "var(--ruby-bright)", handCount: 1 },
+  serpiente: { Body: Snake, natural: "var(--wood)", handCount: 1 },
   murciélago: { Body: Bat, natural: "var(--amethyst-mid)" },
   hormiga: { Body: Ant, natural: "var(--wood-dark)" },
   unicornio: { Body: Unicorn, natural: "var(--amethyst-pale)" },
