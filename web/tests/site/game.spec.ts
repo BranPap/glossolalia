@@ -4,6 +4,7 @@ import borrowed from "../../content/borrowed_words.json" with { type: "json" };
 import oz from "../../content/pack_oz.json" with { type: "json" };
 import basics from "../../content/pack_basics.json" with { type: "json" };
 import colors from "../../content/pack_colors.json" with { type: "json" };
+import forage from "../../content/forage.es.json" with { type: "json" };
 import greetings from "../../content/pack_starter.json" with { type: "json" };
 import lexicon from "../../content/scene_words.es.json" with { type: "json" };
 import scenes from "../../content/sentences.es.json" with { type: "json" };
@@ -806,6 +807,29 @@ test("at the end of a region the player can keep going or head home with the bag
   await page.getByRole("button", { name: "Back to Hop" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "15 coins, shop" })).toBeVisible();
+});
+
+test("foraging wins a strike back for some coins, once per region", async ({ page }) => {
+  await openAt(page, noon, { progress: metWords });
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  await playStop(page, false);
+  for (let stop = 0; stop < 6; stop++) await playStop(page, true);
+  const button = page.getByRole("button", { name: /^Forage/ });
+  await expect(button).toContainText("Coins that will fall out: 1 to 2");
+  await button.click();
+
+  const sentence = (await page.locator(".scene-sentence").innerText()).replace(/^\S+ /, "");
+  const { english } = forage.prompts.find(({ phrase }) => phrase === sentence)!;
+  await expect(page.locator(".forage-item")).toHaveCount(3);
+  await page.getByRole("button", { name: english, exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("You won back a strike.");
+  await expect(page.getByRole("img", { name: "Strikes: 0 of 3" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Coins in the bag: [34]$/ })).toBeVisible();
+  await page.getByRole("button", { name: "Back to camp" }).click();
+  await expect(button).toBeDisabled();
+  await expect(button).toContainText("Only once per region");
+  expect((await storedAnswers(page)).at(-1)).toMatchObject({ exercise: "forage", correct: true });
 });
 
 test("a third strike in the second region loses the first one's coins", async ({ page }) => {

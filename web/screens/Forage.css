@@ -1,0 +1,34 @@
+.forage-scene {
+  position: relative;
+}
+
+.forage-item {
+  position: absolute;
+  bottom: 6%;
+  width: 23%;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: none;
+  transform: translateX(-50%);
+}
+
+.forage-item svg {
+  display: block;
+  width: 100%;
+}
+
+.forage-item.right {
+  border-color: var(--right);
+}
+
+.forage-item.wrong {
+  border-color: var(--wrong);
+}
+
+.forage-item > svg + svg {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  width: 1.5rem;
+}

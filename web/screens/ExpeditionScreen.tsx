@@ -22,11 +22,13 @@ import {
   regionsDone,
   type Stop,
 } from "../engine/expedition";
-import { type HistoryEntry, recordStop } from "../engine/history";
+import { canForage, forage, forageRange, type Foraging, type ForagePrompt, hasForaged } from "../engine/forage";
+import { type HistoryEntry, recordForaging, recordStop } from "../engine/history";
 import { coinCount, expeditionsWon, type Game } from "../engine/play";
 import { playChime } from "../sound/chimes";
 import "./ExpeditionScreen.css";
-import { goOnward, hasRegions, setOut } from "./expeditions";
+import { goOnward, hasRegions, setOut, startForaging } from "./expeditions";
+import { Forage } from "./Forage";
 import { useNow, useStopwatch } from "./hooks";
 import { Confirm } from "./parts";
 import { type Mark, markOptions, useReveal } from "./reveal";
@@ -104,6 +106,8 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   /** The coins this expedition paid, which the day's limit can make fewer than the bag held. */
   const [paid, setPaid] = useState(0);
   const [asksToLeave, setAsksToLeave] = useState(false);
+  /** The foraging question on screen. Its answer has already changed the expedition. */
+  const [foraging, setForaging] = useState<(Foraging & { choice: ForagePrompt | null; dropped: number }) | null>(null);
   const watcher = useRef<SVGGElement>(null);
 
   const { species, look } = game.creature;
@@ -112,7 +116,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
   const stopIndex = choice === null ? expedition.index : expedition.index - 1;
   const stop = expedition.stops[stopIndex];
   const isRight = choice === stop?.answer;
-  const timeTaken = useStopwatch(`${startedAt} ${stopIndex}`);
+  const timeTaken = useStopwatch(`${startedAt} ${stopIndex} ${expedition.stops.length} ${foraging !== null}`);
   const reveal = useReveal(choice !== null);
   const bag = bagOf(expedition);
   const hasBagToLose = expedition.hasRegions && bag > 0 && outcome !== "lost" && outcome !== "won";
@@ -158,6 +162,17 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     }
   }
 
+  function chooseForaged(option: ForagePrompt) {
+    if (!foraging || foraging.choice) return;
+    const wasRight = option === foraging.prompt;
+    const next = forage(expedition, wasRight, Math.random);
+    setExpedition(next);
+    setForaging({ ...foraging, choice: option, dropped: next.dropped - expedition.dropped });
+    const timing = { run: startedAt, at: Date.now(), ms: timeTaken() };
+    onChange(game, recordForaging(game, foraging, option, lexicon, timing));
+    if (game.sounds) playChime(wasRight ? "right" : "miss");
+  }
+
   function goOn() {
     setChoice(null);
     window.scrollTo(0, 0); // small screens scroll down to reach the button
@@ -169,7 +184,7 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
       event.preventDefault(); // or the same press closes the question it opens
       return leave();
     }
-    if (choice === null && !outcome) {
+    if (choice === null && !outcome && !foraging) {
       const option = stop?.options[Number(event.key) - 1];
       if (option) choose(option);
     }
@@ -190,6 +205,31 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
     />
   );
 
+  if (foraging) {
+    return (
+      <>
+        <Forage
+          game={game}
+          foraging={foraging}
+          choice={foraging.choice}
+          dropped={foraging.dropped}
+          topBar={
+            <div className="top-bar forage-bar">
+              <button className="round-button" aria-label={text.leave} onClick={leave}>
+                <CloseIcon />
+              </button>
+              <Bag coins={bag} />
+              <Strikes used={expedition.strikes} />
+            </div>
+          }
+          onChoose={chooseForaged}
+          onDone={() => setForaging(null)}
+        />
+        {leaveQuestion}
+      </>
+    );
+  }
+
   if (outcome === "regionEnd" && choice === null) {
     return (
       <>
@@ -200,6 +240,10 @@ function Journey({ game, onChange, onDone }: ExpeditionScreenProps) {
             onChange(bringHome(Date.now(), bag));
             setExpedition(goHome(expedition));
             if (game.sounds) playChime("sparkle");
+          }}
+          onForage={() => {
+            const found = startForaging(game);
+            if (found) setForaging({ ...found, choice: null, dropped: 0 });
           }}
           onKeepGoing={() => {
             setExpedition(goOnward(game, expedition));
@@ -360,17 +404,25 @@ interface RegionEndProps {
   game: Game;
   expedition: Expedition;
   onHome: () => void;
+  onForage: () => void;
   onKeepGoing: () => void;
 }
 
-/** Go home with the bag, or risk it in another region. */
-function RegionEnd({ game, expedition, onHome, onKeepGoing }: RegionEndProps) {
+/** Go home with the bag, risk it in another region, or first give up some of it for a strike. */
+function RegionEnd({ game, expedition, onHome, onForage, onKeepGoing }: RegionEndProps) {
   const { species, look } = game.creature;
   const region = regionsDone(expedition);
   const bag = bagOf(expedition);
   const limit = dailyExpeditionCoins;
   const left = expeditionCoinsLeft(game.coins, useNow());
   const next = { region: region + 1, coins: Math.min(coinsForRegion(region + 1), left - bag) };
+  const [knowsEnough] = useState(() => startForaging(game) !== null);
+  const { min, max } = forageRange(bag);
+  const forageNote = hasForaged(expedition)
+    ? text.foragedAlready
+    : expedition.strikes === 0
+      ? text.forageUnneeded
+      : fill(text.forageFor, { coins: min === max ? min : fill(text.forageRange, { min, max }) });
   return (
     <main className="page summary">
       <div className="summary-creature">
@@ -396,6 +448,12 @@ function RegionEnd({ game, expedition, onHome, onKeepGoing }: RegionEndProps) {
               : fill(bag > left ? text.headHomeCapped : text.headHomeWith, { coins: Math.min(bag, left), bag, limit })}
           </small>
         </button>
+        {knowsEnough && (
+          <button className="gold-button keep-going" disabled={!canForage(expedition)} onClick={onForage}>
+            {text.forage}
+            <small>{forageNote}</small>
+          </button>
+        )}
         <button className="gold-button keep-going" onClick={onKeepGoing}>
           {text.keepGoing}
           <small>{next.coins > 0 ? fill(text.keepGoingFor, next) : text.keepGoingPractice}</small>

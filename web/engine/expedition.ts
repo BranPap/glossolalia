@@ -68,6 +68,10 @@ export interface Expedition {
   /** Where the player is, or how many stops there are once they've passed the last. */
   index: number;
   strikes: number;
+  /** Coins that fell out of the bag while foraging; see forage.ts. */
+  dropped: number;
+  /** How many regions were done when the player last foraged. */
+  foragedAfter: number;
 }
 
 /** What an expedition is built from: the ids of words the player has met, and of all they own. */
@@ -147,7 +151,7 @@ export function startExpedition(
   hasRegions = false,
 ): Expedition {
   const stops = makeStops(scenes, sentences, lexicon, random);
-  return { stops, hasRegions, isHome: false, index: 0, strikes: 0 };
+  return { stops, hasRegions, isHome: false, index: 0, strikes: 0, dropped: 0, foragedAfter: 0 };
 }
 
 /** Goes on into a region made of these scenes. */
@@ -265,7 +269,7 @@ export const coinsForRegion = (region: number) => coinsPerRegion * region;
 export function bagOf(expedition: Expedition): number {
   let bag = 0;
   for (let region = 1; region <= regionsDone(expedition); region++) bag += coinsForRegion(region);
-  return bag;
+  return bag - expedition.dropped;
 }
 
 /** Pays what the bag holds, up to what expeditions can still pay today. */

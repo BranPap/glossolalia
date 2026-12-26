@@ -1,4 +1,4 @@
-import { fill, lexicon, packs, sentences, ui } from "../content";
+import { fill, foragePrompts, lexicon, packs, sentences, ui } from "../content";
 import { expeditionCoinsLeft } from "../engine/coins";
 import {
   dailyExpeditionCoins,
@@ -16,6 +16,7 @@ import {
   startExpedition,
   type Vocabulary,
 } from "../engine/expedition";
+import { type Foraging, pickForaging } from "../engine/forage";
 import { isOn } from "../engine/parchment";
 import { type Game, introWordsLeft, isIntro, progressOf } from "../engine/play";
 
@@ -99,3 +100,7 @@ export function goOnward(game: Game, expedition: Expedition): Expedition {
   const stops = pickStops(sentences, lexicon, vocabularyOf(game), Math.random, stopsPerRegion, used)!;
   return enterRegion(expedition, stops, sentences, lexiconFor(game), Math.random);
 }
+
+/** Something to forage for, or null if the player knows too few words for it. */
+export const startForaging = (game: Game): Foraging | null =>
+  pickForaging(foragePrompts, lexicon, vocabularyOf(game).met, Math.random);
