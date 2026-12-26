@@ -6,7 +6,7 @@
   position: absolute;
   width: 23%;
   padding: 0;
-  border: 3px solid transparent;
+  border: 0;
   border-radius: 16px;
   background: none;
   transform: translateX(-50%);
@@ -32,7 +32,16 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .found .forage-disguise {
-    animation: disguise-off 0.3s ease-in;
+    animation: disguise-off 0.3s ease-in backwards;
+  }
+
+  /* Missed ambrosia, still on the bush, waits until the bite has been seen. */
+  .forage-item:not(.plucked) .forage-disguise {
+    animation-delay: 0.5s;
+  }
+
+  .forage-item:not(.plucked) .forage-ambrosia {
+    animation-delay: 0.75s;
   }
 
   .forage-bite {
@@ -65,25 +74,4 @@
     opacity: 0;
     transform: scale(0.2);
   }
-}
-
-/* Dark behind the outline, because green on the leaves hardly shows. */
-.forage-item.right,
-.forage-item.wrong {
-  background: color-mix(in srgb, var(--night-deep) 60%, transparent);
-}
-
-.forage-item.right {
-  border-color: var(--right);
-}
-
-.forage-item.wrong {
-  border-color: var(--wrong);
-}
-
-.forage-item > svg + svg {
-  position: absolute;
-  top: 0.2rem;
-  right: 0.2rem;
-  width: 1.5rem;
 }

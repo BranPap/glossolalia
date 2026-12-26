@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from "react";
 import { pluckDuration, pluckSuspense } from "../engine/constants";
 import { CreatureBack } from "../art/Creature";
-import { MarkIcon } from "../art/icons";
 import { prefersReducedMotion } from "../art/motion";
 import { Clearing, ForageItem } from "../art/scenes/ForageArt";
 import { fill, fillFor, languages, ui } from "../content";
@@ -143,14 +142,11 @@ export function ForageBush(props: BushProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const markOf = (option: ForagePrompt) => {
-    if (!isRevealed) return "";
-    if (option === prompt) return "right";
-    return option === choice ? "wrong" : "";
-  };
+  /** The ambrosia loses its disguise even if the creature picked something else. */
   const stateOf = (option: ForagePrompt) => {
-    if (!isRevealed || option !== choice) return null;
-    return option === prompt ? "found" : "bitten";
+    if (!isRevealed) return null;
+    if (option === prompt) return "found";
+    return option === choice ? "bitten" : null;
   };
   return (
     <main className="page expedition">
@@ -162,12 +158,11 @@ export function ForageBush(props: BushProps) {
           </g>
         </Clearing>
         {options.map((option, i) => {
-          const mark = markOf(option);
           const place = option === choice ? carried : places[i]!;
           return (
             <button
               key={option.id}
-              className={`forage-item ${mark}`}
+              className={`forage-item ${option === choice ? "plucked" : ""}`}
               ref={option === choice ? plucked : null}
               style={{ left: `${place.left}%`, bottom: `${place.bottom}%` }}
               // The picture in words, for anyone who can't see it. The clue is in Spanish.
@@ -176,7 +171,6 @@ export function ForageBush(props: BushProps) {
               onClick={() => !choice && onChoose(option)}
             >
               <ForageItem part={option.picture} state={stateOf(option)} />
-              {mark && <MarkIcon correct={mark === "right"} />}
             </button>
           );
         })}

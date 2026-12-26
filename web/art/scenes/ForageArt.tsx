@@ -12,6 +12,9 @@ import { instruments } from "./Sound";
 
 const things = { ...objects, ...instruments };
 
+/** Narrow things are bitten further in. */
+const biteShift: Record<string, number> = { guitarra: 16, "la naranja": 8 };
+
 export const canForageFor = ({ id }: ScenePart) => id in things;
 
 /** The clearing where the player meets the statue, then finds the bush. */
@@ -82,7 +85,7 @@ export function ForageItem({ part, state }: { part: ScenePart; state: "found" | 
         <>
           <mask id={bite} maskUnits="userSpaceOnUse" x="-60" y="-118" width="120" height="130">
             <rect x="-60" y="-118" width="120" height="130" fill="white" />
-            <g className="forage-bite">
+            <g className="forage-bite" transform={`translate(${biteShift[part.id] ?? 0} 0)`}>
               {[[-34, -58], [-20, -46], [-14, -29], [-36, -36]].map(([x, y]) => (
                 <circle key={x} cx={x} cy={y} r="13" fill="black" />
               ))}

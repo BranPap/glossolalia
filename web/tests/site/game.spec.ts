@@ -833,7 +833,7 @@ test("foraging wins a strike back for some coins, once per region", async ({ pag
   const early = await page.getByRole("button", { name: english, exact: true }).evaluate((item) => {
     (item as HTMLElement).click();
     return {
-      marked: document.querySelectorAll(".forage-item.right, .forage-item.wrong, .found, .bitten").length,
+      marked: document.querySelectorAll(".found, .bitten").length,
       status: document.querySelector("[role=status]")!.textContent,
       strikes: document.querySelector(".strikes")!.getAttribute("aria-label"),
     };
@@ -845,6 +845,23 @@ test("foraging wins a strike back for some coins, once per region", async ({ pag
   await expect(button).toBeDisabled();
   await expect(button).toContainText("Only once per region");
   expect((await storedAnswers(page)).at(-1)).toMatchObject({ exercise: "forage", correct: true });
+});
+
+test("after a wrong pick, the missed ambrosia on the bush loses its disguise too", async ({ page }) => {
+  await openAt(page, noon, { progress: metWords });
+  await page.getByRole("button", { name: /Set out on an expedition/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  await playStop(page, false);
+  for (let stop = 0; stop < 6; stop++) await playStop(page, true);
+  await page.getByRole("button", { name: /^Forage/ }).click();
+  await page.getByRole("button", { name: "Pay the statue" }).click();
+  const sentence = (await page.locator(".scene-sentence").innerText()).replace(/^\S+ /, "");
+  const { english } = forage.prompts.find(({ phrase }) => phrase === sentence)!;
+  await page.locator(`.forage-item:not([aria-label="${english}"])`).first().click();
+  await expect(page.getByRole("status")).toContainText("That wasn't ambrosia.");
+  await expect(page.locator(".plucked .bitten")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: english, exact: true }).locator(".found")).toHaveCount(1);
+  await expect(page.getByRole("img", { name: "Strikes: 1 of 3" })).toBeVisible();
 });
 
 test("a third strike in the second region loses the first one's coins", async ({ page }) => {
