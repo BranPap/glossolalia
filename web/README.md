@@ -42,6 +42,9 @@ Everyone's first purchase is one of three mini-packs (`miniPackIds`). The two th
 into Rejected Vocab, which `content/index.ts` puts together and `packsInShop` offers. A test says if a
 mini-pack's word has no sentence it can come up in. After the pack comes the G cap, then the Parchment.
 
+Before it's bought, a pack in the shop says how many new sentences it adds to the ones the player's packs
+can already make. `newSentenceCount` in `screens/expeditions.ts` counts them from `sentences.es.json`.
+
 The Parchment of Polyglossia (`screens/Parchment.tsx`) lists every word the player has. A word turned
 off there stays out of feeding, expeditions and every wrong answer, and keeps its level. The rules are
 in `engine/parchment.ts` and `screens/vocabulary.ts`. Anything new that shows words should check `isOn`.
