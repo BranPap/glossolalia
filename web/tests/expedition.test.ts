@@ -220,7 +220,9 @@ test("wrong translations share the frame, and one or two share the subject", () 
       expect(wrong).toHaveLength(3);
       for (const { frame } of wrong) expect(frame).toBe(scene.frame);
       const alike = wrong.filter((each) => whoIn(each) === whoIn(scene)).length;
-      expect([1, 2], scene.id).toContain(alike);
+      // All three do while the frame's sentences have one subject.
+      const hasOthers = sentences.some((each) => each.frame === scene.frame && whoIn(each) !== whoIn(scene));
+      expect(hasOthers ? [1, 2] : [3], scene.id).toContain(alike);
     }
   }
 });

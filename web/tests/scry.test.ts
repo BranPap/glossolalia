@@ -12,11 +12,15 @@ test("an empty search lists every sentence", () => {
 });
 
 test("a dictionary word finds its sentences in any form, and so does each form", () => {
-  for (const { words } of sentences) {
-    for (const [form, id] of Object.entries(words)) {
-      expect(find(id), id).toEqual(expect.arrayContaining(having(id)));
-      expect(find(form), form).toEqual(expect.arrayContaining(having(id)));
-    }
+  // Most words are in many sentences, so each pair is checked once.
+  const pairs = new Map(
+    sentences.flatMap(({ words }) =>
+      Object.entries(words).map(([form, id]) => [`${form} ${id}`, { form, id }] as const),
+    ),
+  );
+  for (const { form, id } of pairs.values()) {
+    expect(find(id), id).toEqual(expect.arrayContaining(having(id)));
+    expect(find(form), form).toEqual(expect.arrayContaining(having(id)));
   }
   expect(having("observar").length).toBeGreaterThan(0);
   expect(find("observar")).toEqual(having("observar"));
