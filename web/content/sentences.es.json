@@ -4078,5 +4078,489 @@
         "id": "piano"
       }
     }
+  },
+  {
+    "id": "es-573",
+    "frame": "thing-place",
+    "sentence": "La sirena escucha la música en el teatro",
+    "english": "The mermaid listens to the music in the theatre",
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-574",
+    "frame": "thing-place",
+    "sentence": "La sirena verde escucha la música en el teatro",
+    "english": "The green mermaid listens to the music in the theatre",
+    "words": {
+      "sirena": "sirena",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "música": "música",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-575",
+    "frame": "thing-place",
+    "sentence": "La sirena escucha la música en el museo",
+    "english": "The mermaid listens to the music in the museum",
+    "words": {
+      "sirena": "sirena",
+      "escucha": "escuchar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-576",
+    "frame": "thing-place",
+    "sentence": "La sirena verde escucha la música en el museo",
+    "english": "The green mermaid listens to the music in the museum",
+    "words": {
+      "sirena": "sirena",
+      "verde": "verde",
+      "escucha": "escuchar",
+      "música": "música",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "sirena",
+          "colour": "verde"
+        }
+      ],
+      "verb": "escuchar",
+      "what": {
+        "id": "música"
+      },
+      "where": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-577",
+    "frame": "place",
+    "sentence": "El gato visita el zoológico",
+    "english": "The cat visits the zoo",
+    "words": {
+      "gato": "gato",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-578",
+    "frame": "place",
+    "sentence": "El gato verde visita el zoológico",
+    "english": "The green cat visits the zoo",
+    "words": {
+      "gato": "gato",
+      "verde": "verde",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "gato",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-579",
+    "frame": "place",
+    "sentence": "La momia visita el zoológico",
+    "english": "The mummy visits the zoo",
+    "words": {
+      "momia": "momia",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-580",
+    "frame": "place",
+    "sentence": "La momia rosa visita el zoológico",
+    "english": "The pink mummy visits the zoo",
+    "words": {
+      "momia": "momia",
+      "rosa": "rosa",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "momia",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-581",
+    "frame": "place",
+    "sentence": "El fénix visita el zoológico",
+    "english": "The phoenix visits the zoo",
+    "words": {
+      "fénix": "fénix",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-582",
+    "frame": "place",
+    "sentence": "El fénix gris visita el zoológico",
+    "english": "The grey phoenix visits the zoo",
+    "words": {
+      "fénix": "fénix",
+      "gris": "gris",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "fénix",
+          "colour": "gris"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-583",
+    "frame": "place",
+    "sentence": "El león visita el zoológico",
+    "english": "The lion visits the zoo",
+    "words": {
+      "león": "león",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-584",
+    "frame": "place",
+    "sentence": "El león negro visita el zoológico",
+    "english": "The black lion visits the zoo",
+    "words": {
+      "león": "león",
+      "negro": "negro",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "negro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-585",
+    "frame": "place",
+    "sentence": "El león visita el teatro",
+    "english": "The lion visits the theatre",
+    "words": {
+      "león": "león",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-586",
+    "frame": "place",
+    "sentence": "El león verde visita el teatro",
+    "english": "The green lion visits the theatre",
+    "words": {
+      "león": "león",
+      "verde": "verde",
+      "visita": "visitar",
+      "teatro": "teatro"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "teatro"
+      }
+    }
+  },
+  {
+    "id": "es-587",
+    "frame": "place",
+    "sentence": "El león visita la luna",
+    "english": "The lion visits the moon",
+    "words": {
+      "león": "león",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-588",
+    "frame": "place",
+    "sentence": "El león rosa visita la luna",
+    "english": "The pink lion visits the moon",
+    "words": {
+      "león": "león",
+      "rosa": "rosa",
+      "visita": "visitar",
+      "luna": "luna"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna"
+      }
+    }
+  },
+  {
+    "id": "es-589",
+    "frame": "place",
+    "sentence": "El león rosa visita la luna azul",
+    "english": "The pink lion visits the blue moon",
+    "words": {
+      "león": "león",
+      "rosa": "rosa",
+      "visita": "visitar",
+      "luna": "luna",
+      "azul": "azul"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "rosa"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "azul"
+      }
+    }
+  },
+  {
+    "id": "es-590",
+    "frame": "place",
+    "sentence": "El león azul visita la luna rosa",
+    "english": "The blue lion visits the pink moon",
+    "words": {
+      "león": "león",
+      "azul": "azul",
+      "visita": "visitar",
+      "luna": "luna",
+      "rosa": "rosa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "luna",
+        "colour": "rosa"
+      }
+    }
+  },
+  {
+    "id": "es-591",
+    "frame": "place",
+    "sentence": "El león negro visita la playa",
+    "english": "The black lion visits the beach",
+    "words": {
+      "león": "león",
+      "negro": "negro",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "negro"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-592",
+    "frame": "place",
+    "sentence": "El león verde visita el zoológico",
+    "english": "The green lion visits the zoo",
+    "words": {
+      "león": "león",
+      "verde": "verde",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "león",
+          "colour": "verde"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
   }
 ]
