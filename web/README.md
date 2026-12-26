@@ -107,7 +107,8 @@ places any character from `Cast.tsx`, any thing the verb can act on from `Sound.
 works in every sentence with that word, and a new verb needs one template, or a mark in `Marks.tsx`.
 
 A sentence that names no place is set on a stage, or in a plain street if its verb is `observar` or `ver`.
-There, things stand on the ground, except those listed in `sky` in `templates.tsx`, such as the moon.
+What's listed in `sky` in `templates.tsx`, such as the moon, is up in the sky, over the street if no place
+is named. Only `visitar` goes there.
 
 Players meet the creatures as Tutor Daemons, "Daemon" for short; the code calls them creatures. They speak
 the welcome page and the `tutorial` and `shopGuide` lines themselves, so those say "I".

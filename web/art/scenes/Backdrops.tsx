@@ -5,7 +5,8 @@ import { Sparkle } from "../Sparkle";
 // Placeholder backdrops on a 360 × 240 canvas. Characters stand at y = 205.
 
 interface Backdrop {
-  Art: ComponentType<{ coat: Coat }>;
+  /** `hidesSun` leaves the backdrop's own sun out, when the sentence puts something in the sky. */
+  Art: ComponentType<{ coat: Coat; hidesSun?: boolean }>;
   /** Drawn over the characters, such as water around their feet. */
   Front?: ComponentType<{ coat: Coat }>;
   natural: string;
@@ -119,11 +120,11 @@ function Sea({ coat }: { coat: Coat }) {
   );
 }
 
-function Farm({ coat }: { coat: Coat }) {
+function Farm({ coat, hidesSun }: { coat: Coat; hidesSun?: boolean }) {
   return (
     <>
       <Canvas fill="var(--sapphire-bright)" />
-      <circle cx="318" cy="38" r="20" fill="var(--citrine-pale)" />
+      {!hidesSun && <circle cx="318" cy="38" r="20" fill="var(--citrine-pale)" />}
       <path d="M20 44q10-14 24-4q16-10 22 6q12 2 8 10H18q-10-6 2-12Z" fill="white" opacity="0.85" />
       <path d="M0 150Q80 100 180 138T360 118V240H0Z" fill={coat.light} />
       <g transform="translate(76 144)">
@@ -250,11 +251,11 @@ function RiverFront({ coat }: { coat: Coat }) {
   );
 }
 
-function Beach({ coat }: { coat: Coat }) {
+function Beach({ coat, hidesSun }: { coat: Coat; hidesSun?: boolean }) {
   return (
     <>
       <Canvas fill="var(--sapphire-bright)" />
-      <circle cx="122" cy="34" r="17" fill="var(--citrine-pale)" />
+      {!hidesSun && <circle cx="122" cy="34" r="17" fill="var(--citrine-pale)" />}
       <path d="M0 104H360V170H0Z" fill="var(--sapphire-mid)" />
       <path d="M150 116h30M220 126h40M306 114h26M110 134h26" stroke="var(--sapphire-pale)" strokeWidth="3" strokeLinecap="round" />
       <path d="M0 160Q60 146 130 158T260 154T360 150V240H0Z" fill="var(--sapphire-pale)" />

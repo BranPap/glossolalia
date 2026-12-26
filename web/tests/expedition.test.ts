@@ -83,7 +83,7 @@ test("every character, colour, thing and backdrop fits every verb's template", (
   }
 });
 
-test("what's observed is seen from the street, with the moon in the sky", () => {
+test("what's observed is seen from the street, and the moon is in the sky unless it's visited", () => {
   const draw = (verb: string, what: string, where?: string) =>
     renderToStaticMarkup(
       createElement(SceneArt, {
@@ -107,6 +107,13 @@ test("what's observed is seen from the street, with the moon in the sky", () => 
   }
   expect(draw("visitar", "luna")).toContain(moonGround);
   expect(draw("adorar", "piano")).not.toContain(streetArt);
+  expect(draw("adorar", "luna")).toContain(streetArt);
+  expect(draw("adorar", "luna")).toContain(moonInSky);
+
+  // The beach has its own sun, which would be one too many next to the moon.
+  const beach = drawingOf(backdrops.playa!.Art, backdrops.playa!.natural);
+  expect(draw("observar", "piano", "playa")).toContain(beach);
+  expect(draw("observar", "luna", "playa")).not.toContain(beach);
 });
 
 const wordIdsOf = ({ words }: SceneSentence) =>
@@ -213,7 +220,9 @@ test("wrong translations share the frame, and one or two share the subject", () 
       expect(wrong).toHaveLength(3);
       for (const { frame } of wrong) expect(frame).toBe(scene.frame);
       const alike = wrong.filter((each) => whoIn(each) === whoIn(scene)).length;
-      expect([1, 2], scene.id).toContain(alike);
+      // All three do while the frame's sentences have one subject.
+      const hasOthers = sentences.some((each) => each.frame === scene.frame && whoIn(each) !== whoIn(scene));
+      expect(hasOthers ? [1, 2] : [3], scene.id).toContain(alike);
     }
   }
 });

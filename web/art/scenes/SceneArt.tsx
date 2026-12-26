@@ -3,14 +3,14 @@ import type { ScenePicture } from "../../engine/expedition";
 import { backdrops, stage, street } from "./Backdrops";
 import { paint } from "./paint";
 import "./SceneArt.css";
-import { fitsTemplate, sky, templates } from "./templates";
+import { fitsTemplate, InTheSky, isOverhead, templates } from "./templates";
 
 /**
  * Where a picture is set: the place it names, which can be what the verb acts on. Someone who
- * visits the moon is on it, but someone who observes it isn't.
+ * visits the moon is on it, but someone who observes or adores it isn't.
  */
-const settingOf = ({ verb, what, where }: ScenePicture) =>
-  what.id in backdrops && !(templates[verb]?.isFromAfar && what.id in sky) ? what : where;
+const settingOf = (picture: ScenePicture) =>
+  picture.what.id in backdrops && !isOverhead(picture) ? picture.what : picture.where;
 
 /** Whether every part of a picture has a drawing. There's room for one place. */
 export const canDraw = (picture: ScenePicture) =>
@@ -26,10 +26,12 @@ export function SceneArt({ picture, children }: { picture: ScenePicture; childre
   const { who, verb, what } = picture;
   const setting = settingOf(picture);
   const { Staging, isFromAfar } = templates[verb]!;
-  const place = setting ? backdrops[setting.id]! : isFromAfar ? street : stage;
+  const isUp = isOverhead(picture);
+  const place = setting ? backdrops[setting.id]! : isFromAfar || isUp ? street : stage;
   return (
     <svg className="scene-art" viewBox="0 0 360 240" aria-hidden="true">
-      <place.Art coat={paint(setting?.colour, place.natural)} />
+      <place.Art coat={paint(setting?.colour, place.natural)} hidesSun={isUp} />
+      {isUp && <InTheSky part={what} />}
       <g transform="translate(0 205)">
         <Staging who={who} what={what} />
       </g>
