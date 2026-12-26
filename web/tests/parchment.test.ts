@@ -5,7 +5,7 @@ import { payForExpedition, type Stop } from "../engine/expedition";
 import { isOn, turnWords } from "../engine/parchment";
 import { beginRound, type Game, newGame } from "../engine/play";
 import { seededRandom } from "../engine/random";
-import { canSetOut, isHeldBack, sentenceCount, setOut } from "../screens/expeditions";
+import { canSetOut, isHeldBack, newSentenceCount, sentenceCount, setOut } from "../screens/expeditions";
 import { canFeed, ownedSections, roundWords } from "../screens/vocabulary";
 import { basics, mentions, noon, seeds, state } from "./support";
 
@@ -64,6 +64,29 @@ test("the count is of sentences made only from words that are on", () => {
   expect(sentenceCount(only(...ids))).toBe(wanted.length);
   expect(sentenceCount(only())).toBe(0);
   expect(sentenceCount(game)).toBeGreaterThan(wanted.length);
+});
+
+test("a pack's new sentences need one of its words, and only words that are on", () => {
+  const start = { ...game, ownedPacks: ["basics", "colors"], progress: {} };
+  const wordsOf = (...packIds: string[]) => packIds.flatMap((id) => packs[id]!.words.map((word) => word.id));
+  const madeFrom = (ids: string[]) =>
+    sentences.filter(({ words }) =>
+      Object.values(words).every((word) => ids.includes(lexicon[word]!.wordId ?? "")),
+    ).length;
+  const before = madeFrom(wordsOf("basics", "colors"));
+  const after = madeFrom(wordsOf("basics", "colors", "aquatic_1"));
+  expect(after).toBeGreaterThan(before);
+  expect(newSentenceCount(start, "aquatic_1")).toBe(after - before);
+  // Meeting words changes nothing, and a pack the player has adds nothing.
+  expect(newSentenceCount({ ...start, progress: game.progress }, "aquatic_1")).toBe(after - before);
+  expect(newSentenceCount(start, "colors")).toBe(0);
+  // Sentences that need a word that's off can't come up, whichever pack it's from.
+  const without = turnWords(start, ["to_observe", "mermaid"], false);
+  const on = (ids: string[]) => ids.filter((id) => isOn(without, id));
+  expect(newSentenceCount(without, "aquatic_1")).toBe(
+    madeFrom(on(wordsOf("basics", "colors", "aquatic_1"))) - madeFrom(on(wordsOf("basics", "colors"))),
+  );
+  expect(newSentenceCount(without, "aquatic_1")).toBeLessThan(after - before);
 });
 
 test("few words still make questions with four options", () => {
