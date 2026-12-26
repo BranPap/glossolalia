@@ -8285,5 +8285,169 @@
         "id": "zoológico"
       }
     }
+  },
+  {
+    "id": "es-744",
+    "frame": "place",
+    "sentence": "El murciélago rojo visita el zoológico",
+    "english": "The red bat visits the zoo",
+    "words": {
+      "murciélago": "murciélago",
+      "rojo": "rojo",
+      "visita": "visitar",
+      "zoológico": "zoológico"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "zoológico"
+      }
+    }
+  },
+  {
+    "id": "es-745",
+    "frame": "place",
+    "sentence": "El murciélago azul visita el museo",
+    "english": "The blue bat visits the museum",
+    "words": {
+      "murciélago": "murciélago",
+      "azul": "azul",
+      "visita": "visitar",
+      "museo": "museo"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "azul"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "museo"
+      }
+    }
+  },
+  {
+    "id": "es-746",
+    "frame": "place",
+    "sentence": "El murciélago visita la playa",
+    "english": "The bat visits the beach",
+    "words": {
+      "murciélago": "murciélago",
+      "visita": "visitar",
+      "playa": "playa"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "visitar",
+      "what": {
+        "id": "playa"
+      }
+    }
+  },
+  {
+    "id": "es-747",
+    "frame": "thing",
+    "sentence": "El murciélago observa el piano",
+    "english": "The bat observes the piano",
+    "words": {
+      "murciélago": "murciélago",
+      "observa": "observar",
+      "piano": "piano"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "piano"
+      }
+    }
+  },
+  {
+    "id": "es-748",
+    "frame": "thing",
+    "sentence": "El murciélago observa la guitarra",
+    "english": "The bat observes the guitar",
+    "words": {
+      "murciélago": "murciélago",
+      "observa": "observar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-749",
+    "frame": "thing",
+    "sentence": "El murciélago rojo observa la guitarra",
+    "english": "The red bat observes the guitar",
+    "words": {
+      "murciélago": "murciélago",
+      "rojo": "rojo",
+      "observa": "observar",
+      "guitarra": "guitarra"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra"
+      }
+    }
+  },
+  {
+    "id": "es-750",
+    "frame": "thing",
+    "sentence": "El murciélago rojo observa la guitarra verde",
+    "english": "The red bat observes the green guitar",
+    "words": {
+      "murciélago": "murciélago",
+      "rojo": "rojo",
+      "observa": "observar",
+      "guitarra": "guitarra",
+      "verde": "verde"
+    },
+    "picture": {
+      "who": [
+        {
+          "id": "murciélago",
+          "colour": "rojo"
+        }
+      ],
+      "verb": "observar",
+      "what": {
+        "id": "guitarra",
+        "colour": "verde"
+      }
+    }
   }
 ]
