@@ -5,8 +5,6 @@ import { defineConfig } from "vitest/config";
 if (process.env.VITEST) process.env.TZ = "UTC";
 
 export default defineConfig({
-  // The app is served from glossolalia.app/play/. The front page redirects there.
-  base: "/play/",
   plugins: [react()],
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],

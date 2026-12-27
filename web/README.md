@@ -1,7 +1,6 @@
 # Glossolalia web app
 
-The React version of Glossolalia, published at [glossolalia.app/play/](https://glossolalia.app/play/).
-The front page, `index.html` at the repo root, sends visitors here.
+The React version of Glossolalia, published at [glossolalia.app](https://glossolalia.app).
 
 ## Working on it
 
@@ -12,7 +11,7 @@ You need Node 22.12 or newer. From this folder:
 | `npm install` | Installs everything, once |
 | `npm run dev` | Runs the app locally and reloads as you edit |
 | `npm test` | Runs the fast tests |
-| `npm run build:site` | Builds the whole site, front page included, into `_site/` at the repo root |
+| `npm run build:site` | Builds the whole site into `_site/` at the repo root |
 | `npm run test:site` | Opens that built site in a browser and checks it. Run `npx playwright install chromium` once first |
 
 ## Where things go
@@ -145,8 +144,15 @@ While the game is being built, the site asks for a password each time it's opene
 security: the password is in `screens/PasswordGate.tsx` for anyone to read. That file says how to
 remove the screen.
 
+## Visitor counts
+
+[GoatCounter](https://www.goatcounter.com) counts visits to the game, through the script at the end of
+`index.html`. The counts are at drbran.goatcounter.com. It counts each time the page is opened, not what
+players do in the game, and it skips local copies. To leave your own visits out, open
+`https://glossolalia.app/#toggle-goatcounter` once in each browser you use.
+
 ## Publishing
 
 Merging to `main` publishes the site through `.github/workflows/site.yml`. Every tracked
-file outside `web/` is copied as is, and this app is added under `/play/`. Nothing is
-published if a test fails.
+file outside `web/` is copied as is, and this app is the front page. It used to be at `/play/`, so old
+links there open it too. Nothing is published if a test fails.
