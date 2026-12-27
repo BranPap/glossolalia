@@ -145,6 +145,13 @@ While the game is being built, the site asks for a password each time it's opene
 security: the password is in `screens/PasswordGate.tsx` for anyone to read. That file says how to
 remove the screen.
 
+## Visitor counts
+
+[GoatCounter](https://www.goatcounter.com) counts visits to `/play/`, through the script at the end of
+`index.html`. The counts are at drbran.goatcounter.com. It counts each time the page is opened, not what
+players do in the game, and it skips local copies. To leave your own visits out, open
+`https://glossolalia.app/play/#toggle-goatcounter` once in each browser you use.
+
 ## Publishing
 
 Merging to `main` publishes the site through `.github/workflows/site.yml`. Every tracked
