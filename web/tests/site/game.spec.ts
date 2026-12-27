@@ -22,7 +22,7 @@ const noon = new Date("2026-11-15T12:00:00-06:00");
 
 async function openNew(page: Page, time: Date) {
   await page.clock.install({ time });
-  await page.goto("/play/");
+  await page.goto("/");
   await expect(page.getByRole("heading", { name: "Welcome to Glossolalia!" })).toBeVisible();
 }
 
@@ -282,7 +282,7 @@ test("a second tab keeps up with the first", async ({ page, context }) => {
   await openAt(page, noon);
   const other = await context.newPage();
   await other.clock.install({ time: noon });
-  await other.goto("/play/");
+  await other.goto("/");
   await playRound(page);
   await expect(other.getByText("4/12 words met")).toBeAttached();
 });
