@@ -7,7 +7,7 @@ const password = "bransballenas80000";
 /**
  * Temporary: asks for the password each time the site is opened or reloaded. Nothing is saved.
  * To remove it, take it out of main.tsx and delete this file, its CSS and
- * tests/site/password.spec.ts.
+ * tests/site/password.spec.ts. The README at the repo root also mentions the password.
  *
  * Browsers run by automated tests skip it, so the other tests don't need to know about it.
  */
